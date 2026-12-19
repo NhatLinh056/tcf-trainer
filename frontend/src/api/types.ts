@@ -11,10 +11,11 @@ export type DictationDetail = S['DictationDetail']
 export type DictationSummary = S['DictationSummary']
 export type CheckResult = S['CheckOut']
 export type TokenResult = S['TokenResult']
+export type Mark = S['Mark']
 export type GrammarNote = S['GrammarNoteOut']
 
 export type Section = 'listening' | 'structures' | 'reading'
-export type TaskKind = 'vocab_review' | 'vocab_new' | Section | 'dictation'
+export type TaskKind = 'lesson' | 'vocab_review' | 'vocab_new' | Section | 'dictation'
 
 export interface PlanTask {
   kind: TaskKind

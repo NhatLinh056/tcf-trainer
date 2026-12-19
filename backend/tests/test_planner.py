@@ -3,7 +3,7 @@ from datetime import UTC, date, datetime, timedelta
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from tcf.content.models import Dictation, VocabEntry
+from tcf.content.models import Dictation, Unit, VocabEntry
 from tcf.planner.models import StudyDay
 from tcf.planner.service import plan_counts
 from tcf.vocab import srs
@@ -155,3 +155,135 @@ def test_learn_specific_entries(client: TestClient, session: Session) -> None:
     learned = client.post("/api/vocab/learn",
                           json={"count": 2, "day": DAY, "entry_ids": wanted}).json()
     assert [e["id"] for e in learned] == wanted
+
+
+# --- Planner v2: learning path, weakness, retries ----------------------------------
+
+def _path_unit(session: Session, theme: str = "t", level: str = "B1") -> Unit:
+    from tcf.content.models import GrammarNote, Unit
+
+    session.add(GrammarNote(id="gn-u", level=level, title="Le subjonctif", body_md="-",
+                            active=True))
+    session.flush()
+    unit = Unit(id="unit-b1-01", level=level, order=1, title_vi="U", grammar_note_ids=["gn-u"],
+                theme=theme, active=True)
+    session.add(unit)
+    session.flush()
+    return unit
+
+
+def _link_to_note(session: Session, ids: list[str]) -> None:
+    from tcf.content.models import Question
+
+    for qid in ids:
+        question = session.get(Question, qid)
+        assert question is not None
+        question.grammar_note_id = "gn-u"
+    session.flush()
+
+
+def test_unit_share_seventy_percent(session: Session) -> None:
+    from tcf.planner.service import select_items
+
+    unit = _path_unit(session)
+    in_unit = make_questions(session, "structures", "B1", 10)
+    make_questions(session, "structures", "B1", 10, start=100)
+    _link_to_note(session, in_unit)
+    chosen = select_items(session, "structures", 10, date(2027, 1, 10), unit=unit)
+    assert len(chosen) == 10
+    assert sum(q in in_unit for q in chosen) >= 7
+    few = select_items(session, "structures", 4, date(2027, 1, 10), unit=unit)
+    assert sum(q in in_unit for q in few) >= 3
+
+
+def test_thin_unit_pool_falls_back(session: Session) -> None:
+    from tcf.planner.service import select_items
+
+    unit = _path_unit(session)
+    in_unit = make_questions(session, "structures", "B1", 2)
+    make_questions(session, "structures", "B1", 12, start=100)
+    _link_to_note(session, in_unit)
+    chosen = select_items(session, "structures", 10, date(2027, 1, 10), unit=unit)
+    assert len(chosen) == 10 and set(in_unit) <= set(chosen)
+
+
+def test_weak_topic_ranked_first_within_tier(session: Session) -> None:
+    from tcf.content.models import Question
+    from tcf.planner.service import select_items
+    from tcf.practice.models import Attempt, SkillRating
+
+    session.add_all([SkillRating(section="structures", topic="", rating=350),
+                     SkillRating(section="structures", topic="weak", rating=250),
+                     SkillRating(section="structures", topic="strong", rating=350)])
+    ids = make_questions(session, "structures", "B1", 16)
+    for n, qid in enumerate(ids):
+        question = session.get(Question, qid)
+        assert question is not None
+        question.topic = "weak" if n % 2 else "strong"
+        if n < 10:  # five answered questions per topic: no exploration bonus
+            session.add(Attempt(question_id=qid, chosen=0, correct=True, mode="practice",
+                                day=date(2027, 1, 1)))
+    session.flush()
+    chosen = select_items(session, "structures", 3, date(2027, 1, 10))
+    topics = {q.topic for q in session.query(Question).filter(Question.id.in_(chosen))}
+    assert topics == {"weak"}
+
+
+def test_retry_after_two_then_seven_days() -> None:
+    from tcf.planner.service import retry_tier
+
+    d = date(2027, 1, 10)
+    once = [(False, d)]
+    assert retry_tier(once, d + timedelta(days=1)) == 2
+    assert retry_tier(once, d + timedelta(days=2)) == 1
+    twice = [(False, d), (False, d + timedelta(days=2))]
+    assert retry_tier(twice, d + timedelta(days=4)) == 2
+    assert retry_tier(twice, d + timedelta(days=9)) == 1
+    assert retry_tier([(False, d), (True, d + timedelta(days=3))], d + timedelta(days=30)) == 2
+    assert retry_tier([], d) == 0
+
+
+def test_lesson_task_on_first_unit_day(client: TestClient, session: Session) -> None:
+    _path_unit(session)
+    lesson = _tasks(client)["lesson"]
+    assert (lesson["title_vi"], lesson["item_ids"], lesson["planned"], lesson["done"]) == (
+        "Học bài: Le subjonctif", ["gn-u"], 1, 0)
+    client.post("/api/lessons/gn-u/done", json={"day": DAY})
+    assert _tasks(client)["lesson"]["done"] == 1
+    assert "lesson" not in _tasks(client, "2027-01-11")
+
+
+def test_vocab_new_prefers_unit_theme(client: TestClient, session: Session) -> None:
+    from tcf.vocab.router import pick_new_entries
+
+    for i, (theme, level) in enumerate([("logement", "B1"), ("travail", "A2"),
+                                        ("travail", "B1"), ("logement", "B1")]):
+        session.add(VocabEntry(id=f"vo-{i}", fr=f"mot{i}", vi="từ", pos="noun", level=level,
+                               theme=theme, source="content", active=True))
+    session.flush()
+    picked = pick_new_entries(session, 2, theme="travail", level="B1")
+    assert [e.id for e in picked][0] == "vo-2"
+    _path_unit(session, theme="travail")
+    assert _tasks(client)["vocab_new"]["item_ids"][0] == "vo-2"
+
+
+def test_learned_difficulty_for_passages_and_dictations(session: Session) -> None:
+    from tcf.content.models import Question
+    from tcf.dictation.models import DictationAttempt
+    from tcf.planner.service import _picks
+
+    ids = make_questions(session, "reading", "B1", 3)
+    for qid, value in zip(ids, (300, 360, 420), strict=True):
+        question = session.get(Question, qid)
+        assert question is not None
+        question.difficulty = value
+    session.add(Dictation(id="di-b1-x", level="B1", topic="t", title="T", voice="f1",
+                          sentences=["Un.", "Deux."], audio_keys=[None, None], active=True))
+    session.flush()
+    session.add_all([DictationAttempt(dictation_id="di-b1-x", sentence_index=i, typed="x",
+                                      accuracy=0.5, day=date(2027, 1, 1)) for i in (0, 1)])
+    session.flush()
+    passage = next(p for p in _picks(session, "reading", date(2027, 1, 10)))
+    assert passage.difficulty == 360
+    dictation = next(p for p in _picks(session, "dictation", date(2027, 1, 10)))
+    assert dictation.difficulty == 350 + 100 * (0.9 - 0.5)

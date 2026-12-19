@@ -7,6 +7,7 @@ from tcf.backup.router import router as backup_router
 from tcf.config import Settings, get_settings
 from tcf.content.router import router as content_router
 from tcf.dictation.router import router as dictation_router
+from tcf.path.router import router as path_router
 from tcf.planner.router import router as planner_router
 from tcf.practice.router import router as practice_router
 from tcf.profile.router import router as profile_router
@@ -24,7 +25,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     for feature in (
         content_router, practice_router, dictation_router, vocab_router, profile_router,
-        planner_router, backup_router,
+        planner_router, path_router, backup_router,
     ):
         api.include_router(feature)
     app.include_router(api)

@@ -6,12 +6,10 @@ import type { CheckResult } from '../api/types'
 import AccentKeyboard from '../components/AccentKeyboard'
 import AudioPlayer from '../components/AudioPlayer'
 import DiffView from '../components/DiffView'
+import MarksView from '../components/MarksView'
+import { useCtrlTap } from '../lib/ctrlTap'
 import { insertAtCursor } from '../lib/insertAtCursor'
 import { localDay } from '../lib/today'
-
-function firstLetters(sentence: string): string {
-  return sentence.replace(/[\p{L}][\p{L}'’-]*/gu, (w) => w[0] + '_'.repeat(Math.min(w.length - 1, 6)))
-}
 
 function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => void }) {
   const qc = useQueryClient()
@@ -20,27 +18,32 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<CheckResult | null>(null)
   const [hint, setHint] = useState<string | null>(null)
-  const [lastExpected, setLastExpected] = useState<string | null>(null)
+  const [replay, setReplay] = useState(0)
+  useCtrlTap(() => setReplay((n) => n + 1))
 
   const detail = useQuery({
     queryKey: ['dictation', dictationId],
     queryFn: () => unwrap(api.GET('/api/dictations/{dictation_id}', { params: { path: { dictation_id: dictationId } } })),
   })
+  const path = { dictation_id: dictationId, index }
   const check = useMutation({
-    mutationFn: () => unwrap(api.POST('/api/dictations/{dictation_id}/sentences/{index}/check', {
-      params: { path: { dictation_id: dictationId, index } },
-      body: { typed, day: localDay() },
+    mutationFn: (reveal: boolean) => unwrap(api.POST('/api/dictations/{dictation_id}/sentences/{index}/check', {
+      params: { path }, body: { typed, day: localDay(), reveal },
     })),
     onSuccess: (data) => {
       setResult(data)
-      setLastExpected(data.expected)
-      void qc.invalidateQueries({ queryKey: ['today'] })
+      if (data.score) void qc.invalidateQueries({ queryKey: ['today'] })
     },
+  })
+  const hintQuery = useMutation({
+    mutationFn: () => unwrap(api.GET('/api/dictations/{dictation_id}/sentences/{index}/hint', { params: { path } })),
+    onSuccess: (data) => setHint(data.hint),
   })
 
   if (!detail.data) return <p className="muted">Đang tải…</p>
   const d = detail.data
   const finished = index >= d.sentence_count
+  const ended = result?.expected != null
 
   function insert(char: string) {
     const el = box.current
@@ -54,17 +57,17 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
     })
   }
 
+  function submit() {
+    if (!typed.trim() || check.isPending || ended) return
+    check.mutate(false)
+  }
+
   function nextSentence() {
     setIndex((i) => i + 1)
     setTyped('')
     setResult(null)
     setHint(null)
-    setLastExpected(null)
-  }
-
-  function retry() {
-    setResult(null)
-    box.current?.focus()
+    requestAnimationFrame(() => box.current?.focus())
   }
 
   if (finished) {
@@ -78,15 +81,13 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
     )
   }
 
-  const perfect = result?.score.accuracy === 1
-
   return (
     <section>
       <header className="page-head">
         <h2 className="fr">{d.title}</h2>
         <span className="counter">Câu {index + 1} / {d.sentence_count}</span>
       </header>
-      <AudioPlayer key={`${d.id}-${index}`} src={d.audio_urls[index]} mode="practice" />
+      <AudioPlayer key={`${d.id}-${index}`} src={d.audio_urls[index]} mode="practice" replay={replay} />
 
       <div className="seyes">
         <textarea
@@ -97,7 +98,8 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault()
-              if (!result && typed.trim()) check.mutate()
+              if (ended) nextSentence()
+              else submit()
             }
           }}
           spellCheck={false}
@@ -105,38 +107,46 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
           autoComplete="off"
           lang="fr"
           rows={3}
-          readOnly={!!result}
+          readOnly={ended}
           placeholder="Gõ câu bạn nghe được…"
         />
       </div>
       <AccentKeyboard onInsert={insert} />
       {hint && <p className="hint-line fr" aria-label="Gợi ý">{hint}</p>}
 
-      {!result && (
-        <div className="actions">
-          <button type="button" onClick={() => check.mutate()} disabled={!typed.trim() || check.isPending}>
-            Kiểm tra
-          </button>
-          {lastExpected && !hint && (
-            <button type="button" className="secondary" onClick={() => setHint(firstLetters(lastExpected))}>
-              Gợi ý chữ đầu
+      {!ended && (
+        <>
+          {result && <MarksView marks={result.marks} />}
+          <div className="actions">
+            <button type="button" onClick={submit} disabled={!typed.trim() || check.isPending}>
+              Kiểm tra
             </button>
-          )}
-          <span className="hint">Enter để kiểm tra, Shift+Enter để xuống dòng.</span>
-        </div>
+            {result && !hint && (
+              <button type="button" className="secondary" onClick={() => hintQuery.mutate()}>
+                Gợi ý chữ đầu
+              </button>
+            )}
+            {result && (
+              <button type="button" className="secondary" onClick={() => check.mutate(true)}>
+                Xem đáp án
+              </button>
+            )}
+            <span className="hint">Ctrl: nghe lại. Enter: kiểm tra. Sửa từ sai rồi kiểm tra tiếp.</span>
+          </div>
+        </>
       )}
       {check.error && <p className="error">{check.error.message}</p>}
 
-      {result && (
-        <section className={`feedback ${perfect ? 'ok' : 'bad'}`} aria-live="polite">
-          <h3>{perfect ? 'Chính xác' : `Đúng ${Math.round(result.score.accuracy * 100)}%`}</h3>
-          <DiffView tokens={result.score.tokens} />
+      {ended && result.score && (
+        <section className={`feedback ${result.perfect ? 'ok' : 'bad'}`} aria-live="polite">
+          <h3>{result.score.accuracy === 1 && result.perfect ? 'Chính xác' : `Đúng ${Math.round(result.score.accuracy * 100)}% ở lần kiểm tra đầu`}</h3>
+          <p className="fr answer">{result.expected}</p>
+          {!result.perfect && <DiffView tokens={result.score.tokens} />}
           {result.added_entry_ids.length > 0 && (
             <p className="muted">Đã thêm {result.added_entry_ids.length} từ vào danh sách ôn tập.</p>
           )}
           <div className="actions">
             <button type="button" onClick={nextSentence} autoFocus>Câu tiếp</button>
-            {!perfect && <button type="button" className="secondary" onClick={retry}>Sửa và kiểm tra lại</button>}
           </div>
         </section>
       )}
@@ -159,7 +169,7 @@ export default function Dictation() {
   return (
     <>
       <h1>Chép chính tả</h1>
-      <p className="page-intro">Nghe từng câu rồi gõ lại. App chấm từng từ và đưa những từ bạn viết sai vào phần ôn từ vựng.</p>
+      <p className="page-intro">Nghe từng câu rồi gõ lại. App đánh dấu từ đúng, từ sai mà không lộ đáp án, để bạn nghe lại và sửa đến khi đúng. Từ viết sai được đưa vào phần ôn từ vựng.</p>
       {list.length === 0 && all.isSuccess && <p className="notice">Chưa có bài chép chính tả nào. Chạy scripts/import.ps1 để nhập bộ đề.</p>}
       {todays.length > 0 && (
         <>

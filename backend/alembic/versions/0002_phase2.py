@@ -68,8 +68,46 @@ def upgrade() -> None:
     )
     op.create_index("ix_question_flags_question_id", "question_flags", ["question_id"])
 
+    op.add_column("dictation_attempts", sa.Column("checks", sa.Integer(), nullable=False,
+                                                  server_default="1"))
+    op.add_column("dictation_attempts", sa.Column("revealed", sa.Boolean(), nullable=False,
+                                                  server_default=sa.false()))
+    op.add_column("dictation_attempts", sa.Column("final", sa.Boolean(), nullable=False,
+                                                  server_default=sa.true()))
+
+
+    op.create_table(
+        "unit_progress",
+        sa.Column("unit_id", sa.String(64), primary_key=True),
+        sa.Column("status", sa.String(16), nullable=False),
+        sa.Column("started_day", sa.Date()),
+        sa.Column("finished_day", sa.Date()),
+        sa.Column("best_score", sa.Float()),
+    )
+    op.create_table(
+        "lesson_views",
+        sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
+        sa.Column("note_id", sa.String(64), nullable=False),
+        sa.Column("day", sa.Date(), nullable=False),
+    )
+    op.create_index("ix_lesson_views_note_id", "lesson_views", ["note_id"])
+    op.create_index("ix_lesson_views_day", "lesson_views", ["day"])
+    op.create_table(
+        "external_listening",
+        sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
+        sa.Column("day", sa.Date(), nullable=False),
+        sa.Column("minutes", sa.Integer(), nullable=False),
+        sa.Column("source", sa.String(200), nullable=False),
+    )
+    op.create_index("ix_external_listening_day", "external_listening", ["day"])
+
 
 def downgrade() -> None:
+    op.drop_table("external_listening")
+    op.drop_table("lesson_views")
+    op.drop_table("unit_progress")
+    for column in ("final", "revealed", "checks"):
+        op.drop_column("dictation_attempts", column)
     op.drop_index("ix_question_flags_question_id", table_name="question_flags")
     op.drop_table("question_flags")
     op.drop_table("exam_releases")

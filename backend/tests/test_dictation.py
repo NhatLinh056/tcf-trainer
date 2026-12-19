@@ -1,7 +1,11 @@
+from typing import Any
+
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from tcf.dictation.models import DictationAttempt
 from tcf.dictation.scoring import score_sentence
 from tcf.text import normalize_word
 from tcf.vocab.models import VocabCard
@@ -96,9 +100,11 @@ def test_check_returns_score_and_expected(client: TestClient, seeded: None) -> N
     assert body["score"]["accuracy"] == 1.0
 
 
-def test_check_adds_card_for_known_word(
-    client: TestClient, session: Session, seeded: None
-) -> None:
+URL = "/api/dictations/di-a2-0001/sentences/0/check"
+
+
+@pytest.fixture()
+def loyer(session: Session, seeded: None) -> None:
     from tcf.content.models import Dictation
 
     dictation = session.get(Dictation, "di-a2-0001")
@@ -106,11 +112,54 @@ def test_check_adds_card_for_known_word(
     dictation.sentences = ["Le loyer est cher.", "Je dois réserver."]
     session.flush()
 
-    body = client.post(
-        "/api/dictations/di-a2-0001/sentences/0/check",
-        json={"typed": "le loyé est cher", "day": DAY},
-    ).json()
-    assert body["added_entry_ids"] == ["vo-a2-logement-0001"]
+
+def _check(client: TestClient, typed: str, reveal: bool = False) -> dict[str, Any]:
+    body: dict[str, Any] = client.post(URL, json={"typed": typed, "day": DAY,
+                                                  "reveal": reveal}).json()
+    return body
+
+
+@pytest.mark.usefixtures("loyer")
+def test_check_hides_expected_until_perfect(client: TestClient) -> None:
+    body = _check(client, "le loyé est")
+    assert body["perfect"] is False
+    assert body["expected"] is None and body["score"] is None
+    assert [m["status"] for m in body["marks"]] == ["correct", "wrong", "correct", "missing"]
+    assert [m["typed"] for m in body["marks"]] == ["le", "loyé", "est", None]
+    assert "loyer" not in str(body) and "cher" not in str(body)
+
+
+@pytest.mark.usefixtures("loyer")
+def test_first_check_is_the_score(client: TestClient, session: Session) -> None:
+    _check(client, "le loyé est")
+    body = _check(client, "le loyer est cher")
+    assert body["perfect"] is True and body["expected"] == "Le loyer est cher."
+    attempts = session.scalars(select(DictationAttempt)).all()
+    assert len(attempts) == 1
+    assert (attempts[0].accuracy, attempts[0].checks, attempts[0].final) == (0.5, 2, True)
+    assert attempts[0].typed == "le loyé est"
+
+
+@pytest.mark.usefixtures("loyer")
+def test_reveal_returns_expected_and_finalises(client: TestClient, session: Session) -> None:
+    _check(client, "le loyé")
+    body = _check(client, "le loyé", reveal=True)
+    assert body["expected"] == "Le loyer est cher."
+    assert body["score"]["accuracy"] < 1
+    attempt = session.scalars(select(DictationAttempt)).one()
+    assert attempt.revealed and attempt.final
+    # A new try after the end starts a new attempt.
+    _check(client, "le loyer")
+    assert len(session.scalars(select(DictationAttempt)).all()) == 2
+
+
+@pytest.mark.usefixtures("loyer")
+def test_vocab_added_once_at_end(client: TestClient, session: Session) -> None:
+    first = _check(client, "le loyé est cher")
+    assert first["added_entry_ids"] == []
+    assert session.get(VocabCard, "vo-a2-logement-0001") is None
+    last = _check(client, "le loyer est cher")
+    assert last["added_entry_ids"] == ["vo-a2-logement-0001"]
     assert session.get(VocabCard, "vo-a2-logement-0001") is not None
 
 
@@ -119,3 +168,10 @@ def test_check_index_out_of_range_404(client: TestClient, seeded: None) -> None:
         "/api/dictations/di-a2-0001/sentences/5/check", json={"typed": "x", "day": DAY}
     )
     assert response.status_code == 404
+
+
+@pytest.mark.usefixtures("loyer")
+def test_hint_gives_first_letters_only(client: TestClient) -> None:
+    body = client.get("/api/dictations/di-a2-0001/sentences/0/hint").json()
+    assert body == {"hint": "L_ l____ e__ c___."}
+    assert client.get("/api/dictations/di-a2-0001/sentences/9/hint").status_code == 404

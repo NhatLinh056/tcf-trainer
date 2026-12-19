@@ -38,6 +38,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/questions/{question_id}/flag": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Flag Question
+         * @description Hide a question the learner believes is wrong; a later fix clears the flag by hand.
+         */
+        post: operations["flag_question_api_questions__question_id__flag_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/passages/{passage_id}": {
         parameters: {
             query?: never;
@@ -157,6 +177,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dictations/{dictation_id}/sentences/{index}/hint": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sentence Hint */
+        get: operations["sentence_hint_api_dictations__dictation_id__sentences__index__hint_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dictations/{dictation_id}/sentences/{index}/check": {
         parameters: {
             query?: never;
@@ -166,7 +203,11 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Check Sentence */
+        /**
+         * Check Sentence
+         * @description Judge a typed sentence. The first check of a try is its score; the learner then
+         *     corrects and checks again until it is right, or reveals the answer.
+         */
         post: operations["check_sentence_api_dictations__dictation_id__sentences__index__check_post"];
         delete?: never;
         options?: never;
@@ -500,12 +541,24 @@ export interface components {
              * Format: date
              */
             day: string;
+            /**
+             * Reveal
+             * @default false
+             */
+            reveal: boolean;
         };
-        /** CheckOut */
+        /**
+         * CheckOut
+         * @description Until the sentence is right or revealed, ``score`` and ``expected`` are null.
+         */
         CheckOut: {
-            score: components["schemas"]["SentenceScore"];
+            /** Marks */
+            marks: components["schemas"]["Mark"][];
+            /** Perfect */
+            perfect: boolean;
+            score: components["schemas"]["SentenceScore"] | null;
             /** Expected */
-            expected: string;
+            expected: string | null;
             /** Added Entry Ids */
             added_entry_ids: string[];
         };
@@ -532,6 +585,21 @@ export interface components {
              * Format: date
              */
             day: string;
+            /**
+             * Checks
+             * @default 1
+             */
+            checks: number;
+            /**
+             * Revealed
+             * @default false
+             */
+            revealed: boolean;
+            /**
+             * Final
+             * @default true
+             */
+            final: boolean;
         };
         /** DictationDetail */
         DictationDetail: {
@@ -593,6 +661,16 @@ export interface components {
             /** Items */
             items: components["schemas"]["EntryOut"][];
         };
+        /** FlagIn */
+        FlagIn: {
+            /** Reason */
+            reason: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
         /** GrammarNoteOut */
         GrammarNoteOut: {
             /** Id */
@@ -620,6 +698,19 @@ export interface components {
             day: string;
             /** Entry Ids */
             entry_ids?: string[] | null;
+        };
+        /**
+         * Mark
+         * @description What the learner typed, judged word by word, without the expected word.
+         */
+        Mark: {
+            /** Typed */
+            typed: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "correct" | "wrong" | "extra" | "missing";
         };
         /** PassageOut */
         PassageOut: {
@@ -885,6 +976,43 @@ export interface operations {
             };
         };
     };
+    flag_question_api_questions__question_id__flag_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlagIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_passage_api_passages__passage_id__get: {
         parameters: {
             query?: never;
@@ -1084,6 +1212,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DictationDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sentence_hint_api_dictations__dictation_id__sentences__index__hint_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dictation_id: string;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
                 };
             };
             /** @description Validation Error */

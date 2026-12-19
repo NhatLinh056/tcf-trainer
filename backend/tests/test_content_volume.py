@@ -1,9 +1,11 @@
 """The shipped content meets the Phase 1 minimums of the design (docs/design.md §8)."""
 
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import pytest
+from sqlalchemy.orm import Session
 
 from tcf.content.importer import Pack, load_packs
 
@@ -68,3 +70,21 @@ def test_answer_positions_are_spread(packs: list[Pack]) -> None:
     total = sum(positions.values())
     for slot in range(4):
         assert positions[slot] >= 0.15 * total, f"slot {slot}: {positions[slot]} of {total}"
+
+
+def test_path_units_per_level(packs: list[Pack]) -> None:
+    _at_least(_by_level(packs, "path"), {"A2": 8, "B1": 12, "B2": 8})
+
+
+def test_every_unit_checkpoint_is_full(session: Session, packs: list[Pack]) -> None:
+    from tcf.content.importer import import_packs
+    from tcf.content.models import Unit
+    from tcf.path.service import checkpoint_ids, unit_pool
+
+    import_packs(session, packs)
+    thin = []
+    for unit in session.query(Unit).all():
+        ids = checkpoint_ids(session, unit, date(2027, 1, 10))
+        if len(ids) < 10 or len(unit_pool(session, unit, "structures")) < 3:
+            thin.append(f"{unit.id}: {len(ids)} questions")
+    assert not thin, thin

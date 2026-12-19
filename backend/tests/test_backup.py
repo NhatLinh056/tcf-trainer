@@ -78,3 +78,27 @@ def test_unknown_question_id_rejected(client: TestClient, session: Session) -> N
     assert response.status_code == 422
     assert "does-not-exist" in response.text
     assert session.query(Attempt).count() == 1
+
+
+def test_roundtrip_keeps_path_progress(client: TestClient, session: Session) -> None:
+    from tcf.path.models import ExternalListening, LessonView, UnitProgress
+
+    session.add(UnitProgress(unit_id="u-x", status="passed", started_day=None,
+                             finished_day=None, best_score=0.9))
+    session.add(LessonView(note_id="gn-subjonctif", day="2027-01-10"))
+    session.add(ExternalListening(day="2027-01-10", minutes=20, source="RFI"))
+    session.flush()
+    backup = client.get("/api/backup").json()
+    assert backup["unit_progress"][0]["status"] == "passed"
+    session.query(UnitProgress).delete()
+    session.query(LessonView).delete()
+    session.flush()
+    assert client.post("/api/backup", json=backup).status_code == 200
+    assert session.query(UnitProgress).count() == 1
+    assert session.query(LessonView).count() == 1
+    assert session.query(ExternalListening).count() == 1
+    # Backups made before the path existed still restore.
+    for key in ("unit_progress", "lesson_views", "external_listening"):
+        del backup[key]
+    assert client.post("/api/backup", json=backup).status_code == 200
+    assert session.query(UnitProgress).count() == 0

@@ -1,7 +1,8 @@
 """Dictation: list, detail (text hidden) and sentence checking."""
 
+import re
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -38,11 +39,23 @@ class DictationDetail(DictationSummary):
 class CheckIn(BaseModel):
     typed: str
     day: date
+    reveal: bool = False
+
+
+class Mark(BaseModel):
+    """What the learner typed, judged word by word, without the expected word."""
+
+    typed: str | None
+    status: Literal["correct", "wrong", "extra", "missing"]
 
 
 class CheckOut(BaseModel):
-    score: SentenceScore
-    expected: str
+    """Until the sentence is right or revealed, ``score`` and ``expected`` are null."""
+
+    marks: list[Mark]
+    perfect: bool
+    score: SentenceScore | None
+    expected: str | None
     added_entry_ids: list[str]
 
 
@@ -74,23 +87,71 @@ def get_dictation(dictation_id: str, session: SessionDep, settings: SettingsDep)
                            audio_urls=[audio_url_for(k, settings.audio_dir) for k in keys])
 
 
+_WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['’-])*")
+
+
+def first_letters(sentence: str) -> str:
+    """Each word as its first letter followed by up to six underscores."""
+    return _WORD.sub(lambda m: m[0][0] + "_" * min(len(m[0]) - 1, 6), sentence)
+
+
+@router.get("/dictations/{dictation_id}/sentences/{index}/hint")
+def sentence_hint(dictation_id: str, index: int, session: SessionDep) -> dict[str, str]:
+    d = _get(session, dictation_id)
+    if not 0 <= index < len(d.sentences):
+        raise HTTPException(404, "Sentence not found")
+    return {"hint": first_letters(d.sentences[index])}
+
+
+def _open_attempt(session: Session, dictation_id: str, index: int,
+                  day: date) -> DictationAttempt | None:
+    return session.scalars(
+        select(DictationAttempt).where(
+            DictationAttempt.dictation_id == dictation_id,
+            DictationAttempt.sentence_index == index, DictationAttempt.day == day,
+            DictationAttempt.final.is_(False),
+        ).order_by(DictationAttempt.id.desc())
+    ).first()
+
+
 @router.post("/dictations/{dictation_id}/sentences/{index}/check", response_model=CheckOut)
 def check_sentence(dictation_id: str, index: int, body: CheckIn, session: SessionDep) -> CheckOut:
+    """Judge a typed sentence. The first check of a try is its score; the learner then
+    corrects and checks again until it is right, or reveals the answer."""
     d = _get(session, dictation_id)
     if not 0 <= index < len(d.sentences):
         raise HTTPException(404, "Sentence not found")
     profile = get_profile(session)
     expected = d.sentences[index]
-    score = score_sentence(expected, body.typed, profile.ignore_punct, profile.ignore_accents)
 
+    def judge(typed: str) -> SentenceScore:
+        return score_sentence(expected, typed, profile.ignore_punct, profile.ignore_accents)
+
+    score = judge(body.typed)
+    attempt = _open_attempt(session, d.id, index, body.day)
+    if attempt is None:
+        attempt = DictationAttempt(dictation_id=d.id, sentence_index=index, typed=body.typed,
+                                   accuracy=score.accuracy, day=body.day, checks=1,
+                                   revealed=False, final=False)
+        session.add(attempt)
+    else:
+        attempt.checks += 1
+
+    perfect = score.accuracy == 1.0
     added: list[str] = []
-    for token in score.tokens:
-        if token.status in ("wrong", "missing") and token.expected:
-            for entry in find_entries(session, token.expected):
-                if entry.id not in added and ensure_card(session, entry.id):
-                    added.append(entry.id)
-
-    session.add(DictationAttempt(dictation_id=d.id, sentence_index=index, typed=body.typed,
-                                 accuracy=score.accuracy, day=body.day))
+    if perfect or body.reveal:
+        attempt.final = True
+        attempt.revealed = not perfect
+        for token in judge(attempt.typed).tokens:
+            if token.status in ("wrong", "missing") and token.expected:
+                for entry in find_entries(session, token.expected):
+                    if entry.id not in added and ensure_card(session, entry.id):
+                        added.append(entry.id)
     session.commit()
-    return CheckOut(score=score, expected=expected, added_entry_ids=added)
+
+    marks = [Mark(typed=t.typed, status=t.status) for t in score.tokens]
+    if not attempt.final:
+        return CheckOut(marks=marks, perfect=False, score=None, expected=None,
+                        added_entry_ids=[])
+    return CheckOut(marks=marks, perfect=perfect, score=score, expected=expected,
+                    added_entry_ids=added)

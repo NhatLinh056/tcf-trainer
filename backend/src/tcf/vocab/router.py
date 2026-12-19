@@ -110,16 +110,19 @@ def post_review(body: ReviewIn, session: SessionDep) -> dict[str, datetime]:
     return {"next_due": card.due}
 
 
-def pick_new_entries(session: Session, count: int) -> list[VocabEntry]:
-    """Active content entries without a card, closest to the learner's level first."""
-    target = LEVELS.index(learner_level(session))
+def pick_new_entries(session: Session, count: int, theme: str | None = None,
+                     level: str | None = None) -> list[VocabEntry]:
+    """Active content entries without a card: closest to ``level`` (default: the learner's
+    level) first, then words of ``theme``."""
+    target = LEVELS.index(level or learner_level(session))
     has_card = select(VocabCard.entry_id)
     candidates = session.scalars(
         select(VocabEntry).where(VocabEntry.active.is_(True), VocabEntry.source == "content",
                                  VocabEntry.id.not_in(has_card))
     ).all()
     candidates = sorted(
-        candidates, key=lambda e: (abs(LEVELS.index(e.level) - target), e.theme, e.id)
+        candidates,
+        key=lambda e: (abs(LEVELS.index(e.level) - target), e.theme != theme, e.theme, e.id),
     )
     return list(candidates[:count])
 

@@ -3,6 +3,11 @@
 The plan for a day is generated on first request and stored, so it stays the
 same all day. Progress (``done``) is recomputed from activity rows whose ``day``
 equals the plan's day — the client's local date, never the server clock.
+
+About 70 % of each section comes from the current unit of the learning path;
+the rest is adaptive: items the learner should get right about 70 % of the
+time, weak and little-practised topics first, failed items again after 2 and
+then 7 days.
 """
 
 import math
@@ -14,14 +19,16 @@ from typing import Any
 from sqlalchemy import distinct, func, select
 from sqlalchemy.orm import Session
 
-from tcf.content.models import Dictation, Passage, Question
+from tcf.content.models import Dictation, GrammarNote, Passage, Question, Unit
 from tcf.content.pool import practice_filter
 from tcf.dictation.models import DictationAttempt
+from tcf.path.models import LessonView
+from tcf.path.service import current_unit, unit_pool
 from tcf.planner.models import StudyDay
-from tcf.practice.models import Attempt
+from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import get_rating
 from tcf.profile.service import get_profile
-from tcf.rating import LEVEL_RATING
+from tcf.rating import LEVEL_RATING, START_RATING, expected
 from tcf.vocab.models import VocabCard, VocabReview
 from tcf.vocab.router import pick_new_entries
 
@@ -36,6 +43,10 @@ TITLES = {
 }
 KINDS = list(TITLES)
 WINDOW_BELOW, WINDOW_ABOVE, WIDEN_STEP, MAX_WIDEN = 75, 100, 100, 3
+UNIT_SHARE = 0.70
+TARGET_SUCCESS = 0.70
+EXPLORE_BELOW = 5  # topic attempts under which a topic gets an exploration bonus
+RETRY_DAYS = (2, 7)  # a failed item comes back after 2 days, then 7 after a second failure
 
 
 def plan_counts(minutes: int, due: int) -> dict[str, int]:
@@ -57,39 +68,45 @@ def plan_counts(minutes: int, due: int) -> dict[str, int]:
 
 
 @dataclass
-class Unit:
+class Pick:
     """Something that is picked as a whole: a question, a passage, or a dictation."""
 
     id: str
     difficulty: float
-    tier: int  # 0 never seen, 1 failed more than 2 days ago, 2 anything else
+    tier: int  # 0 never seen, 1 failed and due for a retry, 2 anything else
     item_ids: list[str] = field(default_factory=list)
     size: int = 1
+    topic: str = ""
 
 
-def _choose(units: list[Unit], needed: int, lo: float, hi: float, rng: random.Random) -> list[Unit]:
-    """Fill ``needed`` items: near the level first, widening the window, then anything left."""
-    order = {u.id: rng.random() for u in units}
-    chosen: list[Unit] = []
+def _size(picks: list[Pick]) -> int:
+    return sum(p.size for p in picks)
+
+
+def _choose(picks: list[Pick], needed: int, lo: float, hi: float,
+            key: dict[str, float]) -> list[Pick]:
+    """Fill ``needed`` items: near the level first, widening the window, then anything left.
+    Inside each step, picks are taken by (tier, key)."""
+    chosen: list[Pick] = []
     taken: set[str] = set()
 
-    def take(pool: list[Unit]) -> bool:
-        for unit in sorted(pool, key=lambda u: (u.tier, order[u.id])):
-            if sum(u.size for u in chosen) >= needed:
+    def take(pool: list[Pick]) -> bool:
+        for pick in sorted(pool, key=lambda p: (p.tier, key[p.id])):
+            if _size(chosen) >= needed:
                 return True
-            if unit.id not in taken:
-                chosen.append(unit)
-                taken.add(unit.id)
-        return sum(u.size for u in chosen) >= needed
+            if pick.id not in taken:
+                chosen.append(pick)
+                taken.add(pick.id)
+        return _size(chosen) >= needed
 
     if needed <= 0:
         return []
     for widen in range(MAX_WIDEN + 1):
         low, high = lo - widen * WIDEN_STEP, hi + widen * WIDEN_STEP
-        if take([u for u in units if u.tier < 2 and low <= u.difficulty <= high]):
+        if take([p for p in picks if p.tier < 2 and low <= p.difficulty <= high]):
             return chosen
-    take([u for u in units if u.tier < 2])
-    take(units)
+    take([p for p in picks if p.tier < 2])
+    take(picks)
     return chosen
 
 
@@ -102,68 +119,139 @@ def _window(session: Session, section: str) -> tuple[float, float]:
     return lo, hi
 
 
-def _question_history(session: Session, day: date) -> dict[str, tuple[bool, date]]:
-    """Last answer (correct, day) per question, before ``day``."""
-    rows = session.execute(
+def _question_history(session: Session, day: date) -> dict[str, list[tuple[bool, date]]]:
+    """Answers (correct, day) per question up to ``day``, oldest first."""
+    history: dict[str, list[tuple[bool, date]]] = {}
+    for qid, correct, d in session.execute(
         select(Attempt.question_id, Attempt.correct, Attempt.day)
         .where(Attempt.day <= day).order_by(Attempt.day, Attempt.id)
-    )
-    return {qid: (correct, d) for qid, correct, d in rows}
+    ):
+        history.setdefault(qid, []).append((correct, d))
+    return history
 
 
-def _tier(history: tuple[bool, date] | None, day: date) -> int:
-    if history is None:
+def retry_tier(answers: list[tuple[bool, date]], day: date) -> int:
+    """0 never answered; 1 failed and due again (2 days after a first failure, 7 days
+    after repeated failures); 2 otherwise."""
+    if not answers:
         return 0
-    correct, last = history
-    return 1 if not correct and last < day - timedelta(days=2) else 2
+    correct, last = answers[-1]
+    if correct:
+        return 2
+    failures = 0
+    for was_correct, _ in reversed(answers):
+        if was_correct:
+            break
+        failures += 1
+    wait = RETRY_DAYS[0] if failures == 1 else RETRY_DAYS[1]
+    return 1 if (day - last).days >= wait else 2
 
 
-def _units(session: Session, section: str, day: date) -> list[Unit]:
+def _picks(session: Session, section: str, day: date) -> list[Pick]:
     if section == "dictation":
         seen = {
-            did: acc for did, acc in session.execute(
+            did: float(acc) for did, acc in session.execute(
                 select(DictationAttempt.dictation_id, func.avg(DictationAttempt.accuracy))
                 .where(DictationAttempt.day <= day).group_by(DictationAttempt.dictation_id)
             )
         }
-        return [
-            Unit(id=d.id, difficulty=LEVEL_RATING[d.level],
-                 tier=0 if d.id not in seen else (1 if seen[d.id] < 0.9 else 2),
-                 item_ids=[d.id], size=len(d.sentences))
-            for d in session.scalars(select(Dictation).where(practice_filter(Dictation)))
-        ]
+        picks = []
+        for d in session.scalars(select(Dictation).where(practice_filter(Dictation))):
+            difficulty = float(LEVEL_RATING[d.level])
+            if d.id in seen:
+                difficulty += 100 * (0.9 - seen[d.id])
+            picks.append(Pick(id=d.id, difficulty=difficulty,
+                              tier=0 if d.id not in seen else (1 if seen[d.id] < 0.9 else 2),
+                              item_ids=[d.id], size=len(d.sentences)))
+        return picks
     history = _question_history(session, day)
     if section == "reading":
-        usable = set(session.scalars(
-            select(Question.id).where(practice_filter(Question), Question.section == "reading")))
-        units = []
+        usable = {q.id: q for q in session.scalars(
+            select(Question).where(practice_filter(Question), Question.section == "reading"))}
+        picks = []
         for p in session.scalars(select(Passage).where(practice_filter(Passage))):
-            qids = [q.id for q in p.questions if q.id in usable]
-            if qids:
-                tier = min(_tier(history.get(q), day) for q in qids)
-                units.append(Unit(id=p.id, difficulty=LEVEL_RATING[p.level], tier=tier,
-                                  item_ids=qids, size=len(qids)))
-        return units
+            questions = [usable[q.id] for q in p.questions if q.id in usable]
+            if questions:
+                tier = min(retry_tier(history.get(q.id, []), day) for q in questions)
+                difficulty = sum(q.difficulty for q in questions) / len(questions)
+                picks.append(Pick(id=p.id, difficulty=difficulty, tier=tier,
+                                  item_ids=[q.id for q in questions], size=len(questions),
+                                  topic=questions[0].topic))
+        return picks
     return [
-        Unit(id=q.id, difficulty=q.difficulty, tier=_tier(history.get(q.id), day),
-             item_ids=[q.id])
+        Pick(id=q.id, difficulty=q.difficulty, tier=retry_tier(history.get(q.id, []), day),
+             item_ids=[q.id], topic=q.topic)
         for q in session.scalars(
             select(Question).where(practice_filter(Question), Question.section == section)
         )
     ]
 
 
+def _adaptive_keys(session: Session, section: str, picks: list[Pick],
+                   rng: random.Random) -> dict[str, float]:
+    """Lower is better: close to a 70 % chance of success, weak topics, unexplored topics."""
+    stored = {(r.section, r.topic): r.rating for r in session.scalars(
+        select(SkillRating).where(SkillRating.section == section))}
+    rating = stored.get((section, ""), START_RATING)
+    attempts = dict(session.execute(
+        select(Question.topic, func.count(Attempt.id))
+        .join(Attempt, Attempt.question_id == Question.id)
+        .where(Question.section == section).group_by(Question.topic)
+    ).all())
+    keys = {}
+    for pick in picks:
+        fit = abs(expected(rating, pick.difficulty) - TARGET_SUCCESS)
+        if pick.topic:
+            weak = max(0.0, rating - stored.get((section, pick.topic), rating)) / 100
+            explore = 0.5 if attempts.get(pick.topic, 0) < EXPLORE_BELOW else 0.0
+        else:
+            weak = explore = 0.0
+        keys[pick.id] = fit - 0.3 * weak - 0.2 * explore + rng.random() * 1e-6
+    return keys
+
+
 def select_items(
     session: Session, section: str, needed: int, day: date, exclude: set[str] | None = None,
-    salt: str = "",
+    salt: str = "", unit: Unit | None = None,
 ) -> list[str]:
-    """Item ids for a section (question ids; dictation ids for dictation)."""
+    """Item ids for a section (question ids; dictation ids for dictation).
+
+    With a ``unit``, about 70 % come from the unit's pool (unseen first); the adaptive
+    selection fills the rest, and the whole gap when the unit pool is short."""
     exclude = exclude or set()
-    units = [u for u in _units(session, section, day) if not set(u.item_ids) & exclude]
+    picks = [p for p in _picks(session, section, day) if not set(p.item_ids) & exclude]
     window_section = "listening" if section == "dictation" else section
     lo, hi = _window(session, window_section)
     rng = random.Random(f"{day.isoformat()}:{section}:{salt}")
-    return [i for u in _choose(units, needed, lo, hi, rng) for i in u.item_ids]
+    keys = _adaptive_keys(session, window_section, picks, rng)
+
+    chosen: list[Pick] = []
+    if unit is not None and needed > 0:
+        pool = set(unit_pool(session, unit, section))  # type: ignore[arg-type]
+        in_unit = sorted((p for p in picks if pool & set(p.item_ids) or p.id in pool),
+                         key=lambda p: (p.tier, keys[p.id]))
+        share = math.ceil(UNIT_SHARE * needed)
+        for pick in in_unit:
+            if _size(chosen) >= share:
+                break
+            chosen.append(pick)
+    taken = {p.id for p in chosen}
+    rest = [p for p in picks if p.id not in taken]
+    chosen += _choose(rest, needed - _size(chosen), lo, hi, keys)
+    return [i for p in chosen for i in p.item_ids]
+
+
+def _lesson_task(session: Session, unit: Unit | None) -> dict[str, Any] | None:
+    """Read the current unit's grammar notes not read yet."""
+    if unit is None:
+        return None
+    viewed = set(session.scalars(select(LessonView.note_id)))
+    notes = [n for n in unit.grammar_note_ids if n not in viewed]
+    titles = [note.title for n in notes if (note := session.get(GrammarNote, n)) is not None]
+    if not titles:
+        return None
+    return {"kind": "lesson", "title_vi": "Học bài: " + ", ".join(titles),
+            "planned": len(notes), "item_ids": notes}
 
 
 def _new_plan(session: Session, day: date) -> list[dict[str, Any]]:
@@ -173,14 +261,21 @@ def _new_plan(session: Session, day: date) -> list[dict[str, Any]]:
         select(VocabCard.entry_id).where(VocabCard.due <= now).order_by(VocabCard.due)
     ))
     counts = plan_counts(profile.daily_minutes, len(due_ids))
+    unit = current_unit(session)
+    new_words = pick_new_entries(session, counts["vocab_new"],
+                                 theme=unit.theme if unit else None,
+                                 level=unit.level if unit else None)
     items: dict[str, list[str]] = {
         "vocab_review": due_ids[: counts["vocab_review"]],
-        "vocab_new": [e.id for e in pick_new_entries(session, counts["vocab_new"])],
+        "vocab_new": [e.id for e in new_words],
     }
     for section in ("listening", "dictation", "structures", "reading"):
-        items[section] = select_items(session, section, counts[section], day)
+        items[section] = select_items(session, section, counts[section], day, unit=unit)
 
     plan = []
+    lesson = _lesson_task(session, unit)
+    if lesson is not None:
+        plan.append(lesson)
     for kind in KINDS:
         ids = items[kind]
         planned = len(ids)
@@ -204,8 +299,11 @@ def get_plan(session: Session, day: date) -> list[dict[str, Any]]:
 def done_count(session: Session, kind: str, item_ids: list[str], day: date) -> int:
     if not item_ids:
         return 0
-    if kind in ("vocab_review", "vocab_new"):
-        stmt: Any = select(func.count(distinct(VocabReview.entry_id))).where(
+    if kind == "lesson":
+        stmt: Any = select(func.count(distinct(LessonView.note_id))).where(
+            LessonView.day == day, LessonView.note_id.in_(item_ids))
+    elif kind in ("vocab_review", "vocab_new"):
+        stmt = select(func.count(distinct(VocabReview.entry_id))).where(
             VocabReview.day == day, VocabReview.entry_id.in_(item_ids))
     elif kind == "dictation":
         stmt = select(func.count()).select_from(

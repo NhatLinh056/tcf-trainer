@@ -3,7 +3,7 @@ import { useStats, useToday } from '../api/hooks'
 import { type PlanTask, SECTION_NAMES } from '../api/types'
 
 const ROUTES: Record<PlanTask['kind'], string> = {
-  vocab_review: '/vocab', vocab_new: '/vocab', listening: '/practice/listening',
+  lesson: '/knowledge', vocab_review: '/vocab', vocab_new: '/vocab', listening: '/practice/listening',
   dictation: '/dictation', structures: '/practice/structures', reading: '/practice/reading',
 }
 

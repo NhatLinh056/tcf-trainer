@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from tcf.content.models import Dictation, Question, VocabEntry
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
+from tcf.path.models import ExternalListening, LessonView, UnitProgress
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
 from tcf.profile.models import Profile
@@ -76,11 +77,33 @@ class DictationAttemptData(BaseModel):
     typed: str
     accuracy: float
     day: date
+    checks: int = 1
+    revealed: bool = False
+    final: bool = True
 
 
 class StudyDayData(BaseModel):
     day: date
     plan: list[dict[str, Any]]
+
+
+class UnitProgressData(BaseModel):
+    unit_id: str
+    status: str
+    started_day: date | None
+    finished_day: date | None
+    best_score: float | None
+
+
+class LessonViewData(BaseModel):
+    note_id: str
+    day: date
+
+
+class ExternalListeningData(BaseModel):
+    day: date
+    minutes: int
+    source: str
 
 
 class Backup(BaseModel):
@@ -94,6 +117,9 @@ class Backup(BaseModel):
     personal_vocab: list[PersonalWord]
     dictation_attempts: list[DictationAttemptData]
     study_days: list[StudyDayData]
+    unit_progress: list[UnitProgressData] = []
+    lesson_views: list[LessonViewData] = []
+    external_listening: list[ExternalListeningData] = []
 
 
 def export_backup(session: Session) -> Backup:
@@ -120,10 +146,21 @@ def export_backup(session: Session) -> Backup:
                                                  .order_by(VocabEntry.id))],
         dictation_attempts=[
             DictationAttemptData(dictation_id=d.dictation_id, sentence_index=d.sentence_index,
-                                 typed=d.typed, accuracy=d.accuracy, day=d.day)
+                                 typed=d.typed, accuracy=d.accuracy, day=d.day,
+                                 checks=d.checks, revealed=d.revealed, final=d.final)
             for d in session.scalars(select(DictationAttempt).order_by(DictationAttempt.id))],
         study_days=[StudyDayData(day=s.day, plan=s.plan)
                     for s in session.scalars(select(StudyDay).order_by(StudyDay.day))],
+        unit_progress=[UnitProgressData(unit_id=u.unit_id, status=u.status,
+                                        started_day=u.started_day, finished_day=u.finished_day,
+                                        best_score=u.best_score)
+                       for u in session.scalars(select(UnitProgress)
+                                                .order_by(UnitProgress.unit_id))],
+        lesson_views=[LessonViewData(note_id=v.note_id, day=v.day)
+                      for v in session.scalars(select(LessonView).order_by(LessonView.id))],
+        external_listening=[ExternalListeningData(day=e.day, minutes=e.minutes, source=e.source)
+                            for e in session.scalars(select(ExternalListening)
+                                                     .order_by(ExternalListening.id))],
     )
 
 
@@ -156,7 +193,8 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
     if missing:
         raise HTTPException(422, f"Backup refers to unknown content: {', '.join(missing)}")
     try:
-        for model in (VocabReview, VocabCard, DictationAttempt, Attempt, SkillRating, StudyDay):
+        for model in (VocabReview, VocabCard, DictationAttempt, Attempt, SkillRating, StudyDay,
+                      UnitProgress, LessonView, ExternalListening):
             session.execute(delete(model))
         session.execute(delete(VocabEntry).where(VocabEntry.source == "personal"))
         session.execute(delete(Profile))
@@ -172,6 +210,9 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
         session.add_all(VocabReview(**r.model_dump()) for r in data.vocab_reviews)
         session.add_all(DictationAttempt(**d.model_dump()) for d in data.dictation_attempts)
         session.add_all(StudyDay(**s.model_dump()) for s in data.study_days)
+        session.add_all(UnitProgress(**u.model_dump()) for u in data.unit_progress)
+        session.add_all(LessonView(**v.model_dump()) for v in data.lesson_views)
+        session.add_all(ExternalListening(**e.model_dump()) for e in data.external_listening)
         session.commit()
     except Exception:
         session.rollback()

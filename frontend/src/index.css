@@ -202,6 +202,8 @@ input, select, textarea {
 .tok.correct { color: var(--ok); }
 .tok.wrong s, .tok.extra { color: var(--margin); text-decoration-thickness: 1.5px; }
 .tok.wrong ins, .tok.missing { color: var(--ink); text-decoration: none; background: var(--warn-bg); border-bottom: 2px solid var(--warn); padding: 0 2px; }
+.tok.gap { color: var(--warn); border-bottom: 2px solid var(--warn); padding: 0 6px; }
+.feedback .answer { font-size: 1.15rem; margin: 6px 0 10px; }
 .list { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 6px; max-width: 620px; }
 .row {
   width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left;

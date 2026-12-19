@@ -1,0 +1,212 @@
+"""The learning path: units in order, where the learner starts, pace and checkpoints.
+
+A unit is one or two grammar notes practised on a theme at one level. The path
+holds every active unit up to the target level. Units below the learner's
+starting level can be skipped by passing their checkpoint.
+"""
+
+import random
+from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import date
+from typing import Literal
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from tcf.content.models import Dictation, Question, Unit
+from tcf.content.pool import practice_filter
+from tcf.path.models import UnitProgress
+from tcf.practice.models import Attempt, SkillRating
+from tcf.practice.service import SECTIONS
+from tcf.profile.service import get_profile
+from tcf.rating import START_RATING, level_for
+
+LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+CHECKPOINT_SIZE = 10
+CHECKPOINT_QUOTAS: dict["PoolSection", int] = {"structures": 5, "listening": 3, "reading": 2}
+PASS_SCORE = 0.80
+MOCK_WEEKS = 4
+MAX_UNITS_PER_WEEK = 2
+DONE = ("passed", "skipped")
+
+Status = Literal["done", "current", "locked", "skippable"]
+PoolSection = Literal["structures", "listening", "reading", "dictation"]
+
+
+@dataclass
+class UnitView:
+    unit: Unit
+    status: Status
+    best_score: float | None
+
+
+@dataclass
+class Pace:
+    units_left: int
+    weeks_left: float | None
+    per_week: float | None
+    warning: str | None
+
+
+@dataclass
+class CheckpointResult:
+    score: float
+    passed: bool
+    status: str
+
+
+def learner_start_level(session: Session) -> str:
+    """The level of the learner's weakest section (reads ratings, never creates them)."""
+    stored = {r.section: r.rating for r in session.scalars(
+        select(SkillRating).where(SkillRating.topic == "", SkillRating.section.in_(SECTIONS)))}
+    return level_for(min(stored.get(s, START_RATING) for s in SECTIONS))
+
+
+def _rank(level: str) -> int:
+    return LEVELS.index(level)
+
+
+def path_units(session: Session) -> list[UnitView]:
+    target = _rank(get_profile(session).target_level)
+    start = _rank(learner_start_level(session))
+    units = sorted(
+        (u for u in session.scalars(select(Unit).where(Unit.active.is_(True)))
+         if _rank(u.level) <= target),
+        key=lambda u: (_rank(u.level), u.order, u.id),
+    )
+    progress = {p.unit_id: p for p in session.scalars(select(UnitProgress))}
+    views: list[UnitView] = []
+    current_found = False
+    for unit in units:
+        p = progress.get(unit.id)
+        best = p.best_score if p else None
+        status: Status
+        if p is not None and p.status in DONE:
+            status = "done"
+        elif _rank(unit.level) < start:
+            status = "skippable"
+        elif not current_found:
+            status, current_found = "current", True
+        else:
+            status = "locked"
+        views.append(UnitView(unit, status, best))
+    if not current_found:
+        # Already above the target: the first unit not done is still the one to work on.
+        for view in views:
+            if view.status == "skippable":
+                view.status = "current"
+                break
+    return views
+
+
+def current_unit(session: Session) -> Unit | None:
+    return next((v.unit for v in path_units(session) if v.status == "current"), None)
+
+
+def pace(session: Session, day: date) -> Pace:
+    """Units still to study per week before the last four weeks, kept for mock exams."""
+    units_left = sum(v.status in ("current", "locked") for v in path_units(session))
+    exam_date = get_profile(session).exam_date
+    if exam_date is None:
+        return Pace(units_left, None, None, None)
+    weeks_left = round((exam_date - day).days / 7 - MOCK_WEEKS, 2)
+    if weeks_left <= 0:
+        return Pace(units_left, weeks_left, None, "Đã vào giai đoạn thi thử")
+    per_week = round(units_left / weeks_left, 2)
+    warning = None
+    if per_week > MAX_UNITS_PER_WEEK:
+        warning = (f"Cần khoảng {per_week:g} unit mỗi tuần, nhiều hơn mức khuyên dùng "
+                   f"({MAX_UNITS_PER_WEEK}). Hãy tăng thời gian học mỗi ngày hoặc hạ "
+                   "trình độ mục tiêu.")
+    return Pace(units_left, weeks_left, per_week, warning)
+
+
+def _pool_tiers(session: Session, unit: Unit, section: PoolSection) -> list[tuple[str, int]]:
+    """(id, tier) for the unit's items; tier 0 is a close match, tier 1 a fallback."""
+    if section == "structures":
+        rows = session.execute(
+            select(Question.id, Question.level).where(
+                practice_filter(Question), Question.section == "structures",
+                Question.grammar_note_id.in_(unit.grammar_note_ids))
+        ).all()
+        return sorted(((qid, int(level != unit.level)) for qid, level in rows),
+                      key=lambda r: (r[1], r[0]))
+    model = Dictation if section == "dictation" else Question
+    query = select(model.id, model.topic).where(practice_filter(model),
+                                                model.level == unit.level)
+    if model is Question:
+        query = query.where(Question.section == section)
+    rows = session.execute(query).all()
+    return sorted(((item_id, int(topic != unit.theme)) for item_id, topic in rows),
+                  key=lambda r: (r[1], r[0]))
+
+
+def unit_pool(session: Session, unit: Unit, section: PoolSection) -> list[str]:
+    """Practice items for a unit, closest matches first.
+
+    Structures: questions on the unit's grammar notes, same level first.
+    Listening, reading, dictation: same level, the unit's theme first.
+    """
+    return [item_id for item_id, _ in _pool_tiers(session, unit, section)]
+
+
+def checkpoint_ids(session: Session, unit: Unit, day: date) -> list[str]:
+    """Ten questions for the unit's checkpoint: 5 structures, 3 listening, 2 reading when
+    available. Close matches first, then unseen, then least recently seen; ties are
+    broken the same way for the whole day."""
+    rng = random.Random(f"{unit.id}:{day.isoformat()}")
+    last_seen = dict(session.execute(
+        select(Attempt.question_id, func.max(Attempt.day)).group_by(Attempt.question_id)
+    ).all())
+
+    def ordered(section: PoolSection) -> list[str]:
+        tiers = _pool_tiers(session, unit, section)
+        keyed = [(tier, qid in last_seen, last_seen.get(qid, date.min), rng.random(), qid)
+                 for qid, tier in tiers]
+        return [row[-1] for row in sorted(keyed)]
+
+    lists = {section: ordered(section) for section in CHECKPOINT_QUOTAS}
+    chosen: list[str] = []
+    for section, quota in CHECKPOINT_QUOTAS.items():
+        chosen += lists[section][:quota]
+        lists[section] = lists[section][quota:]
+    leftovers = [qid for section in CHECKPOINT_QUOTAS for qid in lists[section]]
+    chosen += leftovers[:CHECKPOINT_SIZE - len(chosen)]
+    return chosen
+
+
+def start_unit(session: Session, unit_id: str, day: date) -> UnitProgress:
+    progress = session.get(UnitProgress, unit_id)
+    if progress is None:
+        progress = UnitProgress(unit_id=unit_id, status="learning", started_day=day)
+        session.add(progress)
+    return progress
+
+
+def finish_checkpoint(session: Session, unit_id: str, question_ids: Sequence[str],
+                      day: date) -> CheckpointResult:
+    """Score the day's checkpoint answers (latest answer per question; unanswered = wrong)."""
+    latest: dict[str, bool] = {}
+    for qid, correct in session.execute(
+        select(Attempt.question_id, Attempt.correct)
+        .where(Attempt.mode == "checkpoint", Attempt.day == day,
+               Attempt.question_id.in_(question_ids))
+        .order_by(Attempt.id)
+    ):
+        latest[qid] = correct
+    score = round(sum(latest.values()) / len(question_ids), 4) if question_ids else 0.0
+    passed = score >= PASS_SCORE
+
+    progress = session.get(UnitProgress, unit_id)
+    if progress is None:
+        progress = UnitProgress(unit_id=unit_id, status="skipped" if passed else "learning",
+                                started_day=None if passed else day)
+        session.add(progress)
+    elif passed and progress.status == "learning":
+        progress.status = "passed"
+    if passed and progress.finished_day is None:
+        progress.finished_day = day
+    progress.best_score = max(progress.best_score or 0.0, score)
+    session.commit()
+    return CheckpointResult(score, passed, progress.status)

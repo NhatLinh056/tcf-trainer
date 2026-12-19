@@ -1,0 +1,173 @@
+# Learning path: units in order per level. Each unit practises one or two grammar
+# notes on a theme; its checkpoint draws from questions on those notes and from
+# listening/reading items of the same level and theme.
+kind: path
+items:
+  - id: unit-a2-01
+    level: A2
+    order: 1
+    title_vi: "Mạo từ khi đi chợ và nấu ăn"
+    grammar_note_ids: [gn-articles]
+    theme: alimentation
+  - id: unit-a2-02
+    level: A2
+    order: 2
+    title_vi: "Câu phủ định khi tìm nhà"
+    grammar_note_ids: [gn-negation]
+    theme: logement
+  - id: unit-a2-03
+    level: A2
+    order: 3
+    title_vi: "Kể chuyện cuối tuần bằng passé composé"
+    grammar_note_ids: [gn-passe-compose]
+    theme: loisirs
+  - id: unit-a2-04
+    level: A2
+    order: 4
+    title_vi: "Giới từ nơi chốn và thời gian khi đi lại"
+    grammar_note_ids: [gn-prepositions]
+    theme: transports
+  - id: unit-a2-05
+    level: A2
+    order: 5
+    title_vi: "Kế hoạch du lịch: futur proche và futur simple"
+    grammar_note_ids: [gn-futur]
+    theme: voyage
+  - id: unit-a2-06
+    level: A2
+    order: 6
+    title_vi: "Động từ phản thân: sinh hoạt và sức khỏe"
+    grammar_note_ids: [gn-pronoms-toniques-reflechis]
+    theme: santé
+  - id: unit-a2-07
+    level: A2
+    order: 7
+    title_vi: "Đại từ COD và COI khi mua sắm"
+    grammar_note_ids: [gn-pronoms-cod-coi]
+    theme: consommation
+  - id: unit-a2-08
+    level: A2
+    order: 8
+    title_vi: "So sánh khi nói về gia đình, bạn bè"
+    grammar_note_ids: [gn-comparatif]
+    theme: relations
+  - id: unit-b1-01
+    level: B1
+    order: 1
+    title_vi: "Kể chuyện quá khứ: imparfait hay passé composé"
+    grammar_note_ids: [gn-imparfait-pc]
+    theme: loisirs
+  - id: unit-b1-02
+    level: B1
+    order: 2
+    title_vi: "Plus-que-parfait: việc xảy ra trước một việc khác"
+    grammar_note_ids: [gn-plus-que-parfait]
+    theme: voyage
+  - id: unit-b1-03
+    level: B1
+    order: 3
+    title_vi: "Đại từ y và en"
+    grammar_note_ids: [gn-y-en]
+    theme: alimentation
+  - id: unit-b1-04
+    level: B1
+    order: 4
+    title_vi: "Đại từ quan hệ qui, que, où, dont"
+    grammar_note_ids: [gn-relatifs-simples]
+    theme: logement
+  - id: unit-b1-05
+    level: B1
+    order: 5
+    title_vi: "Đại từ chỉ định và sở hữu"
+    grammar_note_ids: [gn-demonstratifs-possessifs]
+    theme: consommation
+  - id: unit-b1-06
+    level: B1
+    order: 6
+    title_vi: "Conditionnel: đề nghị và mong muốn lịch sự"
+    grammar_note_ids: [gn-conditionnel]
+    theme: travail
+  - id: unit-b1-07
+    level: B1
+    order: 7
+    title_vi: "Câu giả định với si"
+    grammar_note_ids: [gn-si-hypothese]
+    theme: environnement
+  - id: unit-b1-08
+    level: B1
+    order: 8
+    title_vi: "Subjonctif sau il faut que, vouloir que"
+    grammar_note_ids: [gn-subjonctif]
+    theme: santé
+  - id: unit-b1-09
+    level: B1
+    order: 9
+    title_vi: "Gérondif: hai việc cùng lúc, cách thức"
+    grammar_note_ids: [gn-gerondif]
+    theme: transports
+  - id: unit-b1-10
+    level: B1
+    order: 10
+    title_vi: "Câu gián tiếp: thuật lại lời người khác"
+    grammar_note_ids: [gn-discours-indirect]
+    theme: études
+  - id: unit-b1-11
+    level: B1
+    order: 11
+    title_vi: "Từ nối để trình bày ý kiến"
+    grammar_note_ids: [gn-connecteurs]
+    theme: technologie
+  - id: unit-b1-12
+    level: B1
+    order: 12
+    title_vi: "Ôn tập: subjonctif và conditionnel trong thủ tục, yêu cầu"
+    grammar_note_ids: [gn-subjonctif, gn-conditionnel]
+    theme: administration
+  - id: unit-b2-01
+    level: B2
+    order: 1
+    title_vi: "Đại từ quan hệ phức: lequel, auquel, duquel"
+    grammar_note_ids: [gn-relatifs-composes]
+    theme: société
+  - id: unit-b2-02
+    level: B2
+    order: 2
+    title_vi: "Thể bị động trong tin tức"
+    grammar_note_ids: [gn-passif]
+    theme: médias
+  - id: unit-b2-03
+    level: B2
+    order: 3
+    title_vi: "Từ nối: nhượng bộ, nguyên nhân, hệ quả"
+    grammar_note_ids: [gn-connecteurs]
+    theme: travail
+  - id: unit-b2-04
+    level: B2
+    order: 4
+    title_vi: "Hợp giống, số của phân từ quá khứ"
+    grammar_note_ids: [gn-accord-participe]
+    theme: relations
+  - id: unit-b2-05
+    level: B2
+    order: 5
+    title_vi: "Subjonctif sau bien que, pour que, à condition que"
+    grammar_note_ids: [gn-subjonctif]
+    theme: environnement
+  - id: unit-b2-06
+    level: B2
+    order: 6
+    title_vi: "Câu giả định ở quá khứ"
+    grammar_note_ids: [gn-si-hypothese]
+    theme: technologie
+  - id: unit-b2-07
+    level: B2
+    order: 7
+    title_vi: "Câu gián tiếp ở quá khứ và gérondif"
+    grammar_note_ids: [gn-discours-indirect, gn-gerondif]
+    theme: études
+  - id: unit-b2-08
+    level: B2
+    order: 8
+    title_vi: "Ôn tập: văn phong trang trọng"
+    grammar_note_ids: [gn-passif, gn-relatifs-composes]
+    theme: santé

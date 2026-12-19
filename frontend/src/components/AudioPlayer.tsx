@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 interface Props {
   src: string | null | undefined
   mode: 'exam' | 'practice'
+  /** Practice mode: each change of this number replays the audio from the start. */
+  replay?: number
 }
 
 /** Exam mode: one listen, like the real test. Practice mode: replay and slow speed. */
-export default function AudioPlayer({ src, mode }: Props) {
+export default function AudioPlayer({ src, mode, replay = 0 }: Props) {
   const audio = useRef<HTMLAudioElement>(null)
   const [state, setState] = useState<'idle' | 'playing' | 'played'>('idle')
   const [slow, setSlow] = useState(false)
@@ -17,6 +19,14 @@ export default function AudioPlayer({ src, mode }: Props) {
     audio.current.playbackRate = slow ? 0.8 : 1
     audio.current.preservesPitch = true
   }, [slow, src])
+
+  useEffect(() => {
+    const el = audio.current
+    if (!replay || mode !== 'practice' || !el) return
+    el.currentTime = 0
+    setState('playing')
+    void el.play()
+  }, [replay, mode])
 
   if (!src) {
     return (
