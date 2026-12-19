@@ -1,0 +1,13 @@
+kind: listening
+items:
+  - id: li-b1-0001
+    level: B1
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as fini le rapport pour demain ?"}
+      - {voice: m1, text: "Pas encore, je l'enverrai ce soir avant vingt heures."}
+    prompt: Quand l'homme va-t-il envoyer le rapport ?
+    options: [Demain matin, Ce soir, Dans une semaine, Il l'a déjà envoyé]
+    answer: 1
+    explanation_vi: Người đàn ông nói "je l'enverrai ce soir" (tối nay).

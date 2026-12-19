@@ -1,0 +1,21 @@
+kind: reading
+items:
+  - id: re-a2-0001
+    level: A2
+    topic: logement
+    format: notice
+    title: Avis aux habitants
+    text: |
+      L'ascenseur sera en panne du lundi 3 au mercredi 5 mars.
+      Merci d'utiliser l'escalier.
+    questions:
+      - id: re-a2-0001-q1
+        prompt: Pendant combien de jours l'ascenseur ne fonctionnera-t-il pas ?
+        options: [Un jour, Deux jours, Trois jours, Une semaine]
+        answer: 2
+        explanation_vi: Từ thứ Hai mùng 3 đến thứ Tư mùng 5 → ba ngày.
+      - id: re-a2-0001-q2
+        prompt: Que doivent faire les habitants ?
+        options: [Appeler le gardien, Prendre l'escalier, Attendre lundi, Réparer l'ascenseur]
+        answer: 1
+        explanation_vi: 'Câu "Merci d''utiliser l''escalier" → đi cầu thang bộ.'

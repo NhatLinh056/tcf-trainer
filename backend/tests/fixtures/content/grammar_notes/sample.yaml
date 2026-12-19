@@ -1,0 +1,7 @@
+kind: grammar_notes
+items:
+  - id: gn-subjonctif
+    level: B1
+    title: Le subjonctif présent
+    body_md: |
+      Dùng sau các cấu trúc diễn tả mong muốn, nghĩa vụ: *il faut que*, *je veux que*...

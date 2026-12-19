@@ -1,0 +1,10 @@
+kind: dictation
+items:
+  - id: di-a2-0001
+    level: A2
+    topic: quotidien
+    title: Au marché
+    voice: f1
+    sentences:
+      - Le samedi matin, je vais au marché.
+      - J'achète des légumes et du fromage.

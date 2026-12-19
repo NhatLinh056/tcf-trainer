@@ -1,0 +1,25 @@
+kind: vocab
+items:
+  - id: vo-b1-travail-0001
+    fr: le congé
+    vi: kỳ nghỉ phép
+    pos: noun
+    gender: m
+    level: B1
+    theme: travail
+    example_fr: Je prends trois jours de congé en mai.
+    example_vi: Tôi nghỉ phép ba ngày vào tháng Năm.
+  - id: vo-a2-logement-0001
+    fr: le loyer
+    vi: tiền thuê nhà
+    pos: noun
+    gender: m
+    level: A2
+    theme: logement
+  - id: vo-b1-voyage-0001
+    fr: réserver
+    vi: đặt trước
+    pos: verb
+    gender: null
+    level: B1
+    theme: voyage

@@ -1,0 +1,17 @@
+kind: structures
+items:
+  - id: st-b1-0001
+    level: B1
+    topic: subjonctif
+    prompt: Il faut que tu ___ à l'heure.
+    options: [viens, viennes, venir, viendras]
+    answer: 1
+    explanation_vi: Sau "il faut que" dùng subjonctif → "viennes".
+    grammar_note: gn-subjonctif
+  - id: st-a2-0001
+    level: A2
+    topic: passe-compose
+    prompt: Hier, nous ___ au cinéma.
+    options: [allons, sommes allés, irons, allions]
+    answer: 1
+    explanation_vi: 'Có "hier" → hành động đã xong trong quá khứ → passé composé.'
