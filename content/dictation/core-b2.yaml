@@ -1,0 +1,66 @@
+kind: dictation
+items:
+  - id: di-b2-0001
+    level: B2
+    topic: société
+    title: "La ville sans voitures"
+    voice: m1
+    sentences:
+      - "Depuis que le centre-ville est devenu piéton, l'ambiance a profondément changé."
+      - "Les terrasses des cafés se sont multipliées et les habitants se promènent davantage."
+      - "Les commerçants, qui craignaient de perdre leurs clients, reconnaissent aujourd'hui que leur chiffre d'affaires a augmenté."
+      - "Néanmoins, certains habitants des quartiers périphériques se sentent exclus."
+      - "Ils estiment que les transports en commun ne sont pas assez fréquents le soir."
+      - "La municipalité promet de nouvelles lignes de bus d'ici la fin de l'année."
+
+  - id: di-b2-0002
+    level: B2
+    topic: travail
+    title: "Le stress au travail"
+    voice: f2
+    sentences:
+      - "De nombreuses études montrent que le stress au travail a des conséquences sur la santé."
+      - "Les salariés qui se sentent débordés dorment moins bien et tombent plus souvent malades."
+      - "Pour lutter contre ce phénomène, certaines entreprises proposent des horaires plus flexibles."
+      - "D'autres ont instauré un droit à la déconnexion après dix-neuf heures."
+      - "Les résultats sont encourageants, même s'il est encore trop tôt pour tirer des conclusions définitives."
+      - "Une chose est sûre : le bien-être des salariés est devenu un enjeu majeur."
+
+  - id: di-b2-0003
+    level: B2
+    topic: médias
+    title: "Lire à l'ère numérique"
+    voice: m2
+    sentences:
+      - "On entend souvent dire que les jeunes ne lisent plus."
+      - "Pourtant, les chiffres montrent une réalité plus nuancée."
+      - "Si les jeunes lisent moins de journaux, ils achètent beaucoup de bandes dessinées et de romans."
+      - "Ils lisent aussi énormément sur leurs écrans, même s'il s'agit de textes plus courts."
+      - "Les bibliothèques se sont adaptées en proposant des livres numériques et des ateliers d'écriture."
+      - "La lecture n'a donc pas disparu : elle s'est transformée."
+
+  - id: di-b2-0004
+    level: B2
+    topic: travail
+    title: "Changer de vie"
+    voice: f1
+    sentences:
+      - "À quarante ans, après quinze ans passés dans une banque, Claire a décidé de changer de vie."
+      - "Elle a suivi une formation de menuisière pendant un an."
+      - "Ses proches ont d'abord été surpris, voire inquiets."
+      - "Aujourd'hui, elle a ouvert son propre atelier et ne regrette rien."
+      - "Elle gagne moins qu'avant, mais elle se sent enfin à sa place."
+      - "Selon elle, il n'est jamais trop tard pour suivre sa passion."
+
+  - id: di-b2-0005
+    level: B2
+    topic: environnement
+    title: "Le climat et nous"
+    voice: m1
+    sentences:
+      - "Face au réchauffement climatique, beaucoup de citoyens se sentent impuissants."
+      - "Pourtant, nos choix quotidiens ont un impact réel sur les émissions de gaz à effet de serre."
+      - "Réduire sa consommation de viande, privilégier le train à l'avion ou isoler son logement sont des gestes efficaces."
+      - "Toutefois, les experts rappellent que ces efforts individuels ne suffiront pas."
+      - "Des décisions politiques ambitieuses sont indispensables pour transformer nos modes de production."
+      - "Il faut donc agir à tous les niveaux, sans attendre."

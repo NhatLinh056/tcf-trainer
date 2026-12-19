@@ -1,0 +1,244 @@
+kind: listening
+items:
+  - id: li-a2-0001
+    level: A2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je voudrais deux croissants et une baguette, s'il vous plaît."}
+      - {voice: m1, text: "Voilà. Ça fait trois euros quarante."}
+      - {voice: f1, text: "Tenez, voilà cinq euros."}
+    prompt: "Combien la cliente doit-elle payer ?"
+    options: ["5 €", "2,40 €", "4,30 €", "3,40 €"]
+    answer: 3
+    explanation_vi: "Người bán nói « ça fait trois euros quarante » (3,40 €). 5 € là số tiền khách đưa."
+
+  - id: li-a2-0002
+    level: A2
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Allô, Julie ? On se retrouve à quelle heure pour le cinéma ?"}
+      - {voice: f2, text: "Le film commence à vingt heures. Rendez-vous devant le cinéma à dix-neuf heures quarante-cinq ?"}
+      - {voice: m1, text: "D'accord, à tout à l'heure !"}
+    prompt: "À quelle heure ont-ils rendez-vous ?"
+    options: ["20 h", "19 h 15", "20 h 45", "19 h 45"]
+    answer: 3
+    explanation_vi: "Julie hẹn « à dix-neuf heures quarante-cinq » (19 h 45). 20 h là giờ phim bắt đầu."
+
+  - id: li-a2-0003
+    level: A2
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f1, text: "Mesdames et messieurs, le train à destination de Lyon, prévu à dix heures douze, partira avec un retard d'environ vingt minutes. Nous vous prions de nous excuser pour la gêne occasionnée."}
+    prompt: "Quel est le problème annoncé ?"
+    options: ["Le train est en retard.", "Le train est annulé.", "Le train change de quai.", "Le train est complet."]
+    answer: 0
+    explanation_vi: "Thông báo nói tàu « partira avec un retard d'environ vingt minutes »: tàu bị trễ khoảng 20 phút."
+
+  - id: li-a2-0004
+    level: A2
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour madame Martin, c'est le cabinet du docteur Lefèvre. Votre rendez-vous de jeudi est déplacé à vendredi, même heure. Si cela ne vous convient pas, rappelez-nous. Merci, au revoir."}
+    prompt: "Pourquoi le cabinet appelle-t-il ?"
+    options: ["Pour annuler le rendez-vous.", "Pour changer l'heure du rendez-vous.", "Pour changer le jour du rendez-vous.", "Pour demander un paiement."]
+    answer: 2
+    explanation_vi: "Lịch hẹn được chuyển từ thứ Năm sang thứ Sáu, « même heure » (giờ không đổi): chỉ đổi ngày."
+
+  - id: li-a2-0005
+    level: A2
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f2, text: "Excusez-moi, la poste, c'est loin d'ici ?"}
+      - {voice: m1, text: "Non, pas du tout. Vous allez tout droit, puis vous prenez la deuxième rue à gauche. La poste est à côté de la pharmacie."}
+    prompt: "Où se trouve la poste ?"
+    options: ["En face de la pharmacie.", "Dans la première rue à gauche.", "Derrière la gare.", "À côté de la pharmacie."]
+    answer: 3
+    explanation_vi: "« La poste est à côté de la pharmacie » = bưu điện ở cạnh hiệu thuốc. Phải rẽ trái ở con phố thứ hai, không phải thứ nhất."
+
+  - id: li-a2-0006
+    level: A2
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers clients, notre magasin fermera ses portes dans quinze minutes. Merci de vous diriger vers les caisses. Nous vous rappelons que nous sommes ouverts demain dès huit heures."}
+    prompt: "Que doivent faire les clients ?"
+    options: ["Revenir dans quinze minutes.", "Aller payer.", "Aller au rayon fruits.", "Attendre à l'entrée."]
+    answer: 1
+    explanation_vi: "« Merci de vous diriger vers les caisses » = mời quý khách đến quầy thu ngân, tức là đi thanh toán."
+
+  - id: li-a2-0007
+    level: A2
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: f1, text: "Salut Marc, c'est Léa. Je ne peux pas venir à ta fête samedi, je suis malade. Je suis vraiment désolée ! Je t'appelle la semaine prochaine. Bisous."}
+    prompt: "Pourquoi Léa ne vient-elle pas à la fête ?"
+    options: ["Elle est malade.", "Elle travaille samedi.", "Elle part en voyage.", "Elle a oublié la date."]
+    answer: 0
+    explanation_vi: "Léa nói « je suis malade » (tôi bị ốm)."
+
+  - id: li-a2-0008
+    level: A2
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonsoir, vous avez choisi ?"}
+      - {voice: f1, text: "Oui, je vais prendre le poisson avec des légumes, s'il vous plaît."}
+      - {voice: m2, text: "Et comme boisson ?"}
+      - {voice: f1, text: "Une carafe d'eau, merci."}
+    prompt: "Qu'est-ce que la femme commande à boire ?"
+    options: ["Du vin.", "Un jus de fruits.", "Un café.", "De l'eau."]
+    answer: 3
+    explanation_vi: "« Une carafe d'eau » = một bình nước lọc."
+
+  - id: li-a2-0009
+    level: A2
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Bonjour, j'ai réservé une chambre au nom de Durand pour deux nuits."}
+      - {voice: m1, text: "Oui, madame Durand. Votre chambre est au troisième étage, numéro trois cent douze. Le petit-déjeuner est servi de sept heures à dix heures."}
+    prompt: "Quel est le numéro de la chambre ?"
+    options: ["302", "213", "312", "320"]
+    answer: 2
+    explanation_vi: "« Trois cent douze » = 312."
+
+  - id: li-a2-0010
+    level: A2
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: m1, text: "Attention, la bibliothèque sera fermée lundi prochain pour des travaux. Elle rouvrira mardi à neuf heures. Pendant la fermeture, vous pouvez rendre vos livres dans la boîte à l'entrée."}
+    prompt: "Que peut-on faire lundi ?"
+    options: ["Emprunter des livres.", "Travailler dans la salle de lecture.", "S'inscrire à la bibliothèque.", "Rendre des livres dans la boîte."]
+    answer: 3
+    explanation_vi: "Thư viện đóng cửa thứ Hai, nhưng « vous pouvez rendre vos livres dans la boîte à l'entrée » (có thể trả sách vào hộp ở lối vào)."
+
+  - id: li-a2-0011
+    level: A2
+    topic: transports
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour, ici le garage Dupont. Votre voiture est prête. Vous pouvez venir la chercher aujourd'hui jusqu'à dix-huit heures. Le prix de la réparation est de cent vingt euros. Bonne journée."}
+    prompt: "Jusqu'à quelle heure peut-on récupérer la voiture ?"
+    options: ["18 h", "12 h", "20 h", "17 h"]
+    answer: 0
+    explanation_vi: "« Jusqu'à dix-huit heures » = đến 18 giờ."
+
+  - id: li-a2-0012
+    level: A2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Je peux essayer ce pull en taille M ?"}
+      - {voice: m1, text: "Bien sûr, les cabines sont au fond du magasin."}
+      - {voice: f1, text: "Merci. Il est un peu grand… Vous l'avez en taille S ?"}
+      - {voice: m1, text: "Oui, je vous l'apporte."}
+    prompt: "Quel est le problème avec le pull ?"
+    options: ["Il est trop petit.", "Il est trop cher.", "La couleur ne lui plaît pas.", "Il est trop grand."]
+    answer: 3
+    explanation_vi: "Cô ấy nói « il est un peu grand » và hỏi cỡ S nhỏ hơn."
+
+  - id: li-a2-0013
+    level: A2
+    topic: voyage
+    format: announcement
+    script:
+      - {voice: f2, text: "Les passagers du vol à destination de Montréal sont priés de se présenter à la porte vingt-deux. L'embarquement commence dans dix minutes."}
+    prompt: "Où doivent aller les passagers ?"
+    options: ["À la porte 12.", "Au comptoir d'enregistrement.", "À la porte 22.", "À la sortie."]
+    answer: 2
+    explanation_vi: "« Se présenter à la porte vingt-deux » = đến cửa số 22."
+
+  - id: li-a2-0014
+    level: A2
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Qu'est-ce qu'on fait ce week-end ?"}
+      - {voice: f2, text: "La météo annonce de la pluie samedi, mais du soleil dimanche."}
+      - {voice: m1, text: "Alors, on va au musée samedi et on fait du vélo dimanche ?"}
+      - {voice: f2, text: "Bonne idée !"}
+    prompt: "Que vont-ils faire dimanche ?"
+    options: ["Une visite au musée.", "Du shopping.", "Rester à la maison.", "Du vélo."]
+    answer: 3
+    explanation_vi: "Thứ Bảy mưa nên đi bảo tàng; Chủ nhật nắng nên « on fait du vélo dimanche » (đạp xe)."
+
+  - id: li-a2-0015
+    level: A2
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour, c'est Sophie, la voisine du deuxième. J'ai reçu un colis pour vous ce matin. Vous pouvez passer le chercher ce soir après dix-neuf heures. À bientôt !"}
+    prompt: "Que propose Sophie ?"
+    options: ["D'aller à la poste ensemble.", "De venir chercher un colis chez elle.", "De dîner ensemble ce soir.", "De garder ses clés."]
+    answer: 1
+    explanation_vi: "Sophie nhận giúp một bưu kiện và mời « passer le chercher ce soir » (tối nay ghé qua lấy)."
+
+  - id: li-a2-0016
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, j'ai mal à la gorge depuis deux jours."}
+      - {voice: m2, text: "Vous avez de la fièvre ?"}
+      - {voice: f1, text: "Non, pas de fièvre."}
+      - {voice: m2, text: "Alors prenez ces pastilles, trois fois par jour. Si ça ne va pas mieux dans trois jours, allez voir un médecin."}
+    prompt: "Combien de fois par jour faut-il prendre les pastilles ?"
+    options: ["Deux fois.", "Une fois.", "Trois fois.", "Quatre fois."]
+    answer: 2
+    explanation_vi: "Dược sĩ nói « trois fois par jour » (ba lần một ngày)."
+
+  - id: li-a2-0017
+    level: A2
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: m2, text: "Mesdames et messieurs, pour des raisons de sécurité, le grand bassin est fermé cet après-midi. Le petit bassin reste ouvert jusqu'à vingt heures."}
+    prompt: "Qu'est-ce qui est fermé ?"
+    options: ["Le petit bassin.", "Toute la piscine.", "Le grand bassin.", "Les vestiaires."]
+    answer: 2
+    explanation_vi: "« Le grand bassin est fermé »; bể nhỏ vẫn mở đến 20 giờ."
+
+  - id: li-a2-0018
+    level: A2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu travailles demain ?"}
+      - {voice: f1, text: "Oui, le matin seulement. Je finis à midi."}
+      - {voice: m1, text: "On déjeune ensemble alors ?"}
+      - {voice: f1, text: "Avec plaisir ! Rendez-vous à midi et demi au café de la gare."}
+    prompt: "Où vont-ils déjeuner ?"
+    options: ["Au bureau.", "Chez elle.", "Au café de la gare.", "Au restaurant du musée."]
+    answer: 2
+    explanation_vi: "« Rendez-vous à midi et demi au café de la gare » = hẹn ở quán cà phê nhà ga."
+
+  - id: li-a2-0019
+    level: A2
+    topic: études
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour, c'est Thomas, ton professeur de guitare. Je suis désolé, je dois annuler notre cours de mercredi. On peut le faire jeudi à la même heure ? Envoie-moi un message pour confirmer. Merci !"}
+    prompt: "Que doit faire l'élève ?"
+    options: ["Venir mercredi.", "Rappeler le professeur.", "Payer le cours.", "Envoyer un message."]
+    answer: 3
+    explanation_vi: "Thầy giáo nói « envoie-moi un message pour confirmer » (nhắn tin để xác nhận)."
+
+  - id: li-a2-0020
+    level: A2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Alors, ton nouvel appartement, il te plaît ?"}
+      - {voice: m2, text: "Oui, il est grand et très clair. Mais il est loin de mon travail : quarante-cinq minutes en bus."}
+      - {voice: f2, text: "Ah, c'est long !"}
+    prompt: "Quel est l'inconvénient de l'appartement ?"
+    options: ["Il est loin du travail.", "Il est trop petit.", "Il est sombre.", "Il est trop cher."]
+    answer: 0
+    explanation_vi: "Căn hộ rộng và sáng, nhưng « il est loin de mon travail » (xa chỗ làm, 45 phút xe buýt)."

@@ -1,0 +1,70 @@
+"""The shipped content meets the Phase 1 minimums of the design (docs/design.md §8)."""
+
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from tcf.content.importer import Pack, load_packs
+
+CONTENT = Path(__file__).resolve().parents[2] / "content"
+
+
+@pytest.fixture(scope="module")
+def packs() -> list[Pack]:
+    return load_packs(CONTENT)
+
+
+def _by_level(packs: list[Pack], kind: str) -> Counter[str]:
+    return Counter(item.level for p in packs if p.kind == kind for item in p.items)
+
+
+def _at_least(counts: Counter[str], minimum: dict[str, int]) -> None:
+    for level, n in minimum.items():
+        assert counts[level] >= n, f"{level}: {counts[level]} < {n}"
+
+
+def test_grammar_notes(packs: list[Pack]) -> None:
+    assert sum(len(p.items) for p in packs if p.kind == "grammar_notes") >= 20
+
+
+def test_structures(packs: list[Pack]) -> None:
+    _at_least(_by_level(packs, "structures"), {"A2": 30, "B1": 60, "B2": 30})
+
+
+def test_vocab(packs: list[Pack]) -> None:
+    _at_least(_by_level(packs, "vocab"), {"A2": 200, "B1": 300, "B2": 100})
+
+
+def test_listening(packs: list[Pack]) -> None:
+    _at_least(_by_level(packs, "listening"), {"A2": 20, "B1": 40, "B2": 20})
+    formats = Counter(i.format for p in packs if p.kind == "listening" for i in p.items)
+    assert formats["dialogue"] >= 0.4 * sum(formats.values())
+
+
+def test_reading(packs: list[Pack]) -> None:
+    _at_least(_by_level(packs, "reading"), {"A2": 5, "B1": 10, "B2": 5})
+    for p in packs:
+        if p.kind == "reading":
+            assert all(len(item.questions) == 3 for item in p.items)
+
+
+def test_dictation(packs: list[Pack]) -> None:
+    _at_least(_by_level(packs, "dictation"), {"A2": 10, "B1": 15, "B2": 5})
+    for p in packs:
+        if p.kind == "dictation":
+            assert all(4 <= len(item.sentences) <= 8 for item in p.items)
+
+
+def test_answer_positions_are_spread(packs: list[Pack]) -> None:
+    """Options are shown in file order, so the right answer must not sit in one slot."""
+    positions: Counter[int] = Counter()
+    for p in packs:
+        for item in p.items:
+            if p.kind in ("structures", "listening"):
+                positions[item.answer] += 1
+            elif p.kind == "reading":
+                positions.update(q.answer for q in item.questions)
+    total = sum(positions.values())
+    for slot in range(4):
+        assert positions[slot] >= 0.15 * total, f"slot {slot}: {positions[slot]} of {total}"

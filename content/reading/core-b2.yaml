@@ -1,0 +1,137 @@
+kind: reading
+items:
+  - id: re-b2-0001
+    level: B2
+    topic: études
+    format: article
+    title: "Faut-il bannir les téléphones de l'école ?"
+    text: |
+      Depuis la rentrée, plusieurs collèges expérimentent la « pause numérique » : les élèves déposent leur téléphone dans un casier en arrivant le matin et le récupèrent à la sortie. Les premiers résultats semblent encourageants. Selon les enseignants, les élèves sont plus concentrés en classe et la cour de récréation est redevenue un lieu d'échanges : on y joue et on y discute davantage.
+      Le dispositif ne fait cependant pas l'unanimité. Certains parents s'inquiètent de ne pas pouvoir joindre leur enfant en cas de problème, même si les établissements rappellent qu'ils peuvent toujours appeler le secrétariat. D'autres estiment que l'école devrait plutôt apprendre aux jeunes à utiliser leur téléphone de manière raisonnable, au lieu de le leur confisquer.
+      Les chercheurs, eux, restent prudents : l'expérience est encore trop récente pour mesurer un effet réel sur les résultats scolaires.
+    questions:
+      - id: re-b2-0001-q1
+        prompt: "Quel effet positif les enseignants observent-ils ?"
+        options: ["Les notes ont nettement augmenté.", "Les parents sont plus présents.", "Les élèves lisent davantage.", "Les élèves sont plus attentifs."]
+        answer: 3
+        explanation_vi: "Giáo viên thấy học sinh « plus concentrés en classe » (tập trung hơn). Chưa thể nói điểm số tăng."
+      - id: re-b2-0001-q2
+        prompt: "Que craignent certains parents ?"
+        options: ["Que leur enfant perde son téléphone", "Que les casiers coûtent cher", "Que les élèves s'ennuient", "Ne pas pouvoir contacter leur enfant"]
+        answer: 3
+        explanation_vi: "« Ne pas pouvoir joindre leur enfant en cas de problème » = không liên lạc được với con khi có chuyện."
+      - id: re-b2-0001-q3
+        prompt: "Quelle est la position des chercheurs ?"
+        options: ["Le dispositif est inefficace.", "Il faut l'étendre à toutes les écoles.", "Les résultats scolaires ont baissé.", "Il est trop tôt pour conclure."]
+        answer: 3
+        explanation_vi: "« L'expérience est encore trop récente pour mesurer un effet réel » = còn quá sớm để kết luận."
+
+  - id: re-b2-0002
+    level: B2
+    topic: société
+    format: letter
+    title: "Lettre à la maire : la fermeture du bureau de poste"
+    text: |
+      Madame la Maire,
+      J'ai appris avec consternation la fermeture prochaine du bureau de poste de notre village, remplacé par un simple point relais installé dans la supérette. On nous présente cette décision comme une modernisation. Permettez-moi d'en douter.
+      Pour beaucoup d'habitants, en particulier les personnes âgées, la poste n'est pas seulement un lieu où l'on envoie des colis. C'est l'endroit où l'on retire de l'argent, où l'on demande conseil pour une démarche administrative, où l'on croise ses voisins. La supérette, aussi accueillante soit-elle, ne pourra offrir ni le même service ni les mêmes horaires.
+      Je ne nie pas les difficultés financières du service postal. Mais je vous demande d'organiser au moins une réunion publique avant toute décision définitive, afin que les habitants puissent faire entendre leur voix.
+      Veuillez agréer, Madame la Maire, l'expression de ma considération respectueuse.
+      Bernard Lacombe
+    questions:
+      - id: re-b2-0002-q1
+        prompt: "Quel est le but de cette lettre ?"
+        options: ["Remercier la maire pour la modernisation", "Proposer d'ouvrir une supérette", "Se plaindre des horaires de la supérette", "Demander une consultation des habitants"]
+        answer: 3
+        explanation_vi: "Ông yêu cầu « organiser au moins une réunion publique » để người dân được nêu ý kiến."
+      - id: re-b2-0002-q2
+        prompt: "Selon l'auteur, pourquoi le bureau de poste est-il important ?"
+        options: ["C'est le seul commerce du village.", "Il emploie beaucoup d'habitants.", "Il joue un rôle social et pratique.", "Il est récent et moderne."]
+        answer: 2
+        explanation_vi: "Bưu điện là nơi rút tiền, hỏi thủ tục và gặp hàng xóm: vừa có vai trò thực tế vừa có vai trò xã hội."
+      - id: re-b2-0002-q3
+        prompt: "Quelle est l'attitude de l'auteur face aux difficultés financières ?"
+        options: ["Il les nie.", "Il n'en parle pas.", "Il les reconnaît.", "Il propose de les payer."]
+        answer: 2
+        explanation_vi: "« Je ne nie pas les difficultés financières » = tôi không phủ nhận, tức là ông thừa nhận chúng."
+
+  - id: re-b2-0003
+    level: B2
+    topic: travail
+    format: article
+    title: "Livreurs à domicile : une liberté sous conditions"
+    text: |
+      Ils traversent la ville à vélo ou à scooter, souvent tard le soir, un grand sac isotherme sur le dos. Les livreurs de repas à domicile sont devenus une figure familière des grandes villes. Leur statut, en revanche, reste fragile : la plupart travaillent comme auto-entrepreneurs, sans salaire fixe ni congés payés, et sont rémunérés à la course.
+      Les plateformes défendent ce modèle au nom de la liberté : chacun choisirait ses horaires et pourrait travailler autant qu'il le souhaite. Une liberté toute relative, répondent les syndicats, puisque les livreurs dépendent entièrement des algorithmes qui leur attribuent les commandes et peuvent les déconnecter du jour au lendemain.
+      Plusieurs décisions de justice récentes ont donné raison à des livreurs qui demandaient à être reconnus comme salariés. Le débat est loin d'être clos.
+    questions:
+      - id: re-b2-0003-q1
+        prompt: "Comment la plupart des livreurs sont-ils payés ?"
+        options: ["À chaque livraison effectuée", "Avec un salaire mensuel fixe", "À l'heure", "Par les restaurants"]
+        answer: 0
+        explanation_vi: "« Rémunérés à la course » = được trả theo từng chuyến giao hàng."
+      - id: re-b2-0003-q2
+        prompt: "Quel argument les plateformes avancent-elles ?"
+        options: ["La liberté d'organiser son temps", "La sécurité de l'emploi", "Des revenus élevés", "La protection sociale"]
+        answer: 0
+        explanation_vi: "Các nền tảng nói về tự do: « chacun choisirait ses horaires » (mỗi người tự chọn giờ làm)."
+      - id: re-b2-0003-q3
+        prompt: "Que critiquent les syndicats ?"
+        options: ["Le manque de commandes le soir", "La dépendance des livreurs aux algorithmes", "Le prix des vélos", "Les décisions de justice"]
+        answer: 1
+        explanation_vi: "Công đoàn nói người giao hàng « dépendent entièrement des algorithmes » (hoàn toàn phụ thuộc thuật toán)."
+
+  - id: re-b2-0004
+    level: B2
+    topic: travail
+    format: email
+    title: "Objet : Réorganisation des espaces de travail"
+    text: |
+      Chers collègues,
+      Comme vous le savez, notre bail arrive à échéance en juin et nous avons décidé de déménager dans des locaux plus petits, situés dans le quartier de la gare. Ce choix s'explique par le développement du télétravail : en moyenne, seuls 60 % des postes sont occupés chaque jour.
+      Les nouveaux bureaux seront en partage : il n'y aura plus de places attribuées, et chacun réservera son poste la veille via l'application interne. Des espaces de réunion et des salles calmes seront à votre disposition. Chaque salarié disposera d'un casier personnel.
+      Conscients que ce changement peut susciter des inquiétudes, nous organiserons des ateliers d'échange en avril. Vos remarques nous aideront à aménager les lieux au mieux.
+      Bien cordialement,
+      La direction des ressources humaines
+    questions:
+      - id: re-b2-0004-q1
+        prompt: "Pourquoi l'entreprise déménage-t-elle ?"
+        options: ["Le loyer actuel a fortement augmenté.", "Les bureaux actuels sont sous-utilisés.", "L'entreprise embauche beaucoup.", "Le quartier de la gare est plus prestigieux."]
+        answer: 1
+        explanation_vi: "Vì làm việc từ xa, « seuls 60 % des postes sont occupés » (chỉ 60 % chỗ ngồi được dùng)."
+      - id: re-b2-0004-q2
+        prompt: "Qu'est-ce qui change dans les nouveaux bureaux ?"
+        options: ["Le télétravail sera supprimé.", "Il n'y aura plus de salles de réunion.", "Les salariés n'auront plus de place fixe.", "Les casiers seront supprimés."]
+        answer: 2
+        explanation_vi: "« Il n'y aura plus de places attribuées » = không còn chỗ ngồi cố định; mỗi người đặt chỗ hôm trước."
+      - id: re-b2-0004-q3
+        prompt: "À quoi serviront les ateliers d'avril ?"
+        options: ["Former les salariés à l'application", "Recueillir l'avis des salariés", "Choisir le nouveau quartier", "Présenter le nouveau directeur"]
+        answer: 1
+        explanation_vi: "« Vos remarques nous aideront à aménager les lieux » = các buổi trao đổi để lắng nghe ý kiến nhân viên."
+
+  - id: re-b2-0005
+    level: B2
+    topic: environnement
+    format: article
+    title: "Les villes face à la chaleur"
+    text: |
+      Avec la multiplication des vagues de chaleur, les villes cherchent des solutions pour rester vivables en été. Le béton et l'asphalte accumulent la chaleur pendant la journée et la restituent la nuit : c'est ce qu'on appelle les « îlots de chaleur urbains ». En pleine canicule, la différence de température entre le centre d'une grande ville et la campagne voisine peut atteindre huit degrés.
+      Pour y remédier, de nombreuses municipalités misent sur la végétalisation : plantation d'arbres, toits végétalisés, cours d'école transformées en espaces verts. Un arbre adulte peut en effet faire baisser la température de plusieurs degrés autour de lui. D'autres villes repeignent les toits en blanc pour réfléchir le soleil.
+      Ces mesures ont toutefois leurs limites : un arbre planté aujourd'hui ne sera vraiment efficace que dans quinze ou vingt ans. Les urbanistes insistent donc sur la nécessité d'agir vite, et de repenser aussi la conception des nouveaux bâtiments.
+    questions:
+      - id: re-b2-0005-q1
+        prompt: "Qu'est-ce qu'un « îlot de chaleur urbain » ?"
+        options: ["Un parc où l'on se rafraîchit", "Une ville située dans le sud", "Une zone de la ville qui reste plus chaude à cause des matériaux", "Un quartier sans bâtiments"]
+        answer: 2
+        explanation_vi: "Bê tông và nhựa đường giữ nhiệt ban ngày và tỏa ra ban đêm, làm khu đô thị nóng hơn."
+      - id: re-b2-0005-q2
+        prompt: "Pourquoi repeint-on certains toits en blanc ?"
+        options: ["Pour renvoyer la lumière du soleil", "Pour les rendre plus beaux", "Pour y planter des végétaux", "Pour économiser la peinture"]
+        answer: 0
+        explanation_vi: "« Pour réfléchir le soleil » = để phản chiếu ánh nắng."
+      - id: re-b2-0005-q3
+        prompt: "Quelle limite de la végétalisation est mentionnée ?"
+        options: ["Les arbres coûtent trop cher.", "Les habitants n'aiment pas les arbres.", "Les arbres mettent longtemps à être efficaces.", "Les arbres augmentent la température la nuit."]
+        answer: 2
+        explanation_vi: "« Un arbre planté aujourd'hui ne sera vraiment efficace que dans quinze ou vingt ans » = cây cần 15–20 năm mới phát huy hiệu quả."

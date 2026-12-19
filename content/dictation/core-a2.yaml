@@ -1,0 +1,121 @@
+kind: dictation
+items:
+  - id: di-a2-0001
+    level: A2
+    topic: quotidien
+    title: "Au marché"
+    voice: f1
+    sentences:
+      - "Le samedi matin, je vais au marché avec ma mère."
+      - "Nous achetons des légumes, des fruits et du fromage."
+      - "Le marchand de fruits est très sympathique."
+      - "Il nous donne toujours une pomme pour goûter."
+      - "Ensuite, nous buvons un café sur la place."
+
+  - id: di-a2-0002
+    level: A2
+    topic: quotidien
+    title: "Ma journée"
+    voice: m2
+    sentences:
+      - "Je me lève tous les jours à sept heures."
+      - "Je prends une douche et je m'habille."
+      - "Pour le petit-déjeuner, je bois un thé avec du pain."
+      - "Je pars au travail à huit heures et quart."
+      - "Le soir, je rentre vers dix-huit heures."
+
+  - id: di-a2-0003
+    level: A2
+    topic: logement
+    title: "Mon quartier"
+    voice: f2
+    sentences:
+      - "J'habite dans un petit appartement au centre-ville."
+      - "Mon quartier est calme et agréable."
+      - "Il y a une boulangerie juste en bas de chez moi."
+      - "Le parc est à cinq minutes à pied."
+      - "Mes voisins sont gentils et souriants."
+
+  - id: di-a2-0004
+    level: A2
+    topic: loisirs
+    title: "Le week-end dernier"
+    voice: m1
+    sentences:
+      - "Le week-end dernier, nous sommes allés à la campagne."
+      - "Il a fait beau tout le temps."
+      - "Samedi, nous avons fait une longue promenade dans la forêt."
+      - "Dimanche, nous avons déjeuné chez mes grands-parents."
+      - "Nous sommes rentrés tard le soir, fatigués mais contents."
+
+  - id: di-a2-0005
+    level: A2
+    topic: santé
+    title: "Chez le médecin"
+    voice: f1
+    sentences:
+      - "Hier, j'avais mal à la gorge et un peu de fièvre."
+      - "J'ai pris rendez-vous chez le médecin."
+      - "Il m'a examiné et il m'a donné une ordonnance."
+      - "Je dois prendre un médicament trois fois par jour."
+      - "Je dois aussi rester à la maison pendant deux jours."
+
+  - id: di-a2-0006
+    level: A2
+    topic: alimentation
+    title: "Au restaurant"
+    voice: m2
+    sentences:
+      - "Ce soir, je dîne au restaurant avec des amis."
+      - "Le serveur nous apporte la carte."
+      - "Je choisis une soupe de légumes et un poisson grillé."
+      - "Comme dessert, je prends une tarte aux pommes."
+      - "À la fin du repas, nous partageons l'addition."
+
+  - id: di-a2-0007
+    level: A2
+    topic: voyage
+    title: "Les vacances d'été"
+    voice: f2
+    sentences:
+      - "Cet été, nous partons en vacances en Bretagne."
+      - "Nous avons loué une maison près de la mer."
+      - "Les enfants veulent apprendre à faire du surf."
+      - "Moi, je voudrais visiter les petits villages."
+      - "Nous partons le premier août en voiture."
+
+  - id: di-a2-0008
+    level: A2
+    topic: travail
+    title: "Mon travail"
+    voice: m1
+    sentences:
+      - "Je travaille dans une agence de voyages."
+      - "Mon bureau est près de la gare."
+      - "Je réponds au téléphone et j'aide les clients."
+      - "Mes collègues sont très sympathiques."
+      - "Le vendredi, nous déjeunons ensemble."
+
+  - id: di-a2-0009
+    level: A2
+    topic: consommation
+    title: "Faire les courses"
+    voice: f1
+    sentences:
+      - "Je fais les courses une fois par semaine."
+      - "Je vais au supermarché le jeudi soir."
+      - "J'achète du lait, des œufs et des pâtes."
+      - "Je paie toujours avec ma carte bancaire."
+      - "Je rentre à la maison en bus avec mes sacs."
+
+  - id: di-a2-0010
+    level: A2
+    topic: relations
+    title: "Ma famille"
+    voice: m2
+    sentences:
+      - "Ma famille n'est pas très grande."
+      - "J'ai un frère et une sœur."
+      - "Mon frère est plus âgé que moi, il a trente ans."
+      - "Ma sœur est étudiante à Lyon."
+      - "Nous nous retrouvons tous chez nos parents à Noël."

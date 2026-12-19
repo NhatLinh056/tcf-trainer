@@ -1,0 +1,251 @@
+kind: listening
+items:
+  - id: li-b2-0001
+    level: B2
+    topic: société
+    format: interview
+    script:
+      - {voice: f1, text: "Votre ville a décidé de rendre le centre entièrement piéton. Les commerçants étaient pourtant inquiets au départ."}
+      - {voice: m1, text: "C'est vrai. Ils craignaient de perdre leurs clients venus en voiture. Mais deux ans après, le bilan est plutôt positif : la fréquentation des commerces a augmenté de quinze pour cent, car les gens prennent davantage le temps de se promener. Le vrai défi, aujourd'hui, c'est l'accès pour les personnes âgées qui habitent loin du centre. Nous testons des navettes électriques gratuites."}
+    prompt: "Quel problème reste à résoudre selon l'urbaniste ?"
+    options: ["La baisse du nombre de clients.", "Le bruit des navettes.", "Le manque de commerces.", "L'accès au centre pour les personnes âgées."]
+    answer: 3
+    explanation_vi: "« Le vrai défi, aujourd'hui, c'est l'accès pour les personnes âgées » = thách thức còn lại là việc người cao tuổi sống xa trung tâm đi vào phố. Lượng khách thực ra đã tăng 15 %."
+
+  - id: li-b2-0002
+    level: B2
+    topic: consommation
+    format: news
+    script:
+      - {voice: m2, text: "Le gouvernement a présenté hier un plan pour lutter contre le gaspillage alimentaire. Dès l'année prochaine, les supermarchés de plus de quatre cents mètres carrés devront donner leurs invendus encore consommables à des associations. Les restaurants, eux, seront obligés de proposer des boîtes aux clients qui souhaitent emporter leurs restes. Les associations de consommateurs saluent la mesure, mais regrettent qu'aucune sanction ne soit prévue en cas de non-respect."}
+    prompt: "Que reprochent les associations de consommateurs à ce plan ?"
+    options: ["L'absence de sanctions.", "Le coût pour les supermarchés.", "Le délai trop court.", "L'obligation pour les restaurants."]
+    answer: 0
+    explanation_vi: "Họ « regrettent qu'aucune sanction ne soit prévue » = tiếc là không có chế tài khi vi phạm."
+
+  - id: li-b2-0003
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai demandé une augmentation à ma responsable hier."}
+      - {voice: m1, text: "Et alors ?"}
+      - {voice: f2, text: "Elle m'a dit que le budget de cette année était bloqué, mais elle m'a proposé deux jours de télétravail par semaine et une formation en gestion de projet."}
+      - {voice: m1, text: "Ce n'est pas rien ! Tu as accepté ?"}
+      - {voice: f2, text: "J'hésite. La formation m'intéresse, mais j'aurais préféré une reconnaissance financière. Je vais redemander en janvier, quand le nouveau budget sera voté."}
+    prompt: "Quelle est la position de la femme ?"
+    options: ["Elle a refusé la formation.", "Elle va démissionner.", "Elle est entièrement satisfaite de la proposition.", "Elle compte renouveler sa demande plus tard."]
+    answer: 3
+    explanation_vi: "« Je vais redemander en janvier » = cô ấy sẽ hỏi lại vào tháng Giêng. Cô vẫn còn phân vân, không từ chối khóa đào tạo."
+
+  - id: li-b2-0004
+    level: B2
+    topic: santé
+    format: interview
+    script:
+      - {voice: m2, text: "Vous étudiez le sommeil des adolescents. Pourquoi dorment-ils si peu ?"}
+      - {voice: f2, text: "Il y a d'abord une raison biologique : à l'adolescence, l'horloge interne se décale, et on a naturellement sommeil plus tard. Le problème, c'est que les cours commencent tôt. À cela s'ajoutent les écrans, dont la lumière retarde encore l'endormissement. Résultat : beaucoup d'adolescents dorment moins de sept heures par nuit, alors qu'ils auraient besoin de neuf heures."}
+    prompt: "Selon la chercheuse, quelle est la première cause du manque de sommeil ?"
+    options: ["L'utilisation des écrans.", "Un changement biologique.", "La quantité de devoirs.", "Le stress des examens."]
+    answer: 1
+    explanation_vi: "« Il y a d'abord une raison biologique » (trước hết là lý do sinh học: đồng hồ sinh học lệch đi). Màn hình chỉ là yếu tố cộng thêm (« à cela s'ajoutent »)."
+
+  - id: li-b2-0005
+    level: B2
+    topic: travail
+    format: news
+    script:
+      - {voice: f1, text: "Après trois semaines de grève, un accord a été trouvé cette nuit entre la direction de l'usine automobile et les syndicats. Les salariés obtiennent une hausse de salaire de quatre pour cent, au lieu des six pour cent demandés au départ, ainsi qu'une prime exceptionnelle. Le travail reprendra lundi matin. La direction, de son côté, renonce à fermer le site de production comme elle l'avait envisagé."}
+    prompt: "Qu'ont obtenu les salariés ?"
+    options: ["Une augmentation de six pour cent.", "La semaine de quatre jours.", "Le départ du directeur.", "Une augmentation inférieure à leur demande initiale."]
+    answer: 3
+    explanation_vi: "Họ được tăng 4 % « au lieu des six pour cent demandés » (thay vì 6 % như yêu cầu ban đầu)."
+
+  - id: li-b2-0006
+    level: B2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Il faut qu'on parle de la répartition des tâches. J'ai l'impression d'être le seul à faire le ménage."}
+      - {voice: f1, text: "Tu exagères un peu, non ? Je fais toutes les courses et je cuisine presque tous les soirs."}
+      - {voice: m1, text: "C'est vrai, je le reconnais. Mais la salle de bains, c'est toujours moi."}
+      - {voice: f1, text: "D'accord. Et si on faisait un planning ? Chacun s'occupe de la salle de bains une semaine sur deux."}
+      - {voice: m1, text: "Ça me va."}
+    prompt: "Comment résolvent-ils le désaccord ?"
+    options: ["L'homme fera désormais les courses.", "Ils vont engager une femme de ménage.", "La femme arrête de cuisiner.", "Ils alternent le nettoyage de la salle de bains."]
+    answer: 3
+    explanation_vi: "« Chacun s'occupe de la salle de bains une semaine sur deux » = mỗi người dọn phòng tắm luân phiên tuần này tuần kia."
+
+  - id: li-b2-0007
+    level: B2
+    topic: études
+    format: announcement
+    script:
+      - {voice: m1, text: "Les étudiants de première année sont informés que la réunion d'information sur les stages, initialement prévue le mardi dix-huit dans l'amphithéâtre B, se tiendra finalement en ligne, en raison des travaux de rénovation du bâtiment. Le lien de connexion sera envoyé la veille par courriel. La présence est obligatoire pour valider le module de préparation à la vie professionnelle."}
+    prompt: "Pourquoi la réunion aura-t-elle lieu en ligne ?"
+    options: ["Il y a trop d'étudiants.", "L'intervenant est à l'étranger.", "Le bâtiment est en travaux.", "C'est plus pratique pour les stagiaires."]
+    answer: 2
+    explanation_vi: "« En raison des travaux de rénovation du bâtiment » = vì tòa nhà đang cải tạo."
+
+  - id: li-b2-0008
+    level: B2
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f2, text: "Vous êtes passé à l'agriculture biologique il y a cinq ans. La transition a-t-elle été difficile ?"}
+      - {voice: m2, text: "Les trois premières années ont été très dures. Les rendements ont baissé, et je ne pouvais pas encore vendre mes produits avec le label bio, donc à un meilleur prix. Heureusement, j'ai reçu des aides régionales. Aujourd'hui, je vends directement aux habitants et à deux cantines scolaires, et je gagne mieux ma vie qu'avant."}
+    prompt: "Pourquoi les premières années ont-elles été difficiles ?"
+    options: ["Il n'avait pas de clients.", "Les aides régionales ont été supprimées.", "Il produisait moins sans pouvoir vendre plus cher.", "Les cantines ont refusé ses produits."]
+    answer: 2
+    explanation_vi: "Sản lượng giảm (« les rendements ont baissé ») mà chưa được bán với nhãn bio giá cao hơn."
+
+  - id: li-b2-0009
+    level: B2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Le médecin m'a conseillé de faire au moins trente minutes d'activité physique par jour."}
+      - {voice: m2, text: "Avec ton emploi du temps, ça va être compliqué."}
+      - {voice: f1, text: "Justement, il m'a dit que ce n'était pas forcément du sport. Monter les escaliers au lieu de prendre l'ascenseur, descendre du bus un arrêt plus tôt… tout ça compte."}
+      - {voice: m2, text: "Ah, présenté comme ça, c'est plus facile à intégrer dans une journée."}
+    prompt: "Qu'a compris la femme grâce au médecin ?"
+    options: ["Elle doit s'inscrire dans une salle de sport.", "Les gestes du quotidien peuvent remplacer le sport.", "Elle doit changer d'emploi du temps.", "Trente minutes de marche par semaine suffisent."]
+    answer: 1
+    explanation_vi: "Bác sĩ nói vận động « pas forcément du sport »: leo cầu thang, xuống xe buýt sớm một trạm cũng được tính."
+
+  - id: li-b2-0010
+    level: B2
+    topic: médias
+    format: news
+    script:
+      - {voice: m1, text: "La consommation de livres audio a doublé en trois ans en France, selon le dernier baromètre du secteur. Ce succès s'explique notamment par la possibilité d'écouter pendant d'autres activités : les trajets, le sport ou les tâches ménagères. Les éditeurs y voient une chance d'attirer un public qui lisait peu, en particulier les jeunes adultes. Certains libraires craignent toutefois une concurrence pour le livre papier."}
+    prompt: "Comment explique-t-on le succès des livres audio ?"
+    options: ["Ils sont moins chers que les livres papier.", "Les libraires les recommandent.", "On peut les écouter en faisant autre chose.", "Les écoles les utilisent."]
+    answer: 2
+    explanation_vi: "« La possibilité d'écouter pendant d'autres activités » = có thể nghe trong lúc làm việc khác."
+
+  - id: li-b2-0011
+    level: B2
+    topic: relations
+    format: interview
+    script:
+      - {voice: m1, text: "Votre association lutte contre l'isolement des personnes âgées. Concrètement, que faites-vous ?"}
+      - {voice: f1, text: "Nos bénévoles rendent visite chaque semaine à des personnes qui vivent seules. Ils discutent, font une promenade, jouent aux cartes. Ça paraît simple, mais pour certaines personnes, c'est la seule visite de la semaine. Notre difficulté, c'est que nous manquons d'hommes et de jeunes parmi nos bénévoles ; nous aimerions qu'ils ressemblent davantage à la population."}
+    prompt: "Quelle difficulté rencontre l'association ?"
+    options: ["Elle n'a pas assez d'argent.", "Elle manque de certains profils de bénévoles.", "Les personnes âgées refusent les visites.", "Les visites sont trop longues."]
+    answer: 1
+    explanation_vi: "Hội thiếu tình nguyện viên nam và người trẻ (« nous manquons d'hommes et de jeunes »)."
+
+  - id: li-b2-0012
+    level: B2
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as vu cette vidéo qui dit qu'on va interdire les voitures à essence dès l'an prochain ?"}
+      - {voice: f2, text: "Méfie-toi. J'ai vérifié sur plusieurs sites d'information sérieux : l'interdiction concerne la vente de voitures neuves, et seulement à partir de deux mille trente-cinq."}
+      - {voice: m2, text: "Ah, ce n'est pas du tout la même chose ! Pourtant, la vidéo a été partagée des milliers de fois."}
+      - {voice: f2, text: "Justement, ce n'est pas parce qu'une information circule beaucoup qu'elle est vraie."}
+    prompt: "Que reproche la femme à la vidéo ?"
+    options: ["Elle est trop ancienne.", "Elle est trop longue.", "Elle critique le gouvernement.", "Elle déforme une information."]
+    answer: 3
+    explanation_vi: "Video nói sai: thực ra lệnh cấm chỉ áp dụng cho xe mới bán ra và từ năm 2035, nên video đã bóp méo thông tin."
+
+  - id: li-b2-0013
+    level: B2
+    topic: environnement
+    format: news
+    script:
+      - {voice: f2, text: "Les températures ont atteint quarante et un degrés hier dans plusieurs villes du sud-ouest, un record pour un mois de juin. Les autorités ont déclenché le plan canicule : les mairies doivent contacter les personnes âgées isolées inscrites sur leurs registres, et certains établissements publics climatisés resteront ouverts plus tard. Il est recommandé de boire régulièrement, même sans avoir soif, et d'éviter les efforts physiques entre midi et seize heures."}
+    prompt: "Que doivent faire les mairies ?"
+    options: ["Fermer les établissements publics.", "Contacter les personnes âgées isolées.", "Distribuer des climatiseurs.", "Interdire le sport en plein air."]
+    answer: 1
+    explanation_vi: "« Les mairies doivent contacter les personnes âgées isolées » = tòa thị chính phải liên lạc với người cao tuổi sống một mình."
+
+  - id: li-b2-0014
+    level: B2
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "Votre entreprise est passée à la semaine de quatre jours. Quel bilan après un an ?"}
+      - {voice: m2, text: "Très positif. Les salariés travaillent trente-deux heures, sans baisse de salaire. On craignait une baisse de la production, mais elle est restée stable, et l'absentéisme a diminué de moitié. Il a fallu, bien sûr, revoir l'organisation : moins de réunions, et des réunions plus courtes. Le seul vrai point négatif, c'est que certains clients ont eu du mal à s'habituer à ne pas pouvoir nous joindre le vendredi."}
+    prompt: "Quel inconvénient le chef d'entreprise mentionne-t-il ?"
+    options: ["La production a baissé.", "Certains clients ne peuvent pas joindre l'entreprise le vendredi.", "Les salariés ont perdu du salaire.", "Les réunions sont devenues plus longues."]
+    answer: 1
+    explanation_vi: "« Le seul vrai point négatif »: một số khách hàng không liên lạc được với công ty vào thứ Sáu. Sản lượng thì vẫn ổn định."
+
+  - id: li-b2-0015
+    level: B2
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Mon fils hésite entre une licence d'informatique et un BTS."}
+      - {voice: m1, text: "Le BTS, c'est deux ans, avec beaucoup de stages en entreprise. C'est plus concret."}
+      - {voice: f2, text: "C'est ce qui l'attire. Mais il a peur de ne pas pouvoir continuer ses études ensuite."}
+      - {voice: m1, text: "Il peut tout à fait poursuivre après, en licence professionnelle par exemple. Beaucoup d'étudiants le font."}
+    prompt: "Qu'est-ce qui inquiète le fils ?"
+    options: ["Les stages en entreprise.", "Ne pas pouvoir poursuivre ses études après le BTS.", "La durée de la licence.", "Le coût des études."]
+    answer: 1
+    explanation_vi: "« Il a peur de ne pas pouvoir continuer ses études ensuite » = sợ không học tiếp được sau BTS. Thực tập lại là điều cậu ấy thích."
+
+  - id: li-b2-0016
+    level: B2
+    topic: travail
+    format: announcement
+    script:
+      - {voice: f1, text: "Chers collaborateurs, afin de réduire notre consommation d'énergie, le chauffage des bureaux sera désormais réglé à dix-neuf degrés. Par ailleurs, les lumières s'éteindront automatiquement à vingt heures. Les salariés qui doivent travailler plus tard sont invités à le signaler à l'accueil, afin qu'une salle reste éclairée. Nous vous remercions de votre participation."}
+    prompt: "Que doivent faire les salariés qui travaillent tard ?"
+    options: ["Apporter une lampe.", "Travailler depuis chez eux.", "Demander l'autorisation à leur responsable.", "Prévenir l'accueil."]
+    answer: 3
+    explanation_vi: "« Sont invités à le signaler à l'accueil » = báo cho quầy lễ tân để giữ một phòng còn đèn."
+
+  - id: li-b2-0017
+    level: B2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as acheté un nouveau téléphone ?"}
+      - {voice: f1, text: "Oui, mais reconditionné. Il fonctionne comme un neuf, il a une garantie d'un an, et je l'ai payé quarante pour cent moins cher."}
+      - {voice: m2, text: "Et la batterie ? On dit souvent que c'est le point faible."}
+      - {voice: f1, text: "Elle a été changée. Et franchement, ça me plaît aussi de ne pas contribuer à la fabrication d'un appareil supplémentaire."}
+    prompt: "Quelle autre raison la femme donne-t-elle, en plus du prix ?"
+    options: ["Une meilleure batterie qu'un neuf.", "Une garantie de trois ans.", "Un modèle plus récent.", "Une raison écologique."]
+    answer: 3
+    explanation_vi: "Cô ấy thích việc không góp phần sản xuất thêm một thiết bị mới: đó là lý do môi trường. Bảo hành chỉ một năm."
+
+  - id: li-b2-0018
+    level: B2
+    topic: société
+    format: news
+    script:
+      - {voice: m2, text: "Le conseil municipal a voté hier soir la création d'un budget participatif. Dès le printemps, les habitants pourront proposer des projets pour leur quartier : jardins, aires de jeux, pistes cyclables. Les projets les plus soutenus lors d'un vote en ligne seront financés, dans la limite de deux millions d'euros par an. L'opposition dénonce une opération de communication, estimant que ce montant ne représente qu'une petite part du budget de la ville."}
+    prompt: "Que critique l'opposition ?"
+    options: ["Le vote en ligne.", "Le montant, jugé trop faible.", "Le choix des projets par les élus.", "Le calendrier du projet."]
+    answer: 1
+    explanation_vi: "Phe đối lập cho rằng số tiền « ne représente qu'une petite part du budget » (chỉ là phần nhỏ ngân sách)."
+
+  - id: li-b2-0019
+    level: B2
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m1, text: "On entend souvent que l'intelligence artificielle va remplacer les traducteurs. Qu'en pensez-vous ?"}
+      - {voice: f2, text: "Elle a déjà changé notre métier, c'est indéniable. Pour des textes techniques simples, la machine fait un premier jet correct, que nous corrigeons. Mais pour la littérature, la publicité ou les textes juridiques, il faut comprendre les intentions, l'humour, les sous-entendus. Là, l'humain reste indispensable. Notre rôle évolue plutôt qu'il ne disparaît."}
+    prompt: "Quelle est l'opinion de la traductrice ?"
+    options: ["L'intelligence artificielle va remplacer les traducteurs.", "L'intelligence artificielle est inutile pour traduire.", "Son métier se transforme mais ne disparaît pas.", "Seuls les textes littéraires seront traduits par des machines."]
+    answer: 2
+    explanation_vi: "« Notre rôle évolue plutôt qu'il ne disparaît » = vai trò của chúng tôi thay đổi chứ không biến mất."
+
+  - id: li-b2-0020
+    level: B2
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f1, text: "On pourrait partir en Grèce en train cet été, plutôt qu'en avion ?"}
+      - {voice: m1, text: "En train ? Mais ça prend presque deux jours !"}
+      - {voice: f1, text: "Justement, on ferait des étapes : une nuit à Milan, une autre à Bari, puis le bateau. Le voyage ferait partie des vacances. Et on diviserait par dix nos émissions de carbone."}
+      - {voice: m1, text: "Vu comme ça… Mais ça coûtera sûrement plus cher."}
+      - {voice: f1, text: "Un peu, oui. Je regarde les prix ce soir."}
+    prompt: "Quelle objection l'homme soulève-t-il à la fin ?"
+    options: ["Le coût du voyage.", "La durée du trajet en bateau.", "Le manque de confort du train.", "La pollution du bateau."]
+    answer: 0
+    explanation_vi: "Cuối cùng anh ấy nói « ça coûtera sûrement plus cher » (chắc sẽ đắt hơn)."

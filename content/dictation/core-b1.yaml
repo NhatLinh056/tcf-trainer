@@ -1,0 +1,196 @@
+kind: dictation
+items:
+  - id: di-b1-0001
+    level: B1
+    topic: travail
+    title: "Un nouvel emploi"
+    voice: f2
+    sentences:
+      - "Il y a deux mois, j'ai commencé un nouveau travail."
+      - "Je suis assistante dans une entreprise de transport."
+      - "Au début, c'était difficile parce que je ne connaissais personne."
+      - "Heureusement, mes collègues m'ont beaucoup aidée."
+      - "Maintenant, je me sens à l'aise et j'apprends chaque jour."
+      - "Le seul problème, c'est le trajet : je passe une heure dans le train."
+
+  - id: di-b1-0002
+    level: B1
+    topic: logement
+    title: "Le déménagement"
+    voice: m1
+    sentences:
+      - "Le mois dernier, nous avons déménagé dans un appartement plus grand."
+      - "Nous avions besoin d'une chambre de plus pour notre fille."
+      - "Le déménagement a duré toute une journée."
+      - "Des amis sont venus nous aider à porter les cartons."
+      - "Le soir, nous avons commandé des pizzas pour les remercier."
+      - "Il reste encore beaucoup de choses à ranger."
+
+  - id: di-b1-0003
+    level: B1
+    topic: études
+    title: "Apprendre une langue"
+    voice: f1
+    sentences:
+      - "J'apprends le français depuis un an et demi."
+      - "Au début, je ne comprenais presque rien quand les gens parlaient vite."
+      - "Maintenant, j'écoute la radio tous les matins pendant le petit-déjeuner."
+      - "Je regarde aussi des séries avec les sous-titres en français."
+      - "Je fais encore des erreurs, mais je n'ai plus peur de parler."
+      - "Mon objectif est de réussir l'examen avant l'été."
+
+  - id: di-b1-0004
+    level: B1
+    topic: transports
+    title: "Une panne sur l'autoroute"
+    voice: m2
+    sentences:
+      - "Samedi dernier, ma voiture est tombée en panne sur l'autoroute."
+      - "J'ai dû appeler un dépanneur et attendre presque deux heures."
+      - "Il faisait froid et il commençait à pleuvoir."
+      - "Finalement, la voiture a été emmenée dans un garage."
+      - "Le mécanicien m'a dit que la réparation coûterait cher."
+      - "Depuis, je prends le train pour aller voir mes parents."
+
+  - id: di-b1-0005
+    level: B1
+    topic: environnement
+    title: "Le tri des déchets"
+    voice: f2
+    sentences:
+      - "Dans notre immeuble, nous trions nos déchets depuis l'année dernière."
+      - "Il y a une poubelle jaune pour le plastique et le papier."
+      - "Le verre doit être déposé dans un conteneur au coin de la rue."
+      - "Les restes de repas vont dans le composteur du jardin."
+      - "Au début, certains voisins n'étaient pas convaincus."
+      - "Aujourd'hui, presque tout le monde participe."
+
+  - id: di-b1-0006
+    level: B1
+    topic: loisirs
+    title: "Une soirée au théâtre"
+    voice: m1
+    sentences:
+      - "Hier soir, je suis allé au théâtre avec ma compagne."
+      - "Nous avons vu une comédie qui se passe dans un petit hôtel."
+      - "Les acteurs étaient excellents et la salle riait sans arrêt."
+      - "La pièce a duré presque deux heures sans entracte."
+      - "Après le spectacle, nous avons pris un verre dans un café voisin."
+      - "Nous avons envie d'y retourner le mois prochain."
+
+  - id: di-b1-0007
+    level: B1
+    topic: consommation
+    title: "Un problème de commande"
+    voice: f1
+    sentences:
+      - "La semaine dernière, j'ai commandé une lampe sur internet."
+      - "Le colis est arrivé avec trois jours de retard."
+      - "Quand je l'ai ouvert, la lampe était cassée."
+      - "J'ai immédiatement contacté le service client par courriel."
+      - "Ils m'ont proposé de m'envoyer une nouvelle lampe gratuitement."
+      - "Je l'ai reçue hier, et cette fois, tout va bien."
+
+  - id: di-b1-0008
+    level: B1
+    topic: travail
+    title: "Le télétravail"
+    voice: m2
+    sentences:
+      - "Depuis deux ans, je travaille de chez moi trois jours par semaine."
+      - "Je gagne beaucoup de temps parce que je ne prends plus les transports."
+      - "Je peux aussi m'organiser plus librement."
+      - "En revanche, mes collègues me manquent parfois."
+      - "C'est pourquoi je vais au bureau le mardi et le jeudi."
+      - "Pour moi, c'est un bon équilibre."
+
+  - id: di-b1-0009
+    level: B1
+    topic: santé
+    title: "Chez la dentiste"
+    voice: f2
+    sentences:
+      - "Cela faisait deux ans que je n'étais pas allée chez le dentiste."
+      - "La semaine dernière, j'ai eu mal à une dent pendant tout un week-end."
+      - "Lundi matin, j'ai appelé le cabinet pour avoir un rendez-vous rapidement."
+      - "La dentiste m'a reçue le jour même, entre deux patients."
+      - "Heureusement, ce n'était pas grave."
+      - "Je lui ai promis de revenir pour un contrôle tous les ans."
+
+  - id: di-b1-0010
+    level: B1
+    topic: médias
+    title: "S'informer en ligne"
+    voice: m1
+    sentences:
+      - "Beaucoup de jeunes s'informent aujourd'hui sur les réseaux sociaux."
+      - "Ils y trouvent des nouvelles du monde entier en quelques secondes."
+      - "Cependant, toutes les informations ne sont pas fiables."
+      - "Il est important de vérifier la source avant de partager un article."
+      - "Certains professeurs apprennent aux élèves à reconnaître les fausses nouvelles."
+      - "C'est une compétence essentielle aujourd'hui."
+
+  - id: di-b1-0011
+    level: B1
+    topic: voyage
+    title: "Un voyage en train de nuit"
+    voice: f1
+    sentences:
+      - "L'été dernier, j'ai pris un train de nuit pour aller à Vienne."
+      - "Je partageais une cabine avec trois autres voyageurs."
+      - "Nous avons discuté une partie de la soirée avant de dormir."
+      - "Le matin, le paysage des montagnes était magnifique."
+      - "Le voyage était long, mais beaucoup plus agréable qu'en avion."
+      - "Je pense refaire l'expérience l'année prochaine."
+
+  - id: di-b1-0012
+    level: B1
+    topic: administration
+    title: "À la préfecture"
+    voice: m2
+    sentences:
+      - "Ce matin, je suis allé à la préfecture pour renouveler mon titre de séjour."
+      - "J'avais pris rendez-vous en ligne il y a un mois."
+      - "Malgré cela, j'ai attendu presque une heure avant d'être reçu."
+      - "L'employée a vérifié tous mes documents un par un."
+      - "Il manquait une photocopie de mon contrat de travail."
+      - "Je dois revenir la semaine prochaine avec le document."
+
+  - id: di-b1-0013
+    level: B1
+    topic: relations
+    title: "La fête des voisins"
+    voice: f2
+    sentences:
+      - "Chaque année au mois de juin, notre rue organise une fête entre voisins."
+      - "Chacun apporte un plat ou une boisson à partager."
+      - "Les enfants jouent pendant que les adultes discutent."
+      - "C'est l'occasion de rencontrer les nouveaux habitants du quartier."
+      - "Cette année, un voisin a même joué de la guitare."
+      - "La fête s'est terminée tard dans la nuit."
+
+  - id: di-b1-0014
+    level: B1
+    topic: alimentation
+    title: "Manger mieux"
+    voice: m1
+    sentences:
+      - "Depuis quelques mois, j'essaie de manger de façon plus équilibrée."
+      - "Je cuisine davantage à la maison et j'achète moins de plats préparés."
+      - "Je mange des légumes à chaque repas et moins de viande."
+      - "Le week-end, je prépare des repas pour toute la semaine."
+      - "Cela me fait gagner du temps et de l'argent."
+      - "Je me sens aussi en meilleure forme."
+
+  - id: di-b1-0015
+    level: B1
+    topic: technologie
+    title: "Mon nouveau téléphone"
+    voice: f1
+    sentences:
+      - "J'ai enfin changé de téléphone après cinq ans."
+      - "L'ancien était devenu très lent et la batterie ne tenait plus."
+      - "J'ai choisi un modèle reconditionné, moins cher qu'un neuf."
+      - "Il fonctionne parfaitement et il a une garantie d'un an."
+      - "J'ai dû passer une soirée à transférer mes photos et mes contacts."
+      - "Maintenant, je suis très satisfaite de mon achat."
