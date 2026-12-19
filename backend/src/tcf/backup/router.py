@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from tcf.content.models import Dictation, Question, VocabEntry
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
+from tcf.exam.models import ExamRelease, ExamSession
 from tcf.path.models import ExternalListening, LessonView, UnitProgress
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
@@ -106,6 +107,20 @@ class ExternalListeningData(BaseModel):
     source: str
 
 
+class ExamReleaseData(BaseModel):
+    form: str
+    released_day: date
+
+
+class ExamSessionData(BaseModel):
+    form: str
+    day: date
+    started_at: datetime
+    finished_at: datetime | None
+    sections: list[dict[str, Any]]
+    result: dict[str, Any] | None
+
+
 class Backup(BaseModel):
     version: Literal[1]
     exported_at: datetime
@@ -120,6 +135,8 @@ class Backup(BaseModel):
     unit_progress: list[UnitProgressData] = []
     lesson_views: list[LessonViewData] = []
     external_listening: list[ExternalListeningData] = []
+    exam_releases: list[ExamReleaseData] = []
+    exam_sessions: list[ExamSessionData] = []
 
 
 def export_backup(session: Session) -> Backup:
@@ -161,6 +178,14 @@ def export_backup(session: Session) -> Backup:
         external_listening=[ExternalListeningData(day=e.day, minutes=e.minutes, source=e.source)
                             for e in session.scalars(select(ExternalListening)
                                                      .order_by(ExternalListening.id))],
+        exam_releases=[ExamReleaseData(form=r.form, released_day=r.released_day)
+                       for r in session.scalars(select(ExamRelease).order_by(ExamRelease.form))],
+        exam_sessions=[ExamSessionData(form=e.form, day=e.day, started_at=e.started_at,
+                                       finished_at=e.finished_at, sections=e.sections,
+                                       result=e.result)
+                       for e in session.scalars(select(ExamSession)
+                                                .where(ExamSession.finished_at.is_not(None))
+                                                .order_by(ExamSession.id))],
     )
 
 
@@ -194,7 +219,7 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
         raise HTTPException(422, f"Backup refers to unknown content: {', '.join(missing)}")
     try:
         for model in (VocabReview, VocabCard, DictationAttempt, Attempt, SkillRating, StudyDay,
-                      UnitProgress, LessonView, ExternalListening):
+                      UnitProgress, LessonView, ExternalListening, ExamSession, ExamRelease):
             session.execute(delete(model))
         session.execute(delete(VocabEntry).where(VocabEntry.source == "personal"))
         session.execute(delete(Profile))
@@ -213,6 +238,9 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
         session.add_all(UnitProgress(**u.model_dump()) for u in data.unit_progress)
         session.add_all(LessonView(**v.model_dump()) for v in data.lesson_views)
         session.add_all(ExternalListening(**e.model_dump()) for e in data.external_listening)
+        session.add_all(ExamRelease(**r.model_dump()) for r in data.exam_releases)
+        # Only finished sittings are exported: attempt ids change on restore.
+        session.add_all(ExamSession(**e.model_dump(), attempt_floor=0) for e in data.exam_sessions)
         session.commit()
     except Exception:
         session.rollback()

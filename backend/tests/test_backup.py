@@ -102,3 +102,24 @@ def test_roundtrip_keeps_path_progress(client: TestClient, session: Session) -> 
         del backup[key]
     assert client.post("/api/backup", json=backup).status_code == 200
     assert session.query(UnitProgress).count() == 0
+
+
+def test_roundtrip_keeps_mock_exams(client: TestClient, session: Session) -> None:
+    from datetime import UTC, date, datetime
+
+    from tcf.exam.models import ExamRelease, ExamSession
+
+    session.add(ExamRelease(form="A", released_day=date(2027, 5, 1)))
+    session.add(ExamSession(form="A", day=date(2027, 5, 1), started_at=datetime.now(UTC),
+                            finished_at=datetime.now(UTC), attempt_floor=0, sections=[],
+                            result={"session_id": 1, "form": "A", "sections": []}))
+    session.flush()
+    backup = client.get("/api/backup").json()
+    assert backup["exam_releases"] == [{"form": "A", "released_day": "2027-05-01"}]
+    session.query(ExamSession).delete()
+    session.query(ExamRelease).delete()
+    session.flush()
+    assert client.post("/api/backup", json=backup).status_code == 200
+    assert session.get(ExamRelease, "A") is not None
+    restored = session.query(ExamSession).one()
+    assert restored.result is not None and restored.finished_at is not None
