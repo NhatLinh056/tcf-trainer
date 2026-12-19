@@ -17,7 +17,7 @@ items:
         explanation_vi: "Giáo viên thấy học sinh « plus concentrés en classe » (tập trung hơn). Chưa thể nói điểm số tăng."
       - id: re-b2-0001-q2
         prompt: "Que craignent certains parents ?"
-        options: ["Que leur enfant perde son téléphone", "Que les casiers coûtent cher", "Que les élèves s'ennuient", "Ne pas pouvoir contacter leur enfant"]
+        options: ["Que leur enfant perde son téléphone", "Que les casiers coûtent cher aux familles", "Que les élèves s'ennuient pendant les pauses", "Ne pas pouvoir contacter leur enfant"]
         answer: 3
         explanation_vi: "« Ne pas pouvoir joindre leur enfant en cas de problème » = không liên lạc được với con khi có chuyện."
       - id: re-b2-0001-q3
@@ -72,12 +72,12 @@ items:
         explanation_vi: "« Rémunérés à la course » = được trả theo từng chuyến giao hàng."
       - id: re-b2-0003-q2
         prompt: "Quel argument les plateformes avancent-elles ?"
-        options: ["La liberté d'organiser son temps", "La sécurité de l'emploi", "Des revenus élevés", "La protection sociale"]
+        options: ["La liberté d'organiser son temps", "La sécurité de l'emploi à long terme", "Des revenus plus élevés qu'ailleurs", "Une meilleure protection sociale"]
         answer: 0
         explanation_vi: "Các nền tảng nói về tự do: « chacun choisirait ses horaires » (mỗi người tự chọn giờ làm)."
       - id: re-b2-0003-q3
         prompt: "Que critiquent les syndicats ?"
-        options: ["Le manque de commandes le soir", "La dépendance des livreurs aux algorithmes", "Le prix des vélos", "Les décisions de justice"]
+        options: ["Le manque de commandes le soir en semaine", "La dépendance des livreurs aux algorithmes", "Le prix élevé des vélos électriques", "Les décisions de justice contre les plateformes"]
         answer: 1
         explanation_vi: "Công đoàn nói người giao hàng « dépendent entièrement des algorithmes » (hoàn toàn phụ thuộc thuật toán)."
 
@@ -101,7 +101,7 @@ items:
         explanation_vi: "Vì làm việc từ xa, « seuls 60 % des postes sont occupés » (chỉ 60 % chỗ ngồi được dùng)."
       - id: re-b2-0004-q2
         prompt: "Qu'est-ce qui change dans les nouveaux bureaux ?"
-        options: ["Le télétravail sera supprimé.", "Il n'y aura plus de salles de réunion.", "Les salariés n'auront plus de place fixe.", "Les casiers seront supprimés."]
+        options: ["Le télétravail sera supprimé pour tout le monde.", "Il n'y aura plus de salles de réunion.", "Les salariés n'auront plus de place fixe.", "Les casiers individuels seront supprimés."]
         answer: 2
         explanation_vi: "« Il n'y aura plus de places attribuées » = không còn chỗ ngồi cố định; mỗi người đặt chỗ hôm trước."
       - id: re-b2-0004-q3
@@ -122,7 +122,7 @@ items:
     questions:
       - id: re-b2-0005-q1
         prompt: "Qu'est-ce qu'un « îlot de chaleur urbain » ?"
-        options: ["Un parc où l'on se rafraîchit", "Une ville située dans le sud", "Une zone de la ville qui reste plus chaude à cause des matériaux", "Un quartier sans bâtiments"]
+        options: ["Un parc où l'on se rafraîchit pendant les fortes chaleurs", "Une ville située dans le sud, où il fait chaud toute l'année", "Une zone de la ville qui reste plus chaude à cause des matériaux", "Un quartier sans bâtiments ni routes goudronnées"]
         answer: 2
         explanation_vi: "Bê tông và nhựa đường giữ nhiệt ban ngày và tỏa ra ban đêm, làm khu đô thị nóng hơn."
       - id: re-b2-0005-q2
@@ -132,6 +132,6 @@ items:
         explanation_vi: "« Pour réfléchir le soleil » = để phản chiếu ánh nắng."
       - id: re-b2-0005-q3
         prompt: "Quelle limite de la végétalisation est mentionnée ?"
-        options: ["Les arbres coûtent trop cher.", "Les habitants n'aiment pas les arbres.", "Les arbres mettent longtemps à être efficaces.", "Les arbres augmentent la température la nuit."]
+        options: ["Les arbres coûtent trop cher aux petites communes.", "Les habitants n'aiment pas les arbres dans leur rue.", "Les arbres mettent longtemps à être efficaces.", "Les arbres augmentent la température la nuit."]
         answer: 2
         explanation_vi: "« Un arbre planté aujourd'hui ne sera vraiment efficace que dans quinze ou vingt ans » = cây cần 15–20 năm mới phát huy hiệu quả."

@@ -8,7 +8,7 @@ items:
       - {voice: f1, text: "Votre ville a décidé de rendre le centre entièrement piéton. Les commerçants étaient pourtant inquiets au départ."}
       - {voice: m1, text: "C'est vrai. Ils craignaient de perdre leurs clients venus en voiture. Mais deux ans après, le bilan est plutôt positif : la fréquentation des commerces a augmenté de quinze pour cent, car les gens prennent davantage le temps de se promener. Le vrai défi, aujourd'hui, c'est l'accès pour les personnes âgées qui habitent loin du centre. Nous testons des navettes électriques gratuites."}
     prompt: "Quel problème reste à résoudre selon l'urbaniste ?"
-    options: ["La baisse du nombre de clients.", "Le bruit des navettes.", "Le manque de commerces.", "L'accès au centre pour les personnes âgées."]
+    options: ["La baisse du nombre de clients dans les magasins.", "Le bruit des navettes électriques dans les rues.", "Le manque de commerces de proximité au centre.", "L'accès au centre pour les personnes âgées."]
     answer: 3
     explanation_vi: "« Le vrai défi, aujourd'hui, c'est l'accès pour les personnes âgées » = thách thức còn lại là việc người cao tuổi sống xa trung tâm đi vào phố. Lượng khách thực ra đã tăng 15 %."
 
@@ -57,7 +57,7 @@ items:
     script:
       - {voice: f1, text: "Après trois semaines de grève, un accord a été trouvé cette nuit entre la direction de l'usine automobile et les syndicats. Les salariés obtiennent une hausse de salaire de quatre pour cent, au lieu des six pour cent demandés au départ, ainsi qu'une prime exceptionnelle. Le travail reprendra lundi matin. La direction, de son côté, renonce à fermer le site de production comme elle l'avait envisagé."}
     prompt: "Qu'ont obtenu les salariés ?"
-    options: ["Une augmentation de six pour cent.", "La semaine de quatre jours.", "Le départ du directeur.", "Une augmentation inférieure à leur demande initiale."]
+    options: ["Une augmentation de six pour cent pour tous les salariés.", "Le passage à la semaine de quatre jours dès janvier.", "Le départ du directeur à la fin de l'année.", "Une augmentation inférieure à leur demande initiale."]
     answer: 3
     explanation_vi: "Họ được tăng 4 % « au lieu des six pour cent demandés » (thay vì 6 % như yêu cầu ban đầu)."
 
@@ -72,7 +72,7 @@ items:
       - {voice: f1, text: "D'accord. Et si on faisait un planning ? Chacun s'occupe de la salle de bains une semaine sur deux."}
       - {voice: m1, text: "Ça me va."}
     prompt: "Comment résolvent-ils le désaccord ?"
-    options: ["L'homme fera désormais les courses.", "Ils vont engager une femme de ménage.", "La femme arrête de cuisiner.", "Ils alternent le nettoyage de la salle de bains."]
+    options: ["L'homme fera désormais toutes les courses de la semaine.", "Ils vont engager une femme de ménage deux fois par mois.", "La femme arrête complètement de cuisiner le soir.", "Ils alternent le nettoyage de la salle de bains."]
     answer: 3
     explanation_vi: "« Chacun s'occupe de la salle de bains une semaine sur deux » = mỗi người dọn phòng tắm luân phiên tuần này tuần kia."
 
@@ -95,7 +95,7 @@ items:
       - {voice: f2, text: "Vous êtes passé à l'agriculture biologique il y a cinq ans. La transition a-t-elle été difficile ?"}
       - {voice: m2, text: "Les trois premières années ont été très dures. Les rendements ont baissé, et je ne pouvais pas encore vendre mes produits avec le label bio, donc à un meilleur prix. Heureusement, j'ai reçu des aides régionales. Aujourd'hui, je vends directement aux habitants et à deux cantines scolaires, et je gagne mieux ma vie qu'avant."}
     prompt: "Pourquoi les premières années ont-elles été difficiles ?"
-    options: ["Il n'avait pas de clients.", "Les aides régionales ont été supprimées.", "Il produisait moins sans pouvoir vendre plus cher.", "Les cantines ont refusé ses produits."]
+    options: ["Il n'avait plus assez de clients pour ses légumes.", "Les aides régionales aux agriculteurs ont été supprimées.", "Il produisait moins sans pouvoir vendre plus cher.", "Les cantines scolaires ont refusé d'acheter ses produits."]
     answer: 2
     explanation_vi: "Sản lượng giảm (« les rendements ont baissé ») mà chưa được bán với nhãn bio giá cao hơn."
 
@@ -132,7 +132,7 @@ items:
       - {voice: m1, text: "Votre association lutte contre l'isolement des personnes âgées. Concrètement, que faites-vous ?"}
       - {voice: f1, text: "Nos bénévoles rendent visite chaque semaine à des personnes qui vivent seules. Ils discutent, font une promenade, jouent aux cartes. Ça paraît simple, mais pour certaines personnes, c'est la seule visite de la semaine. Notre difficulté, c'est que nous manquons d'hommes et de jeunes parmi nos bénévoles ; nous aimerions qu'ils ressemblent davantage à la population."}
     prompt: "Quelle difficulté rencontre l'association ?"
-    options: ["Elle n'a pas assez d'argent.", "Elle manque de certains profils de bénévoles.", "Les personnes âgées refusent les visites.", "Les visites sont trop longues."]
+    options: ["Elle n'a pas assez d'argent pour payer ses frais.", "Elle manque de certains profils de bénévoles.", "Les personnes âgées refusent souvent les visites.", "Les visites durent trop longtemps pour les bénévoles."]
     answer: 1
     explanation_vi: "Hội thiếu tình nguyện viên nam và người trẻ (« nous manquons d'hommes et de jeunes »)."
 
@@ -169,7 +169,7 @@ items:
       - {voice: f1, text: "Votre entreprise est passée à la semaine de quatre jours. Quel bilan après un an ?"}
       - {voice: m2, text: "Très positif. Les salariés travaillent trente-deux heures, sans baisse de salaire. On craignait une baisse de la production, mais elle est restée stable, et l'absentéisme a diminué de moitié. Il a fallu, bien sûr, revoir l'organisation : moins de réunions, et des réunions plus courtes. Le seul vrai point négatif, c'est que certains clients ont eu du mal à s'habituer à ne pas pouvoir nous joindre le vendredi."}
     prompt: "Quel inconvénient le chef d'entreprise mentionne-t-il ?"
-    options: ["La production a baissé.", "Certains clients ne peuvent pas joindre l'entreprise le vendredi.", "Les salariés ont perdu du salaire.", "Les réunions sont devenues plus longues."]
+    options: ["La production de l'entreprise a nettement baissé depuis l'essai.", "Certains clients ne peuvent pas joindre l'entreprise le vendredi.", "Les salariés ont perdu une partie de leur salaire mensuel.", "Les réunions d'équipe sont devenues beaucoup plus longues."]
     answer: 1
     explanation_vi: "« Le seul vrai point négatif »: một số khách hàng không liên lạc được với công ty vào thứ Sáu. Sản lượng thì vẫn ổn định."
 
@@ -183,7 +183,7 @@ items:
       - {voice: f2, text: "C'est ce qui l'attire. Mais il a peur de ne pas pouvoir continuer ses études ensuite."}
       - {voice: m1, text: "Il peut tout à fait poursuivre après, en licence professionnelle par exemple. Beaucoup d'étudiants le font."}
     prompt: "Qu'est-ce qui inquiète le fils ?"
-    options: ["Les stages en entreprise.", "Ne pas pouvoir poursuivre ses études après le BTS.", "La durée de la licence.", "Le coût des études."]
+    options: ["Le manque de stages en entreprise pendant la formation.", "Ne pas pouvoir poursuivre ses études après le BTS.", "La durée de la licence, trop longue pour elle.", "Le coût des études supérieures pour sa famille."]
     answer: 1
     explanation_vi: "« Il a peur de ne pas pouvoir continuer ses études ensuite » = sợ không học tiếp được sau BTS. Thực tập lại là điều cậu ấy thích."
 
