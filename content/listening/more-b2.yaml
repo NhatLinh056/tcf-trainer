@@ -1,0 +1,257 @@
+kind: listening
+items:
+  - id: li-b2-0021
+    level: B2
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "Votre entreprise a supprimé les mails internes. Pourquoi une décision aussi radicale ?"}
+      - {voice: m1, text: "Nos salariés recevaient plus de cent messages par jour, dont la moitié ne les concernait pas. Aujourd'hui, on passe par une messagerie instantanée organisée par projet, et on se parle davantage. Le temps perdu a nettement diminué."}
+    prompt: "Selon le dirigeant, quel était le principal défaut des mails internes ?"
+    options: ["Les salariés ne les lisaient jamais avant la fin de la journée.", "Ils coûtaient trop cher à l'entreprise en matériel informatique.", "Beaucoup de messages étaient inutiles pour celui qui les recevait.", "Ils empêchaient de travailler sur plusieurs projets à la fois."]
+    answer: 2
+    evidence: "dont la moitié ne les concernait pas"
+    explanation_vi: "Một nửa số thư « ne les concernait pas » — không liên quan đến người nhận, tức vô ích với họ."
+
+  - id: li-b2-0022
+    level: B2
+    topic: environnement
+    format: news
+    script:
+      - {voice: m2, text: "La sécheresse de cet été a contraint plusieurs communes du sud-ouest à faire venir l'eau potable par camion. Les spécialistes rappellent que ce n'est pas seulement le manque de pluie qui est en cause : l'irrigation intensive de certaines cultures épuise les nappes souterraines."}
+    prompt: "Selon les spécialistes, quelle est l'autre cause du manque d'eau ?"
+    options: ["Des camions qui transportent mal l'eau.", "Une agriculture qui consomme trop d'eau.", "Des habitants qui gaspillent l'eau potable.", "Des canalisations trop anciennes en ville."]
+    answer: 1
+    evidence: "l'irrigation intensive de certaines cultures épuise les nappes souterraines"
+    explanation_vi: "Việc tưới tiêu thâm canh cho một số loại cây làm cạn mạch nước ngầm — nông nghiệp tiêu thụ quá nhiều nước."
+
+  - id: li-b2-0023
+    level: B2
+    topic: société
+    format: interview
+    script:
+      - {voice: f2, text: "Vous avez étudié les jeunes qui quittent les grandes villes pour la campagne. Est-ce une mode passagère ?"}
+      - {voice: m2, text: "Je ne le crois pas. Le télétravail a rendu ce choix possible pour beaucoup, mais ce qui les pousse vraiment, c'est le prix du logement. À Paris, un salaire moyen ne permet plus d'acheter. La qualité de vie vient ensuite, comme un argument supplémentaire."}
+    prompt: "Selon le chercheur, quelle est la raison principale de ces départs ?"
+    options: ["La possibilité de télétravailler.", "Le désir d'une meilleure qualité de vie.", "Le coût du logement en ville.", "Une mode lancée sur les réseaux sociaux."]
+    answer: 2
+    evidence: "ce qui les pousse vraiment, c'est le prix du logement"
+    explanation_vi: "Làm việc từ xa chỉ khiến việc đó khả thi; lý do thật sự là giá nhà. Chất lượng sống chỉ là lý lẽ phụ."
+
+  - id: li-b2-0024
+    level: B2
+    topic: santé
+    format: news
+    script:
+      - {voice: f1, text: "Faute de médecins, une ville de Bretagne a décidé de salarier elle-même ses généralistes. Les médecins ne gèrent plus l'administratif et travaillent trente-cinq heures. Résultat : trois jeunes praticiens se sont installés en six mois, alors qu'aucun n'était venu depuis dix ans."}
+    prompt: "Qu'est-ce qui a attiré les jeunes médecins ?"
+    options: ["Un salaire bien plus élevé qu'ailleurs.", "La proximité de la mer et des loisirs.", "L'obligation légale de s'installer là.", "De meilleures conditions de travail."]
+    answer: 3
+    evidence: "Les médecins ne gèrent plus l'administratif et travaillent trente-cinq heures"
+    explanation_vi: "Bác sĩ không phải lo giấy tờ và làm 35 giờ/tuần — điều kiện làm việc tốt hơn."
+
+  - id: li-b2-0025
+    level: B2
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m1, text: "Les assistants d'intelligence artificielle vont-ils remplacer les traducteurs ?"}
+      - {voice: f2, text: "Ils remplacent déjà une partie du travail le plus répétitif, les modes d'emploi par exemple. Mais pour un contrat ou un roman, il faut quelqu'un qui comprenne les enjeux et le contexte. Le métier change : on relit et on corrige davantage qu'on ne traduit."}
+    prompt: "Selon la traductrice, comment son métier évolue-t-il ?"
+    options: ["Les traducteurs vont tous disparaître.", "Les romans sont désormais traduits par machine.", "Les traductions de contrats deviennent rares.", "Le travail consiste de plus en plus à réviser."]
+    answer: 3
+    evidence: "on relit et on corrige davantage qu'on ne traduit"
+    explanation_vi: "Nghề thay đổi: dịch giả đọc lại và sửa nhiều hơn là dịch — tức chủ yếu là hiệu đính."
+
+  - id: li-b2-0026
+    level: B2
+    topic: consommation
+    format: news
+    script:
+      - {voice: m2, text: "Le marché des vêtements d'occasion a progressé de vingt pour cent l'an dernier. Si les consommateurs mettent en avant l'écologie, les enquêtes montrent que la première motivation reste le prix. Les grandes enseignes, elles, ouvrent désormais leurs propres rayons de seconde main."}
+    prompt: "D'après les enquêtes, pourquoi achète-t-on des vêtements d'occasion ?"
+    options: ["Surtout pour protéger l'environnement.", "Parce que les grandes enseignes l'imposent.", "Parce que les vêtements neufs sont rares.", "Surtout pour économiser de l'argent."]
+    answer: 3
+    evidence: "la première motivation reste le prix"
+    explanation_vi: "Người mua hay nói vì môi trường, nhưng khảo sát cho thấy động lực chính vẫn là giá."
+
+  - id: li-b2-0027
+    level: B2
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Je ne comprends pas pourquoi tu veux supprimer les notes au collège."}
+      - {voice: m2, text: "Je ne veux pas les supprimer, je veux qu'elles arrivent plus tard. En sixième, un zéro décourage un enfant pour toute l'année. Une évaluation par compétences lui montre ce qu'il sait déjà faire."}
+      - {voice: f1, text: "Les parents, eux, veulent des chiffres."}
+      - {voice: m2, text: "C'est vrai, c'est bien là toute la difficulté."}
+    prompt: "Quelle est la position de l'homme ?"
+    options: ["Il veut supprimer toutes les notes.", "Il pense que les parents ont raison.", "Il trouve les zéros motivants.", "Il propose de donner des notes plus tard."]
+    answer: 3
+    evidence: "je veux qu'elles arrivent plus tard"
+    explanation_vi: "Anh ấy không muốn bỏ điểm mà muốn cho điểm muộn hơn (sau những năm đầu)."
+
+  - id: li-b2-0028
+    level: B2
+    topic: ville
+    format: interview
+    script:
+      - {voice: f2, text: "Votre ville a rendu les transports en commun gratuits. Deux ans après, quel bilan ?"}
+      - {voice: m1, text: "La fréquentation a augmenté de soixante pour cent, mais il faut être honnête : beaucoup de nouveaux usagers marchaient ou prenaient le vélo avant. Le nombre de voitures, lui, n'a baissé que légèrement."}
+    prompt: "Quel est le bilan nuancé du maire ?"
+    options: ["Peu d'automobilistes ont changé leurs habitudes.", "Les bus sont restés presque vides.", "Le nombre de cyclistes a fortement augmenté.", "La gratuité a été supprimée après deux ans."]
+    answer: 0
+    evidence: "Le nombre de voitures, lui, n'a baissé que légèrement"
+    explanation_vi: "Lượng hành khách tăng 60 % nhưng nhiều người mới vốn đi bộ/đạp xe; số ô tô chỉ giảm nhẹ."
+
+  - id: li-b2-0029
+    level: B2
+    topic: médias
+    format: news
+    script:
+      - {voice: f1, text: "Selon un sondage publié ce matin, un Français sur deux s'informe d'abord sur les réseaux sociaux. Mais seuls vingt pour cent d'entre eux disent faire confiance à ce qu'ils y lisent. La télévision reste la source jugée la plus fiable."}
+    prompt: "Qu'est-ce qui ressort de ce sondage ?"
+    options: ["La télévision n'intéresse plus personne.", "Les réseaux sont jugés plus fiables que la télévision.", "La moitié des Français ne s'informe jamais.", "On utilise les réseaux sans vraiment les croire."]
+    answer: 3
+    evidence: "seuls vingt pour cent d'entre eux disent faire confiance"
+    explanation_vi: "Một nửa người Pháp xem tin trên mạng xã hội nhưng chỉ 20 % trong số đó tin vào thông tin ở đó."
+
+  - id: li-b2-0030
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "On m'a proposé un poste de responsable, avec une augmentation de quinze pour cent."}
+      - {voice: f2, text: "Félicitations ! Tu as accepté ?"}
+      - {voice: m2, text: "Pas encore. Il faudrait partir à Lille, et ma femme vient de commencer un nouveau travail ici. Je ne veux pas lui imposer ça."}
+    prompt: "Pourquoi l'homme hésite-t-il ?"
+    options: ["L'augmentation lui paraît trop faible.", "Le poste l'obligerait à déménager.", "Il ne se sent pas prêt à diriger.", "Sa femme lui a demandé de refuser."]
+    answer: 1
+    evidence: "Il faudrait partir à Lille"
+    explanation_vi: "Nhận việc thì phải chuyển đến Lille, trong khi vợ anh vừa có việc mới ở đây."
+
+  - id: li-b2-0031
+    level: B2
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: m1, text: "Les étiquettes nutritionnelles en couleur ont-elles changé nos habitudes ?"}
+      - {voice: f1, text: "Un peu, chez les consommateurs les plus attentifs. Mais l'effet le plus fort est ailleurs : de nombreux fabricants ont modifié leurs recettes, en réduisant le sucre ou le sel, pour obtenir une meilleure note."}
+    prompt: "Selon la spécialiste, quel est l'effet principal des étiquettes ?"
+    options: ["Tous les consommateurs mangent mieux.", "Les industriels ont amélioré leurs produits.", "Les produits sucrés ont disparu des magasins.", "Les prix des produits sains ont baissé."]
+    answer: 1
+    evidence: "de nombreux fabricants ont modifié leurs recettes"
+    explanation_vi: "Tác động mạnh nhất: nhiều nhà sản xuất đổi công thức (bớt đường, muối) để được điểm tốt hơn."
+
+  - id: li-b2-0032
+    level: B2
+    topic: voyage
+    format: news
+    script:
+      - {voice: m2, text: "Venise fait désormais payer un droit d'entrée aux visiteurs qui ne passent qu'une journée dans la ville, certains jours de forte affluence. La mairie affirme vouloir protéger la ville, mais les opposants dénoncent une mesure qui transforme Venise en parc d'attractions."}
+    prompt: "Que reprochent les opposants à cette mesure ?"
+    options: ["Elle coûte trop cher aux habitants.", "Elle s'applique aussi aux touristes qui dorment sur place.", "Elle ne rapporte pas assez d'argent.", "Elle traite la ville comme un parc de loisirs."]
+    answer: 3
+    evidence: "transforme Venise en parc d'attractions"
+    explanation_vi: "Phe phản đối cho rằng biện pháp biến Venise thành « parc d'attractions » (công viên giải trí)."
+
+  - id: li-b2-0033
+    level: B2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Le propriétaire veut augmenter le loyer de cent euros à la fin du bail."}
+      - {voice: m1, text: "Il n'a pas le droit de faire ce qu'il veut. Dans ta ville, les hausses sont encadrées. Vérifie le loyer de référence pour ton quartier, et s'il dépasse, tu peux contester."}
+    prompt: "Que conseille l'homme ?"
+    options: ["Accepter la hausse sans discuter.", "Vérifier si la hausse respecte la loi.", "Quitter l'appartement au plus vite.", "Arrêter de payer le loyer."]
+    answer: 1
+    evidence: "Vérifie le loyer de référence pour ton quartier"
+    explanation_vi: "Anh ấy khuyên kiểm tra giá thuê tham chiếu của khu (mức tăng bị luật giới hạn) để phản đối nếu vượt."
+
+  - id: li-b2-0034
+    level: B2
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: f1, text: "Les bibliothèques prêtent maintenant des outils, des jeux, des instruments de musique… Ce n'est plus leur mission ?"}
+      - {voice: m2, text: "Au contraire. Notre mission a toujours été de donner accès à la culture et au savoir à tous. Un enfant qui emprunte une guitare apprend autant qu'avec un livre. Et cela fait venir un public qui ne poussait jamais notre porte."}
+    prompt: "Selon le bibliothécaire, quel avantage apportent ces nouveaux prêts ?"
+    options: ["Ils remplacent les prêts de livres.", "Ils rapportent de l'argent à la bibliothèque.", "Ils attirent des personnes qui ne venaient pas.", "Ils sont réservés aux enfants du quartier."]
+    answer: 2
+    evidence: "cela fait venir un public qui ne poussait jamais notre porte"
+    explanation_vi: "Việc cho mượn mới kéo đến những người trước đây chưa bao giờ đến thư viện."
+
+  - id: li-b2-0035
+    level: B2
+    topic: administration
+    format: news
+    script:
+      - {voice: m1, text: "La quasi-totalité des démarches administratives se fait désormais en ligne. Le Défenseur des droits s'inquiète : près de treize millions de personnes ont des difficultés avec internet. Il demande que chaque service garde une possibilité d'accueil physique ou par téléphone."}
+    prompt: "Que demande le Défenseur des droits ?"
+    options: ["Supprimer les démarches en ligne.", "Former tous les fonctionnaires à internet.", "Garder une alternative aux démarches en ligne.", "Fermer les guichets trop peu fréquentés."]
+    answer: 2
+    evidence: "garde une possibilité d'accueil physique ou par téléphone"
+    explanation_vi: "Ông đề nghị mỗi cơ quan giữ khả năng tiếp đón trực tiếp hoặc qua điện thoại — một lựa chọn thay cho trực tuyến."
+
+  - id: li-b2-0036
+    level: B2
+    topic: relations
+    format: interview
+    script:
+      - {voice: f2, text: "Vous dites que la solitude touche surtout les jeunes. C'est surprenant."}
+      - {voice: m1, text: "On imagine toujours une personne âgée isolée. Or, les dix-huit vingt-quatre ans sont ceux qui se disent le plus souvent seuls. Ils ont des centaines de contacts en ligne, mais peu de gens à qui parler vraiment."}
+    prompt: "Qu'est-ce qui surprend dans les propos du sociologue ?"
+    options: ["Les personnes âgées ne sont jamais isolées.", "Les jeunes n'utilisent plus les réseaux sociaux.", "La solitude a disparu chez les jeunes adultes.", "Les jeunes se sentent plus seuls que les autres."]
+    answer: 3
+    evidence: "les dix-huit vingt-quatre ans sont ceux qui se disent le plus souvent seuls"
+    explanation_vi: "Người 18–24 tuổi là nhóm hay nói mình cô đơn nhất, trái với hình dung về người già."
+
+  - id: li-b2-0037
+    level: B2
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as vraiment renoncé à prendre l'avion ?"}
+      - {voice: f1, text: "Pour l'Europe, oui. Le train prend plus de temps, c'est vrai, mais je travaille pendant le trajet, donc je ne perds rien. Pour aller voir ma famille au Vietnam, en revanche, je n'ai pas d'autre choix."}
+    prompt: "Quelle est l'attitude de la femme ?"
+    options: ["Elle a totalement arrêté de prendre l'avion.", "Elle trouve le train trop lent pour travailler.", "Elle évite l'avion quand une alternative existe.", "Elle ne rend plus visite à sa famille."]
+    answer: 2
+    evidence: "Pour l'Europe, oui"
+    explanation_vi: "Chị bỏ máy bay khi đi trong châu Âu (có tàu), nhưng vẫn bay về Việt Nam vì không có cách khác."
+
+  - id: li-b2-0038
+    level: B2
+    topic: société
+    format: news
+    script:
+      - {voice: f1, text: "Une entreprise nantaise expérimente depuis un an le congé menstruel : les salariées peuvent prendre jusqu'à un jour par mois sans justificatif. Contrairement aux craintes de la direction, l'absentéisme global n'a pas augmenté."}
+    prompt: "Quel résultat a surpris la direction ?"
+    options: ["Les salariées n'ont pas utilisé ce congé.", "L'entreprise a dû embaucher davantage.", "Les absences ont fortement augmenté.", "Les absences n'ont pas augmenté."]
+    answer: 3
+    evidence: "l'absentéisme global n'a pas augmenté"
+    explanation_vi: "Trái với lo ngại của ban giám đốc, tỉ lệ vắng mặt chung không tăng."
+
+  - id: li-b2-0039
+    level: B2
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "Mon téléphone a trois ans et il ralentit. Je pense en acheter un neuf."}
+      - {voice: m1, text: "Avant ça, change la batterie et libère de la mémoire. Souvent, ça suffit. Et un téléphone reconditionné coûte moitié moins cher qu'un neuf, avec une garantie."}
+    prompt: "Que conseille l'homme en premier ?"
+    options: ["Acheter immédiatement un téléphone neuf.", "Essayer de réparer l'ancien téléphone.", "Garder le téléphone tel qu'il est.", "Acheter un téléphone sans garantie."]
+    answer: 1
+    evidence: "change la batterie et libère de la mémoire"
+    explanation_vi: "Trước tiên nên thay pin và giải phóng bộ nhớ — sửa máy cũ trước khi mua mới."
+
+  - id: li-b2-0040
+    level: B2
+    topic: études
+    format: interview
+    script:
+      - {voice: m2, text: "Vous avez repris des études à quarante-cinq ans. Qu'est-ce qui a été le plus difficile ?"}
+      - {voice: f1, text: "Pas les cours, contrairement à ce que je pensais. Le plus dur, c'était l'organisation : le travail, les enfants, les révisions le soir. Sans le soutien de mon mari, je n'y serais pas arrivée."}
+    prompt: "Qu'est-ce qui a été le plus difficile pour cette femme ?"
+    options: ["Comprendre le contenu des cours.", "Trouver une formation adaptée à son âge.", "Concilier ses différentes obligations.", "Payer les frais d'inscription."]
+    answer: 2
+    evidence: "Le plus dur, c'était l'organisation"
+    explanation_vi: "Khó nhất là sắp xếp giữa công việc, con cái và ôn tập — dung hòa các nghĩa vụ."

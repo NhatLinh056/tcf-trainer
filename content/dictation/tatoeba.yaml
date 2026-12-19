@@ -1,0 +1,127 @@
+kind: dictation
+items:
+  # Tatoeba sentences 6810, 487338, 794536, 1079117, 1291381
+  - id: ta-a2-0001
+    level: A2
+    topic: quotidien
+    title: "Phrases à écouter A2 — la vie de tous les jours 1"
+    voice: f1
+    level_source: auto
+    source: {name: Tatoeba, url: "https://tatoeba.org/fr/sentences/show/6810", licence: CC-BY-2.0-FR, retrieved: 2026-12-19}
+    sentences:
+      - "J'ai eu de la chance."
+      - "Qui vous enseigne le français ?"
+      - "Il est trois heures et demie."
+      - "Elle nous enseigne le français."
+      - "Tu peux me compter dans le nombre."
+    audio:
+      - {url: "https://tatoeba.org/audio/download/474292", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472073", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472672", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472078", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/473709", licence: CC-BY-SA-4.0, author: "vlecomte"}
+
+  # Tatoeba sentences 1368042, 1815946, 1924505, 2015818, 2226564
+  - id: ta-a2-0002
+    level: A2
+    topic: quotidien
+    title: "Phrases à écouter A2 — la vie de tous les jours 2"
+    voice: f1
+    level_source: auto
+    source: {name: Tatoeba, url: "https://tatoeba.org/fr/sentences/show/1368042", licence: CC-BY-2.0-FR, retrieved: 2026-12-19}
+    sentences:
+      - "Elle était censée l'appeler à deux heures et demie."
+      - "Je ne suis pas un héros."
+      - "Je me suis senti idiot."
+      - "Je veux un rapport complet avant quatorze heures trente."
+      - "Nous avons éclaté de rire."
+    audio:
+      - {url: "https://tatoeba.org/audio/download/472091", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474481", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/473754", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472104", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474537", licence: CC-BY-SA-4.0, author: "vlecomte"}
+
+  # Tatoeba sentences 2420648, 2482611, 4534360, 4679777, 5058638
+  - id: ta-a2-0003
+    level: A2
+    topic: quotidien
+    title: "Phrases à écouter A2 — la vie de tous les jours 3"
+    voice: f1
+    level_source: auto
+    source: {name: Tatoeba, url: "https://tatoeba.org/fr/sentences/show/2420648", licence: CC-BY-2.0-FR, retrieved: 2026-12-19}
+    sentences:
+      - "Je me fais vraiment du souci."
+      - "J'ai mis la main dessus."
+      - "Repose-moi la question en octobre."
+      - "Il me faut de la nourriture."
+      - "J'avais la tête qui tournait."
+    audio:
+      - {url: "https://tatoeba.org/audio/download/472847", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474575", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472035", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474746", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474830", licence: CC-BY-SA-4.0, author: "vlecomte"}
+
+  # Tatoeba sentences 5063566, 5254223, 5829960, 6876111, 6878145
+  - id: ta-a2-0004
+    level: A2
+    topic: quotidien
+    title: "Phrases à écouter A2 — la vie de tous les jours 4"
+    voice: f1
+    level_source: auto
+    source: {name: Tatoeba, url: "https://tatoeba.org/fr/sentences/show/5063566", licence: CC-BY-2.0-FR, retrieved: 2026-12-19}
+    sentences:
+      - "J'ai ressenti de la peur."
+      - "Je lis sur les lèvres."
+      - "Qui t'a enseigné le français ?"
+      - "Je veux enseigner le français."
+      - "Je parie que tu connais le français."
+    audio:
+      - {url: "https://tatoeba.org/audio/download/473915", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474857", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472411", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/473248", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/473251", licence: CC-BY-SA-4.0, author: "vlecomte"}
+
+  # Tatoeba sentences 13849, 1313933, 1446925, 4435911, 4550292
+  - id: ta-a2-0005
+    level: A2
+    topic: quotidien
+    title: "Phrases à écouter A2 — la vie de tous les jours 5"
+    voice: f1
+    level_source: auto
+    source: {name: Tatoeba, url: "https://tatoeba.org/fr/sentences/show/13849", licence: CC-BY-2.0-FR, retrieved: 2026-12-19}
+    sentences:
+      - "Je suis à la maison."
+      - "Y a-t-il quelqu'un dans la maison ?"
+      - "Va à la maison, maintenant."
+      - "J'ai couru à la maison."
+      - "Apprendre le français est utile."
+    audio:
+      - {url: "https://tatoeba.org/audio/download/474301", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474430", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/473718", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472890", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472188", licence: CC-BY-SA-4.0, author: "vlecomte"}
+
+  # Tatoeba sentences 457739, 1293462, 1842807, 2046065, 2427462
+  - id: ta-b1-0006
+    level: B1
+    topic: quotidien
+    title: "Phrases à écouter B1 — la vie de tous les jours 1"
+    voice: f1
+    level_source: auto
+    source: {name: Tatoeba, url: "https://tatoeba.org/fr/sentences/show/457739", licence: CC-BY-2.0-FR, retrieved: 2026-12-19}
+    sentences:
+      - "Je me fie à toi."
+      - "Faites de l'exercice à l'extérieur."
+      - "Je ne parviens pas à voir."
+      - "Je pensais que j'avais jusqu'à deux heures et demie."
+      - "Je veux de la soupe."
+    audio:
+      - {url: "https://tatoeba.org/audio/download/474319", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/471446", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/473750", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/472106", licence: CC-BY-SA-4.0, author: "vlecomte"}
+      - {url: "https://tatoeba.org/audio/download/474556", licence: CC-BY-SA-4.0, author: "vlecomte"}

@@ -1,0 +1,345 @@
+kind: listening
+items:
+  - id: li-a2-0021
+    level: A2
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour madame, qu'est-ce que je vous sers ?"}
+      - {voice: f2, text: "Une baguette et deux croissants, s'il vous plaît."}
+      - {voice: m1, text: "Désolé, il n'y a plus de croissants. J'ai des pains au chocolat."}
+      - {voice: f2, text: "D'accord, alors deux pains au chocolat."}
+    prompt: "Qu'est-ce que la cliente achète finalement ?"
+    options: ["Une baguette et deux pains au chocolat.", "Une baguette et deux croissants.", "Deux baguettes et un croissant.", "Deux pains au chocolat seulement."]
+    answer: 0
+    evidence: "alors deux pains au chocolat"
+    explanation_vi: "Hết croissant nên chị ấy lấy « deux pains au chocolat » cùng với chiếc baguette đã gọi."
+
+  - id: li-a2-0022
+    level: A2
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f1, text: "Mesdames et messieurs, le train à destination de Marseille partira avec vingt minutes de retard. Il partira du quai numéro six. Merci de votre compréhension."}
+    prompt: "Quel est le problème ?"
+    options: ["Le train est annulé.", "Le quai est fermé.", "Le train est en retard.", "Il n'y a plus de place."]
+    answer: 2
+    evidence: "vingt minutes de retard"
+    explanation_vi: "Tàu đi Marseille chạy trễ « vingt minutes » (20 phút)."
+
+  - id: li-a2-0023
+    level: A2
+    topic: loisirs
+    format: voicemail
+    script:
+      - {voice: f2, text: "Salut Paul, c'est Léa. Samedi soir, on va au cinéma avec Marc. Le film commence à vingt heures trente. Tu viens avec nous ? Rappelle-moi avant vendredi !"}
+    prompt: "Que propose Léa ?"
+    options: ["De dîner chez Marc vendredi.", "D'aller au théâtre samedi.", "D'aller voir un film samedi.", "De faire du sport le soir."]
+    answer: 2
+    evidence: "Samedi soir, on va au cinéma"
+    explanation_vi: "Léa rủ Paul đi xem phim (« au cinéma ») tối thứ Bảy."
+
+  - id: li-a2-0024
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Cabinet du docteur Martin, bonjour."}
+      - {voice: f1, text: "Bonjour, je voudrais un rendez-vous, j'ai mal à la gorge depuis trois jours."}
+      - {voice: m2, text: "Le docteur peut vous recevoir demain à neuf heures."}
+      - {voice: f1, text: "Parfait, merci."}
+    prompt: "Pourquoi la femme téléphone-t-elle ?"
+    options: ["Elle veut annuler un rendez-vous.", "Elle cherche une pharmacie.", "Elle est malade.", "Elle a perdu son ordonnance."]
+    answer: 2
+    evidence: "j'ai mal à la gorge"
+    explanation_vi: "Chị ấy bị đau họng ba ngày nay nên gọi để xin lịch khám."
+
+  - id: li-a2-0025
+    level: A2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Alors, ton nouvel appartement, il te plaît ?"}
+      - {voice: m1, text: "Oui, beaucoup. Il est petit, mais il est très lumineux et il est à côté de mon travail."}
+      - {voice: f2, text: "Et le loyer ?"}
+      - {voice: m1, text: "Un peu cher, mais je ne prends plus le bus, alors j'économise."}
+    prompt: "Qu'est-ce que l'homme aime dans son appartement ?"
+    options: ["Il est très grand.", "Le loyer est bon marché.", "Il est près de son travail.", "Il a un beau jardin."]
+    answer: 2
+    evidence: "il est à côté de mon travail"
+    explanation_vi: "Căn hộ nhỏ nhưng sáng và « à côté de mon travail » (gần chỗ làm)."
+
+  - id: li-a2-0026
+    level: A2
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: m2, text: "Chers clients, aujourd'hui seulement, tous les vêtements pour enfants sont à moins trente pour cent. Le magasin ferme ses portes à dix-neuf heures."}
+    prompt: "Qu'est-ce qui est moins cher aujourd'hui ?"
+    options: ["Tous les produits du magasin.", "Les vêtements pour enfants.", "Les chaussures pour adultes.", "Les jouets et les livres."]
+    answer: 1
+    evidence: "tous les vêtements pour enfants sont à moins trente pour cent"
+    explanation_vi: "Chỉ quần áo trẻ em được giảm 30 % trong hôm nay."
+
+  - id: li-a2-0027
+    level: A2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu commences à quelle heure le matin ?"}
+      - {voice: f1, text: "À huit heures, mais le mercredi je commence à dix heures."}
+      - {voice: m1, text: "Pourquoi ?"}
+      - {voice: f1, text: "Le mercredi matin, j'emmène ma fille à la piscine."}
+    prompt: "Que fait la femme le mercredi matin ?"
+    options: ["Elle va nager seule.", "Elle commence à huit heures.", "Elle travaille à la maison.", "Elle accompagne sa fille."]
+    answer: 3
+    evidence: "j'emmène ma fille à la piscine"
+    explanation_vi: "Sáng thứ Tư chị ấy đưa con gái đi bể bơi, nên 10 giờ mới đi làm."
+
+  - id: li-a2-0028
+    level: A2
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Bonjour, je voudrais une chambre pour deux nuits, s'il vous plaît."}
+      - {voice: m2, text: "Pour une ou deux personnes ?"}
+      - {voice: f2, text: "Pour une personne. Le petit-déjeuner est compris ?"}
+      - {voice: m2, text: "Non, il coûte huit euros en plus."}
+    prompt: "Combien de nuits la femme reste-t-elle ?"
+    options: ["Deux.", "Une.", "Huit.", "Trois."]
+    answer: 0
+    evidence: "une chambre pour deux nuits"
+    explanation_vi: "Chị ấy đặt phòng « pour deux nuits » (hai đêm); 8 euro là giá bữa sáng."
+
+  - id: li-a2-0029
+    level: A2
+    topic: études
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour, ici l'école de langues Horizon. Votre cours de français du jeudi est déplacé au vendredi, même heure, salle douze. Bonne journée."}
+    prompt: "Qu'est-ce qui change ?"
+    options: ["L'heure du cours.", "Le professeur.", "Le jour du cours.", "Le prix du cours."]
+    answer: 2
+    evidence: "déplacé au vendredi, même heure"
+    explanation_vi: "Lớp chuyển từ thứ Năm sang thứ Sáu, « même heure » (giờ không đổi)."
+
+  - id: li-a2-0030
+    level: A2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "C'est l'anniversaire de Julie dimanche. Qu'est-ce qu'on lui offre ?"}
+      - {voice: m2, text: "Elle adore lire. Un livre ?"}
+      - {voice: f1, text: "Elle en a déjà beaucoup. Elle parle souvent de cuisine japonaise…"}
+      - {voice: m2, text: "Bonne idée ! Un cours de cuisine, alors."}
+    prompt: "Quel cadeau vont-ils offrir ?"
+    options: ["Un livre de cuisine.", "Un cours de cuisine.", "Un voyage au Japon.", "Un dîner au restaurant."]
+    answer: 1
+    evidence: "Un cours de cuisine, alors"
+    explanation_vi: "Họ bỏ ý tặng sách (Julie có nhiều rồi) và chọn « un cours de cuisine »."
+
+  - id: li-a2-0031
+    level: A2
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: m1, text: "Pardon madame, la poste, s'il vous plaît ?"}
+      - {voice: f2, text: "Allez tout droit, puis prenez la deuxième rue à gauche. La poste est en face de la pharmacie."}
+      - {voice: m1, text: "C'est loin ?"}
+      - {voice: f2, text: "Non, cinq minutes à pied."}
+    prompt: "Où se trouve la poste ?"
+    options: ["À côté de la gare.", "Dans la première rue à gauche.", "En face de la pharmacie.", "Derrière la mairie."]
+    answer: 2
+    evidence: "La poste est en face de la pharmacie"
+    explanation_vi: "Bưu điện nằm đối diện hiệu thuốc, ở phố thứ hai bên trái."
+
+  - id: li-a2-0032
+    level: A2
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f1, text: "La piscine municipale est fermée lundi pour nettoyage. Elle ouvrira de nouveau mardi à sept heures. Le cours d'aquagym du lundi est annulé."}
+    prompt: "Pourquoi la piscine est-elle fermée lundi ?"
+    options: ["À cause d'une fête.", "Pour des travaux longs.", "À cause du mauvais temps.", "Pour le nettoyage."]
+    answer: 3
+    evidence: "fermée lundi pour nettoyage"
+    explanation_vi: "Bể bơi đóng cửa thứ Hai « pour nettoyage » (để vệ sinh)."
+
+  - id: li-a2-0033
+    level: A2
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous avez choisi ?"}
+      - {voice: f1, text: "Oui, je vais prendre le poisson avec des légumes. Mais sans sauce, s'il vous plaît."}
+      - {voice: m2, text: "Très bien. Et comme boisson ?"}
+      - {voice: f1, text: "Une carafe d'eau, merci."}
+    prompt: "Que demande la cliente ?"
+    options: ["Un plat de viande.", "Une bouteille de vin.", "Un plat sans sauce.", "Un dessert au chocolat."]
+    answer: 2
+    evidence: "sans sauce, s'il vous plaît"
+    explanation_vi: "Chị ấy gọi cá với rau nhưng « sans sauce » (không nước sốt), uống nước lọc."
+
+  - id: li-a2-0034
+    level: A2
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f2, text: "Excusez-moi, ce bus va à l'hôpital ?"}
+      - {voice: m1, text: "Non, il faut prendre le bus numéro douze. L'arrêt est de l'autre côté de la rue."}
+      - {voice: f2, text: "Merci beaucoup !"}
+    prompt: "Que doit faire la femme ?"
+    options: ["Prendre un taxi.", "Prendre un autre bus.", "Descendre à l'arrêt suivant.", "Aller à pied à l'hôpital."]
+    answer: 1
+    evidence: "il faut prendre le bus numéro douze"
+    explanation_vi: "Xe này không đến bệnh viện; chị ấy phải đi xe số 12 ở bên kia đường."
+
+  - id: li-a2-0035
+    level: A2
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour madame Dubois, c'est Thomas, du service comptabilité. Je suis malade aujourd'hui, je ne viens pas au bureau. Je serai là demain matin."}
+    prompt: "Pourquoi Thomas appelle-t-il ?"
+    options: ["Il veut changer de service.", "Il ne peut pas travailler aujourd'hui.", "Il arrive en retard ce matin.", "Il demande un jour de congé demain."]
+    answer: 1
+    evidence: "je ne viens pas au bureau"
+    explanation_vi: "Thomas bị ốm nên hôm nay không đến văn phòng; mai anh ấy quay lại."
+
+  - id: li-a2-0036
+    level: A2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je voudrais rendre ce pull. Il est trop petit."}
+      - {voice: m2, text: "Vous avez le ticket de caisse ?"}
+      - {voice: f1, text: "Oui, le voici."}
+      - {voice: m2, text: "Vous voulez un remboursement ou un autre pull ?"}
+      - {voice: f1, text: "Le même, mais en taille L."}
+    prompt: "Que veut la cliente ?"
+    options: ["Être remboursée.", "Échanger le pull.", "Acheter un deuxième pull.", "Un pull d'une autre couleur."]
+    answer: 1
+    evidence: "Le même, mais en taille L"
+    explanation_vi: "Chị ấy muốn đổi lấy chiếc áo giống hệt nhưng cỡ L, không lấy lại tiền."
+
+  - id: li-a2-0037
+    level: A2
+    topic: environnement
+    format: announcement
+    script:
+      - {voice: m1, text: "Information de la mairie : à partir du premier mars, les poubelles jaunes pour le plastique et le papier seront ramassées le jeudi, et non plus le mardi."}
+    prompt: "Qu'est-ce qui change ?"
+    options: ["La couleur des poubelles pour le papier.", "Le jour de ramassage des poubelles jaunes.", "Les horaires d'ouverture de la mairie.", "Le prix du ramassage des déchets."]
+    answer: 1
+    evidence: "seront ramassées le jeudi, et non plus le mardi"
+    explanation_vi: "Thùng rác vàng sẽ được thu gom vào thứ Năm thay vì thứ Ba."
+
+  - id: li-a2-0038
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f2, text: "Voici vos médicaments. Vous prenez un comprimé le matin et un le soir, pendant une semaine."}
+      - {voice: m1, text: "Avant ou après le repas ?"}
+      - {voice: f2, text: "Après le repas, avec un grand verre d'eau."}
+    prompt: "Combien de comprimés l'homme prend-il par jour ?"
+    options: ["Un.", "Trois.", "Sept.", "Deux."]
+    answer: 3
+    evidence: "un comprimé le matin et un le soir"
+    explanation_vi: "Một viên buổi sáng và một viên buổi tối, tức hai viên mỗi ngày."
+
+  - id: li-a2-0039
+    level: A2
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous partez où pour les vacances ?"}
+      - {voice: f1, text: "Cette année, nous restons en France. Nous allons à la montagne, dans les Alpes."}
+      - {voice: m2, text: "Pour faire du ski ?"}
+      - {voice: f1, text: "Non, c'est en été. Pour marcher et nous reposer."}
+    prompt: "Qu'est-ce que la femme va faire pendant ses vacances ?"
+    options: ["Du ski.", "Un voyage à l'étranger.", "De la randonnée.", "Des visites de musées."]
+    answer: 2
+    evidence: "Pour marcher et nous reposer"
+    explanation_vi: "Họ lên núi vào mùa hè để đi bộ (« marcher ») và nghỉ ngơi, không trượt tuyết."
+
+  - id: li-a2-0040
+    level: A2
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je viens chercher mon nouveau passeport."}
+      - {voice: m1, text: "Vous avez votre ancien passeport et une pièce d'identité ?"}
+      - {voice: f1, text: "J'ai ma carte d'identité, mais j'ai oublié l'ancien passeport."}
+      - {voice: m1, text: "Alors je ne peux pas vous le donner. Revenez avec l'ancien, s'il vous plaît."}
+    prompt: "Pourquoi la femme doit-elle revenir ?"
+    options: ["Le passeport n'est pas prêt.", "Le bureau va fermer.", "Elle a oublié un document.", "Elle n'a pas de rendez-vous."]
+    answer: 2
+    evidence: "j'ai oublié l'ancien passeport"
+    explanation_vi: "Chị ấy quên mang hộ chiếu cũ nên phải quay lại."
+
+  - id: li-a2-0041
+    level: A2
+    topic: médias
+    format: news
+    script:
+      - {voice: m2, text: "La météo pour demain : du soleil le matin dans tout le pays, puis de la pluie l'après-midi dans le nord. Les températures resteront douces, autour de dix-huit degrés."}
+    prompt: "Quel temps fera-t-il demain après-midi dans le nord ?"
+    options: ["Il fera beau.", "Il neigera.", "Il pleuvra.", "Il fera très froid."]
+    answer: 2
+    evidence: "de la pluie l'après-midi dans le nord"
+    explanation_vi: "Buổi chiều miền Bắc có mưa (« de la pluie »)."
+
+  - id: li-a2-0042
+    level: A2
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as réussi ton examen de conduite ?"}
+      - {voice: f2, text: "Non, pas cette fois. J'étais trop stressée."}
+      - {voice: m1, text: "Ce n'est pas grave. Tu le repasses quand ?"}
+      - {voice: f2, text: "Dans un mois."}
+    prompt: "Qu'est-ce qui s'est passé ?"
+    options: ["Elle a eu son permis.", "L'examen est annulé.", "Elle n'est pas allée à l'examen.", "Elle a raté son examen."]
+    answer: 3
+    evidence: "Non, pas cette fois"
+    explanation_vi: "Chị ấy trượt (« pas cette fois ») vì quá căng thẳng, một tháng nữa thi lại."
+
+  - id: li-a2-0043
+    level: A2
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f1, text: "Mon ordinateur ne s'allume plus. Tu peux m'aider ?"}
+      - {voice: m2, text: "Tu as vérifié le câble ?"}
+      - {voice: f1, text: "Ah… Non. Attends… Il n'était pas branché !"}
+    prompt: "Quel était le problème ?"
+    options: ["L'écran était cassé.", "L'ordinateur n'était pas branché.", "Le câble était trop court.", "Il n'y avait pas d'électricité."]
+    answer: 1
+    evidence: "Il n'était pas branché"
+    explanation_vi: "Máy tính chưa được cắm điện (« pas branché »)."
+
+  - id: li-a2-0044
+    level: A2
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour, c'est le plombier. Je ne peux pas venir ce matin pour votre douche. Je passerai cet après-midi vers quinze heures. Appelez-moi si ce n'est pas possible."}
+    prompt: "Quand le plombier va-t-il venir ?"
+    options: ["Ce matin.", "Cet après-midi.", "Demain matin.", "Ce soir après vingt heures."]
+    answer: 1
+    evidence: "Je passerai cet après-midi vers quinze heures"
+    explanation_vi: "Thợ sửa ống nước không đến sáng nay được, sẽ đến chiều nay khoảng 15 giờ."
+
+  - id: li-a2-0045
+    level: A2
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Qu'est-ce que tu fais le week-end ?"}
+      - {voice: f2, text: "Le samedi, je joue au tennis avec mon frère. Et le dimanche, je reste à la maison, je lis ou je cuisine."}
+    prompt: "Que fait la femme le samedi ?"
+    options: ["Elle cuisine pour sa famille.", "Elle lit à la maison.", "Elle rend visite à son frère.", "Elle fait du sport."]
+    answer: 3
+    evidence: "je joue au tennis avec mon frère"
+    explanation_vi: "Thứ Bảy chị ấy chơi tennis (thể thao); đọc sách và nấu ăn là vào Chủ nhật."
