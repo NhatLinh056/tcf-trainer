@@ -85,6 +85,24 @@ the audio and puts a **TCF Trainer** shortcut on the desktop (it opens the app i
 Edge window). Afterwards the app starts with Docker Desktop; open the shortcut or
 <http://localhost:8080>.
 
+## Content
+
+The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
+
+| Kind | Amount |
+|---|---|
+| Grammar lessons | 30, each with 3 spoken examples, common mistakes and 3 quick checks, plus 7 TCF tips |
+| Structures questions | about 250, at least 8 per grammar lesson |
+| Listening questions | 160 (A2 45, B1 75, B2 40), read by four Piper voices |
+| Reading texts | 45, of which 16 adapted from Service-Public.gouv.fr |
+| Dictations | 36, of which 6 recorded by a real speaker (Tatoeba) |
+| Vocabulary | about 600 words by theme |
+| Mock exam | form A: 29 listening, 18 structures, 29 reading questions (A1–C1), held out from practice |
+
+`content-local/` (not committed) can hold packs whose licence forbids redistribution, such as
+Tatoeba dictations recorded under CC BY-NC; `scripts/place_answers.py` moves the right answer
+of newly written questions (written first) to a slot fixed by the item id.
+
 ## Add content
 
 Content lives in `content/` as YAML packs — see [`content/README.md`](content/README.md) for
