@@ -11,18 +11,33 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
 
 - **Placement test and target level** — choose A2, B1, B2 or C1 and an exam date; a short
   placement test sets your starting level for each part.
-- **Daily plan** — about an hour a day (configurable), weighted towards listening. The plan
-  is fixed for the day and tracks what you have done.
+- **Learning path** — 28 units from A2 to B2, each one or two grammar points practised on a
+  theme. You start at the level of your weakest part; a 10-question checkpoint (80 % to
+  pass) finishes a unit or lets you skip it. The pace is checked against your exam date,
+  keeping the last four weeks for mock exams.
+- **Daily plan** — about an hour a day (configurable), weighted towards listening. About
+  70 % comes from the current unit; the rest targets weak topics, items you should get
+  right about 70 % of the time, and failed items again after 2 and 7 days.
+- **Knowledge** — grammar lessons in path order with examples to listen to, common
+  mistakes and quick checks, TCF tips, and vocabulary progress by theme.
 - **Listening** — TCF-style questions with audio in several voices, in *exam* mode (one
   listen) or *practice* mode (replay, 0.8× speed, transcript after answering).
 - **Dictation** — type what you hear on a French school-notebook page, with an accent
-  keyboard and word-by-word correction. Misspelt words go to your vocabulary reviews.
+  keyboard. **Ctrl** (pressed alone) replays the sentence, **Enter** checks it: right words
+  are marked green, wrong ones crossed out without showing the answer, so you listen again
+  and fix them until the sentence is right (or reveal it). The first check is the score;
+  misspelt words go to your vocabulary reviews.
 - **Structures and reading** — multiple-choice questions with explanations in Vietnamese;
   click any word in a text to look it up or add it to your word book.
 - **Vocabulary** — FSRS spaced repetition, flashcards, listen-and-type, and a personal
   word book.
 - **Adaptive selection** — an Elo-style rating on the TCF scale (100–699) for you (per part
   and per topic) and for every question picks exercises just above your level.
+- **Mock exams** — held-out forms that never appear in practice: timed sections (listening
+  25 min, structures 15 min, reading 45 min), one listen, no going back. Each part gets a
+  score estimate on the TCF scale (Rasch model) with its margin of error and CEFR level.
+- **Question reports** — report a wrong question from practice (it is hidden until fixed);
+  `tcf items report` lists questions whose distractors are chosen more than the key.
 - **Backup** — export and restore all progress as one JSON file.
 
 ## Architecture
@@ -52,7 +67,8 @@ flowchart LR
 | Tests | pytest against a real PostgreSQL, Vitest + Testing Library; GitHub Actions CI |
 
 The backend is organised by feature (`content`, `practice`, `dictation`, `vocab`, `profile`,
-`planner`, `backup`, `audio`), each with its models, service logic and router. Activity is
+`planner`, `path`, `exam`, `backup`, `audio`, `sources`), each with its models, service logic
+and router. Activity is
 always recorded with the learner's **local date** sent by the browser, so studying at 6 am in
 Vietnam never counts for the previous day on a server running in UTC.
 
@@ -80,6 +96,27 @@ the format. After adding or editing a pack:
 
 Import is idempotent: edited items are updated, removed items are hidden (never deleted),
 and your progress is kept.
+
+## Open data tools
+
+The `sources` package turns openly licensed data into candidates for new exercises (the
+exercises themselves are still written by hand). Raw downloads go to `data/sources/` with
+a checksummed `manifest.json` and are never committed.
+
+```powershell
+cd backend
+uv run tcf sources fetch tatoeba          # also: lexique, flelex, service-public
+uv run tcf lexicon build                  # word → CEFR level table in data/lexicon.tsv
+uv run tcf tag text "Il faut que tu viennes demain."
+uv run tcf tag calibrate ../content       # agreement with the levels of existing items
+uv run tcf candidates tatoeba --level A2 --theme transports --limit 20
+uv run tcf candidates service-public --level B1 --theme logement --limit 5
+```
+
+The level tagger combines vocabulary coverage (Lexique 4 frequencies and FLELex textbook
+levels) with advanced grammar patterns; on the shipped items it agrees within one level
+90 % of the time. Dictations can use recordings by real people from Tatoeba: they are
+downloaded once, one file per second.
 
 ## Development
 
