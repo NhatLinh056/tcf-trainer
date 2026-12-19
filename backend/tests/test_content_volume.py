@@ -48,7 +48,10 @@ def test_reading(packs: list[Pack]) -> None:
     _at_least(_by_level(packs, "reading"), {"A2": 5, "B1": 10, "B2": 5})
     for p in packs:
         if p.kind == "reading":
-            assert all(len(item.questions) == 3 for item in p.items)
+            for item in p.items:
+                # Practice passages carry 2-3 questions; exam passages may have one, as in the TCF.
+                low = 1 if item.split == "exam" else 2
+                assert low <= len(item.questions) <= 3, item.id
 
 
 def test_dictation(packs: list[Pack]) -> None:
