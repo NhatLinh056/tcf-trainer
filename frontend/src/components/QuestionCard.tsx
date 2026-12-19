@@ -7,6 +7,9 @@ import AudioPlayer from './AudioPlayer'
 import ClickableText from './ClickableText'
 
 const LETTERS = ['A', 'B', 'C', 'D']
+/** A click this soon after the previous answer is a stray double-click, not a new answer. */
+const CLICK_GUARD_MS = 400
+let lastAnswerAt = 0
 
 interface Props {
   questionId: string
@@ -56,6 +59,9 @@ export default function QuestionCard({ questionId, mode, onNext }: Props) {
 
   function choose(index: number) {
     if (result || attempt.isPending) return
+    const sinceLast = Date.now() - lastAnswerAt
+    if (sinceLast >= 0 && sinceLast < CLICK_GUARD_MS) return
+    lastAnswerAt = Date.now()
     setChosen(index)
     attempt.mutate(index)
   }

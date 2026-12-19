@@ -15,6 +15,29 @@ services:
       interval: 2s
       timeout: 3s
       retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    environment:
+      TCF_DATABASE_URL: postgresql+psycopg://tcf:tcf@db:5432/tcf
+    volumes:
+      - ./content:/content:ro
+      - ./data:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
 
 volumes:
   pgdata:

@@ -31,6 +31,7 @@ it('runs the questions without feedback, then shows the levels', async () => {
   await userEvent.click(screen.getByRole('button', { name: /un$/ }))
   await screen.findByText('Deuxième question')
   expect(screen.queryByText('GIẢI THÍCH')).not.toBeInTheDocument()
+  await new Promise((resolve) => setTimeout(resolve, 450)) // a person takes time to read
   await userEvent.click(screen.getByRole('button', { name: /un$/ }))
 
   await waitFor(() => expect(calls.some((c) => c.path === '/api/placement/complete')).toBe(true))
