@@ -81,3 +81,21 @@ it('ignores a click that lands right after the previous answer', async () => {
   fireEvent.click(option)
   await waitFor(() => expect(posts()).toBe(2))
 })
+
+it('reports a wrong question after answering', async () => {
+  const calls = mockApi({
+    'GET /api/questions/st-b1-0001': () => question,
+    'POST /api/attempts': () => ({
+      correct: true, answer: 1, explanation_vi: 'x', transcript: null,
+      grammar_note_id: null, section_rating: 240,
+    }),
+    'POST /api/questions/st-b1-0001/flag': () => ({ status: 'flagged' }),
+  })
+  renderWithProviders(<QuestionCard questionId="st-b1-0001" mode="practice" onNext={() => {}} />)
+  await userEvent.click(await screen.findByRole('button', { name: /viennes$/ }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Báo lỗi câu này' }))
+  await userEvent.type(screen.getByLabelText('Lỗi gì?'), 'Hai đáp án đều đúng')
+  await userEvent.click(screen.getByRole('button', { name: 'Gửi báo lỗi' }))
+  expect(await screen.findByText(/Đã báo lỗi/)).toBeInTheDocument()
+  expect(calls.find((c) => c.path.endsWith('/flag'))?.body).toMatchObject({ reason: 'Hai đáp án đều đúng' })
+})

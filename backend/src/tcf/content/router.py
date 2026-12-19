@@ -11,7 +11,15 @@ from sqlalchemy.orm import Session
 
 from tcf.audio.urls import audio_url_for
 from tcf.config import Settings, get_settings
-from tcf.content.models import Dictation, GrammarNote, Passage, Question, QuestionFlag, VocabEntry
+from tcf.content.models import (
+    Dictation,
+    GrammarNote,
+    Passage,
+    Question,
+    QuestionFlag,
+    Unit,
+    VocabEntry,
+)
 from tcf.content.pool import practice_filter
 from tcf.db import get_session
 
@@ -42,11 +50,30 @@ class QuestionOut(BaseModel):
     passage: PassageOut | None
 
 
+class ExampleOut(BaseModel):
+    fr: str
+    vi: str
+    audio_url: str | None
+
+
 class GrammarNoteOut(BaseModel):
     id: str
     level: str
     title: str
     body_md: str
+    category: str
+    examples: list[ExampleOut]
+    pitfalls_vi: str | None
+    quick_check_ids: list[str]
+
+
+class GrammarNoteSummary(BaseModel):
+    id: str
+    level: str
+    title: str
+    category: str
+    unit_ids: list[str]
+    read: bool
 
 
 def passage_out(passage: Passage) -> PassageOut:
@@ -98,12 +125,48 @@ def get_passage(passage_id: str, session: SessionDep) -> PassageOut:
     return passage_out(passage)
 
 
+_LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
+
+
+@router.get("/grammar-notes", response_model=list[GrammarNoteSummary])
+def list_grammar_notes(session: SessionDep) -> list[GrammarNoteSummary]:
+    """Grammar notes in learning-path order, then notes outside the path by level;
+    strategy tips last."""
+    from tcf.path.models import LessonView
+
+    units = sorted(session.scalars(select(Unit).where(Unit.active.is_(True))),
+                   key=lambda u: (_LEVELS.index(u.level), u.order, u.id))
+    rank: dict[str, int] = {}
+    unit_ids: dict[str, list[str]] = defaultdict(list)
+    for unit in units:
+        for note_id in unit.grammar_note_ids:
+            rank.setdefault(note_id, len(rank))
+            unit_ids[note_id].append(unit.id)
+    read = set(session.scalars(select(LessonView.note_id)))
+    notes = session.scalars(select(GrammarNote).where(GrammarNote.active.is_(True))).all()
+    notes = sorted(notes, key=lambda n: (n.category == "strategy", rank.get(n.id, len(rank)),
+                                         _LEVELS.index(n.level), n.order, n.id))
+    return [GrammarNoteSummary(id=n.id, level=n.level, title=n.title, category=n.category,
+                               unit_ids=unit_ids.get(n.id, []), read=n.id in read)
+            for n in notes]
+
+
 @router.get("/grammar-notes/{note_id}", response_model=GrammarNoteOut)
-def get_grammar_note(note_id: str, session: SessionDep) -> GrammarNoteOut:
+def get_grammar_note(note_id: str, session: SessionDep, settings: SettingsDep) -> GrammarNoteOut:
     note = session.get(GrammarNote, note_id)
     if note is None or not note.active:
         raise HTTPException(404, "Grammar note not found")
-    return GrammarNoteOut(id=note.id, level=note.level, title=note.title, body_md=note.body_md)
+    quick_checks = session.scalars(
+        select(Question.id).where(practice_filter(Question), Question.grammar_note_id == note.id,
+                                  Question.format == "quick_check").order_by(Question.id)
+    ).all()
+    return GrammarNoteOut(
+        id=note.id, level=note.level, title=note.title, body_md=note.body_md,
+        category=note.category, pitfalls_vi=note.pitfalls_vi, quick_check_ids=list(quick_checks),
+        examples=[ExampleOut(fr=ex["fr"], vi=ex["vi"],
+                             audio_url=audio_url_for(ex.get("audio_key"), settings.audio_dir))
+                  for ex in note.examples],
+    )
 
 
 def coverage(session: Session) -> dict[str, dict[str, int]]:

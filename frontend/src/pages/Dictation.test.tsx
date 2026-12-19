@@ -65,7 +65,7 @@ it('reveals the answer on request', async () => {
   await userEvent.type(box, 'le loyé{Enter}')
   await userEvent.click(await screen.findByRole('button', { name: 'Xem đáp án' }))
   expect(await screen.findByText('Le loyer cher.')).toBeInTheDocument()
-  expect(screen.getByText('Đúng 50% ở lần kiểm tra đầu')).toBeInTheDocument()
+  expect(screen.getByText('Lần kiểm tra đầu đúng 50%')).toBeInTheDocument()
   expect(calls.filter((c) => c.method === 'POST').at(-1)?.body).toMatchObject({ reveal: true })
 })
 
@@ -99,4 +99,26 @@ it('replays the audio on a lone Ctrl tap', async () => {
   fireEvent.keyDown(box, { key: 'v', ctrlKey: true })
   fireEvent.keyUp(box, { key: 'Control' })
   expect(plays.length).toBe(1)
+})
+
+it('after corrections, shows the first-check score instead of "Chính xác"', async () => {
+  let n = 0
+  mockApi({
+    'GET /api/dictations': () => listing,
+    'GET /api/dictations/di-a2-0001': () => detail,
+    'GET /api/today': () => ({ tasks: [] }),
+    [CHECK]: () => (++n === 1 ? partial() : {
+      ...done('le'),
+      score: { accuracy: 0.5, tokens: [{ expected: 'Le', typed: 'le', status: 'correct' },
+        { expected: 'loyer', typed: 'loyé', status: 'wrong' }] },
+    }),
+  })
+  const box = await open()
+  await userEvent.type(box, 'le loyé{Enter}')
+  await screen.findByLabelText('Từ đúng và sai')
+  await userEvent.clear(box)
+  await userEvent.type(box, 'le loyer cher{Enter}')
+  expect(await screen.findByText('Đã sửa đúng. Lần kiểm tra đầu đúng 50%')).toBeInTheDocument()
+  expect(screen.queryByText('Chính xác')).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Kết quả từng từ')).toHaveTextContent('loyé')
 })

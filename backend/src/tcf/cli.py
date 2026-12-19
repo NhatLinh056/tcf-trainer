@@ -12,6 +12,8 @@ from tcf.content.importer import ContentError, Pack, import_packs, load_packs
 from tcf.db import session_factory
 
 if TYPE_CHECKING:
+    from sqlalchemy.orm import Session
+
     from tcf.sources.lexicon import Lexicon
 
 app = typer.Typer(help="TCF Trainer maintenance commands.", no_args_is_help=True)
@@ -23,6 +25,8 @@ lexicon_app = typer.Typer(help="Word levels from Lexique and FLELex.", no_args_i
 tag_app = typer.Typer(help="Estimate CEFR levels of texts.", no_args_is_help=True)
 app.add_typer(lexicon_app, name="lexicon")
 app.add_typer(tag_app, name="tag")
+items_app = typer.Typer(help="Statistics on how questions are answered.", no_args_is_help=True)
+app.add_typer(items_app, name="items")
 sources_app = typer.Typer(help="Open data sources (official dumps only).", no_args_is_help=True)
 app.add_typer(sources_app, name="sources")
 
@@ -216,3 +220,32 @@ def candidates(
         typer.echo(f"{len(found)} candidate(s) written to {out}.")
     else:
         typer.echo(text)
+
+
+def _session() -> "Session":
+    return session_factory()()
+
+
+@items_app.command("report")
+def items_report(
+    min_attempts: Annotated[int, typer.Option(help="Only questions answered this often")] = 1,
+) -> None:
+    """List questions whose answers look suspicious (a distractor beats the key, or the
+    question is always/never answered right), then the rest."""
+    from tcf.exam.service import item_report
+
+    session = _session()
+    try:
+        stats = [s for s in item_report(session) if s.attempts >= min_attempts]
+    finally:
+        session.close()
+    if not stats:
+        typer.echo("No answers yet.")
+        return
+    typer.echo(f"{'question':<28} {'n':>4} {'right':>6} {'top wrong':>10}  flag")
+    for s in stats:
+        wrong = "-"
+        if s.top_distractor is not None:
+            wrong = f"{'ABCD'[s.top_distractor]} {s.top_distractor_share:.0%}"
+        typer.echo(f"{s.question_id:<28} {s.attempts:>4} {s.p_correct:>6.0%} {wrong:>10}  "
+                   f"{s.flag or ''}")

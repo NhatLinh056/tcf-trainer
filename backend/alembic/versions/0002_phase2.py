@@ -100,9 +100,21 @@ def upgrade() -> None:
         sa.Column("source", sa.String(200), nullable=False),
     )
     op.create_index("ix_external_listening_day", "external_listening", ["day"])
+    op.create_table(
+        "exam_sessions",
+        sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
+        sa.Column("form", sa.String(4), nullable=False),
+        sa.Column("day", sa.Date(), nullable=False),
+        sa.Column("started_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("finished_at", sa.DateTime(timezone=True)),
+        sa.Column("attempt_floor", sa.Integer(), nullable=False),
+        sa.Column("sections", sa.JSON(), nullable=False),
+        sa.Column("result", sa.JSON()),
+    )
 
 
 def downgrade() -> None:
+    op.drop_table("exam_sessions")
     op.drop_table("external_listening")
     op.drop_table("lesson_views")
     op.drop_table("unit_progress")

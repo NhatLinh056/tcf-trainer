@@ -26,3 +26,37 @@ it('lists today’s tasks with progress and the countdown', async () => {
   expect(await screen.findByText(/55%/)).toBeInTheDocument()
   expect(screen.getByText(/Bộ đề còn ít bài.*Đọc/)).toBeInTheDocument()
 })
+
+it('shows the current unit, links the lesson task and logs outside listening', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event')
+  const calls = mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', days_left: null, streak: 0, thin_sections: [],
+      tasks: [{ kind: 'lesson', title_vi: 'Học bài: Le subjonctif', planned: 1, done: 0, item_ids: ['gn-subjonctif'] }],
+    }),
+    'GET /api/stats/summary': () => ({
+      listening: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
+      structures: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
+      reading: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
+    }),
+    'GET /api/path': () => ({
+      start_level: 'B1', target_level: 'B1',
+      units: [{ id: 'unit-b1-08', level: 'B1', order: 8, title_vi: 'Subjonctif sau il faut que',
+        theme: 'santé', grammar_note_ids: ['gn-subjonctif'], format_focus: null, status: 'current', best_score: null }],
+      pace: { units_left: 5, weeks_left: 10, per_week: 0.5, warning: null },
+    }),
+    'POST /api/external-listening': () => ({ id: 1 }),
+  })
+  renderWithProviders(<Today />)
+  expect(await screen.findByRole('link', { name: /Học bài: Le subjonctif/ }))
+    .toHaveAttribute('href', '/knowledge/gn-subjonctif')
+  expect(await screen.findByText('Subjonctif sau il faut que')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /RFI/ })).toHaveAttribute('href', 'https://francaisfacile.rfi.fr/')
+  const minutes = screen.getByLabelText('Số phút')
+  await userEvent.clear(minutes)
+  await userEvent.type(minutes, '20')
+  await userEvent.click(screen.getByRole('button', { name: 'Ghi lại' }))
+  expect(await screen.findByText('Đã ghi 20 phút nghe.')).toBeInTheDocument()
+  expect(calls.find((c) => c.path === '/api/external-listening')?.body)
+    .toMatchObject({ minutes: 20, source: 'RFI' })
+})

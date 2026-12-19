@@ -13,8 +13,32 @@ let lastAnswerAt = 0
 
 interface Props {
   questionId: string
-  mode: 'practice' | 'exam' | 'placement'
+  /** exam: one listen, with feedback. placement, checkpoint and mock (mock exam): no
+   *  feedback, the next question comes straight away. */
+  mode: 'practice' | 'exam' | 'placement' | 'checkpoint' | 'mock'
   onNext: () => void
+}
+
+function FlagQuestion({ questionId }: { questionId: string }) {
+  const [open, setOpen] = useState(false)
+  const [reason, setReason] = useState('')
+  const flag = useMutation({
+    mutationFn: () => unwrap(api.POST('/api/questions/{question_id}/flag', {
+      params: { path: { question_id: questionId } }, body: { reason: reason.trim(), day: localDay() },
+    })),
+  })
+  if (flag.isSuccess) return <p className="muted">Đã báo lỗi. Câu này sẽ không xuất hiện nữa cho đến khi được sửa.</p>
+  if (!open) return <button type="button" className="link" onClick={() => setOpen(true)}>Báo lỗi câu này</button>
+  return (
+    <form className="flag-form" onSubmit={(e) => { e.preventDefault(); if (reason.trim()) flag.mutate() }}>
+      <label>
+        Lỗi gì?
+        <textarea rows={2} value={reason} maxLength={1000} onChange={(e) => setReason(e.target.value)} />
+      </label>
+      <button type="submit" className="secondary" disabled={!reason.trim() || flag.isPending}>Gửi báo lỗi</button>
+      {flag.error && <p className="error">{flag.error.message}</p>}
+    </form>
+  )
 }
 
 function GrammarNote({ id }: { id: string }) {
@@ -43,12 +67,15 @@ export default function QuestionCard({ questionId, mode, onNext }: Props) {
   const attempt = useMutation({
     mutationFn: (index: number) =>
       unwrap(api.POST('/api/attempts', {
-        body: { question_id: questionId, chosen: index, mode: mode === 'placement' ? 'placement' : 'practice', day: localDay() },
+        body: {
+          question_id: questionId, chosen: index, day: localDay(),
+          mode: mode === 'mock' ? 'exam' : mode === 'placement' || mode === 'checkpoint' ? mode : 'practice',
+        },
       })),
     onSuccess: (data) => {
       void qc.invalidateQueries({ queryKey: ['today'] })
       void qc.invalidateQueries({ queryKey: ['stats'] })
-      if (mode === 'placement') onNext()
+      if (mode === 'placement' || mode === 'checkpoint' || mode === 'mock') onNext()
       else setResult(data)
     },
   })
@@ -117,6 +144,7 @@ export default function QuestionCard({ questionId, mode, onNext }: Props) {
           <div className="actions">
             <button type="button" onClick={onNext} autoFocus>Câu tiếp</button>
           </div>
+          <FlagQuestion questionId={q.id} />
         </section>
       )}
     </article>

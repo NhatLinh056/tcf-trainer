@@ -13,6 +13,8 @@ MAX_RATING = 699.0
 START_RATING = 250.0  # A2: where the learner starts before placement
 SCALE = 200.0  # a 100-point gap means a ~76 % chance of answering correctly
 
+# Checked against France Éducation international's "Grilles de niveaux du TCF":
+# A1 101–199, A2 200–299, B1 300–399, B2 400–499, C1 500–599, C2 600–699.
 _BANDS = ((200, "A1"), (300, "A2"), (400, "B1"), (500, "B2"), (600, "C1"))
 
 

@@ -50,7 +50,8 @@ class Mark(BaseModel):
 
 
 class CheckOut(BaseModel):
-    """Until the sentence is right or revealed, ``score`` and ``expected`` are null."""
+    """Until the sentence is right or revealed, ``score`` and ``expected`` are null; then
+    ``score`` is that of the first check (what was typed before any correction)."""
 
     marks: list[Mark]
     perfect: bool
@@ -139,10 +140,11 @@ def check_sentence(dictation_id: str, index: int, body: CheckIn, session: Sessio
 
     perfect = score.accuracy == 1.0
     added: list[str] = []
+    first = judge(attempt.typed)
     if perfect or body.reveal:
         attempt.final = True
         attempt.revealed = not perfect
-        for token in judge(attempt.typed).tokens:
+        for token in first.tokens:
             if token.status in ("wrong", "missing") and token.expected:
                 for entry in find_entries(session, token.expected):
                     if entry.id not in added and ensure_card(session, entry.id):
@@ -153,5 +155,5 @@ def check_sentence(dictation_id: str, index: int, body: CheckIn, session: Sessio
     if not attempt.final:
         return CheckOut(marks=marks, perfect=False, score=None, expected=None,
                         added_entry_ids=[])
-    return CheckOut(marks=marks, perfect=perfect, score=score, expected=expected,
+    return CheckOut(marks=marks, perfect=perfect, score=first, expected=expected,
                     added_entry_ids=added)

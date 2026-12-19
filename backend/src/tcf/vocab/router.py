@@ -208,3 +208,34 @@ def delete_personal(entry_id: str, session: SessionDep) -> Response:
     session.delete(entry)
     session.commit()
     return Response(status_code=204)
+
+
+KNOWN_STABILITY_DAYS = 21.0
+
+
+class ThemeOut(BaseModel):
+    theme: str
+    level: str
+    total: int
+    learned: int
+    known: int
+
+
+@router.get("/themes", response_model=list[ThemeOut])
+def vocab_themes(session: SessionDep) -> list[ThemeOut]:
+    """Content words per theme and level: how many have a card, and how many are known
+    (memory stability of at least three weeks)."""
+    cards = {c.entry_id: c.card for c in session.scalars(select(VocabCard))}
+    rows: dict[tuple[str, str], ThemeOut] = {}
+    for entry in session.scalars(select(VocabEntry).where(VocabEntry.active.is_(True),
+                                                          VocabEntry.source == "content")):
+        row = rows.setdefault((entry.level, entry.theme),
+                              ThemeOut(theme=entry.theme, level=entry.level, total=0,
+                                       learned=0, known=0))
+        row.total += 1
+        card = cards.get(entry.id)
+        if card is not None:
+            row.learned += 1
+            if (card.get("stability") or 0) >= KNOWN_STABILITY_DAYS:
+                row.known += 1
+    return [rows[k] for k in sorted(rows, key=lambda k: (LEVELS.index(k[0]), k[1]))]

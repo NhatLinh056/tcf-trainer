@@ -1,7 +1,12 @@
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { useProfile } from './api/hooks'
+import Checkpoint from './pages/Checkpoint'
 import Dictation from './pages/Dictation'
+import Exam from './pages/Exam'
+import Knowledge from './pages/Knowledge'
+import Lesson from './pages/Lesson'
 import Onboarding from './pages/Onboarding'
+import Path from './pages/Path'
 import Placement from './pages/Placement'
 import Practice from './pages/Practice'
 import Settings from './pages/Settings'
@@ -10,11 +15,14 @@ import Vocab from './pages/Vocab'
 
 const NAV = [
   { to: '/', label: 'Hôm nay' },
+  { to: '/path', label: 'Lộ trình' },
+  { to: '/knowledge', label: 'Kiến thức' },
   { to: '/practice/listening', label: 'Nghe' },
   { to: '/dictation', label: 'Chép chính tả' },
   { to: '/practice/structures', label: 'Ngữ pháp' },
   { to: '/practice/reading', label: 'Đọc' },
   { to: '/vocab', label: 'Từ vựng' },
+  { to: '/exam', label: 'Thi thử' },
   { to: '/settings', label: 'Cài đặt' },
 ]
 
@@ -55,6 +63,11 @@ export default function App() {
       <main className="main">
         <Routes>
           <Route path="/" element={<Today />} />
+          <Route path="/path" element={<Path />} />
+          <Route path="/path/:unitId/checkpoint" element={<Checkpoint />} />
+          <Route path="/knowledge" element={<Knowledge />} />
+          <Route path="/exam" element={<Exam />} />
+          <Route path="/knowledge/:noteId" element={<Lesson />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/placement" element={<Placement />} />
           <Route path="/practice/:section" element={<Practice />} />

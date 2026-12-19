@@ -45,3 +45,14 @@ export type StatsSummary = Record<Section, SectionStats>
 export const SECTION_NAMES: Record<string, string> = {
   listening: 'Nghe', structures: 'Ngữ pháp', reading: 'Đọc', dictation: 'Chép chính tả',
 }
+
+/** Vietnamese names of the content themes (the YAML packs use the French words). */
+export const THEME_NAMES: Record<string, string> = {
+  transports: 'Đi lại', logement: 'Nhà ở', travail: 'Công việc', santé: 'Sức khỏe',
+  études: 'Học tập', loisirs: 'Giải trí', alimentation: 'Ăn uống', consommation: 'Mua sắm',
+  environnement: 'Môi trường', médias: 'Truyền thông', administration: 'Thủ tục hành chính',
+  relations: 'Gia đình, bạn bè', voyage: 'Du lịch', technologie: 'Công nghệ',
+  société: 'Xã hội', quotidien: 'Đời sống hằng ngày', ville: 'Thành phố', personnel: 'Cá nhân',
+}
+
+export const themeName = (theme: string): string => THEME_NAMES[theme] ?? theme

@@ -37,3 +37,12 @@ export function useStats() {
       )) as unknown as StatsSummary,
   })
 }
+
+export function usePath() {
+  const day = localDay()
+  return useQuery({
+    queryKey: ['path', day],
+    queryFn: () => unwrap(api.GET('/api/path', { params: { query: { day } } })),
+    retry: false,
+  })
+}

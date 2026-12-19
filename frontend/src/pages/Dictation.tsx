@@ -139,9 +139,13 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
 
       {ended && result.score && (
         <section className={`feedback ${result.perfect ? 'ok' : 'bad'}`} aria-live="polite">
-          <h3>{result.score.accuracy === 1 && result.perfect ? 'Chính xác' : `Đúng ${Math.round(result.score.accuracy * 100)}% ở lần kiểm tra đầu`}</h3>
+          <h3>
+            {result.score.accuracy === 1
+              ? 'Chính xác'
+              : `${result.perfect ? 'Đã sửa đúng. Lần kiểm tra đầu đúng' : 'Lần kiểm tra đầu đúng'} ${Math.round(result.score.accuracy * 100)}%`}
+          </h3>
           <p className="fr answer">{result.expected}</p>
-          {!result.perfect && <DiffView tokens={result.score.tokens} />}
+          {result.score.accuracy < 1 && <DiffView tokens={result.score.tokens} />}
           {result.added_entry_ids.length > 0 && (
             <p className="muted">Đã thêm {result.added_entry_ids.length} từ vào danh sách ôn tập.</p>
           )}

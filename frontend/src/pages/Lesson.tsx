@@ -1,0 +1,109 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { api, unwrap } from '../api/client'
+import QuestionCard from '../components/QuestionCard'
+import { localDay } from '../lib/today'
+
+function PlayButton({ src, label }: { src: string; label: string }) {
+  const audio = useRef<HTMLAudioElement | null>(null)
+  return (
+    <button
+      type="button"
+      className="secondary small"
+      aria-label={`Nghe: ${label}`}
+      onClick={() => {
+        audio.current ??= new Audio(src)
+        audio.current.currentTime = 0
+        void audio.current.play()
+      }}
+    >
+      Nghe
+    </button>
+  )
+}
+
+export default function Lesson() {
+  const { noteId = '' } = useParams()
+  const qc = useQueryClient()
+  const [step, setStep] = useState(0)
+  const note = useQuery({
+    queryKey: ['grammar-note', noteId],
+    queryFn: () => unwrap(api.GET('/api/grammar-notes/{note_id}', { params: { path: { note_id: noteId } } })),
+  })
+  const done = useMutation({
+    mutationFn: () => unwrap(api.POST('/api/lessons/{note_id}/done', {
+      params: { path: { note_id: noteId } }, body: { day: localDay() },
+    })),
+    onSuccess: () => {
+      for (const key of ['grammar-notes', 'today', 'path']) void qc.invalidateQueries({ queryKey: [key] })
+    },
+  })
+
+  const checks = note.data?.quick_check_ids ?? []
+  const finishedChecks = checks.length > 0 && step >= checks.length
+  const { mutate, isIdle } = done
+  useEffect(() => {
+    if (finishedChecks && isIdle) mutate()
+  }, [finishedChecks, isIdle, mutate])
+
+  if (note.error) return <p className="error">{note.error.message}</p>
+  if (!note.data) return <p className="muted">Đang tải…</p>
+  const n = note.data
+
+  return (
+    <article className="lesson">
+      <p className="crumbs"><Link to="/knowledge">Kiến thức</Link></p>
+      <header className="page-head">
+        <h1 className="fr">{n.title}</h1>
+        <span className="counter">{n.level}</span>
+      </header>
+      <div className="note-body">{n.body_md}</div>
+
+      {n.examples.length > 0 && (
+        <section>
+          <h2>Ví dụ</h2>
+          <ul className="examples">
+            {n.examples.map((ex) => (
+              <li key={ex.fr}>
+                {ex.audio_url && <PlayButton src={ex.audio_url} label={ex.fr} />}
+                <span className="fr">{ex.fr}</span>
+                <span className="muted">{ex.vi}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {n.pitfalls_vi && (
+        <section className="pitfalls">
+          <h2>Lỗi hay gặp</h2>
+          <div className="note-body">{n.pitfalls_vi}</div>
+        </section>
+      )}
+
+      {done.isSuccess ? (
+        <section className="feedback ok" aria-live="polite">
+          <h3>Đã học xong bài này.</h3>
+          <div className="actions">
+            <Link className="button" to="/path">Về lộ trình</Link>
+            <Link className="button secondary" to="/knowledge">Bài khác</Link>
+          </div>
+        </section>
+      ) : checks.length > 0 ? (
+        !finishedChecks && (
+          <section>
+            <h2>Kiểm tra nhanh <span className="counter">{step + 1} / {checks.length}</span></h2>
+            <QuestionCard key={checks[step]} questionId={checks[step]} mode="practice"
+              onNext={() => setStep((s) => s + 1)} />
+          </section>
+        )
+      ) : (
+        <div className="actions">
+          <button type="button" onClick={() => done.mutate()} disabled={done.isPending}>Đánh dấu đã học</button>
+        </div>
+      )}
+      {done.error && <p className="error">{done.error.message}</p>}
+    </article>
+  )
+}

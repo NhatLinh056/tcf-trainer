@@ -11,10 +11,10 @@ from tcf.content.router import get_active_question
 from tcf.practice.models import Attempt, SkillRating
 from tcf.rating import START_RATING, level_for, update
 
-Mode = Literal["practice", "placement", "checkpoint"]
+Mode = Literal["practice", "placement", "checkpoint", "exam"]
 SECTIONS = ("listening", "structures", "reading")
 K_FACTORS: dict[str, tuple[float, float]] = {
-    "practice": (24, 8), "placement": (60, 0), "checkpoint": (24, 8),
+    "practice": (24, 8), "placement": (60, 0), "checkpoint": (24, 8), "exam": (0, 0),
 }
 
 

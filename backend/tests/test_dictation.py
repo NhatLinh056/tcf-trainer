@@ -134,6 +134,7 @@ def test_first_check_is_the_score(client: TestClient, session: Session) -> None:
     _check(client, "le loyé est")
     body = _check(client, "le loyer est cher")
     assert body["perfect"] is True and body["expected"] == "Le loyer est cher."
+    assert body["score"]["accuracy"] == 0.5  # the first check, not the corrected one
     attempts = session.scalars(select(DictationAttempt)).all()
     assert len(attempts) == 1
     assert (attempts[0].accuracy, attempts[0].checks, attempts[0].final) == (0.5, 2, True)
