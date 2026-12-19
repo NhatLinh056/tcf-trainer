@@ -1,9 +1,15 @@
-"""Generate the audio files for content, cached by a hash of voice and text."""
+"""Generate the audio files for content, cached by a hash of voice and text.
+
+Dictations that come with recordings by real people (``audio_refs``, e.g. from
+Tatoeba) are downloaded once instead, at most one file per ``delay`` seconds.
+"""
 
 import hashlib
 import io
+import time
+import urllib.request
 import wave
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,7 +19,7 @@ from sqlalchemy.orm import Session
 
 from tcf.audio.synth import Synthesizer
 from tcf.audio.voices import VOICE_MAP
-from tcf.content.models import Dictation, Question, VocabEntry
+from tcf.content.models import Dictation, GrammarNote, Question, VocabEntry
 
 VOCAB_VOICE = "f1"
 
@@ -22,6 +28,7 @@ VOCAB_VOICE = "f1"
 class BuildReport:
     generated: int = 0
     skipped: int = 0
+    downloaded: int = 0
 
 
 def _hash(text: str) -> str:
@@ -34,6 +41,17 @@ def audio_key(voice: str, text: str) -> str:
 
 def script_key(turns: Iterable[dict[str, Any]]) -> str:
     return _hash("\n".join(f"{VOICE_MAP[t['voice']].key()}|{t['text']}" for t in turns))
+
+
+def human_key(url: str) -> str:
+    return "h-" + _hash(url)
+
+
+def http_bytes(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "tcf-trainer"})
+    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (content URLs)
+        data: bytes = response.read()
+    return data
 
 
 def concat_wav(chunks: list[bytes], pause_ms: int = 400) -> bytes:
@@ -82,8 +100,11 @@ def _synthesize_all(
     return out
 
 
-def build_audio(session: Session, synth: Synthesizer, audio_dir: Path) -> BuildReport:
-    """Create missing audio for listening questions, dictation sentences and vocabulary.
+def build_audio(
+    session: Session, synth: Synthesizer, audio_dir: Path,
+    fetch_audio: Callable[[str], bytes] = http_bytes, delay: float = 1.0,
+) -> BuildReport:
+    """Create missing audio for listening, dictation, vocabulary and grammar examples.
 
     Pass 1 works out every file that is needed and which (voice, text) clips are
     missing; pass 2 synthesizes those clips in batches and writes the files.
@@ -104,8 +125,27 @@ def build_audio(session: Session, synth: Synthesizer, audio_dir: Path) -> BuildR
         if q.script:
             q.audio_key = plan(script_key(q.script),
                                [(t["voice"], t["text"]) for t in q.script])
+    downloads: dict[str, str] = {}  # key -> url
     for d in session.scalars(select(Dictation).where(Dictation.active.is_(True))):
-        d.audio_keys = [plan(audio_key(d.voice, s), [(d.voice, s)]) for s in d.sentences]
+        if d.audio_refs:
+            keys: list[str | None] = []
+            for ref in d.audio_refs:
+                key = human_key(ref["url"])
+                if (audio_dir / f"{key}.mp3").is_file():
+                    report.skipped += 1
+                else:
+                    downloads[key] = ref["url"]
+                keys.append(key)
+            d.audio_keys = keys
+        else:
+            d.audio_keys = [plan(audio_key(d.voice, s), [(d.voice, s)]) for s in d.sentences]
+    for note in session.scalars(select(GrammarNote).where(GrammarNote.active.is_(True))):
+        if note.examples:
+            note.examples = [
+                {**ex, "audio_key": plan(audio_key(VOCAB_VOICE, ex["fr"]),
+                                         [(VOCAB_VOICE, ex["fr"])])}
+                for ex in note.examples
+            ]
     for e in session.scalars(select(VocabEntry).where(VocabEntry.active.is_(True),
                                                       VocabEntry.source == "content")):
         e.audio_key = plan(audio_key(VOCAB_VOICE, e.fr), [(VOCAB_VOICE, e.fr)])
@@ -115,6 +155,11 @@ def build_audio(session: Session, synth: Synthesizer, audio_dir: Path) -> BuildR
         parts = [audio[clip] for clip in clips]
         _write(audio_dir / f"{key}.wav", parts[0] if len(parts) == 1 else concat_wav(parts))
         report.generated += 1
+    for n, (key, url) in enumerate(downloads.items()):
+        if n and delay:
+            time.sleep(delay)
+        _write(audio_dir / f"{key}.mp3", fetch_audio(url))
+        report.downloaded += 1
 
     session.flush()
     return report

@@ -28,6 +28,8 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.11",
     "types-pyyaml>=6.0",
+    "openpyxl>=3.1.5",
+    "types-openpyxl>=3.1.5.20261216",
 ]
 tts = [
     "piper-tts>=1.3",

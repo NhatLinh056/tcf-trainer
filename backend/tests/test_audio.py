@@ -136,3 +136,52 @@ def test_build_batches_per_voice(session: Session, tmp_path: Path) -> None:
     assert voices == ["f1", "m1"]
     f1_texts = dict(synth.batches)["f1"]
     assert "le loyer" in f1_texts and "Tu as fini le rapport pour demain ?" in f1_texts
+
+
+def test_human_audio_downloaded_once(session: Session, tmp_path: Path) -> None:
+    refs = [{"url": f"https://tatoeba.org/audio/download/{i}", "licence": "CC-BY-SA-4.0",
+             "author": "vlecomte"} for i in (1, 2)]
+    session.add(Dictation(id="di-a2-9001", level="A2", topic="t", title="T", voice="f1",
+                          sentences=["Une phrase.", "Deux phrases."], audio_keys=[None, None],
+                          audio_refs=refs, active=True))
+    session.flush()
+    fetched: list[str] = []
+
+    def fake_fetch(url: str) -> bytes:
+        fetched.append(url)
+        return b"ID3fake-mp3"
+
+    synth = FakeSynth()
+    report = build_audio(session, synth, tmp_path, fetch_audio=fake_fetch, delay=0)
+    build_audio(session, synth, tmp_path, fetch_audio=fake_fetch, delay=0)
+    assert fetched == [r["url"] for r in refs]
+    assert report.downloaded == 2
+    assert ("Une phrase.", "f1") not in synth.calls
+    d = session.get(Dictation, "di-a2-9001")
+    assert d is not None and all(k and k.startswith("h-") for k in d.audio_keys)
+    assert (tmp_path / f"{d.audio_keys[0]}.mp3").read_bytes() == b"ID3fake-mp3"
+
+
+def test_audio_url_mp3(tmp_path: Path) -> None:
+    from tcf.audio.urls import audio_url_for
+
+    (tmp_path / "h-abc.mp3").write_bytes(b"x")
+    (tmp_path / "k1.wav").write_bytes(b"x")
+    assert audio_url_for("h-abc", tmp_path) == "/audio/h-abc.mp3"
+    assert audio_url_for("k1", tmp_path) == "/audio/k1.wav"
+    assert audio_url_for("missing", tmp_path) is None
+
+
+def test_note_examples_get_audio(session: Session, tmp_path: Path) -> None:
+    from tcf.content.models import GrammarNote
+
+    session.add(GrammarNote(id="gn-x", level="B1", title="T", body_md="B", active=True,
+                            examples=[{"fr": "Il faut que tu viennes.", "vi": "Bạn phải đến."}]))
+    session.flush()
+    synth = FakeSynth()
+    build_audio(session, synth, tmp_path)
+    note = session.get(GrammarNote, "gn-x")
+    assert note is not None
+    key = note.examples[0]["audio_key"]
+    assert key == audio_key("f1", "Il faut que tu viennes.")
+    assert (tmp_path / f"{key}.wav").is_file()

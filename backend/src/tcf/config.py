@@ -14,6 +14,15 @@ class Settings(BaseSettings):
     local_content_dir: Path = Path("../content-local")
     audio_dir: Path = Path("../data/audio")
     voices_dir: Path = Path("../data/voices")
+    data_dir: Path = Path("../data")
+
+    @property
+    def sources_dir(self) -> Path:
+        return self.data_dir / "sources"
+
+    @property
+    def lexicon_path(self) -> Path:
+        return self.data_dir / "lexicon.tsv"
 
 
 @lru_cache
