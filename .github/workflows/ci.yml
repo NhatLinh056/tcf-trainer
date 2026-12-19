@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tcf
+          POSTGRES_PASSWORD: tcf
+          POSTGRES_DB: tcf_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U tcf" --health-interval 2s --health-timeout 3s --health-retries 20
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      TCF_DATABASE_URL: postgresql+psycopg://tcf:tcf@localhost:5433/tcf_test
+      TCF_TEST_DATABASE_URL: postgresql+psycopg://tcf:tcf@localhost:5433/tcf_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run mypy src
+      - run: uv run pytest -q
