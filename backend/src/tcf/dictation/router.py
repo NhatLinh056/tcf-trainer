@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from tcf.audio.urls import audio_url_for
 from tcf.config import Settings, get_settings
 from tcf.content.models import Dictation
+from tcf.content.pool import practice_filter
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
 from tcf.dictation.scoring import SentenceScore, score_sentence
@@ -59,7 +60,7 @@ def _summary(d: Dictation) -> DictationSummary:
 
 @router.get("/dictations", response_model=list[DictationSummary])
 def list_dictations(session: SessionDep, level: str | None = None) -> list[DictationSummary]:
-    stmt = select(Dictation).where(Dictation.active.is_(True)).order_by(Dictation.id)
+    stmt = select(Dictation).where(practice_filter(Dictation)).order_by(Dictation.id)
     if level:
         stmt = stmt.where(Dictation.level == level)
     return [_summary(d) for d in session.scalars(stmt)]

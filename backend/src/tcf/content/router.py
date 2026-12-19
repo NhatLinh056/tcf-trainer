@@ -1,16 +1,18 @@
 """Read-only access to content: questions (without answers), passages, notes, coverage."""
 
 from collections import defaultdict
+from datetime import date
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from tcf.audio.urls import audio_url_for
 from tcf.config import Settings, get_settings
-from tcf.content.models import Dictation, GrammarNote, Passage, Question, VocabEntry
+from tcf.content.models import Dictation, GrammarNote, Passage, Question, QuestionFlag, VocabEntry
+from tcf.content.pool import practice_filter
 from tcf.db import get_session
 
 router = APIRouter(tags=["content"])
@@ -73,6 +75,21 @@ def get_question(question_id: str, session: SessionDep, settings: SettingsDep) -
     )
 
 
+class FlagIn(BaseModel):
+    reason: str = Field(min_length=1, max_length=1000)
+    day: date
+
+
+@router.post("/questions/{question_id}/flag")
+def flag_question(question_id: str, body: FlagIn, session: SessionDep) -> dict[str, str]:
+    """Hide a question the learner believes is wrong; a later fix clears the flag by hand."""
+    question = get_active_question(session, question_id)
+    question.flagged = True
+    session.add(QuestionFlag(question_id=question.id, reason=body.reason, day=body.day))
+    session.commit()
+    return {"status": "flagged"}
+
+
 @router.get("/passages/{passage_id}", response_model=PassageOut)
 def get_passage(passage_id: str, session: SessionDep) -> PassageOut:
     passage = session.get(Passage, passage_id)
@@ -94,11 +111,11 @@ def coverage(session: Session) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = defaultdict(dict)
     counts: dict[tuple[str, str], int] = defaultdict(int)
     for section, level in session.execute(
-        select(Question.section, Question.level).where(Question.active.is_(True))
+        select(Question.section, Question.level).where(practice_filter(Question))
     ):
         counts[(section, level)] += 1
     for sentences, level in session.execute(
-        select(Dictation.sentences, Dictation.level).where(Dictation.active.is_(True))
+        select(Dictation.sentences, Dictation.level).where(practice_filter(Dictation))
     ):
         counts[("dictation", level)] += len(sentences)
     for (level,) in session.execute(

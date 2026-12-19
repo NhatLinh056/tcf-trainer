@@ -19,11 +19,19 @@ app.add_typer(audio_app, name="audio")
 
 
 DirArg = Annotated[Path | None, typer.Argument(help="Content directory (default: settings).")]
+LocalOpt = Annotated[
+    list[Path] | None,
+    typer.Option("--local", help="Git-ignored content directory (any licence). Repeatable; "
+                                 "default: settings.local_content_dir when it exists."),
+]
 
 
-def _load(content_dir: Path) -> list[Pack]:
+def _load(content_dir: Path | None, local: list[Path] | None) -> list[Pack]:
+    settings = get_settings()
+    if local is None:
+        local = [settings.local_content_dir] if settings.local_content_dir.is_dir() else []
     try:
-        return load_packs(content_dir)
+        return load_packs(content_dir or settings.content_dir, local)
     except ContentError as exc:
         for error in exc.errors:
             typer.echo(error, err=True)
@@ -32,17 +40,33 @@ def _load(content_dir: Path) -> list[Pack]:
 
 
 @app.command()
-def validate(content_dir: DirArg = None) -> None:
+def validate(content_dir: DirArg = None, local: LocalOpt = None) -> None:
     """Check every content pack without touching the database."""
-    packs = _load(content_dir or get_settings().content_dir)
+    packs = _load(content_dir, local)
     total = sum(len(p.items) for p in packs)
     typer.echo(f"OK: {len(packs)} pack(s), {total} item(s).")
 
 
+@app.command()
+def check(content_dir: DirArg = None, local: LocalOpt = None) -> None:
+    """Content rules beyond the schema: evidence, reused texts, answer-length bias."""
+    from tcf.content.check import check_packs
+
+    report = check_packs(_load(content_dir, local))
+    for warning in report.warnings:
+        typer.echo(f"warning: {warning}")
+    for error in report.errors:
+        typer.echo(f"error: {error}", err=True)
+    if report.errors:
+        typer.echo(f"{len(report.errors)} error(s).", err=True)
+        raise typer.Exit(1)
+    typer.echo(f"OK: {len(report.warnings)} warning(s).")
+
+
 @app.command("import")
-def import_cmd(content_dir: DirArg = None) -> None:
+def import_cmd(content_dir: DirArg = None, local: LocalOpt = None) -> None:
     """Validate and import the content packs into the database."""
-    packs = _load(content_dir or get_settings().content_dir)
+    packs = _load(content_dir, local)
     with session_factory()() as session:
         report = import_packs(session, packs)
         session.commit()

@@ -15,6 +15,7 @@ from sqlalchemy import distinct, func, select
 from sqlalchemy.orm import Session
 
 from tcf.content.models import Dictation, Passage, Question
+from tcf.content.pool import practice_filter
 from tcf.dictation.models import DictationAttempt
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt
@@ -129,13 +130,15 @@ def _units(session: Session, section: str, day: date) -> list[Unit]:
             Unit(id=d.id, difficulty=LEVEL_RATING[d.level],
                  tier=0 if d.id not in seen else (1 if seen[d.id] < 0.9 else 2),
                  item_ids=[d.id], size=len(d.sentences))
-            for d in session.scalars(select(Dictation).where(Dictation.active.is_(True)))
+            for d in session.scalars(select(Dictation).where(practice_filter(Dictation)))
         ]
     history = _question_history(session, day)
     if section == "reading":
+        usable = set(session.scalars(
+            select(Question.id).where(practice_filter(Question), Question.section == "reading")))
         units = []
-        for p in session.scalars(select(Passage).where(Passage.active.is_(True))):
-            qids = [q.id for q in p.questions if q.active]
+        for p in session.scalars(select(Passage).where(practice_filter(Passage))):
+            qids = [q.id for q in p.questions if q.id in usable]
             if qids:
                 tier = min(_tier(history.get(q), day) for q in qids)
                 units.append(Unit(id=p.id, difficulty=LEVEL_RATING[p.level], tier=tier,
@@ -145,7 +148,7 @@ def _units(session: Session, section: str, day: date) -> list[Unit]:
         Unit(id=q.id, difficulty=q.difficulty, tier=_tier(history.get(q.id), day),
              item_ids=[q.id])
         for q in session.scalars(
-            select(Question).where(Question.active.is_(True), Question.section == section)
+            select(Question).where(practice_filter(Question), Question.section == section)
         )
     ]
 

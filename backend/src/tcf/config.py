@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://tcf:tcf@localhost:5433/tcf"
     content_dir: Path = Path("../content")
+    local_content_dir: Path = Path("../content-local")
     audio_dir: Path = Path("../data/audio")
     voices_dir: Path = Path("../data/voices")
 

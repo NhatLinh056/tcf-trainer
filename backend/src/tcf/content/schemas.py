@@ -1,12 +1,24 @@
 """Pydantic schemas for content pack items (one model per ``kind``)."""
 
-from typing import Literal
+from datetime import date
+from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Level = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
 Voice = Literal["f1", "f2", "m1", "m2"]
-Kind = Literal["vocab", "grammar_notes", "structures", "listening", "reading", "dictation"]
+Kind = Literal[
+    "vocab", "grammar_notes", "structures", "listening", "reading", "dictation", "path",
+]
+Licence = Literal[
+    "original", "CC0-1.0", "CC-BY-2.0-FR", "CC-BY-2.5", "CC-BY-4.0", "CC-BY-SA-4.0",
+    "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "etalab-2.0", "unknown",
+]
+# Licences allowed in the public ``content/`` directory (the repository is public).
+PUBLIC_LICENCES: frozenset[str] = frozenset({
+    "original", "CC0-1.0", "CC-BY-2.0-FR", "CC-BY-2.5", "CC-BY-4.0", "CC-BY-SA-4.0",
+    "etalab-2.0",
+})
 
 
 class _Item(BaseModel):
@@ -34,6 +46,45 @@ class _Choice(BaseModel):
         return cleaned
 
 
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class SourceInfo(_Strict):
+    """Where an item that was not written for this project comes from."""
+
+    name: str = Field(min_length=1)
+    url: str = Field(min_length=1)
+    licence: Licence
+    author: str | None = None
+    retrieved: date
+
+
+class AudioRef(_Strict):
+    """A recording by a real person, downloaded once by ``tcf audio build``."""
+
+    url: str = Field(min_length=1)
+    licence: Licence
+    author: str = Field(min_length=1)
+
+
+class _Provenance(BaseModel):
+    """Source, practice/exam split and how the level was set."""
+
+    source: SourceInfo | None = None
+    split: Literal["practice", "exam"] = "practice"
+    exam_form: str | None = Field(default=None, pattern=r"^[A-Z]$")
+    level_source: Literal["auto", "reviewed"] = "reviewed"
+
+    @model_validator(mode="after")
+    def _form_matches_split(self) -> Self:
+        if self.split == "exam" and not self.exam_form:
+            raise ValueError("exam_form is required when split is 'exam'")
+        if self.split == "practice" and self.exam_form:
+            raise ValueError("exam_form is only allowed when split is 'exam'")
+        return self
+
+
 class VocabItem(_Item):
     fr: str = Field(min_length=1)
     vi: str = Field(min_length=1)
@@ -45,13 +96,27 @@ class VocabItem(_Item):
     example_vi: str | None = None
 
 
+class Example(_Strict):
+    fr: str = Field(min_length=1)
+    vi: str = Field(min_length=1)
+
+
+class QuickCheck(_Item, _Choice):
+    pass
+
+
 class GrammarNoteItem(_Item):
     level: Level
     title: str = Field(min_length=1)
     body_md: str = Field(min_length=1)
+    category: Literal["grammar", "strategy"] = "grammar"
+    order: int = 0
+    examples: list[Example] = Field(default_factory=list)
+    pitfalls_vi: str | None = None
+    quick_check: list[QuickCheck] = Field(default_factory=list)
 
 
-class StructuresItem(_Item, _Choice):
+class StructuresItem(_Item, _Choice, _Provenance):
     level: Level
     topic: str = Field(min_length=1)
     grammar_note: str | None = None
@@ -64,18 +129,19 @@ class ScriptTurn(BaseModel):
     text: str = Field(min_length=1)
 
 
-class ListeningItem(_Item, _Choice):
+class ListeningItem(_Item, _Choice, _Provenance):
     level: Level
     topic: str = Field(min_length=1)
     format: Literal["dialogue", "announcement", "voicemail", "interview", "news"]
     script: list[ScriptTurn] = Field(min_length=1)
+    evidence: str | None = None
 
 
 class ReadingQuestion(_Item, _Choice):
-    pass
+    evidence: str | None = None
 
 
-class ReadingItem(_Item):
+class ReadingItem(_Item, _Provenance):
     level: Level
     topic: str = Field(min_length=1)
     format: Literal["notice", "email", "ad", "article", "letter"]
@@ -84,12 +150,30 @@ class ReadingItem(_Item):
     questions: list[ReadingQuestion] = Field(min_length=1)
 
 
-class DictationItem(_Item):
+class DictationItem(_Item, _Provenance):
     level: Level
     topic: str = Field(min_length=1)
     title: str = Field(min_length=1)
     voice: Voice
     sentences: list[str] = Field(min_length=1)
+    audio: list[AudioRef] | None = None
+
+    @model_validator(mode="after")
+    def _one_recording_per_sentence(self) -> Self:
+        if self.audio is not None and len(self.audio) != len(self.sentences):
+            raise ValueError("audio must have one recording per sentence")
+        return self
+
+
+class UnitItem(_Item):
+    """One unit of the learning path."""
+
+    level: Level
+    order: int
+    title_vi: str = Field(min_length=1)
+    grammar_note_ids: list[str] = Field(min_length=1)
+    theme: str = Field(min_length=1)
+    format_focus: str | None = None
 
 
 ITEM_MODELS: dict[str, type[_Item]] = {
@@ -99,4 +183,5 @@ ITEM_MODELS: dict[str, type[_Item]] = {
     "listening": ListeningItem,
     "reading": ReadingItem,
     "dictation": DictationItem,
+    "path": UnitItem,
 }

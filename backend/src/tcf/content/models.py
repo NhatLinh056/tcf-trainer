@@ -4,9 +4,10 @@ Rows are never deleted by an import: items removed from the packs are marked
 ``active = False`` so that progress pointing at them survives.
 """
 
+from datetime import date
 from typing import Any
 
-from sqlalchemy import JSON, Boolean, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Date, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from tcf.db import Base
@@ -36,10 +37,22 @@ class GrammarNote(Base):
     level: Mapped[str] = mapped_column(String(2))
     title: Mapped[str] = mapped_column(String(200))
     body_md: Mapped[str] = mapped_column(Text)
+    category: Mapped[str] = mapped_column(String(16), default="grammar")
+    order: Mapped[int] = mapped_column(Integer, default=0)
+    examples: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    pitfalls_vi: Mapped[str | None] = mapped_column(Text)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
-class Passage(Base):
+class _Provenance:
+    """Columns shared by content that can come from outside or be held out for exams."""
+
+    split: Mapped[str] = mapped_column(String(8), default="practice", index=True)
+    exam_form: Mapped[str | None] = mapped_column(String(4))
+    source_info: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+
+
+class Passage(_Provenance, Base):
     __tablename__ = "passages"
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -55,7 +68,7 @@ class Passage(Base):
     )
 
 
-class Question(Base):
+class Question(_Provenance, Base):
     __tablename__ = "questions"
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -72,12 +85,14 @@ class Question(Base):
     script: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)
     audio_key: Mapped[str | None] = mapped_column(String(32))
     difficulty: Mapped[float] = mapped_column(Float)
+    evidence: Mapped[str | None] = mapped_column(Text)
+    flagged: Mapped[bool] = mapped_column(Boolean, default=False)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 
     passage: Mapped[Passage | None] = relationship(back_populates="questions")
 
 
-class Dictation(Base):
+class Dictation(_Provenance, Base):
     __tablename__ = "dictations"
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -87,4 +102,31 @@ class Dictation(Base):
     voice: Mapped[str] = mapped_column(String(8))
     sentences: Mapped[list[str]] = mapped_column(JSON)
     audio_keys: Mapped[list[str | None]] = mapped_column(JSON, default=list)
+    audio_refs: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON)
     active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class Unit(Base):
+    """A unit of the learning path: one or two grammar notes, a theme and a level."""
+
+    __tablename__ = "units"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    level: Mapped[str] = mapped_column(String(2))
+    order: Mapped[int] = mapped_column(Integer)
+    title_vi: Mapped[str] = mapped_column(String(200))
+    grammar_note_ids: Mapped[list[str]] = mapped_column(JSON)
+    theme: Mapped[str] = mapped_column(String(64))
+    format_focus: Mapped[str | None] = mapped_column(String(16))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class QuestionFlag(Base):
+    """A learner's report that a question is wrong; the question is hidden until fixed."""
+
+    __tablename__ = "question_flags"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), index=True)
+    reason: Mapped[str] = mapped_column(Text)
+    day: Mapped[date] = mapped_column(Date)

@@ -21,8 +21,10 @@ services:
     build: ./backend
     environment:
       TCF_DATABASE_URL: postgresql+psycopg://tcf:tcf@db:5432/tcf
+      TCF_LOCAL_CONTENT_DIR: /content-local
     volumes:
       - ./content:/content:ro
+      - ./content-local:/content-local:ro
       - ./data:/data
     ports:
       - "8000:8000"

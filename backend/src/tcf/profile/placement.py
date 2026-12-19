@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from tcf.content.models import Question
+from tcf.content.pool import practice_filter
 
 PLACEMENT_SIZE = {"listening": 7, "structures": 6, "reading": 7}
 PLACEMENT_LEVELS = ("A2", "B1", "B2")
@@ -17,7 +18,7 @@ def placement_question_ids(session: Session) -> list[str]:
     for section, size in PLACEMENT_SIZE.items():
         rows = session.scalars(
             select(Question).where(
-                Question.active.is_(True), Question.section == section,
+                practice_filter(Question), Question.section == section,
                 Question.level.in_(PLACEMENT_LEVELS),
             ).order_by(Question.passage_id, Question.id)
         ).all()

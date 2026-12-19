@@ -9,3 +9,5 @@ dist/
 data/
 .superpowers/
 .env
+content-local/*
+!content-local/README.md
