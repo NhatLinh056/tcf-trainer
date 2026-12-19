@@ -1,0 +1,385 @@
+# Held-out mock exam, form A. Texts and questions are original.
+kind: reading
+items:
+  - id: ex-a-re-01
+    level: A1
+    split: exam
+    exam_form: A
+    topic: alimentation
+    format: notice
+    title: "Boulangerie Martin"
+    text: |
+      Ouvert du mardi au dimanche, de 7 h à 19 h.
+      Fermé le lundi.
+    questions:
+      - id: ex-a-re-01-q1
+        prompt: "Quel jour la boulangerie est-elle fermée ?"
+        options: ["Le mardi", "Le dimanche", "Le lundi", "Le samedi"]
+        answer: 2
+        evidence: "Fermé le lundi"
+        explanation_vi: "Tiệm bánh đóng cửa thứ Hai."
+
+  - id: ex-a-re-02
+    level: A1
+    split: exam
+    exam_form: A
+    topic: relations
+    format: letter
+    title: "Message de Paul"
+    text: |
+      Maman,
+      Je suis chez Thomas. Je rentre à 18 heures.
+      Bisous, Paul
+    questions:
+      - id: ex-a-re-02-q1
+        prompt: "Où est Paul ?"
+        options: ["Chez un ami", "À l'école", "À la maison", "Au travail"]
+        answer: 0
+        evidence: "Je suis chez Thomas"
+        explanation_vi: "Paul đang ở nhà Thomas (một người bạn)."
+
+  - id: ex-a-re-03
+    level: A1
+    split: exam
+    exam_form: A
+    topic: ville
+    format: notice
+    title: "Parc des Lilas"
+    text: |
+      Les chiens sont interdits dans le parc.
+      Merci !
+    questions:
+      - id: ex-a-re-03-q1
+        prompt: "Qu'est-ce qui est interdit dans le parc ?"
+        options: ["Les vélos électriques", "Les enfants seuls", "Les chiens", "Les pique-niques"]
+        answer: 2
+        evidence: "Les chiens sont interdits"
+        explanation_vi: "Cấm chó vào công viên."
+
+  - id: ex-a-re-04
+    level: A1
+    split: exam
+    exam_form: A
+    topic: loisirs
+    format: ad
+    title: "Cinéma Lumière"
+    text: |
+      Mercredi : toutes les places à 5 euros !
+    questions:
+      - id: ex-a-re-04-q1
+        prompt: "Combien coûte une place le mercredi ?"
+        options: ["15 euros", "50 euros", "Rien", "5 euros"]
+        answer: 3
+        evidence: "toutes les places à 5 euros"
+        explanation_vi: "Thứ Tư mọi vé đều 5 euro."
+
+  - id: ex-a-re-05
+    level: A2
+    split: exam
+    exam_form: A
+    topic: logement
+    format: ad
+    title: "À louer"
+    text: |
+      Studio meublé de 25 m², centre-ville, près de la gare.
+      Loyer : 480 euros par mois, charges comprises.
+      Libre le 1er septembre. Pas d'animaux.
+      Contact : 06 45 78 12 90 (après 18 h).
+    questions:
+      - id: ex-a-re-05-q1
+        prompt: "Le loyer comprend…"
+        options: ["l'électricité seulement.", "une place de parking.", "les charges.", "un animal."]
+        answer: 2
+        evidence: "charges comprises"
+        explanation_vi: "Giá thuê đã gồm phí dịch vụ (« charges comprises »)."
+      - id: ex-a-re-05-q2
+        prompt: "Quand peut-on téléphoner ?"
+        options: ["Le soir", "Le matin", "À midi", "Le dimanche seulement"]
+        answer: 0
+        evidence: "après 18 h"
+        explanation_vi: "Gọi sau 18 giờ, tức buổi tối."
+
+  - id: ex-a-re-06
+    level: A2
+    split: exam
+    exam_form: A
+    topic: travail
+    format: email
+    title: "Objet : Réunion annulée"
+    text: |
+      Bonjour à tous,
+      La réunion d'équipe de jeudi est annulée car Mme Lambert est malade. Nous la ferons mardi prochain, à la même heure, dans la salle 4.
+      Bonne journée,
+      Karim
+    questions:
+      - id: ex-a-re-06-q1
+        prompt: "Pourquoi la réunion est-elle annulée ?"
+        options: ["Quelqu'un est malade.", "La salle est occupée.", "Karim est en vacances.", "Il y a une grève."]
+        answer: 0
+        evidence: "Mme Lambert est malade"
+        explanation_vi: "Bà Lambert bị ốm."
+      - id: ex-a-re-06-q2
+        prompt: "Qu'est-ce qui change pour la nouvelle réunion ?"
+        options: ["L'heure", "La salle seulement", "Le jour", "Les participants"]
+        answer: 2
+        evidence: "mardi prochain, à la même heure"
+        explanation_vi: "Cuộc họp chuyển sang thứ Ba tuần sau, giờ giữ nguyên: điều thay đổi chính là ngày."
+
+  - id: ex-a-re-07
+    level: A2
+    split: exam
+    exam_form: A
+    topic: santé
+    format: notice
+    title: "Centre médical des Tilleuls"
+    text: |
+      Les rendez-vous se prennent uniquement par téléphone ou sur internet.
+      Pour une urgence le soir ou le week-end, appelez le 15.
+      Merci d'arriver dix minutes avant votre rendez-vous avec votre carte Vitale.
+    questions:
+      - id: ex-a-re-07-q1
+        prompt: "Comment prendre rendez-vous ?"
+        options: ["Seulement à l'accueil du centre", "Par courrier", "À distance", "Sans rendez-vous"]
+        answer: 2
+        evidence: "uniquement par téléphone ou sur internet"
+        explanation_vi: "Chỉ đặt lịch qua điện thoại hoặc internet."
+      - id: ex-a-re-07-q2
+        prompt: "Que faut-il apporter ?"
+        options: ["Une photo", "Un justificatif de domicile", "De l'argent liquide", "Sa carte Vitale"]
+        answer: 3
+        evidence: "avec votre carte Vitale"
+        explanation_vi: "Mang theo thẻ bảo hiểm y tế Vitale."
+
+  - id: ex-a-re-08
+    level: B1
+    split: exam
+    exam_form: A
+    topic: environnement
+    format: article
+    title: "Une épicerie sans emballages"
+    text: |
+      Depuis six mois, l'épicerie « Le Bocal » propose des pâtes, du riz, du café ou de l'huile sans aucun emballage. Les clients viennent avec leurs propres bocaux et sacs, et se servent eux-mêmes. « Au début, beaucoup oubliaient leurs récipients, alors nous en prêtons à ceux qui n'en ont pas », explique la gérante, Inès Barre.
+      Les prix sont proches de ceux d'un supermarché bio. Le magasin attire surtout des familles du quartier, mais la gérante aimerait toucher aussi les étudiants, qui achètent souvent de petites quantités.
+    questions:
+      - id: ex-a-re-08-q1
+        prompt: "Que fait l'épicerie pour les clients sans récipient ?"
+        options: ["Elle leur en vend à prix élevé.", "Elle refuse de les servir.", "Elle leur en prête.", "Elle leur donne des sacs en plastique."]
+        answer: 2
+        evidence: "nous en prêtons à ceux qui n'en ont pas"
+        explanation_vi: "Cửa hàng cho mượn lọ đựng cho người không mang theo."
+      - id: ex-a-re-08-q2
+        prompt: "Quel nouveau public la gérante voudrait-elle attirer ?"
+        options: ["Les familles du quartier", "Les restaurants", "Les étudiants", "Les touristes"]
+        answer: 2
+        evidence: "la gérante aimerait toucher aussi les étudiants"
+        explanation_vi: "Chị muốn thu hút thêm sinh viên; gia đình là khách hiện tại."
+
+  - id: ex-a-re-09
+    level: B1
+    split: exam
+    exam_form: A
+    topic: transports
+    format: notice
+    title: "Vélos en libre-service : nouvelles règles"
+    text: |
+      À partir du 1er mai, l'abonnement annuel aux vélos en libre-service passe de 30 à 40 euros. Les trente premières minutes de chaque trajet restent gratuites pour les abonnés. Au-delà, chaque demi-heure coûte 1 euro.
+      Pour les moins de 26 ans, l'abonnement reste à 30 euros.
+      Attention : un vélo non rendu après 24 heures sera facturé 150 euros.
+    questions:
+      - id: ex-a-re-09-q1
+        prompt: "Qui ne paiera pas plus cher l'abonnement ?"
+        options: ["Tous les abonnés", "Les personnes de plus de 65 ans", "Les touristes", "Les moins de 26 ans"]
+        answer: 3
+        evidence: "Pour les moins de 26 ans, l'abonnement reste à 30 euros"
+        explanation_vi: "Người dưới 26 tuổi vẫn giữ giá 30 euro."
+      - id: ex-a-re-09-q2
+        prompt: "Un abonné utilise un vélo pendant une heure. Combien paie-t-il pour ce trajet ?"
+        options: ["Rien", "2 euros", "150 euros", "1 euro"]
+        answer: 3
+        evidence: "Au-delà, chaque demi-heure coûte 1 euro"
+        explanation_vi: "30 phút đầu miễn phí, 30 phút tiếp theo 1 euro → tổng 1 euro."
+
+  - id: ex-a-re-10
+    level: B1
+    split: exam
+    exam_form: A
+    topic: études
+    format: email
+    title: "Objet : Votre inscription au cours de français"
+    text: |
+      Madame,
+      Nous avons bien reçu votre inscription au cours de français B1 du soir. Malheureusement, ce groupe est complet. Nous vous proposons deux solutions : vous inscrire dans le groupe du samedi matin, qui a encore des places, ou rester sur liste d'attente pour le groupe du soir. Dans ce cas, nous vous contacterons dès qu'une place se libérera.
+      Merci de nous indiquer votre choix avant le 10 septembre. Sans réponse de votre part, votre inscription sera annulée et vous serez remboursée.
+      Le secrétariat
+    questions:
+      - id: ex-a-re-10-q1
+        prompt: "Quel est le problème ?"
+        options: ["Le cours du soir est supprimé.", "Le cours est complet.", "Le niveau ne correspond pas.", "Le paiement n'est pas arrivé."]
+        answer: 1
+        evidence: "ce groupe est complet"
+        explanation_vi: "Lớp buổi tối đã đủ người."
+      - id: ex-a-re-10-q2
+        prompt: "Que se passe-t-il si la personne ne répond pas ?"
+        options: ["Elle est inscrite le samedi.", "Elle reste sur la liste d'attente.", "Elle récupère son argent.", "Elle doit payer une pénalité."]
+        answer: 2
+        evidence: "votre inscription sera annulée et vous serez remboursée"
+        explanation_vi: "Không trả lời thì đăng ký bị hủy và được hoàn tiền."
+
+  - id: ex-a-re-11
+    level: B1
+    split: exam
+    exam_form: A
+    topic: loisirs
+    format: article
+    title: "Le retour des jeux de société"
+    text: |
+      Les ventes de jeux de société ont progressé de 15 % en trois ans. Pour les vendeurs, le phénomène s'explique en partie par la fatigue des écrans : après une journée devant l'ordinateur, beaucoup cherchent une activité qui réunit vraiment les gens autour d'une table. Les bars à jeux, où l'on peut emprunter des centaines de boîtes pour quelques euros, se multiplient dans les grandes villes.
+    questions:
+      - id: ex-a-re-11-q1
+        prompt: "Selon les vendeurs, pourquoi ces jeux ont-ils du succès ?"
+        options: ["Les jeux sont devenus moins chers.", "Les gens sont lassés des écrans.", "Les enfants jouent beaucoup moins dehors.", "Les jeux vidéo ont disparu."]
+        answer: 1
+        evidence: "la fatigue des écrans"
+        explanation_vi: "Người ta mệt vì màn hình và muốn hoạt động gắn kết quanh bàn."
+      - id: ex-a-re-11-q2
+        prompt: "Que peut-on faire dans un bar à jeux ?"
+        options: ["Acheter des jeux neufs à bas prix", "Emprunter des jeux", "Créer ses propres jeux de société", "Jouer en ligne"]
+        answer: 1
+        evidence: "où l'on peut emprunter des centaines de boîtes pour quelques euros"
+        explanation_vi: "Có thể mượn hàng trăm hộp trò chơi với vài euro."
+
+  - id: ex-a-re-12
+    level: B2
+    split: exam
+    exam_form: A
+    topic: travail
+    format: article
+    title: "La semaine de quatre jours à l'essai"
+    text: |
+      Une entreprise lyonnaise de 80 salariés a testé pendant un an la semaine de quatre jours, sans baisse de salaire. Le bilan est contrasté. La fatigue a diminué et les arrêts maladie ont baissé de 20 %. En revanche, certains salariés disent travailler sous pression : il faut faire en quatre jours ce qui prenait cinq jours, et les réunions ont été réduites au strict minimum. La direction a décidé de prolonger l'expérience, mais en laissant à chaque service le choix du jour libre, pour que les clients puissent toujours joindre quelqu'un.
+    questions:
+      - id: ex-a-re-12-q1
+        prompt: "Quel inconvénient certains salariés mentionnent-ils ?"
+        options: ["Un rythme de travail plus intense", "Une baisse de leur salaire", "Une augmentation des arrêts maladie", "Des réunions plus nombreuses"]
+        answer: 0
+        evidence: "certains salariés disent travailler sous pression"
+        explanation_vi: "Phải làm trong bốn ngày việc của năm ngày nên áp lực hơn."
+      - id: ex-a-re-12-q2
+        prompt: "Pourquoi chaque service choisira-t-il son jour libre ?"
+        options: ["Pour réduire encore la fatigue", "Pour organiser plus de réunions", "Pour rester joignable par les clients", "Pour respecter une nouvelle loi sur le temps de travail"]
+        answer: 2
+        evidence: "pour que les clients puissent toujours joindre quelqu'un"
+        explanation_vi: "Để khách hàng luôn liên lạc được với ai đó."
+
+  - id: ex-a-re-13
+    level: B2
+    split: exam
+    exam_form: A
+    topic: société
+    format: article
+    title: "Les « tiers-lieux » à la campagne"
+    text: |
+      Dans les villages, des cafés, des ateliers ou d'anciennes gares deviennent des « tiers-lieux » : on peut y travailler à distance, réparer un vélo, suivre un atelier numérique ou simplement prendre un café. Leurs fondateurs insistent sur un point : il ne s'agit pas d'importer la ville à la campagne. La plupart de ces lieux sont nés de besoins exprimés par les habitants eux-mêmes, et leur programme est décidé collectivement. C'est d'ailleurs ce qui explique leur succès : ceux qui sont imposés de l'extérieur, sans concertation, ferment souvent au bout de deux ou trois ans.
+    questions:
+      - id: ex-a-re-13-q1
+        prompt: "Selon l'article, qu'est-ce qui fait réussir un tiers-lieu ?"
+        options: ["Il répond à des besoins locaux.", "Il ressemble aux lieux urbains.", "Il reçoit beaucoup d'argent public.", "Il est installé dans une gare."]
+        answer: 0
+        evidence: "nés de besoins exprimés par les habitants eux-mêmes"
+        explanation_vi: "Thành công vì xuất phát từ nhu cầu của chính người dân và được quyết định tập thể."
+      - id: ex-a-re-13-q2
+        prompt: "Que se passe-t-il pour les lieux créés sans concertation ?"
+        options: ["Ils attirent surtout des citadins.", "Ils deviennent des cafés.", "Ils sont repris par la mairie.", "Ils disparaissent souvent vite."]
+        answer: 3
+        evidence: "ferment souvent au bout de deux ou trois ans"
+        explanation_vi: "Những nơi bị áp đặt từ bên ngoài thường đóng cửa sau hai, ba năm."
+
+  - id: ex-a-re-14
+    level: B2
+    split: exam
+    exam_form: A
+    topic: consommation
+    format: letter
+    title: "Réclamation"
+    text: |
+      Madame, Monsieur,
+      Le 3 mars, j'ai acheté dans votre magasin un aspirateur, payé 189 euros. Il a cessé de fonctionner le 20 avril. Lorsque je l'ai rapporté, un vendeur m'a répondu que la panne était due à une mauvaise utilisation et que la réparation serait à ma charge.
+      Je vous rappelle qu'un appareil acheté depuis moins de deux ans bénéficie de la garantie légale de conformité, et que c'est au vendeur de prouver une éventuelle mauvaise utilisation. Je vous demande donc la réparation gratuite de l'appareil ou son remplacement.
+      Veuillez agréer, Madame, Monsieur, mes salutations distinguées.
+      Julien Moreau
+    questions:
+      - id: ex-a-re-14-q1
+        prompt: "Quel argument Julien Moreau utilise-t-il ?"
+        options: ["Il a perdu son ticket de caisse.", "C'est au magasin d'apporter la preuve.", "L'appareil a plus de deux ans.", "Il exige d'être remboursé en espèces dès maintenant."]
+        answer: 1
+        evidence: "c'est au vendeur de prouver une éventuelle mauvaise utilisation"
+        explanation_vi: "Anh lập luận rằng người bán phải chứng minh việc sử dụng sai."
+
+  - id: ex-a-re-15
+    level: B2
+    split: exam
+    exam_form: A
+    topic: santé
+    format: article
+    title: "Marcher pour sa santé : moins que prévu ?"
+    text: |
+      On répète souvent qu'il faut faire 10 000 pas par jour. Pourtant, ce chiffre ne vient pas d'une étude scientifique : il a été popularisé dans les années 1960 par la publicité d'un podomètre japonais. Les recherches récentes montrent que les bénéfices pour la santé apparaissent bien avant, autour de 7 000 pas, et qu'au-delà, ils augmentent beaucoup plus lentement. Pour les chercheurs, l'essentiel est surtout de réduire le temps passé assis.
+    questions:
+      - id: ex-a-re-15-q1
+        prompt: "D'où vient l'objectif des 10 000 pas ?"
+        options: ["D'une étude médicale", "D'une loi japonaise", "D'une campagne commerciale", "D'une recommandation des médecins"]
+        answer: 2
+        evidence: "popularisé dans les années 1960 par la publicité d'un podomètre"
+        explanation_vi: "Con số này đến từ quảng cáo một máy đếm bước ở Nhật, không phải nghiên cứu khoa học."
+      - id: ex-a-re-15-q2
+        prompt: "Que disent les recherches récentes ?"
+        options: ["Il faut marcher bien plus de 10 000 pas.", "On profite déjà de bienfaits plus tôt.", "La marche n'a pas d'effet sur la santé.", "Rester assis n'a aucune importance."]
+        answer: 1
+        evidence: "les bénéfices pour la santé apparaissent bien avant, autour de 7 000 pas"
+        explanation_vi: "Lợi ích bắt đầu từ khoảng 7 000 bước."
+
+  - id: ex-a-re-16
+    level: C1
+    split: exam
+    exam_form: A
+    topic: médias
+    format: article
+    title: "L'illusion de la gratuité"
+    text: |
+      Rien n'est plus coûteux que ce qui ne coûte rien : la formule est devenue un lieu commun pour décrire les services numériques gratuits. Elle a pourtant le mérite de rappeler que l'utilisateur paie autrement, par ses données et son attention, revendues aux annonceurs. Mais réduire le débat à cette seule transaction serait une erreur. Le coût le plus lourd n'est peut-être pas individuel : en captant les recettes publicitaires dont dépendait la presse locale, ces plateformes ont contribué à la disparition de nombreux journaux, et donc d'une information de proximité dont personne ne semble mesurer la perte.
+    questions:
+      - id: ex-a-re-16-q1
+        prompt: "Selon l'auteur, quel est le coût le plus grave de la gratuité ?"
+        options: ["La revente des données personnelles", "Le déclin des journaux locaux", "Le temps perdu par les utilisateurs", "La hausse continue des prix de la publicité"]
+        answer: 1
+        evidence: "ont contribué à la disparition de nombreux journaux"
+        explanation_vi: "Thiệt hại lớn nhất mang tính tập thể: báo chí địa phương mất nguồn quảng cáo và biến mất."
+      - id: ex-a-re-16-q2
+        prompt: "Quelle est l'attitude de l'auteur envers la formule citée au début ?"
+        options: ["Il la rejette totalement, comme une idée fausse.", "Il la trouve originale.", "Il la trouve vraie mais insuffisante.", "Il l'attribue aux annonceurs."]
+        answer: 2
+        evidence: "réduire le débat à cette seule transaction serait une erreur"
+        explanation_vi: "Câu nói có giá trị nhắc nhở nhưng nếu chỉ dừng ở đó là sai lầm: đúng nhưng chưa đủ."
+
+  - id: ex-a-re-17
+    level: C1
+    split: exam
+    exam_form: A
+    topic: études
+    format: article
+    title: "Apprendre de ses erreurs"
+    text: |
+      L'école française a longtemps sanctionné l'erreur plus qu'elle ne l'a exploitée. Les travaux en sciences cognitives invitent à renverser la perspective : se tromper, à condition de recevoir rapidement un retour précis, ancre durablement les connaissances. Encore faut-il que l'élève ose se tromper. Là réside la difficulté : une évaluation qui pénalise chaque faute incite à la prudence, c'est-à-dire à ne répondre que lorsqu'on est sûr de soi, ce qui prive précisément l'apprentissage de son moteur.
+    questions:
+      - id: ex-a-re-17-q1
+        prompt: "À quelle condition l'erreur aide-t-elle à apprendre ?"
+        options: ["Si elle est sanctionnée très sévèrement par une note", "Si on la corrige vite et bien", "Si l'élève la cache", "Si elle est rare"]
+        answer: 1
+        evidence: "à condition de recevoir rapidement un retour précis"
+        explanation_vi: "Sai lầm giúp nhớ lâu nếu nhanh chóng nhận phản hồi chính xác."
+      - id: ex-a-re-17-q2
+        prompt: "Pourquoi une évaluation qui pénalise chaque faute pose-t-elle problème ?"
+        options: ["Elle rend les élèves trop prudents.", "Elle donne de trop bonnes notes à tout le monde.", "Elle oblige les élèves à répondre vite.", "Elle supprime les retours des enseignants."]
+        answer: 0
+        evidence: "incite à la prudence"
+        explanation_vi: "Phạt từng lỗi khiến học sinh dè dặt, chỉ trả lời khi chắc chắn — mất động lực học."

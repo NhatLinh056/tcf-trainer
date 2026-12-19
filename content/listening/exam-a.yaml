@@ -1,0 +1,433 @@
+# Held-out mock exam, form A. Never shown in practice until the form has been taken once.
+kind: listening
+items:
+  - id: ex-a-li-01
+    level: A1
+    split: exam
+    exam_form: A
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, combien coûte ce cahier ?"}
+      - {voice: m1, text: "Trois euros, madame."}
+    prompt: "Combien coûte le cahier ?"
+    options: ["2 euros.", "13 euros.", "30 euros.", "3 euros."]
+    answer: 3
+    evidence: "Trois euros"
+    explanation_vi: "Người bán nói « trois euros » (3 euro)."
+
+  - id: ex-a-li-02
+    level: A1
+    split: exam
+    exam_form: A
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Salut ! Je m'appelle Hugo. Et toi ?"}
+      - {voice: f2, text: "Moi, c'est Emma. J'ai vingt ans et j'habite à Lille."}
+    prompt: "Où habite Emma ?"
+    options: ["À Lyon.", "À Nice.", "À Lille.", "À Paris."]
+    answer: 2
+    evidence: "j'habite à Lille"
+    explanation_vi: "Emma nói « j'habite à Lille »."
+
+  - id: ex-a-li-03
+    level: A1
+    split: exam
+    exam_form: A
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f1, text: "Le train pour Rennes part à dix heures, voie trois."}
+    prompt: "À quelle heure part le train ?"
+    options: ["À 3 heures.", "À 10 heures.", "À 13 heures.", "À 2 heures."]
+    answer: 1
+    evidence: "part à dix heures"
+    explanation_vi: "Tàu chạy lúc « dix heures » (10 giờ); số 3 là đường ray."
+
+  - id: ex-a-li-04
+    level: A1
+    split: exam
+    exam_form: A
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu veux un thé ou un café ?"}
+      - {voice: f2, text: "Un jus d'orange, s'il te plaît."}
+    prompt: "Qu'est-ce que la femme veut boire ?"
+    options: ["Un thé.", "Un café.", "De l'eau.", "Un jus de fruit."]
+    answer: 3
+    evidence: "Un jus d'orange"
+    explanation_vi: "Chị ấy chọn nước cam (« un jus d'orange »), tức nước trái cây."
+
+  - id: ex-a-li-05
+    level: A2
+    split: exam
+    exam_form: A
+    topic: loisirs
+    format: voicemail
+    script:
+      - {voice: m2, text: "Salut Claire, c'est Antoine. Le match de basket de samedi est annulé, la salle est fermée. On joue dimanche matin à la place. Tu es libre ?"}
+    prompt: "Pourquoi le match de samedi est-il annulé ?"
+    options: ["Antoine est malade.", "Il n'y a pas assez de joueurs.", "La salle est fermée.", "Il va pleuvoir samedi."]
+    answer: 2
+    evidence: "la salle est fermée"
+    explanation_vi: "Trận đấu bị hủy vì nhà thi đấu đóng cửa."
+
+  - id: ex-a-li-06
+    level: A2
+    split: exam
+    exam_form: A
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Qu'est-ce qui ne va pas ?"}
+      - {voice: m1, text: "J'ai mal au ventre depuis hier soir, et je n'ai pas dormi."}
+      - {voice: f1, text: "Vous avez de la fièvre ?"}
+      - {voice: m1, text: "Non, je ne crois pas."}
+    prompt: "Quel est le problème de l'homme ?"
+    options: ["Il a de la fièvre.", "Il a mal au ventre.", "Il a mal à la tête.", "Il s'est cassé le bras."]
+    answer: 1
+    evidence: "J'ai mal au ventre depuis hier soir"
+    explanation_vi: "Anh ấy đau bụng từ tối qua và không bị sốt."
+
+  - id: ex-a-li-07
+    level: A2
+    split: exam
+    exam_form: A
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "L'appartement a deux chambres, une cuisine et un balcon."}
+      - {voice: m2, text: "Il y a un ascenseur ?"}
+      - {voice: f2, text: "Non, mais il est au premier étage."}
+    prompt: "Qu'est-ce qu'il n'y a pas dans l'immeuble ?"
+    options: ["Un balcon.", "Une cuisine.", "Deux chambres.", "Un ascenseur."]
+    answer: 3
+    evidence: "Non, mais il est au premier étage"
+    explanation_vi: "Tòa nhà không có thang máy, nhưng căn hộ ở tầng một."
+
+  - id: ex-a-li-08
+    level: A2
+    split: exam
+    exam_form: A
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as trouvé du travail ?"}
+      - {voice: f1, text: "Oui ! Je commence lundi dans une agence de voyage, à mi-temps, le matin."}
+    prompt: "Quand la femme va-t-elle travailler ?"
+    options: ["Le matin.", "L'après-midi.", "Le soir.", "Le week-end."]
+    answer: 0
+    evidence: "à mi-temps, le matin"
+    explanation_vi: "Chị ấy làm bán thời gian vào buổi sáng."
+
+  - id: ex-a-li-09
+    level: A2
+    split: exam
+    exam_form: A
+    topic: ville
+    format: announcement
+    script:
+      - {voice: m2, text: "La bibliothèque municipale sera exceptionnellement fermée ce jeudi. Elle rouvrira vendredi à dix heures. Vous pouvez rendre vos livres dans la boîte devant l'entrée."}
+    prompt: "Comment rendre ses livres jeudi ?"
+    options: ["À l'accueil de la mairie.", "Dans une boîte devant l'entrée.", "Par la poste.", "Ce n'est pas possible."]
+    answer: 1
+    evidence: "rendre vos livres dans la boîte devant l'entrée"
+    explanation_vi: "Có thể trả sách vào hộp đặt trước cửa thư viện."
+
+  - id: ex-a-li-10
+    level: A2
+    split: exam
+    exam_form: A
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Bonjour, je voudrais aller à Bruxelles demain."}
+      - {voice: m1, text: "Il y a un train à sept heures et un autre à onze heures."}
+      - {voice: f2, text: "Sept heures, c'est trop tôt. Je prends celui de onze heures."}
+    prompt: "Quel train la femme prend-elle ?"
+    options: ["Celui de 7 heures.", "Celui de 17 heures.", "Celui de midi.", "Celui de 11 heures."]
+    answer: 3
+    evidence: "Je prends celui de onze heures"
+    explanation_vi: "7 giờ quá sớm nên chị ấy chọn chuyến 11 giờ."
+
+  - id: ex-a-li-11
+    level: A2
+    split: exam
+    exam_form: A
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu viens à la bibliothèque avec moi pour réviser ?"}
+      - {voice: f1, text: "Je ne peux pas, je dois garder mon petit frère jusqu'à dix-huit heures. Après, si tu veux."}
+    prompt: "Pourquoi la femme ne peut-elle pas venir tout de suite ?"
+    options: ["Elle doit travailler.", "Elle n'aime pas réviser.", "La bibliothèque est fermée.", "Elle s'occupe de son frère."]
+    answer: 3
+    evidence: "je dois garder mon petit frère"
+    explanation_vi: "Chị phải trông em trai đến 18 giờ."
+
+  - id: ex-a-li-12
+    level: B1
+    split: exam
+    exam_form: A
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour monsieur Leroy, c'est Anne Petit, de l'agence Interim Plus. La mission chez Darty commence finalement le quinze et non le huit. Les horaires ne changent pas. Merci de me confirmer que cette date vous convient."}
+    prompt: "Que doit faire monsieur Leroy ?"
+    options: ["Changer ses horaires.", "Se présenter le huit.", "Confirmer la nouvelle date.", "Appeler le magasin Darty."]
+    answer: 2
+    evidence: "Merci de me confirmer que cette date vous convient"
+    explanation_vi: "Ông ấy cần xác nhận ngày mới (ngày 15) phù hợp."
+
+  - id: ex-a-li-13
+    level: B1
+    split: exam
+    exam_form: A
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je voudrais acheter une machine à laver, mais je ne veux pas dépenser plus de quatre cents euros."}
+      - {voice: f1, text: "Ce modèle est à trois cent cinquante euros. Il consomme un peu plus d'eau que celui-là, à cinq cents euros."}
+      - {voice: m1, text: "Je préfère rester dans mon budget."}
+    prompt: "Quelle machine l'homme va-t-il probablement choisir ?"
+    options: ["Celle qui consomme le moins.", "La moins chère.", "Celle à 500 euros.", "Aucune des deux."]
+    answer: 1
+    evidence: "Je préfère rester dans mon budget"
+    explanation_vi: "Anh ấy muốn giữ ngân sách 400 euro nên sẽ chọn máy 350 euro."
+
+  - id: ex-a-li-14
+    level: B1
+    split: exam
+    exam_form: A
+    topic: environnement
+    format: news
+    script:
+      - {voice: m2, text: "À partir du premier janvier, les restaurants de la ville devront trier leurs déchets alimentaires. Ces déchets seront transformés en compost pour les jardins publics. Les restaurants qui ne respecteront pas la règle pourront recevoir une amende."}
+    prompt: "Que deviendront les déchets alimentaires ?"
+    options: ["De la nourriture pour animaux.", "De l'énergie pour la ville.", "Ils seront brûlés.", "De l'engrais pour les jardins."]
+    answer: 3
+    evidence: "transformés en compost pour les jardins publics"
+    explanation_vi: "Rác thực phẩm được làm phân compost (phân bón) cho vườn công cộng."
+
+  - id: ex-a-li-15
+    level: B1
+    split: exam
+    exam_form: A
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu viens à mon anniversaire samedi ?"}
+      - {voice: m2, text: "J'aimerais bien, mais je déménage ce jour-là. Par contre, je peux passer dimanche t'apporter ton cadeau."}
+      - {voice: f1, text: "Super, viens prendre le café vers seize heures."}
+    prompt: "Que va faire l'homme ?"
+    options: ["Venir à la fête samedi.", "Envoyer un cadeau par la poste.", "Aider son amie à déménager.", "Venir dimanche après-midi."]
+    answer: 3
+    evidence: "je peux passer dimanche"
+    explanation_vi: "Thứ Bảy anh ấy chuyển nhà; anh sẽ đến uống cà phê Chủ nhật lúc 16 giờ."
+
+  - id: ex-a-li-16
+    level: B1
+    split: exam
+    exam_form: A
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f2, text: "Mesdames et messieurs, suite à un incident technique, notre train s'arrêtera quelques minutes en gare de Dijon. Les passagers en correspondance pour Besançon sont priés de se rendre au guichet : un bus les attendra."}
+    prompt: "Que doivent faire les passagers pour Besançon ?"
+    options: ["Rester dans le train.", "Prendre le train suivant.", "Aller au guichet à Dijon.", "Appeler le service client."]
+    answer: 2
+    evidence: "sont priés de se rendre au guichet"
+    explanation_vi: "Hành khách nối chuyến đi Besançon đến quầy, sẽ có xe buýt chờ."
+
+  - id: ex-a-li-17
+    level: B1
+    split: exam
+    exam_form: A
+    topic: santé
+    format: interview
+    script:
+      - {voice: m1, text: "Vous êtes kinésithérapeute. Quelle erreur voyez-vous le plus souvent ?"}
+      - {voice: f2, text: "Les gens attendent trop longtemps. Ils ont mal au dos pendant des mois avant de consulter. Plus on vient tôt, plus le traitement est court."}
+    prompt: "Selon la kinésithérapeute, quelle est l'erreur la plus fréquente ?"
+    options: ["Faire trop de sport.", "Rester assis trop longtemps.", "Arrêter le traitement trop tôt.", "Consulter trop tard."]
+    answer: 3
+    evidence: "Les gens attendent trop longtemps"
+    explanation_vi: "Người ta chờ quá lâu mới đi khám."
+
+  - id: ex-a-li-18
+    level: B1
+    split: exam
+    exam_form: A
+    topic: études
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour, ici le secrétariat de l'université. Votre inscription est presque terminée, mais nous n'avons pas reçu votre photo d'identité. Vous pouvez la déposer en ligne sur votre espace étudiant avant le trente septembre."}
+    prompt: "Qu'est-ce qui manque au dossier ?"
+    options: ["Le paiement.", "Une photo.", "Un diplôme.", "Une signature."]
+    answer: 1
+    evidence: "nous n'avons pas reçu votre photo d'identité"
+    explanation_vi: "Hồ sơ còn thiếu ảnh thẻ."
+
+  - id: ex-a-li-19
+    level: B1
+    split: exam
+    exam_form: A
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, ce cours de poterie ?"}
+      - {voice: m1, text: "Je pensais m'ennuyer, mais en fait j'adore. Le seul souci, c'est que mes bols sont encore un peu… bizarres."}
+    prompt: "Que pense l'homme de son cours ?"
+    options: ["Il s'y ennuie.", "Il le trouve trop cher.", "Il l'apprécie beaucoup.", "Il veut arrêter."]
+    answer: 2
+    evidence: "en fait j'adore"
+    explanation_vi: "Anh tưởng sẽ chán nhưng thật ra rất thích (« en fait j'adore »)."
+
+  - id: ex-a-li-20
+    level: B2
+    split: exam
+    exam_form: A
+    topic: travail
+    format: interview
+    script:
+      - {voice: f2, text: "Votre entreprise ne fixe plus d'horaires. Les salariés viennent quand ils veulent ?"}
+      - {voice: m2, text: "Pas tout à fait. Chaque équipe définit des plages communes, en général de dix heures à quinze heures, pour les réunions. En dehors de ces plages, chacun s'organise. Ce qui compte, ce sont les résultats, pas le temps passé au bureau."}
+    prompt: "Quelle règle les salariés doivent-ils respecter ?"
+    options: ["Être présents pendant des heures fixées par l'équipe.", "Arriver tous à dix heures précises.", "Travailler au moins huit heures au bureau.", "Ne jamais organiser de réunions."]
+    answer: 0
+    evidence: "Chaque équipe définit des plages communes"
+    explanation_vi: "Mỗi nhóm đặt khung giờ chung (thường 10–15 giờ) để họp; ngoài giờ đó tự sắp xếp."
+
+  - id: ex-a-li-21
+    level: B2
+    split: exam
+    exam_form: A
+    topic: société
+    format: news
+    script:
+      - {voice: f1, text: "Le nombre de bénévoles en France a légèrement augmenté l'an dernier. Mais leur profil change : les jeunes s'engagent davantage, souvent pour des missions courtes, tandis que les retraités, longtemps majoritaires, sont moins nombreux. Les associations doivent donc s'adapter à un engagement plus ponctuel."}
+    prompt: "Quel changement les associations doivent-elles prendre en compte ?"
+    options: ["Il y a beaucoup moins de bénévoles qu'avant.", "Les retraités sont de plus en plus nombreux.", "Les bénévoles s'engagent pour des durées plus courtes.", "Les jeunes refusent de devenir bénévoles."]
+    answer: 2
+    evidence: "s'adapter à un engagement plus ponctuel"
+    explanation_vi: "Người trẻ tham gia nhiều hơn nhưng ngắn hạn: các hội phải thích nghi với sự tham gia thỉnh thoảng."
+
+  - id: ex-a-li-22
+    level: B2
+    split: exam
+    exam_form: A
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as lu l'article sur les voitures autonomes ?"}
+      - {voice: f2, text: "Oui. Techniquement, elles sont presque prêtes. Le vrai blocage, c'est la responsabilité : en cas d'accident, qui paie ? Le constructeur, le propriétaire ? Tant que la loi ne répond pas, personne n'ose se lancer."}
+    prompt: "Selon la femme, qu'est-ce qui freine les voitures autonomes ?"
+    options: ["Une question juridique non résolue.", "Des problèmes techniques importants.", "Le prix trop élevé des voitures.", "Le refus des conducteurs."]
+    answer: 0
+    evidence: "Le vrai blocage, c'est la responsabilité"
+    explanation_vi: "Trở ngại thật sự là trách nhiệm pháp lý khi tai nạn — luật chưa trả lời."
+
+  - id: ex-a-li-23
+    level: B2
+    split: exam
+    exam_form: A
+    topic: alimentation
+    format: news
+    script:
+      - {voice: m2, text: "Les cantines scolaires devront proposer au moins un repas végétarien par semaine. Si certains parents s'inquiètent pour les protéines, les nutritionnistes rappellent qu'un menu à base de légumineuses, comme les lentilles ou les pois chiches, est tout à fait équilibré."}
+    prompt: "Que répondent les nutritionnistes aux parents inquiets ?"
+    options: ["Les enfants mangent trop de protéines.", "Les légumineuses sont trop chères.", "Il faut supprimer la viande des cantines.", "Un repas sans viande peut être équilibré."]
+    answer: 3
+    evidence: "est tout à fait équilibré"
+    explanation_vi: "Bữa ăn từ các loại đậu hoàn toàn cân bằng, dù không có thịt."
+
+  - id: ex-a-li-24
+    level: B2
+    split: exam
+    exam_form: A
+    topic: ville
+    format: interview
+    script:
+      - {voice: f1, text: "Vous avez transformé une ancienne usine en lieu culturel. Pourquoi ne pas l'avoir démolie ?"}
+      - {voice: m1, text: "Pour les habitants, ce bâtiment fait partie de l'histoire du quartier : leurs parents y travaillaient. Le démolir aurait effacé cette mémoire. Et rénover coûte souvent moins cher qu'on ne le pense."}
+    prompt: "Quelle est la raison principale de la conservation du bâtiment ?"
+    options: ["Une obligation imposée par la loi.", "Le coût très élevé d'une démolition.", "Son importance pour la mémoire du quartier.", "La demande d'artistes étrangers."]
+    answer: 2
+    evidence: "Le démolir aurait effacé cette mémoire"
+    explanation_vi: "Tòa nhà gắn với lịch sử khu phố; phá đi sẽ xóa ký ức đó. Chi phí chỉ là lý do phụ."
+
+  - id: ex-a-li-25
+    level: B2
+    split: exam
+    exam_form: A
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu ne regardes plus le journal télévisé ?"}
+      - {voice: m2, text: "Non, je préfère les podcasts. Ils prennent le temps d'expliquer, alors qu'à la télé, on passe d'un sujet à l'autre en deux minutes."}
+    prompt: "Que reproche l'homme au journal télévisé ?"
+    options: ["Il traite les sujets trop rapidement.", "Il est trop long.", "Il parle trop de politique.", "Il diffuse de fausses informations."]
+    answer: 0
+    evidence: "on passe d'un sujet à l'autre en deux minutes"
+    explanation_vi: "Bản tin chuyển chủ đề quá nhanh, không giải thích kỹ."
+
+  - id: ex-a-li-26
+    level: C1
+    split: exam
+    exam_form: A
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "On parle beaucoup de la fin du travail à cause de l'automatisation. Vous n'y croyez pas ?"}
+      - {voice: f1, text: "Ces prédictions reviennent à chaque révolution technique, et elles se sont toujours révélées fausses sur le volume d'emplois. En revanche, elles sous-estiment systématiquement la brutalité des transitions : ceux qui perdent leur emploi ne sont presque jamais ceux qui occupent les nouveaux postes."}
+    prompt: "Quelle nuance la chercheuse apporte-t-elle ?"
+    options: ["L'automatisation va supprimer la majorité des emplois.", "Les nouvelles technologies ne créent aucun emploi.", "Les travailleurs se reconvertissent facilement.", "Le problème est la transition, pas la quantité d'emplois."]
+    answer: 3
+    evidence: "elles sous-estiment systématiquement la brutalité des transitions"
+    explanation_vi: "Dự đoán sai về số lượng việc làm, nhưng xem nhẹ sự khắc nghiệt của giai đoạn chuyển đổi: người mất việc hiếm khi là người có việc mới."
+
+  - id: ex-a-li-27
+    level: C1
+    split: exam
+    exam_form: A
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f2, text: "Planter des arbres, est-ce la solution au réchauffement ?"}
+      - {voice: m2, text: "C'est utile, mais à condition de ne pas en faire un alibi. Une forêt met des décennies à absorber ce que nous émettons en quelques jours. Si planter sert à justifier qu'on continue à polluer comme avant, le bilan est nul, voire négatif."}
+    prompt: "Quelle est la position de l'expert ?"
+    options: ["Planter des arbres est inutile.", "Planter est utile s'il ne remplace pas la réduction des émissions.", "Planter suffit à compenser nos émissions.", "Les forêts absorbent rapidement le CO2."]
+    answer: 1
+    evidence: "à condition de ne pas en faire un alibi"
+    explanation_vi: "Trồng cây có ích với điều kiện không dùng làm cái cớ để tiếp tục gây ô nhiễm."
+
+  - id: ex-a-li-28
+    level: C1
+    split: exam
+    exam_form: A
+    topic: études
+    format: interview
+    script:
+      - {voice: m1, text: "Faut-il interdire les téléphones à l'université ?"}
+      - {voice: f1, text: "Interdire me semble à la fois inapplicable et infantilisant : ce sont des adultes. Je préfère qu'on leur montre, données à l'appui, ce que leur coûte l'attention dispersée. Ceux qui en prennent conscience changent d'eux-mêmes ; les autres, aucune règle ne les fera changer."}
+    prompt: "Que propose l'enseignante ?"
+    options: ["Interdire les téléphones en cours.", "Convaincre les étudiants plutôt que d'interdire.", "Laisser les étudiants sans aucune information.", "Sanctionner les étudiants distraits."]
+    answer: 1
+    evidence: "Je préfère qu'on leur montre, données à l'appui"
+    explanation_vi: "Bà phản đối cấm đoán; muốn cho sinh viên thấy bằng dữ liệu cái giá của sự mất tập trung."
+
+  - id: ex-a-li-29
+    level: C1
+    split: exam
+    exam_form: A
+    topic: médias
+    format: news
+    script:
+      - {voice: f2, text: "Le rapport publié ce matin ne remet pas en cause l'indépendance des rédactions, mais il pointe un risque plus discret : à force de dépendre des annonceurs, certains médias éviteraient d'eux-mêmes les sujets susceptibles de les fâcher. Une forme d'autocensure, difficile à prouver, mais dont plusieurs journalistes témoignent."}
+    prompt: "Quel risque le rapport met-il en avant ?"
+    options: ["Le gouvernement contrôle les rédactions.", "Les annonceurs écrivent les articles.", "Les médias publient de fausses informations.", "Des journalistes s'abstiennent de traiter certains sujets."]
+    answer: 3
+    evidence: "certains médias éviteraient d'eux-mêmes les sujets"
+    explanation_vi: "Nguy cơ tự kiểm duyệt: một số cơ quan báo chí tự tránh những chủ đề có thể làm nhà quảng cáo phật lòng."
