@@ -21,6 +21,7 @@ from tcf.exam.models import ExamRelease, ExamSession
 from tcf.path.models import ExternalListening, LessonView, UnitProgress
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
+from tcf.practice.service import Mode
 from tcf.profile.models import Profile
 from tcf.profile.service import get_profile
 from tcf.vocab.models import VocabCard, VocabReview
@@ -48,7 +49,7 @@ class AttemptData(BaseModel):
     question_id: str
     chosen: int
     correct: bool
-    mode: Literal["practice", "placement"]
+    mode: Mode
     day: date
 
 

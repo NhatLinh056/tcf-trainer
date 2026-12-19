@@ -1,4 +1,4 @@
-"""The shipped content meets the Phase 1 minimums of the design (docs/design.md §8)."""
+"""The shipped content meets the minimums of the designs (docs/design.md §8, phase 2 §9)."""
 
 from collections import Counter
 from datetime import date
@@ -26,12 +26,43 @@ def _at_least(counts: Counter[str], minimum: dict[str, int]) -> None:
         assert counts[level] >= n, f"{level}: {counts[level]} < {n}"
 
 
+def _notes(packs: list[Pack]) -> list:
+    return [item for p in packs if p.kind == "grammar_notes" for item in p.items]
+
+
 def test_grammar_notes(packs: list[Pack]) -> None:
-    assert sum(len(p.items) for p in packs if p.kind == "grammar_notes") >= 20
+    grammar = [n for n in _notes(packs) if n.category == "grammar"]
+    tips = [n for n in _notes(packs) if n.category == "strategy"]
+    assert len(grammar) >= 30
+    assert 6 <= len(tips) <= 8
+    for note in grammar:
+        assert len(note.examples) >= 3 and note.pitfalls_vi and len(note.quick_check) >= 3, note.id
 
 
 def test_structures(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "structures"), {"A2": 30, "B1": 60, "B2": 30})
+    _at_least(_by_level(packs, "structures"), {"A2": 90, "B1": 95, "B2": 55})
+
+
+def test_every_grammar_note_has_eight_questions(packs: list[Pack]) -> None:
+    per_note = Counter(item.grammar_note for p in packs if p.kind == "structures"
+                       for item in p.items if item.split == "practice")
+    short = {n.id: per_note[n.id] for n in _notes(packs)
+             if n.category == "grammar" and per_note[n.id] < 8}
+    assert not short, short
+
+
+def test_exam_form_a(packs: list[Pack]) -> None:
+    """Form A mirrors the TCF: 29 listening, 18 structures, 29 reading questions."""
+    counts: Counter[str] = Counter()
+    levels: set[str] = set()
+    for p in packs:
+        for item in p.items:
+            if getattr(item, "exam_form", None) != "A":
+                continue
+            levels.add(item.level)
+            counts[p.kind] += len(item.questions) if p.kind == "reading" else 1
+    assert counts == {"listening": 29, "structures": 18, "reading": 29}
+    assert {"A1", "C1"} <= levels
 
 
 def test_vocab(packs: list[Pack]) -> None:
@@ -39,13 +70,13 @@ def test_vocab(packs: list[Pack]) -> None:
 
 
 def test_listening(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "listening"), {"A2": 20, "B1": 40, "B2": 20})
+    _at_least(_by_level(packs, "listening"), {"A2": 45, "B1": 75, "B2": 40})
     formats = Counter(i.format for p in packs if p.kind == "listening" for i in p.items)
     assert formats["dialogue"] >= 0.4 * sum(formats.values())
 
 
 def test_reading(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "reading"), {"A2": 5, "B1": 10, "B2": 5})
+    _at_least(_by_level(packs, "reading"), {"A2": 14, "B1": 18, "B2": 13})
     for p in packs:
         if p.kind == "reading":
             for item in p.items:
@@ -55,7 +86,7 @@ def test_reading(packs: list[Pack]) -> None:
 
 
 def test_dictation(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "dictation"), {"A2": 10, "B1": 15, "B2": 5})
+    _at_least(_by_level(packs, "dictation"), {"A2": 15, "B1": 16, "B2": 5})
     for p in packs:
         if p.kind == "dictation":
             assert all(4 <= len(item.sentences) <= 8 for item in p.items)

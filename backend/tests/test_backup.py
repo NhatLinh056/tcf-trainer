@@ -123,3 +123,18 @@ def test_roundtrip_keeps_mock_exams(client: TestClient, session: Session) -> Non
     assert session.get(ExamRelease, "A") is not None
     restored = session.query(ExamSession).one()
     assert restored.result is not None and restored.finished_at is not None
+
+
+@pytest.mark.parametrize("mode", ["checkpoint", "exam"])
+def test_backup_keeps_checkpoint_and_exam_answers(client: TestClient, session: Session,
+                                                  mode: str) -> None:
+    client.post("/api/attempts", json={"question_id": "st-b1-0001", "chosen": 1,
+                                       "mode": mode, "day": DAY})
+    response = client.get("/api/backup")
+    assert response.status_code == 200, response.text
+    backup = response.json()
+    assert [a["mode"] for a in backup["attempts"]] == [mode]
+    session.query(Attempt).delete()
+    session.flush()
+    assert client.post("/api/backup", json=backup).status_code == 200
+    assert session.query(Attempt).one().mode == mode
