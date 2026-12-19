@@ -1,0 +1,198 @@
+kind: grammar_notes
+items:
+  - id: gn-articles
+    level: A2
+    title: "Articles définis, indéfinis et partitifs"
+    body_md: |
+      • Mạo từ xác định le / la / l' / les: vật đã biết, hoặc nói chung về sở thích: J'aime le café.
+      • Mạo từ không xác định un / une / des: một vật chưa xác định, đếm được: J'ai un vélo.
+      • Mạo từ bộ phận du / de la / de l' / des: một phần của thứ không đếm được (đồ ăn, thức uống, khái niệm): Je bois du thé.
+      • Sau phủ định, un / une / des / du / de la → de (d'): Je n'ai pas de voiture. Il ne boit pas de café.
+      • Sau từ chỉ lượng (beaucoup, peu, trop, un kilo, une bouteille…) dùng de: beaucoup de travail.
+
+  - id: gn-passe-compose
+    level: A2
+    title: "Le passé composé"
+    body_md: |
+      Diễn tả một hành động đã kết thúc trong quá khứ.
+      • Cấu trúc: avoir / être (chia ở hiện tại) + quá khứ phân từ: J'ai mangé. Elle est partie.
+      • Dùng être với các động từ chuyển động/trạng thái (aller, venir, partir, arriver, entrer, sortir, naître, mourir, rester, tomber, monter, descendre, retourner, devenir…) và tất cả động từ phản thân: Je me suis levé.
+      • Với être, phân từ hợp giống và số với chủ ngữ: Elles sont arrivées.
+      • Dấu hiệu thường gặp: hier, la semaine dernière, il y a deux jours, en 2020.
+
+  - id: gn-imparfait-pc
+    level: B1
+    title: "Imparfait ou passé composé ?"
+    body_md: |
+      • Imparfait: bối cảnh, mô tả, thói quen trong quá khứ, hành động đang diễn ra: Quand j'étais petit, je jouais au foot tous les jours.
+      • Passé composé: sự kiện cụ thể, đã xong, thường xen vào bối cảnh: Je lisais quand le téléphone a sonné.
+      • Cách chia imparfait: gốc của nous ở hiện tại + -ais, -ais, -ait, -ions, -iez, -aient (nous finissons → je finissais). Ngoại lệ: être → j'étais.
+      • Từ gợi ý: autrefois, d'habitude, chaque été (imparfait); soudain, tout à coup, un jour (passé composé).
+
+  - id: gn-plus-que-parfait
+    level: B1
+    title: "Le plus-que-parfait"
+    body_md: |
+      Diễn tả một hành động xảy ra TRƯỚC một hành động khác trong quá khứ.
+      • Cấu trúc: avoir / être ở imparfait + quá khứ phân từ: J'avais déjà mangé quand il est arrivé.
+      • Thường gặp sau si để nói điều tiếc nuối: Si j'avais su…
+      • Trong lời kể gián tiếp ở quá khứ, passé composé chuyển thành plus-que-parfait: Il a dit qu'il avait fini.
+
+  - id: gn-futur
+    level: A2
+    title: "Futur proche et futur simple"
+    body_md: |
+      • Futur proche: aller (hiện tại) + động từ nguyên mẫu, cho dự định gần, chắc chắn: Je vais partir demain.
+      • Futur simple: động từ nguyên mẫu + -ai, -as, -a, -ons, -ez, -ont: Je partirai. Động từ đuôi -re bỏ e: prendre → je prendrai.
+      • Gốc bất quy tắc cần thuộc: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-, pouvoir → pourr-, voir → verr-, devoir → devr-, vouloir → voudr-, savoir → saur-, falloir → il faudra.
+      • Sau quand / dès que nói về tương lai, tiếng Pháp dùng futur simple: Quand tu arriveras, appelle-moi.
+
+  - id: gn-conditionnel
+    level: B1
+    title: "Le conditionnel présent"
+    body_md: |
+      • Cách chia: gốc của futur simple + đuôi imparfait (-ais, -ais, -ait, -ions, -iez, -aient): je voudrais, nous pourrions, ils seraient.
+      • Dùng để: lịch sự (Je voudrais un café), khuyên (Tu devrais te reposer), mong muốn (J'aimerais voyager), thông tin chưa xác nhận (Le ministre serait malade), giả định với si + imparfait (Si j'avais le temps, je viendrais).
+
+  - id: gn-si-hypothese
+    level: B1
+    title: "Les phrases avec si"
+    body_md: |
+      Ba kiểu câu điều kiện:
+      • Có thể xảy ra: si + présent → présent / futur / impératif: S'il pleut, je reste à la maison.
+      • Giả định ở hiện tại: si + imparfait → conditionnel présent: Si j'étais riche, j'achèterais une maison.
+      • Điều không thực trong quá khứ: si + plus-que-parfait → conditionnel passé: Si tu étais venu, tu l'aurais vue.
+      • Không bao giờ dùng futur hay conditionnel ngay sau si điều kiện.
+
+  - id: gn-subjonctif
+    level: B1
+    title: "Le subjonctif présent"
+    body_md: |
+      • Dùng sau các cấu trúc diễn tả nghĩa vụ, mong muốn, cảm xúc, nghi ngờ: il faut que, je veux que, je souhaite que, je suis content que, j'ai peur que, je doute que; và sau bien que, pour que, avant que, à condition que, sans que.
+      • Cách chia: gốc của ils ở hiện tại + -e, -es, -e, -ions, -iez, -ent: ils finissent → que je finisse.
+      • Bất quy tắc thường gặp: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir (que je puisse), savoir (que je sache), vouloir (que je veuille), venir (que je vienne).
+      • Sau espérer, penser, croire ở thể khẳng định dùng indicatif: J'espère qu'il viendra.
+      • Cùng chủ ngữ thì dùng nguyên mẫu: Je veux partir (không nói je veux que je parte).
+
+  - id: gn-pronoms-cod-coi
+    level: A2
+    title: "Pronoms COD et COI"
+    body_md: |
+      • COD (bổ ngữ trực tiếp, không có giới từ): me, te, le, la, l', nous, vous, les: Je vois Marie → Je la vois.
+      • COI (bổ ngữ gián tiếp, động từ + à + người): me, te, lui, nous, vous, leur: Je parle à mes parents → Je leur parle.
+      • Đại từ đứng trước động từ đã chia, hoặc trước nguyên mẫu: Je vais lui téléphoner.
+      • Ở passé composé, quá khứ phân từ hợp với COD đứng trước: Ces photos, je les ai prises.
+      • Động từ + à + người hay gặp: parler, téléphoner, répondre, écrire, donner, demander, conseiller.
+
+  - id: gn-y-en
+    level: B1
+    title: "Les pronoms y et en"
+    body_md: |
+      • y thay cho à + vật / địa điểm: Tu vas à Lyon ? Oui, j'y vais. Je pense à mon examen → J'y pense.
+      • en thay cho de + vật, cho một số lượng, hoặc cho de + địa điểm: Tu veux du pain ? Oui, j'en veux. J'ai trois frères → J'en ai trois. Il revient de Paris → Il en revient.
+      • Với người, dùng à lui / à elle, de lui / d'elle: Je pense à ma sœur → Je pense à elle.
+
+  - id: gn-relatifs-simples
+    level: B1
+    title: "Pronoms relatifs : qui, que, où, dont"
+    body_md: |
+      • qui: chủ ngữ của mệnh đề quan hệ: L'homme qui parle est mon voisin.
+      • que (qu'): bổ ngữ trực tiếp: Le livre que je lis est passionnant.
+      • où: nơi chốn hoặc thời điểm: La ville où je suis né. Le jour où il est parti.
+      • dont: thay cho de + danh từ (parler de, avoir besoin de, être fier de, la mère de…): Le film dont je t'ai parlé. L'ami dont le frère est médecin.
+
+  - id: gn-relatifs-composes
+    level: B2
+    title: "Pronoms relatifs composés"
+    body_md: |
+      Sau một giới từ (avec, pour, dans, sur, sans, grâce à, à cause de…), dùng lequel / laquelle / lesquels / lesquelles, hợp với danh từ đứng trước.
+      • La raison pour laquelle je suis venu. Les amis avec lesquels je voyage.
+      • à + lequel → auquel, auxquels, auxquelles: Le projet auquel je travaille.
+      • de + lequel → duquel… sau cụm giới từ: Le parc près duquel j'habite.
+      • Với người, có thể dùng qui sau giới từ: La personne avec qui je travaille.
+
+  - id: gn-comparatif
+    level: A2
+    title: "Comparatif et superlatif"
+    body_md: |
+      • So sánh: plus / moins / aussi + tính từ + que: Paul est plus grand que Marc. Với danh từ: plus de / moins de / autant de + danh từ + que.
+      • Với động từ: verbe + plus / moins / autant (que): Il travaille autant que moi.
+      • Bất quy tắc: bon → meilleur, bien → mieux, mauvais → pire (hoặc plus mauvais).
+      • So sánh nhất: le / la / les + plus / moins + tính từ (+ de): C'est la ville la plus belle du pays. C'est le meilleur restaurant.
+
+  - id: gn-negation
+    level: A2
+    title: "La négation"
+    body_md: |
+      • ne … pas (không), ne … plus (không còn), ne … jamais (không bao giờ), ne … rien (không gì cả), ne … personne (không ai), ne … que (chỉ).
+      • Ở passé composé: ne + trợ động từ + pas + phân từ: Je n'ai pas compris. Nhưng: Je n'ai vu personne.
+      • Rien và personne có thể làm chủ ngữ: Personne n'est venu. Rien n'a changé.
+      • Phủ định nguyên mẫu: ne pas + nguyên mẫu: Il m'a demandé de ne pas fumer.
+
+  - id: gn-discours-indirect
+    level: B1
+    title: "Le discours indirect"
+    body_md: |
+      • Câu kể: dire que: Il dit : « Je suis fatigué » → Il dit qu'il est fatigué.
+      • Câu hỏi có/không: demander si: Il demande si tu viens.
+      • Câu hỏi có từ để hỏi: giữ từ để hỏi (où, quand, comment, pourquoi); qu'est-ce que → ce que; qu'est-ce qui → ce qui: Il demande ce que tu fais.
+      • Mệnh lệnh: demander / dire de + nguyên mẫu: Il me dit de partir.
+      • Nếu động từ dẫn ở quá khứ: présent → imparfait, passé composé → plus-que-parfait, futur → conditionnel: Il a dit qu'il viendrait.
+
+  - id: gn-passif
+    level: B2
+    title: "La voix passive"
+    body_md: |
+      • Cấu trúc: être (chia đúng thì) + quá khứ phân từ (hợp với chủ ngữ) + par + tác nhân: La loi a été votée par le Parlement.
+      • Với động từ chỉ cảm xúc/trạng thái thường dùng de: Il est aimé de tous.
+      • Thì của câu bị động nằm ở động từ être: La maison sera construite (futur), était construite (imparfait).
+      • Thay thế hay gặp: on + chủ động (On a volé ma voiture) hoặc se faire + nguyên mẫu (Il s'est fait voler son sac).
+
+  - id: gn-gerondif
+    level: B1
+    title: "Le gérondif"
+    body_md: |
+      • Cấu trúc: en + participe présent (gốc của nous + -ant): en marchant, en finissant. Bất quy tắc: en étant, en ayant, en sachant.
+      • Diễn tả hai hành động đồng thời của cùng một chủ ngữ (Il écoute de la musique en travaillant), cách thức hoặc điều kiện (C'est en pratiquant qu'on progresse).
+      • tout en + gérondif nhấn mạnh sự đồng thời hoặc đối lập: Tout en étant fatigué, il a continué.
+
+  - id: gn-connecteurs
+    level: B2
+    title: "Les connecteurs logiques"
+    body_md: |
+      • Nguyên nhân: parce que, car, puisque, comme (đầu câu), grâce à (tích cực) / à cause de (tiêu cực) + danh từ, en raison de.
+      • Kết quả: donc, alors, c'est pourquoi, par conséquent, si bien que.
+      • Đối lập / nhượng bộ: mais, pourtant, cependant, toutefois, néanmoins, alors que, tandis que, bien que (+ subjonctif), malgré (+ danh từ), même si (+ indicatif).
+      • Mục đích: pour (que), afin de / afin que (+ subjonctif), de peur que.
+      • Bổ sung: de plus, en outre, par ailleurs. Tổng kết: bref, en somme, en définitive.
+
+  - id: gn-accord-participe
+    level: B2
+    title: "L'accord du participe passé"
+    body_md: |
+      • Với être: hợp với chủ ngữ: Elles sont parties.
+      • Với avoir: KHÔNG hợp với chủ ngữ, nhưng hợp với bổ ngữ trực tiếp (COD) nếu COD đứng trước động từ: J'ai acheté des pommes, mais: Les pommes que j'ai achetées. Je les ai mangées.
+      • Động từ phản thân: thường hợp với chủ ngữ (Elle s'est levée), nhưng không hợp nếu có COD đứng sau (Elle s'est lavé les mains) hoặc nếu se là bổ ngữ gián tiếp (Ils se sont téléphoné).
+
+  - id: gn-prepositions
+    level: A2
+    title: "Prépositions de lieu et de temps"
+    body_md: |
+      • Thành phố: à Paris. Quốc gia giống cái hoặc bắt đầu bằng nguyên âm: en France, en Iran; giống đực: au Canada, au Japon; số nhiều: aux États-Unis.
+      • Thời gian: à 8 heures, en mai, en 2026, en hiver, au printemps, le lundi (mỗi thứ Hai), lundi (thứ Hai này).
+      • depuis: từ một thời điểm đến giờ vẫn tiếp diễn (J'habite ici depuis 2020). il y a: cách đây (Je suis arrivé il y a trois ans). pendant: trong suốt (J'ai dormi pendant deux heures). dans: sau một khoảng thời gian nữa (Je pars dans une semaine). en: trong khoảng thời gian cần để hoàn thành (J'ai lu ce livre en deux jours).
+
+  - id: gn-demonstratifs-possessifs
+    level: B1
+    title: "Pronoms démonstratifs et possessifs"
+    body_md: |
+      • Đại từ chỉ định: celui, celle, ceux, celles; theo sau là -ci / -là, de + danh từ, hoặc qui / que / dont: Ce livre-ci ou celui-là ? La voiture de Paul ou celle de Marie ?
+      • Đại từ sở hữu: le mien, la mienne, les miens, les miennes; le tien…; le sien…; le nôtre, la nôtre, les nôtres; le vôtre…; le leur, la leur, les leurs. Hợp với vật được sở hữu: C'est ta valise ? Non, la mienne est bleue.
+
+  - id: gn-pronoms-toniques-reflechis
+    level: A2
+    title: "Verbes pronominaux et pronoms toniques"
+    body_md: |
+      • Động từ phản thân dùng me, te, se, nous, vous, se: Je me lève à 7 heures. Ở passé composé dùng être: Nous nous sommes promenés.
+      • Mệnh lệnh khẳng định: đại từ đứng sau với dấu gạch nối, me/te → moi/toi: Lève-toi ! Dépêchez-vous ! Phủ định: Ne te lève pas.
+      • Đại từ nhấn mạnh moi, toi, lui, elle, nous, vous, eux, elles: sau giới từ (avec moi, chez eux), để nhấn mạnh (Moi, je préfère le thé), sau c'est (C'est lui).

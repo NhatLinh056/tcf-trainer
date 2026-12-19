@@ -1,0 +1,98 @@
+kind: structures
+items:
+  - {id: st-a2-0001, level: A2, topic: articles, grammar_note: gn-articles,
+     prompt: "Je n'ai pas ___ voiture, je prends le bus.", options: ["de", "une", "la", "du"], answer: 0,
+     explanation_vi: "Sau phủ định (ne… pas), un / une / des chuyển thành de."}
+  - {id: st-a2-0002, level: A2, topic: articles, grammar_note: gn-articles,
+     prompt: "Tu veux ___ eau ? — Oui, un verre, merci.", options: ["de l'", "la", "une", "des"], answer: 0,
+     explanation_vi: "Nước là danh từ không đếm được → mạo từ bộ phận; eau bắt đầu bằng nguyên âm nên dùng de l'."}
+  - {id: st-a2-0003, level: A2, topic: articles, grammar_note: gn-articles,
+     prompt: "Il y a beaucoup ___ monde dans le métro ce matin.", options: ["du", "de", "des", "le"], answer: 1,
+     explanation_vi: "Sau từ chỉ lượng beaucoup luôn dùng de (không có mạo từ)."}
+  - {id: st-a2-0004, level: A2, topic: articles, grammar_note: gn-articles,
+     prompt: "J'adore ___ chocolat noir.", options: ["du", "un", "le", "de"], answer: 2,
+     explanation_vi: "Sau động từ chỉ sở thích (aimer, adorer, détester) dùng mạo từ xác định để nói chung."}
+  - {id: st-a2-0005, level: A2, topic: articles, grammar_note: gn-articles,
+     prompt: "Désolé, il n'y a plus ___ lait dans le frigo.", options: ["du", "le", "des", "de"], answer: 3,
+     explanation_vi: "Ne… plus là phủ định → du chuyển thành de."}
+  - {id: st-a2-0006, level: A2, topic: passe-compose, grammar_note: gn-passe-compose,
+     prompt: "Hier, nous ___ au cinéma.", options: ["sommes allés", "avons allé", "allons", "irons"], answer: 0,
+     explanation_vi: "Có hier → passé composé. Aller dùng trợ động từ être, phân từ hợp với nous (allés)."}
+  - {id: st-a2-0007, level: A2, topic: passe-compose, grammar_note: gn-passe-compose,
+     prompt: "Elle ___ à Paris en 2019.", options: ["est née", "a né", "est né", "naîtra"], answer: 0,
+     explanation_vi: "Naître dùng être; chủ ngữ elle nên phân từ thêm -e: est née."}
+  - {id: st-a2-0008, level: A2, topic: passe-compose, grammar_note: gn-passe-compose,
+     prompt: "Ce matin, je ___ à six heures.", options: ["ai levé", "me levé", "me suis levé", "suis levé"], answer: 2,
+     explanation_vi: "Se lever là động từ phản thân → passé composé với être và giữ đại từ me: je me suis levé."}
+  - {id: st-a2-0009, level: A2, topic: passe-compose, grammar_note: gn-passe-compose,
+     prompt: "Tu ___ tes devoirs hier soir ?", options: ["es fini", "finiras", "as fini", "as finir"], answer: 2,
+     explanation_vi: "Hier soir → quá khứ. Finir dùng trợ động từ avoir + phân từ fini."}
+  - {id: st-a2-0010, level: A2, topic: futur, grammar_note: gn-futur,
+     prompt: "Demain, je ___ visiter le musée d'Orsay.", options: ["vas", "va", "allons", "vais"], answer: 3,
+     explanation_vi: "Futur proche: aller chia theo chủ ngữ + nguyên mẫu. Với je: je vais visiter."}
+  - {id: st-a2-0011, level: A2, topic: futur, grammar_note: gn-futur,
+     prompt: "L'année prochaine, nous ___ en Italie.", options: ["sommes allés", "irons", "allions", "étions allés"], answer: 1,
+     explanation_vi: "L'année prochaine → tương lai. Futur simple của aller có gốc ir-: nous irons."}
+  - {id: st-a2-0012, level: A2, topic: futur, grammar_note: gn-futur,
+     prompt: "Je ne peux pas venir ce soir, mais je ___ demain.", options: ["venirai", "viendrai", "venais", "suis venu"], answer: 1,
+     explanation_vi: "Futur simple của venir có gốc bất quy tắc viendr-: je viendrai."}
+  - {id: st-a2-0013, level: A2, topic: futur, grammar_note: gn-futur,
+     prompt: "Quand j'aurai vingt ans, je ___ mon permis de conduire.", options: ["passais", "ai passé", "passerai", "passerais"], answer: 2,
+     explanation_vi: "Mệnh đề quand ở futur (j'aurai) → mệnh đề chính cũng ở futur simple: je passerai."}
+  - {id: st-a2-0014, level: A2, topic: pronoms, grammar_note: gn-pronoms-cod-coi,
+     prompt: "Tu connais Sophie ? — Oui, je ___ connais bien.", options: ["lui", "le", "en", "la"], answer: 3,
+     explanation_vi: "Connaître quelqu'un: bổ ngữ trực tiếp, giống cái số ít → la."}
+  - {id: st-a2-0015, level: A2, topic: pronoms, grammar_note: gn-pronoms-cod-coi,
+     prompt: "J'ai téléphoné à mes parents et je ___ ai annoncé la nouvelle.", options: ["les", "lui", "leur", "y"], answer: 2,
+     explanation_vi: "Annoncer quelque chose à quelqu'un → bổ ngữ gián tiếp; mes parents là số nhiều → leur."}
+  - {id: st-a2-0016, level: A2, topic: pronoms, grammar_note: gn-pronoms-cod-coi,
+     prompt: "Tu as répondu à Marc ? — Non, je vais ___ répondre ce soir.", options: ["le", "la", "leur", "lui"], answer: 3,
+     explanation_vi: "Répondre à quelqu'un → bổ ngữ gián tiếp số ít → lui, đặt trước nguyên mẫu."}
+  - {id: st-a2-0017, level: A2, topic: pronoms, grammar_note: gn-pronoms-cod-coi,
+     prompt: "Ces chaussures sont superbes, je ___ prends !", options: ["les", "leur", "lui", "y"], answer: 0,
+     explanation_vi: "Prendre quelque chose: bổ ngữ trực tiếp số nhiều → les."}
+  - {id: st-a2-0018, level: A2, topic: comparatif, grammar_note: gn-comparatif,
+     prompt: "Ce restaurant est ___ que l'autre : la cuisine est délicieuse.", options: ["plus bon", "meilleur", "mieux", "bien"], answer: 1,
+     explanation_vi: "So sánh hơn của tính từ bon là meilleur (không nói plus bon)."}
+  - {id: st-a2-0019, level: A2, topic: comparatif, grammar_note: gn-comparatif,
+     prompt: "Marie parle anglais ___ que son frère : elle a vécu à Londres.", options: ["mieux", "meilleur", "plus bon", "plus bien"], answer: 0,
+     explanation_vi: "Bổ nghĩa cho động từ parler cần trạng từ; so sánh hơn của bien là mieux."}
+  - {id: st-a2-0020, level: A2, topic: comparatif, grammar_note: gn-comparatif,
+     prompt: "Il y a ___ touristes en août qu'en novembre.", options: ["plus de", "plus", "plus des", "autant"], answer: 0,
+     explanation_vi: "So sánh số lượng với danh từ: plus de + danh từ + que."}
+  - {id: st-a2-0021, level: A2, topic: comparatif, grammar_note: gn-comparatif,
+     prompt: "C'est la ville ___ du pays : il y a des monuments partout.", options: ["la plus belle", "plus belle", "la plus beau", "la meilleure belle"], answer: 0,
+     explanation_vi: "So sánh nhất: la plus + tính từ hợp giống cái (belle) + de."}
+  - {id: st-a2-0022, level: A2, topic: negation, grammar_note: gn-negation,
+     prompt: "Je ne mange ___ de viande : je suis végétarien.", options: ["jamais", "rien", "personne", "aucun"], answer: 0,
+     explanation_vi: "Ne… jamais = không bao giờ, hợp với nghĩa ăn chay. Rien / personne không đi với de viande."}
+  - {id: st-a2-0023, level: A2, topic: negation, grammar_note: gn-negation,
+     prompt: "La salle est vide : il n'y a ___.", options: ["personne", "jamais", "aucun", "plus jamais"], answer: 0,
+     explanation_vi: "Ne… personne = không có ai."}
+  - {id: st-a2-0024, level: A2, topic: negation, grammar_note: gn-negation,
+     prompt: "Pardon, je ___ compris la question.", options: ["n'ai pas", "ne pas ai", "n'ai", "ai pas ne"], answer: 0,
+     explanation_vi: "Ở passé composé, ne… pas bao quanh trợ động từ: je n'ai pas compris."}
+  - {id: st-a2-0025, level: A2, topic: prepositions, grammar_note: gn-prepositions,
+     prompt: "Mon cousin habite ___ Canada.", options: ["en", "au", "à", "aux"], answer: 1,
+     explanation_vi: "Canada là quốc gia giống đực → au Canada."}
+  - {id: st-a2-0026, level: A2, topic: prepositions, grammar_note: gn-prepositions,
+     prompt: "Cet été, nous partons ___ Espagne.", options: ["au", "à la", "aux", "en"], answer: 3,
+     explanation_vi: "Espagne là quốc gia giống cái → en Espagne."}
+  - {id: st-a2-0027, level: A2, topic: prepositions, grammar_note: gn-prepositions,
+     prompt: "J'apprends le français ___ six mois.", options: ["il y a", "dans", "depuis", "pendant que"], answer: 2,
+     explanation_vi: "Hành động bắt đầu trong quá khứ và vẫn tiếp tục (động từ ở hiện tại) → depuis."}
+  - {id: st-a2-0028, level: A2, topic: prepositions, grammar_note: gn-prepositions,
+     prompt: "Le train part ___ dix minutes, dépêche-toi !", options: ["depuis", "il y a", "dans", "pendant"], answer: 2,
+     explanation_vi: "Dans + khoảng thời gian = sau bao lâu nữa (tương lai)."}
+  - {id: st-a2-0029, level: A2, topic: prepositions, grammar_note: gn-prepositions,
+     prompt: "Je suis arrivé en France ___ deux ans.", options: ["depuis", "dans", "il y a", "pour"], answer: 2,
+     explanation_vi: "Hành động đã xong (je suis arrivé) cách đây bao lâu → il y a."}
+  - {id: st-a2-0030, level: A2, topic: pronominaux, grammar_note: gn-pronoms-toniques-reflechis,
+     prompt: "Il est tard, ___ !", options: ["dépêche-toi", "te dépêche", "dépêche-te", "toi dépêche"], answer: 0,
+     explanation_vi: "Mệnh lệnh khẳng định: đại từ đứng sau động từ, te → toi: dépêche-toi."}
+  - {id: st-a2-0031, level: A2, topic: pronominaux, grammar_note: gn-pronoms-toniques-reflechis,
+     prompt: "Le dimanche, nous ___ tard.", options: ["nous levons", "levons", "se levons", "nous lèvent"], answer: 0,
+     explanation_vi: "Se lever với nous: nous nous levons (đại từ phản thân nous + động từ chia ngôi nous)."}
+  - {id: st-a2-0032, level: A2, topic: pronominaux, grammar_note: gn-pronoms-toniques-reflechis,
+     prompt: "Tu viens au cinéma avec ___ ce soir ?", options: ["notre", "on", "nos", "nous"], answer: 3,
+     explanation_vi: "Sau giới từ (avec) dùng đại từ nhấn mạnh: avec nous."}

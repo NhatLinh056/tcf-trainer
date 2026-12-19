@@ -1,0 +1,104 @@
+kind: structures
+items:
+  - {id: st-b2-0001, level: B2, topic: relatifs, grammar_note: gn-relatifs-composes,
+     prompt: "C'est une cause pour ___ je me battrai toujours.", options: ["lequel", "lesquelles", "laquelle", "dont"], answer: 2,
+     explanation_vi: "Sau giới từ pour, thay cho une cause (giống cái số ít) → laquelle."}
+  - {id: st-b2-0002, level: B2, topic: relatifs, grammar_note: gn-relatifs-composes,
+     prompt: "Voici le projet ___ nous travaillons depuis six mois.", options: ["duquel", "lequel", "auquel", "dont"], answer: 2,
+     explanation_vi: "Travailler à quelque chose: à + lequel → auquel."}
+  - {id: st-b2-0003, level: B2, topic: relatifs, grammar_note: gn-relatifs-composes,
+     prompt: "La maison près de ___ nous habitons a été vendue.", options: ["quoi", "qui", "dont", "laquelle"], answer: 3,
+     explanation_vi: "Sau cụm giới từ près de, thay cho la maison (vật, giống cái) → laquelle. Không dùng dont sau giới từ."}
+  - {id: st-b2-0004, level: B2, topic: relatifs, grammar_note: gn-relatifs-composes,
+     prompt: "Les amis avec ___ je pars en vacances sont très drôles.", options: ["lesquelles", "lesquels", "laquelle", "dont"], answer: 1,
+     explanation_vi: "Sau giới từ avec, thay cho les amis (giống đực số nhiều) → lesquels (hoặc avec qui)."}
+  - {id: st-b2-0005, level: B2, topic: relatifs, grammar_note: gn-relatifs-composes,
+     prompt: "Les questions ___ il a répondu étaient difficiles.", options: ["auxquels", "dont", "lesquelles", "auxquelles"], answer: 3,
+     explanation_vi: "Répondre à quelque chose; les questions là giống cái số nhiều: à + lesquelles → auxquelles."}
+  - {id: st-b2-0006, level: B2, topic: relatifs, grammar_note: gn-relatifs-composes,
+     prompt: "Le parc au milieu ___ se trouve la fontaine est magnifique.", options: ["de lequel", "dont", "auquel", "duquel"], answer: 3,
+     explanation_vi: "Au milieu de + lequel → duquel. Sau một cụm giới từ có de, không dùng dont."}
+  - {id: st-b2-0007, level: B2, topic: passif, grammar_note: gn-passif,
+     prompt: "Le nouveau pont ___ l'année prochaine.", options: ["inaugurera", "sera inaugurée", "a inauguré", "sera inauguré"], answer: 3,
+     explanation_vi: "Cây cầu được khánh thành → bị động ở futur: sera + phân từ hợp với le pont (giống đực): inauguré."}
+  - {id: st-b2-0008, level: B2, topic: passif, grammar_note: gn-passif,
+     prompt: "Ce roman ___ en vingt langues depuis sa parution.", options: ["a traduit", "est traduisant", "a été traduit", "avait traduit"], answer: 2,
+     explanation_vi: "Cuốn tiểu thuyết được dịch → bị động ở passé composé: a été traduit."}
+  - {id: st-b2-0009, level: B2, topic: passif, grammar_note: gn-passif,
+     prompt: "Les résultats ___ demain par la direction.", options: ["annonceront", "seront annoncées", "seront annoncés", "ont annoncé"], answer: 2,
+     explanation_vi: "Kết quả được công bố (par la direction) → bị động; les résultats giống đực số nhiều → annoncés."}
+  - {id: st-b2-0010, level: B2, topic: passif, grammar_note: gn-passif,
+     prompt: "Cette chanteuse est admirée ___ tous les jeunes.", options: ["de", "à", "pour", "avec"], answer: 0,
+     explanation_vi: "Với động từ chỉ cảm xúc (aimer, admirer, respecter), tác nhân thường được giới thiệu bằng de."}
+  - {id: st-b2-0011, level: B2, topic: passif, grammar_note: gn-passif,
+     prompt: "Il ___ voler son portefeuille dans le métro.", options: ["s'est fait", "a fait", "s'est été", "était fait"], answer: 0,
+     explanation_vi: "Se faire + nguyên mẫu: chủ ngữ chịu hành động (bị lấy cắp ví)."}
+  - {id: st-b2-0012, level: B2, topic: accord-participe, grammar_note: gn-accord-participe,
+     prompt: "Les lettres que j'ai ___ sont restées sans réponse.", options: ["écrit", "écrits", "écrite", "écrites"], answer: 3,
+     explanation_vi: "COD que (= les lettres, giống cái số nhiều) đứng trước avoir → phân từ hợp: écrites."}
+  - {id: st-b2-0013, level: B2, topic: accord-participe, grammar_note: gn-accord-participe,
+     prompt: "Elles se sont ___ les mains avant de manger.", options: ["lavé", "lavées", "lavés", "lavée"], answer: 0,
+     explanation_vi: "COD les mains đứng SAU động từ → phân từ không hợp: elles se sont lavé les mains."}
+  - {id: st-b2-0014, level: B2, topic: accord-participe, grammar_note: gn-accord-participe,
+     prompt: "Ces fleurs, je les ai ___ au marché.", options: ["achetées", "acheté", "achetés", "achetée"], answer: 0,
+     explanation_vi: "COD les (= ces fleurs, giống cái số nhiều) đứng trước → achetées."}
+  - {id: st-b2-0015, level: B2, topic: accord-participe, grammar_note: gn-accord-participe,
+     prompt: "Ils se sont ___ toute la soirée.", options: ["téléphoné", "téléphonés", "téléphonées", "téléphonée"], answer: 0,
+     explanation_vi: "Téléphoner à quelqu'un: se là bổ ngữ gián tiếp → phân từ không hợp."}
+  - {id: st-b2-0016, level: B2, topic: accord-participe, grammar_note: gn-accord-participe,
+     prompt: "Quelle belle maison vous avez ___ !", options: ["construite", "construit", "construits", "construites"], answer: 0,
+     explanation_vi: "COD quelle belle maison (giống cái số ít) đứng trước avoir → construite."}
+  - {id: st-b2-0017, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Il a réussi son examen ___ il n'avait presque pas révisé.", options: ["alors qu'", "parce qu'", "puisqu'", "afin qu'"], answer: 0,
+     explanation_vi: "Hai ý trái ngược (đỗ dù hầu như không ôn) → alors que."}
+  - {id: st-b2-0018, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "___ il fait beau, allons pique-niquer !", options: ["Bien qu'", "Pour qu'", "Puisqu'", "Pourtant"], answer: 2,
+     explanation_vi: "Nguyên nhân hiển nhiên mà cả hai người đều biết → puisque."}
+  - {id: st-b2-0019, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Je vous envoie le document ___ vous puissiez le relire.", options: ["alors que", "parce que", "si bien que", "afin que"], answer: 3,
+     explanation_vi: "Mục đích, và động từ ở subjonctif (puissiez) → afin que."}
+  - {id: st-b2-0020, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Le magasin était fermé, ___ je suis rentré sans rien acheter.", options: ["si bien que", "bien que", "afin que", "alors que"], answer: 0,
+     explanation_vi: "Kết quả (cửa hàng đóng nên tôi về) → si bien que + indicatif."}
+  - {id: st-b2-0021, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "___ ses efforts, il n'a pas obtenu le poste.", options: ["Bien que", "Même si", "En dépit de", "Quoique"], answer: 2,
+     explanation_vi: "Theo sau là một danh từ (ses efforts) với ý nhượng bộ → en dépit de (= malgré)."}
+  - {id: st-b2-0022, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Il est très compétent ; ___, il manque d'expérience.", options: ["donc", "ainsi", "toutefois", "car"], answer: 2,
+     explanation_vi: "Ý thứ hai đối lập với ý thứ nhất → toutefois (= cependant)."}
+  - {id: st-b2-0023, level: B2, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Le projet a été abandonné ___ financement.", options: ["grâce à", "faute de", "afin de", "au lieu de"], answer: 1,
+     explanation_vi: "Faute de + danh từ = vì thiếu (nguyên nhân tiêu cực)."}
+  - {id: st-b2-0024, level: B2, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Je doute qu'il ___ la vérité.", options: ["dit", "dira", "disait", "dise"], answer: 3,
+     explanation_vi: "Douter que (nghi ngờ) + subjonctif: qu'il dise."}
+  - {id: st-b2-0025, level: B2, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Bien que nous ___ partis tôt, nous sommes arrivés en retard.", options: ["sommes", "serions", "soyons", "étions"], answer: 2,
+     explanation_vi: "Bien que + subjonctif; hành động đã xong → subjonctif passé: que nous soyons partis."}
+  - {id: st-b2-0026, level: B2, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Il faudrait que vous ___ ce formulaire avant lundi.", options: ["remplissez", "remplissiez", "remplirez", "rempliriez"], answer: 1,
+     explanation_vi: "Il faudrait que + subjonctif: que vous remplissiez."}
+  - {id: st-b2-0027, level: B2, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Je ne crois pas qu'elle ___ venir ce soir.", options: ["peut", "puisse", "pourra", "pourrait"], answer: 1,
+     explanation_vi: "Croire ở thể phủ định (nghi ngờ) + subjonctif: qu'elle puisse."}
+  - {id: st-b2-0028, level: B2, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Avant que tu ___, je voudrais te dire quelque chose.", options: ["pars", "partes", "partiras", "partais"], answer: 1,
+     explanation_vi: "Avant que + subjonctif: que tu partes."}
+  - {id: st-b2-0029, level: B2, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Si j'avais su que tu étais à Paris, je t'___.", options: ["appellerais", "aurais appelé", "ai appelé", "avais appelé"], answer: 1,
+     explanation_vi: "Điều không thực trong quá khứ: si + plus-que-parfait → conditionnel passé (aurais appelé)."}
+  - {id: st-b2-0030, level: B2, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Si nous étions partis plus tôt, nous n'___ pas raté le train.", options: ["aurons", "avions", "aurions", "avons"], answer: 2,
+     explanation_vi: "Si + plus-que-parfait → conditionnel passé: nous n'aurions pas raté."}
+  - {id: st-b2-0031, level: B2, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Il ___ réussi s'il avait travaillé davantage.", options: ["aura", "avait", "a", "aurait"], answer: 3,
+     explanation_vi: "Mệnh đề si ở plus-que-parfait → mệnh đề chính ở conditionnel passé: il aurait réussi."}
+  - {id: st-b2-0032, level: B2, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Elle m'a assuré qu'elle ___ le dossier la veille.", options: ["a envoyé", "avait envoyé", "enverra", "envoie"], answer: 1,
+     explanation_vi: "Động từ dẫn ở quá khứ; hành động trước đó (la veille) → plus-que-parfait."}
+  - {id: st-b2-0033, level: B2, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Il m'a demandé où je ___ mes vacances l'été suivant.", options: ["passerai", "passerais", "passe", "ai passé"], answer: 1,
+     explanation_vi: "Động từ dẫn ở quá khứ; tương lai so với lúc đó (l'été suivant) → conditionnel."}
+  - {id: st-b2-0034, level: B2, topic: gerondif, grammar_note: gn-gerondif,
+     prompt: "___ son travail, elle est sortie avec ses amis.", options: ["Terminé", "Avoir terminé", "Étant terminée", "Ayant terminé"], answer: 3,
+     explanation_vi: "Participe passé composé (ayant + phân từ) chỉ hành động xảy ra trước hành động chính: sau khi làm xong việc."}

@@ -1,0 +1,188 @@
+kind: structures
+items:
+  - {id: st-b1-0001, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "Quand j'étais enfant, je ___ chez mes grands-parents tous les étés.", options: ["suis allé", "irai", "allais", "irais"], answer: 2,
+     explanation_vi: "Thói quen lặp lại trong quá khứ (tous les étés, quand j'étais enfant) → imparfait."}
+  - {id: st-b1-0002, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "Je regardais la télévision quand quelqu'un ___ à la porte.", options: ["frappait", "frappe", "a frappé", "frapperait"], answer: 2,
+     explanation_vi: "Một sự kiện ngắn xen vào hành động đang diễn ra (je regardais) → passé composé."}
+  - {id: st-b1-0003, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "Il ___ beau, alors nous avons décidé de sortir.", options: ["faisait", "a fait", "fera", "ferait"], answer: 0,
+     explanation_vi: "Mô tả thời tiết, bối cảnh trong quá khứ → imparfait."}
+  - {id: st-b1-0004, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "Soudain, la lumière ___ et tout le monde a crié.", options: ["s'est éteinte", "s'éteignait", "s'éteint", "s'éteindra"], answer: 0,
+     explanation_vi: "Soudain báo hiệu một sự kiện đột ngột, đã kết thúc → passé composé (động từ phản thân dùng être, hợp với la lumière)."}
+  - {id: st-b1-0005, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "Autrefois, les gens ___ moins souvent qu'aujourd'hui.", options: ["ont voyagé", "voyageront", "voyageraient", "voyageaient"], answer: 3,
+     explanation_vi: "Autrefois + thói quen chung trong quá khứ → imparfait."}
+  - {id: st-b1-0006, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "Nous ___ depuis une heure quand le bus est enfin arrivé.", options: ["attendions", "avons attendu", "attendons", "attendrons"], answer: 0,
+     explanation_vi: "Hành động đang kéo dài (depuis une heure) làm bối cảnh cho sự kiện le bus est arrivé → imparfait."}
+  - {id: st-b1-0007, level: B1, topic: imparfait-pc, grammar_note: gn-imparfait-pc,
+     prompt: "L'année dernière, je ___ trois fois à Lyon pour mon travail.", options: ["suis allé", "allais", "irai", "étais allé"], answer: 0,
+     explanation_vi: "Số lần cụ thể trong một khoảng thời gian đã kết thúc (l'année dernière, trois fois) → passé composé."}
+  - {id: st-b1-0008, level: B1, topic: plus-que-parfait, grammar_note: gn-plus-que-parfait,
+     prompt: "Quand je suis arrivé à la gare, le train ___.", options: ["est déjà parti", "était déjà parti", "partait déjà", "sera déjà parti"], answer: 1,
+     explanation_vi: "Tàu rời đi TRƯỚC khi tôi đến (cũng ở quá khứ) → plus-que-parfait."}
+  - {id: st-b1-0009, level: B1, topic: plus-que-parfait, grammar_note: gn-plus-que-parfait,
+     prompt: "Elle m'a rendu le livre que je lui ___ le mois précédent.", options: ["ai prêté", "prêtais", "prêterai", "avais prêté"], answer: 3,
+     explanation_vi: "Cho mượn xảy ra trước khi trả sách (le mois précédent) → plus-que-parfait."}
+  - {id: st-b1-0010, level: B1, topic: plus-que-parfait, grammar_note: gn-plus-que-parfait,
+     prompt: "Ce matin-là, il était épuisé parce qu'il ___ toute la nuit précédente.", options: ["avait travaillé", "a travaillé", "travaillera", "travaillerait"], answer: 0,
+     explanation_vi: "Nguyên nhân xảy ra trước trạng thái mệt trong quá khứ (la nuit précédente) → plus-que-parfait."}
+  - {id: st-b1-0011, level: B1, topic: plus-que-parfait, grammar_note: gn-discours-indirect,
+     prompt: "Ils m'ont dit qu'ils ___ ce film l'année précédente.", options: ["avaient vu", "ont vu", "voient", "verront"], answer: 0,
+     explanation_vi: "Lời kể gián tiếp với động từ dẫn ở quá khứ (ils m'ont dit): passé composé chuyển thành plus-que-parfait."}
+  - {id: st-b1-0012, level: B1, topic: conditionnel, grammar_note: gn-conditionnel,
+     prompt: "Je ___ un billet aller-retour pour Bordeaux, s'il vous plaît.", options: ["voudrai", "veuille", "voulant", "voudrais"], answer: 3,
+     explanation_vi: "Yêu cầu lịch sự → conditionnel présent: je voudrais. Voudrai là futur simple."}
+  - {id: st-b1-0013, level: B1, topic: conditionnel, grammar_note: gn-conditionnel,
+     prompt: "À ta place, je ___ un médecin.", options: ["consulterai", "consultais", "consulte", "consulterais"], answer: 3,
+     explanation_vi: "À ta place (nếu tôi là bạn) dùng để khuyên → conditionnel présent."}
+  - {id: st-b1-0014, level: B1, topic: conditionnel, grammar_note: gn-conditionnel,
+     prompt: "Tu ___ te reposer un peu, tu as l'air épuisé.", options: ["devrait", "devriez", "devrais", "doives"], answer: 2,
+     explanation_vi: "Lời khuyên → conditionnel của devoir; chủ ngữ tu nên chia devrais."}
+  - {id: st-b1-0015, level: B1, topic: conditionnel, grammar_note: gn-conditionnel,
+     prompt: "J'___ bien partir en vacances, mais je n'ai pas d'argent.", options: ["aimerai", "aimer", "aimé", "aimerais"], answer: 3,
+     explanation_vi: "Mong muốn chưa thực hiện được → conditionnel présent: j'aimerais."}
+  - {id: st-b1-0016, level: B1, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Si j'avais plus de temps, je ___ le piano.", options: ["apprendrais", "apprendrai", "apprenais", "apprends"], answer: 0,
+     explanation_vi: "Si + imparfait (giả định ở hiện tại) → mệnh đề chính ở conditionnel présent."}
+  - {id: st-b1-0017, level: B1, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "S'il ___ demain, nous annulerons le pique-nique.", options: ["pleuvra", "pleut", "pleuvrait", "pleuvait"], answer: 1,
+     explanation_vi: "Mệnh đề chính ở futur (annulerons) → điều kiện có thể xảy ra: si + présent. Không dùng futur sau si."}
+  - {id: st-b1-0018, level: B1, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Si tu ___ plus tôt, tu ne serais pas toujours fatigué.", options: ["te coucheras", "te couchais", "te coucherais", "te couches"], answer: 1,
+     explanation_vi: "Mệnh đề chính ở conditionnel (serais) → si + imparfait."}
+  - {id: st-b1-0019, level: B1, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Si tu ___ le temps ce week-end, viens nous voir.", options: ["as", "auras", "aurais", "aies"], answer: 0,
+     explanation_vi: "Mệnh đề chính là mệnh lệnh (viens) → si + présent."}
+  - {id: st-b1-0020, level: B1, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Nous partirions en Grèce si les billets ___ moins chers.", options: ["étaient", "sont", "seraient", "seront"], answer: 0,
+     explanation_vi: "Mệnh đề chính ở conditionnel (partirions) → si + imparfait. Không bao giờ dùng conditionnel ngay sau si."}
+  - {id: st-b1-0021, level: B1, topic: si-hypothese, grammar_note: gn-si-hypothese,
+     prompt: "Qu'est-ce que tu ferais si tu ___ au loto ?", options: ["gagnes", "gagnais", "gagnerais", "gagneras"], answer: 1,
+     explanation_vi: "Giả định (tu ferais) → si + imparfait: si tu gagnais."}
+  - {id: st-b1-0022, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Il faut que tu ___ ce dossier avant vendredi.", options: ["finis", "finisses", "finiras", "finirais"], answer: 1,
+     explanation_vi: "Il faut que + subjonctif. Finir: ils finissent → que tu finisses."}
+  - {id: st-b1-0023, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Je voudrais que vous ___ à l'heure demain.", options: ["êtes", "soyez", "serez", "seriez"], answer: 1,
+     explanation_vi: "Vouloir que (mong muốn, hai chủ ngữ khác nhau) + subjonctif. Être → que vous soyez."}
+  - {id: st-b1-0024, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Mes parents sont contents que je ___ avec eux pour Noël.", options: ["viens", "vienne", "viendrai", "venais"], answer: 1,
+     explanation_vi: "Être content que (cảm xúc) + subjonctif. Venir → que je vienne."}
+  - {id: st-b1-0025, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Je pense qu'il ___ raison.", options: ["a", "ait", "ayant", "avoir"], answer: 0,
+     explanation_vi: "Penser ở thể khẳng định + indicatif: je pense qu'il a raison. (Ở thể phủ định mới dùng subjonctif: je ne pense pas qu'il ait raison.)"}
+  - {id: st-b1-0026, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Bien qu'il ___ malade, il est venu travailler.", options: ["est", "soit", "sera", "était"], answer: 1,
+     explanation_vi: "Bien que luôn đi với subjonctif: bien qu'il soit."}
+  - {id: st-b1-0027, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Je te prête ma voiture à condition que tu ___ prudent.", options: ["es", "seras", "serais", "sois"], answer: 3,
+     explanation_vi: "À condition que + subjonctif: que tu sois."}
+  - {id: st-b1-0028, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Elle parle lentement pour que tout le monde la ___.", options: ["comprenne", "comprend", "comprendra", "comprenait"], answer: 0,
+     explanation_vi: "Pour que (mục đích) + subjonctif. Comprendre: ils comprennent → qu'il comprenne."}
+  - {id: st-b1-0029, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "J'espère que tu ___ bientôt.", options: ["viennes", "viendras", "venir", "venu"], answer: 1,
+     explanation_vi: "Espérer ở thể khẳng định + indicatif (thường là futur): j'espère que tu viendras."}
+  - {id: st-b1-0030, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Je veux ___ avant la nuit.", options: ["que je parte", "partir", "que je pars", "partirai"], answer: 1,
+     explanation_vi: "Cùng một chủ ngữ (je veux / je pars) → dùng nguyên mẫu: je veux partir."}
+  - {id: st-b1-0031, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
+     prompt: "Il est possible que le train ___ du retard.", options: ["a", "aura", "ait", "avait"], answer: 2,
+     explanation_vi: "Il est possible que (khả năng, không chắc chắn) + subjonctif: qu'il ait."}
+  - {id: st-b1-0032, level: B1, topic: y-en, grammar_note: gn-y-en,
+     prompt: "Tu as des frères ? — Oui, j'___ ai deux.", options: ["y", "les", "leur", "en"], answer: 3,
+     explanation_vi: "En thay cho một danh từ có số lượng (deux frères)."}
+  - {id: st-b1-0033, level: B1, topic: y-en, grammar_note: gn-y-en,
+     prompt: "Tu penses à ton entretien de demain ? — Oui, j'___ pense tout le temps.", options: ["en", "y", "lui", "le"], answer: 1,
+     explanation_vi: "Penser à + vật → y."}
+  - {id: st-b1-0034, level: B1, topic: y-en, grammar_note: gn-y-en,
+     prompt: "Vous êtes déjà allés au Maroc ? — Non, nous n'___ sommes jamais allés.", options: ["en", "le", "y", "lui"], answer: 2,
+     explanation_vi: "Y thay cho một địa điểm (au Maroc)."}
+  - {id: st-b1-0035, level: B1, topic: y-en, grammar_note: gn-y-en,
+     prompt: "Tu reprends du gâteau ? — Non merci, j'___ ai déjà mangé deux parts.", options: ["y", "l'", "en", "les"], answer: 2,
+     explanation_vi: "En thay cho du gâteau (mạo từ bộ phận) và đi với số lượng (deux parts)."}
+  - {id: st-b1-0036, level: B1, topic: y-en, grammar_note: gn-y-en,
+     prompt: "Tu as parlé de ton projet à ton patron ? — Oui, je lui ___ ai parlé hier.", options: ["y", "le", "la", "en"], answer: 3,
+     explanation_vi: "Parler de quelque chose → en (de ton projet). Lui thay cho à ton patron."}
+  - {id: st-b1-0037, level: B1, topic: y-en, grammar_note: gn-y-en,
+     prompt: "Tu penses souvent à ta grand-mère ? — Oui, je pense souvent ___.", options: ["y", "lui", "en", "à elle"], answer: 3,
+     explanation_vi: "Penser à + NGƯỜI không dùng y hay lui, mà dùng à + đại từ nhấn mạnh: à elle."}
+  - {id: st-b1-0038, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "Voici le livre ___ je t'ai parlé.", options: ["dont", "que", "qui", "où"], answer: 0,
+     explanation_vi: "Parler de quelque chose → dont thay cho de + le livre."}
+  - {id: st-b1-0039, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "La femme ___ habite en face est infirmière.", options: ["que", "dont", "qui", "où"], answer: 2,
+     explanation_vi: "La femme là chủ ngữ của habite → qui."}
+  - {id: st-b1-0040, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "C'est le restaurant ___ nous avons fêté notre anniversaire.", options: ["que", "où", "dont", "qui"], answer: 1,
+     explanation_vi: "Chỉ nơi chốn (dans ce restaurant) → où."}
+  - {id: st-b1-0041, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "Le film ___ nous avons vu hier était trop long.", options: ["que", "qui", "dont", "où"], answer: 0,
+     explanation_vi: "Voir quelque chose: le film là bổ ngữ trực tiếp → que."}
+  - {id: st-b1-0042, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "J'ai un ami ___ le père est pilote.", options: ["que", "dont", "qui", "où"], answer: 1,
+     explanation_vi: "Le père de cet ami → dont thay cho de + danh từ."}
+  - {id: st-b1-0043, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "Je me souviens du jour ___ tu es né.", options: ["que", "dont", "où", "quand"], answer: 2,
+     explanation_vi: "Sau một danh từ chỉ thời điểm (le jour, l'année, le moment) dùng où, không dùng quand."}
+  - {id: st-b1-0044, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "Ce ___ me plaît dans cette ville, c'est l'ambiance.", options: ["que", "qui", "dont", "où"], answer: 1,
+     explanation_vi: "Ce qui làm chủ ngữ của plaît (điều làm tôi thích)."}
+  - {id: st-b1-0045, level: B1, topic: relatifs, grammar_note: gn-relatifs-simples,
+     prompt: "Dis-moi ce ___ tu as besoin.", options: ["dont", "que", "qui", "où"], answer: 0,
+     explanation_vi: "Avoir besoin de quelque chose → ce dont."}
+  - {id: st-b1-0046, level: B1, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Il m'a demandé ___ je voulais venir au concert.", options: ["que", "ce que", "si", "qu'est-ce que"], answer: 2,
+     explanation_vi: "Câu hỏi có/không chuyển sang gián tiếp: demander si."}
+  - {id: st-b1-0047, level: B1, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Elle veut savoir ___ tu fais ce soir.", options: ["qu'est-ce que", "ce que", "que", "quoi"], answer: 1,
+     explanation_vi: "Trong câu hỏi gián tiếp, qu'est-ce que chuyển thành ce que."}
+  - {id: st-b1-0048, level: B1, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Le médecin m'a dit ___ moins de sucre.", options: ["que manger", "de manger", "manger", "à manger"], answer: 1,
+     explanation_vi: "Mệnh lệnh gián tiếp: dire à quelqu'un de + nguyên mẫu."}
+  - {id: st-b1-0049, level: B1, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Paul a dit qu'il ___ le lendemain.", options: ["viendra", "vient", "venait", "viendrait"], answer: 3,
+     explanation_vi: "Động từ dẫn ở quá khứ (a dit) + tương lai so với lúc nói (le lendemain) → futur chuyển thành conditionnel."}
+  - {id: st-b1-0050, level: B1, topic: discours-indirect, grammar_note: gn-discours-indirect,
+     prompt: "Elle m'a demandé ce ___ s'était passé.", options: ["que", "qui", "dont", "quoi"], answer: 1,
+     explanation_vi: "Qu'est-ce qui s'est passé ? → gián tiếp: ce qui (làm chủ ngữ của s'était passé)."}
+  - {id: st-b1-0051, level: B1, topic: gerondif, grammar_note: gn-gerondif,
+     prompt: "Ne lis pas tes messages ___ !", options: ["en conduisant", "en conduire", "à conduisant", "conduit"], answer: 0,
+     explanation_vi: "Hai hành động cùng lúc của cùng một người → gérondif: en + participe présent (conduisant)."}
+  - {id: st-b1-0052, level: B1, topic: gerondif, grammar_note: gn-gerondif,
+     prompt: "C'est ___ qu'on devient forgeron.", options: ["en forger", "forgé", "en forgeant", "à forgé"], answer: 2,
+     explanation_vi: "Gérondif chỉ cách thức: thực hành thì mới giỏi (en forgeant)."}
+  - {id: st-b1-0053, level: B1, topic: gerondif, grammar_note: gn-gerondif,
+     prompt: "Il s'est cassé la jambe ___ du ski.", options: ["en faisant", "en fait", "à faire", "faisant de"], answer: 0,
+     explanation_vi: "Gérondif chỉ hoàn cảnh (khi đang trượt tuyết): en faisant."}
+  - {id: st-b1-0054, level: B1, topic: gerondif, grammar_note: gn-gerondif,
+     prompt: "J'ai appris l'anglais ___ des séries en version originale.", options: ["en regardant", "en regarder", "en regardé", "regardé"], answer: 0,
+     explanation_vi: "Gérondif chỉ cách thức (bằng cách xem phim): en regardant."}
+  - {id: st-b1-0055, level: B1, topic: demonstratifs, grammar_note: gn-demonstratifs-possessifs,
+     prompt: "Quelle robe préfères-tu ? — ___ qui est dans la vitrine.", options: ["Celle", "Celui", "Ceux", "Cette"], answer: 0,
+     explanation_vi: "Thay cho la robe (giống cái số ít) + qui → celle."}
+  - {id: st-b1-0056, level: B1, topic: possessifs, grammar_note: gn-demonstratifs-possessifs,
+     prompt: "Ce n'est pas mon parapluie, ___ est noir.", options: ["le mien", "la mienne", "les miens", "mon"], answer: 0,
+     explanation_vi: "Thay cho mon parapluie (giống đực số ít) → le mien."}
+  - {id: st-b1-0057, level: B1, topic: possessifs, grammar_note: gn-demonstratifs-possessifs,
+     prompt: "Nos enfants vont à l'école du quartier. Et ___ ?", options: ["la vôtre", "les vôtres", "le vôtre", "vos"], answer: 1,
+     explanation_vi: "Thay cho vos enfants (số nhiều) → les vôtres."}
+  - {id: st-b1-0058, level: B1, topic: demonstratifs, grammar_note: gn-demonstratifs-possessifs,
+     prompt: "Parmi tous ces gâteaux, ___ au chocolat sont les meilleurs.", options: ["celles", "celui", "ces", "ceux"], answer: 3,
+     explanation_vi: "Thay cho les gâteaux (giống đực số nhiều) → ceux."}
+  - {id: st-b1-0059, level: B1, topic: futur, grammar_note: gn-futur,
+     prompt: "Dès que j'___ mon diplôme, je chercherai un emploi.", options: ["ai", "aurai", "aurais", "avais"], answer: 1,
+     explanation_vi: "Dès que / quand nói về tương lai → futur simple trong cả hai mệnh đề: dès que j'aurai."}
+  - {id: st-b1-0060, level: B1, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Je n'irai pas à la fête ___ je suis malade.", options: ["pourtant", "donc", "malgré", "parce que"], answer: 3,
+     explanation_vi: "Mệnh đề sau là nguyên nhân → parce que."}
+  - {id: st-b1-0061, level: B1, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "Il pleuvait, ___ nous sommes restés à la maison.", options: ["pourtant", "car", "donc", "bien que"], answer: 2,
+     explanation_vi: "Ở nhà là kết quả của trời mưa → donc."}
+  - {id: st-b1-0062, level: B1, topic: connecteurs, grammar_note: gn-connecteurs,
+     prompt: "___ la pluie, le match a eu lieu.", options: ["Bien que", "Même si", "Pourtant", "Malgré"], answer: 3,
+     explanation_vi: "Theo sau là một danh từ (la pluie) và có ý nhượng bộ → malgré. Bien que / même si cần một mệnh đề."}
