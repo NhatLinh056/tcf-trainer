@@ -1,0 +1,111 @@
+import { useQueryClient } from '@tanstack/react-query'
+import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react'
+import { api, unwrap } from '../api/client'
+import { useProfile, useSaveProfile } from '../api/hooks'
+import { type ProfileIn, SECTION_NAMES } from '../api/types'
+
+export default function Settings() {
+  const profile = useProfile()
+  const save = useSaveProfile()
+  const qc = useQueryClient()
+  const [form, setForm] = useState<ProfileIn | null>(null)
+  const [restoreMessage, setRestoreMessage] = useState<{ ok: boolean; text: string } | null>(null)
+
+  useEffect(() => {
+    if (profile.data && !form) {
+      const { placement_done: _p, thin_sections: _t, ...rest } = profile.data
+      setForm(rest as ProfileIn)
+    }
+  }, [profile.data, form])
+
+  if (!profile.data || !form) return <p className="muted">Đang tải…</p>
+  const thin = profile.data.thin_sections
+
+  function update<K extends keyof ProfileIn>(key: K, value: ProfileIn[K]) {
+    setForm((f) => (f ? { ...f, [key]: value } : f))
+  }
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    if (form) await save.mutateAsync(form)
+  }
+
+  async function restore(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    try {
+      const body = JSON.parse(await file.text())
+      await unwrap(api.POST('/api/backup', { body }))
+      await qc.invalidateQueries()
+      setForm(null)
+      setRestoreMessage({ ok: true, text: 'Đã khôi phục tiến độ từ file.' })
+    } catch (error) {
+      const text = error instanceof SyntaxError ? 'File không phải JSON hợp lệ.' : String((error as Error).message)
+      setRestoreMessage({ ok: false, text: `Không khôi phục được: ${text}` })
+    }
+  }
+
+  return (
+    <>
+      <h1>Cài đặt</h1>
+      <form onSubmit={submit}>
+        <div className="field">
+          <label htmlFor="target">Trình độ mục tiêu</label>
+          <select
+            id="target"
+            value={form.target_level}
+            onChange={(e) => update('target_level', e.target.value as ProfileIn['target_level'])}
+          >
+            {['A2', 'B1', 'B2', 'C1'].map((l) => <option key={l}>{l}</option>)}
+          </select>
+        </div>
+        {thin.length > 0 && (
+          <p className="notice">
+            Bộ đề ở mức {form.target_level} còn ít bài cho phần: {thin.map((s) => SECTION_NAMES[s]).join(', ')}.
+            Nhờ Claude soạn thêm gói đề rồi chạy scripts/import.ps1.
+          </p>
+        )}
+        <div className="field">
+          <label htmlFor="exam">Ngày thi</label>
+          <input id="exam" type="date" value={form.exam_date ?? ''}
+            onChange={(e) => update('exam_date', e.target.value || null)} />
+        </div>
+        <div className="field">
+          <label htmlFor="minutes">Số phút học mỗi ngày</label>
+          <input id="minutes" type="number" min={15} max={240} step={5} value={form.daily_minutes}
+            onChange={(e) => update('daily_minutes', Number(e.target.value))} />
+          <span className="hint">Áp dụng cho lịch học từ ngày mai.</span>
+        </div>
+        <h2>Chấm chép chính tả</h2>
+        <label className="field inline">
+          <input type="checkbox" checked={form.ignore_punct}
+            onChange={(e) => update('ignore_punct', e.target.checked)} />
+          Bỏ qua dấu câu
+        </label>
+        <label className="field inline">
+          <input type="checkbox" checked={form.ignore_accents}
+            onChange={(e) => update('ignore_accents', e.target.checked)} />
+          Bỏ qua dấu chữ (é, è, ç…)
+        </label>
+        {save.error && <p className="error">{save.error.message}</p>}
+        <div className="actions">
+          <button type="submit" disabled={save.isPending}>Lưu cài đặt</button>
+          {save.isSuccess && <span className="muted">Đã lưu.</span>}
+        </div>
+      </form>
+
+      <h2 style={{ marginTop: 40 }}>Sao lưu</h2>
+      <p className="page-intro">Tiến độ lưu trên máy này. Thỉnh thoảng hãy tải bản sao lưu về để giữ an toàn.</p>
+      <div className="actions">
+        <a className="button secondary" href="/api/backup" download>Tải bản sao lưu</a>
+        <label className="button secondary" htmlFor="restore">Khôi phục từ file</label>
+        <input id="restore" type="file" accept="application/json,.json" onChange={restore}
+          style={{ position: 'absolute', opacity: 0, width: 1 }} aria-label="Khôi phục từ file" />
+      </div>
+      {restoreMessage && (
+        <p className={restoreMessage.ok ? 'notice' : 'error'}>{restoreMessage.text}</p>
+      )}
+    </>
+  )
+}

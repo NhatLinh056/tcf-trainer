@@ -1,0 +1,46 @@
+import type { components } from './schema'
+
+type S = components['schemas']
+export type Profile = S['ProfileOut']
+export type ProfileIn = S['ProfileIn']
+export type Question = S['QuestionOut']
+export type AttemptResult = S['AttemptOut']
+export type VocabEntry = S['EntryOut']
+export type VocabCard = S['CardOut']
+export type DictationDetail = S['DictationDetail']
+export type DictationSummary = S['DictationSummary']
+export type CheckResult = S['CheckOut']
+export type TokenResult = S['TokenResult']
+export type GrammarNote = S['GrammarNoteOut']
+
+export type Section = 'listening' | 'structures' | 'reading'
+export type TaskKind = 'vocab_review' | 'vocab_new' | Section | 'dictation'
+
+export interface PlanTask {
+  kind: TaskKind
+  title_vi: string
+  planned: number
+  done: number
+  item_ids: string[]
+}
+
+export interface Today {
+  day: string
+  days_left: number | null
+  streak: number
+  tasks: PlanTask[]
+  thin_sections: string[]
+}
+
+export interface SectionStats {
+  rating: number
+  level: string
+  attempts_14d: number
+  accuracy_14d: number | null
+}
+
+export type StatsSummary = Record<Section, SectionStats>
+
+export const SECTION_NAMES: Record<string, string> = {
+  listening: 'Nghe', structures: 'Ngữ pháp', reading: 'Đọc', dictation: 'Chép chính tả',
+}
