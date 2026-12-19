@@ -1,0 +1,202 @@
+# Texts adapted (shortened and reorganised) from Service-Public.gouv.fr "vos droits" pages,
+# Licence Ouverte 2.0 (Etalab). Questions and explanations are original.
+kind: reading
+items:
+  - id: re-b2-0021
+    level: B2
+    topic: consommation
+    format: notice
+    title: "Achat à distance : retard ou absence de livraison"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10037", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Les règles suivantes concernent les achats effectués auprès d'un vendeur professionnel sur internet, par correspondance, par téléphone ou par télé-achat.
+      Le vendeur doit vous indiquer, de façon lisible et compréhensible, la date ou le délai de livraison, avant et au moment de la conclusion du contrat.
+      Si le contrat est annulé, le vendeur doit vous rembourser la totalité des sommes versées, dans un délai maximum de 14 jours. En cas de retard, ces sommes sont automatiquement augmentées.
+      Si vous n'avez pas reçu le colis alors que le vendeur affirme l'avoir livré, vous devez le mettre en demeure de vous l'envoyer, par lettre recommandée avec accusé de réception.
+      Si le produit livré ne correspond pas à votre commande, vous pouvez le refuser sans frais et exiger une nouvelle livraison, ou faire jouer la garantie légale de conformité : réparation ou remplacement, et à défaut annulation de la commande ou réduction du prix.
+    questions:
+      - id: re-b2-0021-q1
+        prompt: "Que risque un vendeur qui rembourse en retard après une annulation ?"
+        options: ["Il peut garder une partie de l'argent.", "Le contrat redevient automatiquement valable.", "Il doit rembourser une somme plus élevée.", "Il doit livrer un autre produit gratuit."]
+        answer: 2
+        evidence: "En cas de retard, ces sommes sont automatiquement augmentées"
+        explanation_vi: "Nếu hoàn tiền trễ, số tiền phải trả tự động bị tăng thêm."
+      - id: re-b2-0021-q2
+        prompt: "Le vendeur dit avoir livré un colis que vous n'avez jamais reçu. Que faire d'abord ?"
+        options: ["Commander à nouveau le même produit", "Demander directement une réduction du prix", "Attendre quatorze jours sans rien faire", "Lui adresser une mise en demeure par recommandé"]
+        answer: 3
+        evidence: "vous devez le mettre en demeure de vous l'envoyer, par lettre recommandée"
+        explanation_vi: "Phải gửi thư bảo đảm có báo nhận yêu cầu người bán gửi hàng (mise en demeure)."
+      - id: re-b2-0021-q3
+        prompt: "Le produit reçu n'est pas celui commandé et ne peut être ni réparé ni remplacé. Quelle solution reste possible ?"
+        options: ["Annuler la commande ou garder le produit moins cher", "Payer des frais pour le renvoyer", "Accepter le produit tel quel", "Porter plainte contre le transporteur"]
+        answer: 0
+        evidence: "à défaut annulation de la commande ou réduction du prix"
+        explanation_vi: "Nếu không sửa/thay được: hủy đơn (hoàn tiền) hoặc giữ hàng với giá giảm."
+
+  - id: re-b2-0022
+    level: B2
+    topic: travail
+    format: notice
+    title: "Fermeture de l'entreprise pendant les congés"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1016", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      L'employeur peut décider de fermer temporairement l'entreprise, par exemple au mois d'août. Pendant cette période, le salarié peut être indemnisé sous conditions, selon le nombre de congés payés qu'il a acquis avant la fermeture.
+      Avant de fermer, l'employeur consulte pour avis le comité social et économique (CSE), s'il en existe un. Sans CSE, un accord collectif d'entreprise fixe les règles à respecter. En l'absence d'accord collectif, l'employeur peut décider seul : il n'a pas besoin de l'accord des salariés.
+      En revanche, pour une fermeture en été, il doit impérativement prévenir les salariés au moins 1 mois avant la date de fermeture, par tout moyen (affichage, mail, courrier).
+    questions:
+      - id: re-b2-0022-q1
+        prompt: "Dans une entreprise sans CSE ni accord collectif, qui décide de la fermeture ?"
+        options: ["L'employeur seul", "Les salariés par un vote", "L'inspection du travail", "Le comité social et économique"]
+        answer: 0
+        evidence: "l'employeur peut décider seul"
+        explanation_vi: "Không có CSE hay thỏa ước tập thể thì chủ doanh nghiệp tự quyết, không cần nhân viên đồng ý."
+      - id: re-b2-0022-q2
+        prompt: "Quelle obligation l'employeur a-t-il toujours pour une fermeture estivale ?"
+        options: ["Obtenir l'accord écrit de chaque salarié", "Payer double les jours de fermeture", "Informer les salariés un mois à l'avance", "Fermer uniquement au mois d'août"]
+        answer: 2
+        evidence: "il doit impérativement prévenir les salariés au moins 1 mois avant"
+        explanation_vi: "Bắt buộc báo cho nhân viên ít nhất một tháng trước ngày đóng cửa."
+
+  - id: re-b2-0023
+    level: B2
+    topic: logement
+    format: notice
+    title: "Logement social : combien de temps faut-il attendre ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10007", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le délai d'attente pour obtenir un logement social dépend de plusieurs éléments. D'abord, de votre situation personnelle : la demande d'une personne handicapée, mal logée, sans logement, menacée d'expulsion ou victime de violences est prioritaire. Ensuite, du type de logement et de la commune demandés : le nombre de logements sociaux varie beaucoup d'une commune à l'autre.
+      Dès que votre dossier est accepté, chaque bailleur social peut vous contacter pour vous proposer un logement correspondant à votre demande. Il est donc recommandé de fournir le plus tôt possible, et à chaque changement de situation, les justificatifs concernant toutes les personnes qui vivront dans le logement : pièce d'identité ou titre de séjour pour les adultes, livret de famille ou acte de naissance pour les enfants.
+    questions:
+      - id: re-b2-0023-q1
+        prompt: "Laquelle de ces personnes est prioritaire ?"
+        options: ["Une personne qui veut changer de quartier", "Un étudiant qui cherche une colocation", "Une personne menacée d'expulsion", "Une famille qui veut un logement plus grand"]
+        answer: 2
+        evidence: "menacée d'expulsion ou victime de violences est prioritaire"
+        explanation_vi: "Người bị đe dọa trục xuất thuộc diện ưu tiên."
+      - id: re-b2-0023-q2
+        prompt: "Pourquoi conseille-t-on d'envoyer rapidement ses justificatifs ?"
+        options: ["Parce que le dossier est refusé sans eux après un mois", "Pour payer un loyer moins élevé", "Pour pouvoir choisir son bailleur social", "Pour être prêt dès qu'un bailleur propose un logement"]
+        answer: 3
+        evidence: "chaque bailleur social peut vous contacter pour vous proposer un logement"
+        explanation_vi: "Khi hồ sơ được chấp nhận, bên cho thuê có thể đề xuất nhà bất cứ lúc nào, nên giấy tờ cần sẵn sàng."
+
+  - id: re-b2-0024
+    level: B2
+    topic: santé
+    format: notice
+    title: "Difficultés à payer des frais de santé"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1020", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous avez du mal à payer une hospitalisation ou des soins mal remboursés, comme des prothèses dentaires, des lunettes ou des appareils auditifs ? Lorsque les soins sont médicalement justifiés, des aides sont possibles.
+      Elles sont versées soit à vous-même, soit directement au professionnel de santé, pour vous éviter d'avancer l'argent.
+      Pour les obtenir, vous adressez un dossier de demande à votre caisse d'Assurance maladie, qui peut vous accompagner dans vos démarches, par internet ou par téléphone.
+      Attention : ces aides sont facultatives. Vous ne pouvez pas contester un refus de l'Assurance maladie.
+    questions:
+      - id: re-b2-0024-q1
+        prompt: "Quel est l'intérêt d'une aide versée directement au professionnel de santé ?"
+        options: ["Le professionnel baisse ses tarifs.", "Le dossier est traité plus vite.", "Le patient choisit son médecin librement.", "Le patient n'a pas à avancer les frais."]
+        answer: 3
+        evidence: "pour vous éviter d'avancer l'argent"
+        explanation_vi: "Trả thẳng cho bên y tế để bệnh nhân không phải ứng trước tiền."
+      - id: re-b2-0024-q2
+        prompt: "Que se passe-t-il si l'Assurance maladie refuse l'aide ?"
+        options: ["On peut faire appel au tribunal.", "On peut redéposer le même dossier.", "Le refus est définitif.", "L'hôpital doit payer à sa place."]
+        answer: 2
+        evidence: "Vous ne pouvez pas contester un refus"
+        explanation_vi: "Đây là trợ cấp tùy ý, không thể khiếu nại khi bị từ chối."
+
+  - id: re-b2-0025
+    level: B2
+    topic: travail
+    format: notice
+    title: "Le volontariat international en entreprise (VIE)"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10040", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le VIE permet d'effectuer une mission technique, commerciale ou de support (informatique, ressources humaines, communication…) à l'étranger. C'est un service civique effectué hors de France, et le volontaire est indemnisé.
+      La mission se déroule dans une entreprise française à l'étranger, ou dans une entreprise étrangère liée à une entreprise française par un accord de partenariat. C'est au candidat de rechercher lui-même sa mission.
+      Pour être volontaire, il faut notamment avoir plus de 18 ans et moins de 28 ans à la date de la candidature. Le départ doit avoir lieu au plus tard le jour du 29e anniversaire ; au-delà, aucune dérogation n'est accordée.
+    questions:
+      - id: re-b2-0025-q1
+        prompt: "Qui trouve la mission du volontaire ?"
+        options: ["Le candidat lui-même", "L'État français", "L'entreprise étrangère", "L'ambassade du pays d'accueil"]
+        answer: 0
+        evidence: "C'est au candidat de rechercher lui-même sa mission"
+        explanation_vi: "Ứng viên phải tự tìm nhiệm vụ của mình."
+      - id: re-b2-0025-q2
+        prompt: "Une candidate a postulé à 27 ans. Quand doit-elle partir au plus tard ?"
+        options: ["Le jour de ses 29 ans", "Avant ses 28 ans", "Dans l'année de sa candidature", "Quand l'entreprise le décide"]
+        answer: 0
+        evidence: "au plus tard le jour du 29e anniversaire"
+        explanation_vi: "Phải khởi hành muộn nhất vào ngày sinh nhật thứ 29, không có ngoại lệ."
+
+  - id: re-b2-0026
+    level: B2
+    topic: études
+    format: notice
+    title: "L'aide au mérite pour les étudiants boursiers"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1010", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      L'aide au mérite est un complément à la bourse sur critères sociaux. Vous pouvez en bénéficier, quelle que soit votre nationalité, si vous remplissez trois conditions : recevoir une bourse sur critères sociaux pour l'année 2026-2027, avoir obtenu une mention « Très bien » au bac, et entrer dans un établissement d'enseignement supérieur à la rentrée 2026. Vous devez aussi avoir déposé un dossier social étudiant.
+      Si vous redoublez, vous perdez l'aide, sauf si le redoublement s'explique par des raisons médicales. Un étudiant ne peut pas la recevoir plus de 3 fois.
+    questions:
+      - id: re-b2-0026-q1
+        prompt: "Un étudiant étranger boursier, avec la mention « Très bien », peut-il recevoir l'aide ?"
+        options: ["Non, elle est réservée aux Français", "Seulement s'il vit en France depuis trois ans", "Oui, la nationalité n'est pas un critère", "Seulement pour sa première année"]
+        answer: 2
+        evidence: "quelle que soit votre nationalité"
+        explanation_vi: "Trợ cấp không phụ thuộc quốc tịch."
+      - id: re-b2-0026-q2
+        prompt: "Une étudiante redouble après une longue maladie. Que se passe-t-il ?"
+        options: ["Elle peut garder l'aide", "Elle perd l'aide définitivement", "Elle doit rembourser l'aide", "Elle reçoit une aide plus élevée"]
+        answer: 0
+        evidence: "sauf si le redoublement s'explique par des raisons médicales"
+        explanation_vi: "Học lại vì lý do sức khỏe thì vẫn có thể được giữ trợ cấp."
+
+  - id: re-b2-0027
+    level: B2
+    topic: travail
+    format: notice
+    title: "Chômage : l'aide à la mobilité pour passer un concours"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1011", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous êtes demandeur d'emploi et vous devez passer un concours public loin de chez vous ? France Travail peut vous aider à payer vos frais de déplacement. Le concours doit se dérouler à plus de 60 km aller-retour, ou à plus de 2 heures de trajet aller-retour, de votre domicile.
+      Vous faites la demande sur votre espace personnel et vous y téléchargez les justificatifs, sans vous déplacer en agence. Votre conseiller étudie la demande selon votre situation géographique et financière.
+      La demande doit être déposée avant le début du concours, ou au plus tard le premier jour. Un bon de transport SNCF peut aussi vous être accordé.
+    questions:
+      - id: re-b2-0027-q1
+        prompt: "Dans quel cas cette aide peut-elle être accordée ?"
+        options: ["Le concours a lieu à plus de 60 km aller-retour", "Le concours dure plus de deux heures", "Le candidat n'a pas de voiture", "Le concours a lieu dans une autre région"]
+        answer: 0
+        evidence: "à plus de 60 km aller-retour"
+        explanation_vi: "Kỳ thi phải ở xa hơn 60 km khứ hồi (hoặc hơn 2 giờ đi về) tính từ nhà."
+      - id: re-b2-0027-q2
+        prompt: "Quelle est la date limite pour demander l'aide ?"
+        options: ["Un mois avant le concours", "Une semaine après le concours", "Le premier jour du concours", "Il n'y a pas de date limite"]
+        answer: 2
+        evidence: "au plus tard le premier jour"
+        explanation_vi: "Phải nộp trước khi kỳ thi bắt đầu, muộn nhất là ngày đầu tiên."
+
+  - id: re-b2-0028
+    level: B2
+    topic: santé
+    format: notice
+    title: "Complémentaire santé solidaire : condition de résidence"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10027", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      La complémentaire santé solidaire aide les personnes aux revenus modestes à payer leurs dépenses de santé. Pour calculer vos ressources, un montant forfaitaire est ajouté si vous recevez une aide au logement, si vous êtes hébergé gratuitement ou si vous êtes propriétaire de votre logement. Ce forfait dépend du nombre de personnes au foyer.
+      Lors d'un renouvellement, vous devez remplir les mêmes conditions de ressources que lors de la première demande.
+      Si vous n'avez pas la nationalité française, vous devez notamment être dans l'une des situations suivantes : résider en France sans interruption depuis plus de 3 mois, exercer en France une activité professionnelle de plus de 3 mois, être inscrit dans un établissement d'enseignement en France, ou y faire un stage de formation de plus de 3 mois.
+    questions:
+      - id: re-b2-0028-q1
+        prompt: "Quelles conditions de ressources s'appliquent lors d'un renouvellement ?"
+        options: ["Des conditions plus souples", "Les mêmes que pour la première demande", "Aucune, le renouvellement est automatique", "Des conditions fixées par la mairie"]
+        answer: 1
+        evidence: "vous devez remplir les mêmes conditions de ressources que lors de la première demande"
+        explanation_vi: "Khi gia hạn vẫn phải đáp ứng đúng các điều kiện thu nhập như lần đầu."
+      - id: re-b2-0028-q2
+        prompt: "Une étudiante étrangère inscrite dans une université française depuis un mois remplit-elle la condition de résidence ?"
+        options: ["Non, il faut trois mois de résidence", "Oui, l'inscription suffit", "Non, il faut une activité professionnelle", "Oui, mais seulement après un an"]
+        answer: 1
+        evidence: "être inscrit dans un établissement d'enseignement en France"
+        explanation_vi: "Đang học tại một cơ sở giáo dục ở Pháp là một trong các trường hợp đủ điều kiện, không cần ba tháng."

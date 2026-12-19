@@ -1,0 +1,222 @@
+# Texts adapted (shortened and reorganised) from Service-Public.gouv.fr "vos droits" pages,
+# Licence Ouverte 2.0 (Etalab). Questions and explanations are original.
+kind: reading
+items:
+  - id: re-b1-0041
+    level: B1
+    topic: transports
+    format: notice
+    title: "Vol retardé : quelle aide de la compagnie ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10977", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Votre vol a du retard ? C'est la compagnie aérienne qui effectue le vol qui doit vous aider, même si vous avez acheté votre billet auprès d'une agence de voyage.
+      Si vous avez droit à une assistance, la compagnie doit vous offrir gratuitement, en attendant le prochain vol :
+      - des rafraîchissements et des repas ;
+      - deux communications (appels téléphoniques, SMS ou mails) ;
+      - l'hôtel et le transport entre l'hôtel et l'aéroport, si le départ ne peut avoir lieu avant le lendemain.
+      Si la compagnie ne vous apporte pas cette aide, elle devra vous rembourser les frais que vous avez payés vous-même. Conservez tous les reçus pour les justifier.
+      Des règles spécifiques s'appliquent si vous êtes en voyage organisé.
+    questions:
+      - id: re-b1-0041-q1
+        prompt: "Vous avez acheté votre billet dans une agence de voyage. Qui doit vous aider en cas de retard ?"
+        options: ["L'agence de voyage qui a vendu le billet", "L'aéroport d'où part l'avion", "Personne, dans ce cas", "La compagnie qui assure le vol"]
+        answer: 3
+        evidence: "C'est la compagnie aérienne qui effectue le vol qui doit vous aider"
+        explanation_vi: "Hãng bay thực hiện chuyến bay phải hỗ trợ, kể cả khi vé mua qua đại lý."
+      - id: re-b1-0041-q2
+        prompt: "Dans quel cas la compagnie paie-t-elle une nuit d'hôtel ?"
+        options: ["Si le retard dépasse une heure ou deux", "Si le vol part seulement le lendemain", "Si le passager voyage seul", "Si le passager le demande par SMS"]
+        answer: 1
+        evidence: "si le départ ne peut avoir lieu avant le lendemain"
+        explanation_vi: "Khách sạn được trả khi chuyến bay không thể khởi hành trước ngày hôm sau."
+      - id: re-b1-0041-q3
+        prompt: "Pourquoi faut-il garder ses reçus ?"
+        options: ["Pour les montrer au moment d'embarquer", "Pour obtenir un vol gratuit", "Pour se faire rembourser ses dépenses", "Pour payer moins d'impôts"]
+        answer: 2
+        evidence: "Conservez tous les reçus pour les justifier"
+        explanation_vi: "Nếu hãng không hỗ trợ, bạn được hoàn lại chi phí đã tự trả — cần hóa đơn để chứng minh."
+
+  - id: re-b1-0042
+    level: B1
+    topic: transports
+    format: notice
+    title: "Bagage retardé ou perdu"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F11370", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Votre bagage n'est pas arrivé avec vous ? Si son absence vous a obligé à acheter des produits de première nécessité (vêtements, affaires de toilette…), vous pouvez demander leur remboursement à la compagnie, en présentant vos factures.
+      Pour un bagage retardé, vous devez faire votre demande dans un délai maximum de 21 jours. Ce délai commence le jour où le bagage a été mis à votre disposition.
+      La compagnie peut aussi vous proposer de livrer votre bagage chez vous, si ses conditions de transport le prévoient.
+      Si la compagnie n'est pas européenne, vérifiez sur votre billet de quelle convention internationale elle dépend. Si l'information n'y figure pas, contactez la compagnie.
+    questions:
+      - id: re-b1-0042-q1
+        prompt: "Que peut-on se faire rembourser ?"
+        options: ["Le prix total du billet d'avion aller", "Un nouveau bagage plus grand", "Les produits indispensables achetés en attendant", "Les repas pris à l'aéroport"]
+        answer: 2
+        evidence: "acheter des produits de première nécessité"
+        explanation_vi: "Được hoàn tiền những thứ thiết yếu phải mua (quần áo, đồ vệ sinh) khi chờ hành lý."
+      - id: re-b1-0042-q2
+        prompt: "À partir de quand compte-t-on les 21 jours ?"
+        options: ["Du jour où l'avion est parti", "Du jour où l'on a acheté son billet", "Du jour où l'on écrit à la compagnie", "Du jour où l'on récupère son bagage"]
+        answer: 3
+        evidence: "Ce délai commence le jour où le bagage a été mis à votre disposition"
+        explanation_vi: "Thời hạn 21 ngày tính từ ngày hành lý được trả cho bạn."
+
+  - id: re-b1-0043
+    level: B1
+    topic: administration
+    format: notice
+    title: "Première carte d'identité : comment faire ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F1341", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous êtes majeur et vous voulez demander votre première carte nationale d'identité ? Dans tous les cas, la carte est gratuite.
+      Vous n'êtes pas obligé d'aller dans la mairie de votre domicile : vous pouvez vous rendre dans n'importe quelle mairie, à condition qu'elle soit équipée d'une station d'enregistrement. Attention, de nombreuses mairies acceptent les dossiers uniquement sur rendez-vous. Un moteur de recherche en ligne permet de trouver un rendez-vous dans une mairie équipée.
+      Vous pouvez faire une pré-demande en ligne. Ce n'est pas obligatoire, mais cela vous fera gagner du temps le jour du dépôt. Il faut toujours présenter les documents originaux.
+    questions:
+      - id: re-b1-0043-q1
+        prompt: "Où peut-on déposer sa demande ?"
+        options: ["Uniquement dans la mairie de sa ville", "Uniquement à la préfecture", "Dans toute mairie équipée", "Seulement sur internet"]
+        answer: 2
+        evidence: "vous pouvez vous rendre dans n'importe quelle mairie, à condition qu'elle soit équipée"
+        explanation_vi: "Có thể nộp ở bất kỳ tòa thị chính nào có trạm đăng ký, không nhất thiết nơi mình ở."
+      - id: re-b1-0043-q2
+        prompt: "Que dit le texte sur la pré-demande en ligne ?"
+        options: ["Elle est obligatoire pour tout le monde", "Elle coûte de l'argent", "Elle remplace le rendez-vous", "Elle est conseillée mais facultative"]
+        answer: 3
+        evidence: "Ce n'est pas obligatoire, mais cela vous fera gagner du temps"
+        explanation_vi: "Khai trước trực tuyến không bắt buộc nhưng giúp tiết kiệm thời gian."
+      - id: re-b1-0043-q3
+        prompt: "Combien coûte une première carte d'identité ?"
+        options: ["Le prix dépend de la mairie", "Le même prix qu'un passeport", "Le texte ne le dit pas", "Rien"]
+        answer: 3
+        evidence: "la carte est gratuite"
+        explanation_vi: "Thẻ căn cước luôn miễn phí (« gratuite »)."
+
+  - id: re-b1-0044
+    level: B1
+    topic: voyage
+    format: notice
+    title: "Voyager en Europe : avant de partir"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F13605", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous allez voyager dans l'Espace économique européen ou en Suisse ? Voici quelques conseils.
+      Depuis le Brexit, le Royaume-Uni ne fait plus partie de l'Union européenne ni de l'Espace économique européen.
+      Il est conseillé de photocopier ou de scanner vos documents d'identité. Cela vous sera utile en cas de perte ou de vol de vos papiers à l'étranger : les documents enregistrés en ligne peuvent être téléchargés à tout moment pour prouver votre identité.
+      Il est aussi conseillé de vous inscrire sur Ariane, un service du ministère des Affaires étrangères. Il vous permet de recevoir par mail ou par SMS des consignes de sécurité pendant votre voyage si la situation du pays le justifie. La personne que vous choisissez comme contact peut aussi être prévenue.
+    questions:
+      - id: re-b1-0044-q1
+        prompt: "Pourquoi est-il utile de scanner ses papiers ?"
+        options: ["Pour ne pas les emporter pendant le voyage", "Pour passer plus vite à la douane", "Pour les faire renouveler en ligne", "Pour prouver son identité s'ils sont perdus"]
+        answer: 3
+        evidence: "Cela vous sera utile en cas de perte ou de vol de vos papiers"
+        explanation_vi: "Bản scan giúp chứng minh danh tính khi bị mất hoặc bị trộm giấy tờ ở nước ngoài."
+      - id: re-b1-0044-q2
+        prompt: "À quoi sert le service Ariane ?"
+        options: ["À réserver des billets d'avion", "À recevoir des informations de sécurité", "À obtenir un visa plus rapidement", "À trouver un logement à l'étranger"]
+        answer: 1
+        evidence: "recevoir par mail ou par SMS des consignes de sécurité"
+        explanation_vi: "Ariane gửi hướng dẫn an toàn qua mail hoặc SMS trong chuyến đi khi cần."
+
+  - id: re-b1-0045
+    level: B1
+    topic: travail
+    format: notice
+    title: "En arrêt maladie, peut-on sortir de chez soi ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12415", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Tout dépend de ce que le médecin a écrit sur votre arrêt de travail. Trois situations sont possibles.
+      Le médecin peut vous interdire de sortir, parce que votre état de santé ne le permet pas.
+      Il peut vous autoriser à sortir, mais vous devez alors être chez vous de 9 h à 11 h et de 14 h à 16 h, y compris le week-end et les jours fériés, sauf pour recevoir des soins ou passer des examens médicaux.
+      Enfin, il peut vous autoriser à sortir librement, sans horaires. Dans ce cas, il doit justifier son avis sur l'arrêt de travail.
+      Le médecin indique également si vous pouvez exercer certaines activités en dehors de votre domicile.
+    questions:
+      - id: re-b1-0045-q1
+        prompt: "Qui décide si un salarié malade peut sortir ?"
+        options: ["L'employeur", "Le médecin", "Le salarié lui-même", "La caisse d'assurance maladie"]
+        answer: 1
+        evidence: "Tout dépend de ce que le médecin a écrit sur votre arrêt de travail"
+        explanation_vi: "Mọi thứ phụ thuộc vào những gì bác sĩ ghi trên giấy nghỉ ốm."
+      - id: re-b1-0045-q2
+        prompt: "Un salarié autorisé à sortir avec des horaires peut-il partir à 10 h un dimanche ?"
+        options: ["Oui, car le dimanche il n'y a aucun horaire à respecter", "Seulement pour des soins ou un examen médical", "Oui, s'il prévient son employeur", "Non, jamais, même pour se soigner"]
+        answer: 1
+        evidence: "y compris le week-end et les jours fériés, sauf pour recevoir des soins"
+        explanation_vi: "Khung 9–11 h áp dụng cả cuối tuần; chỉ được ra ngoài để chữa bệnh hoặc làm xét nghiệm."
+
+  - id: re-b1-0046
+    level: B1
+    topic: études
+    format: notice
+    title: "Bourse et logement étudiant : le dossier social étudiant"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12216", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous êtes étudiant, ou futur étudiant, et vous voulez demander une bourse sur critères sociaux ou un logement en résidence universitaire ? Vous devez constituer votre dossier social étudiant (DSE), uniquement sur internet.
+      Pour l'année universitaire 2026-2027, la demande doit être faite entre le 1er mars et le 31 mai 2026.
+      Si vous avez déjà fait un DSE ou si vous êtes inscrit sur Parcoursup, vous avez déjà un compte. Sinon, vous devez en créer un avec votre numéro INE, qui figure sur votre carte d'étudiant ou sur votre confirmation d'inscription au bac.
+      En cas de changement important dans votre situation ou celle de votre famille (divorce, décès, chômage, maladie…), votre dossier peut être étudié même après ces dates. Contactez alors le Crous de votre académie.
+    questions:
+      - id: re-b1-0046-q1
+        prompt: "Comment fait-on sa demande ?"
+        options: ["Par courrier au Crous", "À l'accueil de l'université", "Par téléphone", "En ligne seulement"]
+        answer: 3
+        evidence: "uniquement sur internet"
+        explanation_vi: "Hồ sơ DSE chỉ làm trên internet."
+      - id: re-b1-0046-q2
+        prompt: "Un étudiant dont le père perd son emploi en juillet peut-il encore demander une bourse ?"
+        options: ["Non, car la date limite du 31 mai est passée", "Oui, mais seulement l'année suivante", "Oui, en contactant le Crous", "Non, le chômage ne compte pas"]
+        answer: 2
+        evidence: "votre dossier peut être étudié même après ces dates"
+        explanation_vi: "Khi hoàn cảnh gia đình thay đổi lớn (như thất nghiệp), hồ sơ vẫn được xét sau thời hạn — liên hệ Crous."
+      - id: re-b1-0046-q3
+        prompt: "Où trouve-t-on son numéro INE ?"
+        options: ["Sur sa carte d'identité", "Sur le site de la mairie", "Sur sa carte d'étudiant", "Sur sa carte Vitale"]
+        answer: 2
+        evidence: "qui figure sur votre carte d'étudiant"
+        explanation_vi: "Số INE có trên thẻ sinh viên hoặc giấy xác nhận đăng ký thi bac."
+
+  - id: re-b1-0047
+    level: B1
+    topic: transports
+    format: notice
+    title: "Refus d'embarquement : vos droits"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F11001", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      La compagnie a vendu plus de places qu'il n'y en avait dans l'avion, et vous ne pouvez pas embarquer ? En attendant le prochain vol, elle doit vous offrir des rafraîchissements, des repas, deux communications et, si nécessaire, une nuit d'hôtel.
+      Si vous ne voulez pas ou ne pouvez pas attendre le prochain vol, la compagnie doit vous rembourser votre billet dans un délai de 7 jours.
+      De plus, elle vous doit une indemnité, même si elle vous a déjà remboursé. Son montant dépend de la longueur du trajet : par exemple, 400 euros pour un trajet dans l'Union européenne, ou 200 euros si vous arrivez avec 3 heures de retard au plus grâce au vol proposé.
+    questions:
+      - id: re-b1-0047-q1
+        prompt: "De quelle situation parle ce texte ?"
+        options: ["L'avion est complet à cause d'une erreur de vente", "Le vol est annulé à cause de la météo", "Le passager arrive trop tard à l'aéroport", "Le bagage est trop lourd"]
+        answer: 0
+        evidence: "La compagnie a vendu plus de places qu'il n'y en avait dans l'avion"
+        explanation_vi: "Hãng bán vé nhiều hơn số ghế (overbooking) nên hành khách không lên máy bay được."
+      - id: re-b1-0047-q2
+        prompt: "Un passager a été remboursé. A-t-il droit à une indemnité ?"
+        options: ["Oui, en plus du remboursement", "Non, le remboursement du billet suffit", "Seulement hors de l'Union européenne", "Seulement s'il attend le vol suivant"]
+        answer: 0
+        evidence: "elle vous doit une indemnité, même si elle vous a déjà remboursé"
+        explanation_vi: "Khoản bồi thường vẫn được trả kể cả khi đã được hoàn tiền vé."
+
+  - id: re-b1-0048
+    level: B1
+    topic: voyage
+    format: notice
+    title: "Conduire à l'étranger avec son permis français"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F11534", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Avant de partir, renseignez-vous auprès du consulat du pays et consultez les conseils aux voyageurs du site diplomatie.gouv.fr.
+      Dans certains pays, le permis de conduire français suffit pour un court séjour. Par exemple, il permet de circuler pendant 1 an au Maroc et en Tunisie, et pendant 6 mois en Turquie ou au Québec. En Nouvelle-Zélande, il faut l'accompagner d'une traduction certifiée pour conduire pendant 1 an. En Afrique du Sud, il doit être certifié et traduit par le consulat.
+      D'autres pays exigent un permis international en plus du permis français. Attention : certains pays ne reconnaissent ni les permis nationaux ni les permis internationaux.
+    questions:
+      - id: re-b1-0048-q1
+        prompt: "Pendant combien de temps peut-on conduire en Turquie avec un permis français ?"
+        options: ["1 an", "3 mois", "6 mois", "Ce n'est pas possible"]
+        answer: 2
+        evidence: "pendant 6 mois en Turquie"
+        explanation_vi: "Bằng lái Pháp dùng được 6 tháng ở Thổ Nhĩ Kỳ (và Québec)."
+      - id: re-b1-0048-q2
+        prompt: "Que faut-il pour conduire en Nouvelle-Zélande ?"
+        options: ["Le permis et une traduction certifiée", "Un permis international, sans le permis français", "Un permis délivré par le consulat", "Aucun document particulier"]
+        answer: 0
+        evidence: "il faut l'accompagner d'une traduction certifiée"
+        explanation_vi: "Ở New Zealand cần bằng lái Pháp kèm bản dịch có chứng thực."
