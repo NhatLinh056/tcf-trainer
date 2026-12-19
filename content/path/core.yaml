@@ -7,7 +7,7 @@ items:
     level: A2
     order: 1
     title_vi: "Mạo từ khi đi chợ và nấu ăn"
-    grammar_note_ids: [gn-articles]
+    grammar_note_ids: [gn-present, gn-articles]
     theme: alimentation
   - id: unit-a2-02
     level: A2
@@ -25,7 +25,7 @@ items:
     level: A2
     order: 4
     title_vi: "Giới từ nơi chốn và thời gian khi đi lại"
-    grammar_note_ids: [gn-prepositions]
+    grammar_note_ids: [gn-prepositions, gn-interrogation]
     theme: transports
   - id: unit-a2-05
     level: A2
@@ -37,7 +37,7 @@ items:
     level: A2
     order: 6
     title_vi: "Động từ phản thân: sinh hoạt và sức khỏe"
-    grammar_note_ids: [gn-pronoms-toniques-reflechis]
+    grammar_note_ids: [gn-pronoms-toniques-reflechis, gn-imperatif]
     theme: santé
   - id: unit-a2-07
     level: A2
@@ -49,7 +49,7 @@ items:
     level: A2
     order: 8
     title_vi: "So sánh khi nói về gia đình, bạn bè"
-    grammar_note_ids: [gn-comparatif]
+    grammar_note_ids: [gn-comparatif, gn-adjectifs]
     theme: relations
   - id: unit-b1-01
     level: B1
@@ -67,7 +67,7 @@ items:
     level: B1
     order: 3
     title_vi: "Đại từ y và en"
-    grammar_note_ids: [gn-y-en]
+    grammar_note_ids: [gn-y-en, gn-verbes-prepositions]
     theme: alimentation
   - id: unit-b1-04
     level: B1
@@ -79,7 +79,7 @@ items:
     level: B1
     order: 5
     title_vi: "Đại từ chỉ định và sở hữu"
-    grammar_note_ids: [gn-demonstratifs-possessifs]
+    grammar_note_ids: [gn-demonstratifs-possessifs, gn-indefinis]
     theme: consommation
   - id: unit-b1-06
     level: B1
@@ -157,7 +157,7 @@ items:
     level: B2
     order: 6
     title_vi: "Câu giả định ở quá khứ"
-    grammar_note_ids: [gn-si-hypothese]
+    grammar_note_ids: [gn-si-hypothese, gn-conditionnel-passe]
     theme: technologie
   - id: unit-b2-07
     level: B2
@@ -169,5 +169,5 @@ items:
     level: B2
     order: 8
     title_vi: "Ôn tập: văn phong trang trọng"
-    grammar_note_ids: [gn-passif, gn-relatifs-composes]
+    grammar_note_ids: [gn-passif, gn-relatifs-composes, gn-nominalisation]
     theme: santé

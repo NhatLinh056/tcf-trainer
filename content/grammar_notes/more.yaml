@@ -1,0 +1,351 @@
+kind: grammar_notes
+items:
+  - id: gn-present
+    level: A2
+    title: "Le présent des verbes irréguliers"
+    body_md: |
+      Hầu hết động từ thường gặp nhất đều bất quy tắc ở thì hiện tại. Cần thuộc lòng:
+      • être: je suis, tu es, il est, nous sommes, vous êtes, ils sont
+      • avoir: j'ai, tu as, il a, nous avons, vous avez, ils ont
+      • aller: je vais, tu vas, il va, nous allons, vous allez, ils vont
+      • faire: je fais, tu fais, il fait, nous faisons, vous faites, ils font
+      • prendre (apprendre, comprendre): je prends, nous prenons, ils prennent
+      • venir (devenir, revenir): je viens, nous venons, ils viennent
+      • pouvoir / vouloir / devoir: je peux / veux / dois, nous pouvons / voulons / devons, ils peuvent / veulent / doivent
+    examples:
+      - {fr: "Nous faisons les courses le samedi matin.", vi: "Chúng tôi đi chợ vào sáng thứ Bảy."}
+      - {fr: "Ils prennent le métro pour aller au travail.", vi: "Họ đi tàu điện ngầm đi làm."}
+      - {fr: "Vous pouvez répéter, s'il vous plaît ?", vi: "Ông/bà có thể nhắc lại được không ạ?"}
+    pitfalls_vi: |
+      • « vous faites », « vous dites », « vous êtes » — không có dạng « vous faisez ».
+      • Ở ngôi ils, nhiều động từ đổi gốc: ils prennent, ils viennent, ils doivent, ils veulent.
+      • Đừng nhầm « ils sont » (être) và « ils ont » (avoir): khi nói, « ils_ont » có âm nối [z].
+    quick_check:
+      - id: gn-present-qc1
+        prompt: "Qu'est-ce que vous ___ ce soir ?"
+        options: ["faisez", "faites", "font", "faisons"]
+        answer: 1
+        explanation_vi: "Faire ở ngôi vous là vous faites (bất quy tắc)."
+      - id: gn-present-qc2
+        prompt: "Mes parents ___ de Lyon ce soir."
+        options: ["revenent", "reviennent", "revient", "reviendent"]
+        answer: 1
+        explanation_vi: "Revenir chia như venir: ils reviennent."
+      - id: gn-present-qc3
+        prompt: "Nous ne ___ pas venir demain, désolés."
+        options: ["pouvons", "peuvons", "pouvez", "peuvent"]
+        answer: 0
+        explanation_vi: "Pouvoir ở ngôi nous: nous pouvons."
+
+  - id: gn-interrogation
+    level: A2
+    title: "Poser une question"
+    body_md: |
+      Ba cách đặt câu hỏi có/không, từ thân mật đến trang trọng:
+      • Lên giọng: Tu viens ce soir ?
+      • Est-ce que: Est-ce que tu viens ce soir ?
+      • Đảo ngữ (trang trọng): Viens-tu ce soir ? Thêm -t- giữa hai nguyên âm: A-t-il fini ?
+      Từ để hỏi: où (ở đâu), quand (khi nào), comment (thế nào), pourquoi (tại sao), combien (de) (bao nhiêu), qui (ai), que / qu'est-ce que (cái gì), quel / quelle / quels / quelles + danh từ (nào).
+    examples:
+      - {fr: "Où est-ce que tu habites ?", vi: "Bạn sống ở đâu?"}
+      - {fr: "Quelle heure est-il ?", vi: "Mấy giờ rồi?"}
+      - {fr: "Combien coûte ce billet ?", vi: "Vé này giá bao nhiêu?"}
+    pitfalls_vi: |
+      • quel hợp giống, số với danh từ: quelle heure, quels livres, quelles villes.
+      • Sau est-ce que, giữ trật tự chủ ngữ + động từ: Où est-ce que tu vas ? (không nói « où est-ce que vas-tu »).
+      • « Qu'est-ce que » hỏi về vật; « qui est-ce que » hỏi về người.
+    quick_check:
+      - id: gn-interrogation-qc1
+        prompt: "___ langues parles-tu ?"
+        options: ["Quelles", "Quels", "Quelle", "Qu'est-ce que"]
+        answer: 0
+        explanation_vi: "Langues là danh từ giống cái số nhiều → quelles."
+      - id: gn-interrogation-qc2
+        prompt: "___ tu fais le week-end ?"
+        options: ["Quel", "Qui", "Qu'est-ce que", "Est-ce"]
+        answer: 2
+        explanation_vi: "Hỏi về việc làm (cái gì) → qu'est-ce que."
+      - id: gn-interrogation-qc3
+        prompt: "___-il déjà parti ?"
+        options: ["Est", "Es", "Et", "A-t"]
+        answer: 0
+        explanation_vi: "Partir dùng être ở passé composé; đảo ngữ: Est-il déjà parti ?"
+
+  - id: gn-imperatif
+    level: A2
+    title: "L'impératif"
+    body_md: |
+      Thể mệnh lệnh dùng để ra lệnh, khuyên, hướng dẫn. Chỉ có ba ngôi: tu, nous, vous, và không có chủ ngữ.
+      • Lấy dạng hiện tại: tu prends → Prends ! ; nous partons → Partons ! ; vous écoutez → Écoutez !
+      • Động từ -er (và aller) bỏ -s ở ngôi tu: tu manges → Mange ! ; tu vas → Va !
+      • Bất quy tắc: être → sois, soyons, soyez ; avoir → aie, ayons, ayez.
+      • Phủ định: Ne mange pas trop vite !
+    examples:
+      - {fr: "Tournez à droite après la boulangerie.", vi: "Rẽ phải sau tiệm bánh."}
+      - {fr: "Sois prudent sur la route !", vi: "Đi đường cẩn thận nhé!"}
+      - {fr: "Ne parle pas si fort, le bébé dort.", vi: "Đừng nói to thế, em bé đang ngủ."}
+    pitfalls_vi: |
+      • Khẳng định: đại từ đứng sau động từ, nối bằng gạch ngang: Dis-moi ! Lève-toi ! Prends-le !
+      • Phủ định: đại từ đứng trước: Ne me dis pas ! Ne te lève pas !
+      • Trước y / en, động từ -er giữ lại -s: Vas-y ! Manges-en !
+    quick_check:
+      - id: gn-imperatif-qc1
+        prompt: "___ ton manteau, il fait froid !"
+        options: ["Prend", "Prends", "Prenez-tu", "Tu prends"]
+        answer: 1
+        explanation_vi: "Mệnh lệnh ngôi tu của prendre: Prends !"
+      - id: gn-imperatif-qc2
+        prompt: "Les enfants, ___ sages pendant mon absence !"
+        options: ["êtes", "soyez", "soyons", "sois"]
+        answer: 1
+        explanation_vi: "Être ở mệnh lệnh ngôi vous: soyez."
+      - id: gn-imperatif-qc3
+        prompt: "Tu as froid ? Ne ___ pas sans ton écharpe !"
+        options: ["sors", "sortes", "sortir", "sortez-tu"]
+        answer: 0
+        explanation_vi: "Mệnh lệnh phủ định ngôi tu: Ne sors pas !"
+
+  - id: gn-adjectifs
+    level: A2
+    title: "Accord et place des adjectifs"
+    body_md: |
+      • Tính từ hợp giống, số với danh từ: un pull noir, une robe noire, des chaussures noires.
+      • Giống cái thường thêm -e; một số đuôi đổi: -eux → -euse (heureux → heureuse), -if → -ive (sportif → sportive), -el → -elle, -en → -enne, -er → -ère.
+      • Phần lớn tính từ đứng SAU danh từ: un film intéressant, une voiture rouge.
+      • Một số tính từ ngắn, thông dụng đứng TRƯỚC: beau, bon, grand, petit, jeune, vieux, nouveau, joli, mauvais: une petite maison.
+      • beau / nouveau / vieux trước nguyên âm: un bel appartement, un nouvel ami, un vieil homme.
+    examples:
+      - {fr: "J'ai acheté une jolie veste bleue.", vi: "Tôi đã mua một chiếc áo khoác xanh xinh xắn."}
+      - {fr: "Ma sœur est très sportive et très curieuse.", vi: "Chị tôi rất mê thể thao và rất tò mò."}
+      - {fr: "Ils habitent dans un bel appartement ancien.", vi: "Họ sống trong một căn hộ cổ đẹp."}
+    pitfalls_vi: |
+      • Một số tính từ bất quy tắc: blanc → blanche, long → longue, gentil → gentille, frais → fraîche.
+      • Tính từ chỉ màu bằng danh từ không đổi: des chaussures marron, des yeux orange.
+      • Trước tính từ số nhiều đứng trước danh từ, des → de: de belles photos.
+    quick_check:
+      - id: gn-adjectifs-qc1
+        prompt: "Ma grand-mère est une femme très ___."
+        options: ["généreux", "généreuze", "généreuses", "généreuse"]
+        answer: 3
+        explanation_vi: "Femme giống cái số ít; -eux → -euse: généreuse."
+      - id: gn-adjectifs-qc2
+        prompt: "Nous avons visité un ___ musée."
+        options: ["nouvel", "nouvelle", "nouveaux", "nouveau"]
+        answer: 3
+        explanation_vi: "Musée bắt đầu bằng phụ âm, giống đực số ít → nouveau."
+      - id: gn-adjectifs-qc3
+        prompt: "Il a ___ idées pour le projet."
+        options: ["des bonnes", "de bons", "des bons", "de bonnes"]
+        answer: 3
+        explanation_vi: "Idée giống cái; trước tính từ số nhiều đứng trước danh từ, des → de: de bonnes idées."
+
+  - id: gn-verbes-prepositions
+    level: B1
+    title: "Verbes suivis de à ou de + infinitif"
+    body_md: |
+      Một số động từ nối với động từ nguyên mẫu phía sau bằng « à », một số bằng « de », một số không cần giới từ.
+      • + à: apprendre à, commencer à, continuer à, réussir à, hésiter à, aider qqn à, s'habituer à, penser à
+      • + de: arrêter de, décider de, essayer de, oublier de, refuser de, accepter de, finir de, rêver de, demander à qqn de, conseiller à qqn de
+      • Không giới từ: aimer, préférer, vouloir, pouvoir, devoir, savoir, aller, espérer, compter
+    examples:
+      - {fr: "J'ai commencé à apprendre le français l'année dernière.", vi: "Tôi bắt đầu học tiếng Pháp năm ngoái."}
+      - {fr: "Il a décidé de changer de travail.", vi: "Anh ấy đã quyết định đổi việc."}
+      - {fr: "Le médecin m'a conseillé de dormir plus.", vi: "Bác sĩ khuyên tôi ngủ nhiều hơn."}
+    pitfalls_vi: |
+      • « demander à quelqu'un de faire » và « conseiller à quelqu'un de faire »: à đi với người, de đi với việc.
+      • Sau espérer không có giới từ: J'espère réussir (không nói « espérer de »).
+      • De + nguyên âm → d': J'ai oublié d'appeler.
+    quick_check:
+      - id: gn-verbes-prepositions-qc1
+        prompt: "Elle a enfin réussi ___ trouver un appartement."
+        options: ["de", "pour", "—", "à"]
+        answer: 3
+        explanation_vi: "Réussir à + động từ nguyên mẫu."
+      - id: gn-verbes-prepositions-qc2
+        prompt: "N'oublie pas ___ fermer la porte à clé."
+        options: ["de", "à", "pour", "—"]
+        answer: 0
+        explanation_vi: "Oublier de + động từ nguyên mẫu."
+      - id: gn-verbes-prepositions-qc3
+        prompt: "Nous espérons ___ partir en vacances en juillet."
+        options: ["de", "à", "pour", "—"]
+        answer: 3
+        explanation_vi: "Espérer đi thẳng với động từ nguyên mẫu, không có giới từ."
+
+  - id: gn-indefinis
+    level: B1
+    title: "Les indéfinis : quelqu'un, personne, chaque, tout…"
+    body_md: |
+      • Người: quelqu'un (ai đó) ↔ ne… personne (không ai); vật: quelque chose (cái gì đó) ↔ ne… rien (không gì).
+      • chaque + danh từ số ít (mỗi): chaque jour ; chacun / chacune (mỗi người) là đại từ.
+      • tout / toute / tous / toutes (tất cả, cả): tout le temps, toute la journée, tous les jours, toutes les semaines.
+      • quelques (vài) + danh từ số nhiều ; plusieurs (nhiều, không đổi) ; certains / certaines (một số).
+      • aucun / aucune (không một… nào) + ne: Je n'ai aucune idée.
+    examples:
+      - {fr: "Quelqu'un a appelé pendant ton absence.", vi: "Có ai đó gọi điện lúc bạn vắng nhà."}
+      - {fr: "Chaque étudiant reçoit un badge.", vi: "Mỗi sinh viên nhận một thẻ."}
+      - {fr: "Je n'ai aucune nouvelle de lui.", vi: "Tôi không có chút tin tức nào về anh ấy."}
+    pitfalls_vi: |
+      • chaque không bao giờ đứng một mình và không đi với số nhiều: chaque semaine (không nói « chaques »).
+      • tous phát âm [tus] khi là đại từ (Ils sont tous venus), [tu] khi đứng trước danh từ (tous les jours).
+      • aucun gần như luôn ở số ít: aucun problème.
+    quick_check:
+      - id: gn-indefinis-qc1
+        prompt: "Il y a ___ dans la salle ? — Non, il n'y a personne."
+        options: ["quelque chose", "chacun", "quelqu'un", "aucun"]
+        answer: 2
+        explanation_vi: "Hỏi về người → quelqu'un; câu trả lời là personne."
+      - id: gn-indefinis-qc2
+        prompt: "Je vais à la piscine ___ les mardis."
+        options: ["toutes", "tous", "chaque", "tout"]
+        answer: 1
+        explanation_vi: "Les mardis giống đực số nhiều → tous."
+      - id: gn-indefinis-qc3
+        prompt: "Cet hôtel n'a ___ chambre libre ce soir."
+        options: ["aucun", "personne", "quelques", "aucune"]
+        answer: 3
+        explanation_vi: "Chambre giống cái số ít, ý phủ định → aucune."
+
+  - id: gn-conditionnel-passe
+    level: B2
+    title: "Le conditionnel passé"
+    body_md: |
+      Cấu trúc: avoir / être ở conditionnel présent + quá khứ phân từ: j'aurais aimé, elle serait venue.
+      • Tiếc nuối: J'aurais dû partir plus tôt.
+      • Trách móc: Tu aurais pu me prévenir !
+      • Kết quả không xảy ra trong quá khứ (sau si + plus-que-parfait): Si j'avais su, je serais resté.
+      • Thông tin chưa được xác nhận (rất hay gặp trong tin tức): L'incendie aurait fait trois blessés.
+    examples:
+      - {fr: "J'aurais aimé voir ce film au cinéma.", vi: "Giá mà tôi được xem phim này ở rạp."}
+      - {fr: "Tu aurais pu m'appeler !", vi: "Lẽ ra bạn có thể gọi cho tôi chứ!"}
+      - {fr: "Selon la police, le voleur serait entré par la fenêtre.", vi: "Theo cảnh sát, tên trộm có lẽ đã vào qua cửa sổ."}
+    pitfalls_vi: |
+      • Trong tin tức, conditionnel passé nghĩa là « theo nguồn tin, chưa chắc chắn » chứ không phải giả định.
+      • Chọn avoir / être như passé composé: il serait parti, elles seraient arrivées.
+      • Đừng nhầm « j'aurais dû » (lẽ ra tôi phải) với « j'ai dû » (tôi đã phải).
+    quick_check:
+      - id: gn-conditionnel-passe-qc1
+        prompt: "Si tu étais venu, tu ___ beaucoup de monde."
+        options: ["aurais rencontré", "rencontrerais", "avais rencontré", "auras rencontré"]
+        answer: 0
+        explanation_vi: "Si + plus-que-parfait → conditionnel passé: tu aurais rencontré."
+      - id: gn-conditionnel-passe-qc2
+        prompt: "D'après les premières informations, l'accident ___ dû au brouillard."
+        options: ["sera", "était", "serait", "soit"]
+        answer: 2
+        explanation_vi: "Thông tin chưa xác nhận trong tin tức → conditionnel: serait dû."
+      - id: gn-conditionnel-passe-qc3
+        prompt: "Nous ___ partir plus tôt : maintenant, nous sommes en retard."
+        options: ["avons dû", "devrions", "devons", "aurions dû"]
+        answer: 3
+        explanation_vi: "Tiếc nuối về việc lẽ ra phải làm → aurions dû."
+
+  - id: gn-nominalisation
+    level: B2
+    title: "La nominalisation"
+    body_md: |
+      Danh từ hóa là biến động từ hoặc tính từ thành danh từ. Rất hay gặp trong tiêu đề báo, văn bản hành chính, bài đọc B2.
+      • -tion / -sion: construire → la construction, décider → la décision
+      • -ment: changer → le changement, licencier → le licenciement
+      • -age: nettoyer → le nettoyage, laver → le lavage
+      • -ure: ouvrir → l'ouverture, fermer → la fermeture
+      • Từ tính từ: -té (rapide → la rapidité), -esse (riche → la richesse), -eur (long → la longueur)
+      • Danh từ trùng động từ: arriver → l'arrivée, partir → le départ, augmenter → la hausse / l'augmentation
+    examples:
+      - {fr: "Fermeture exceptionnelle du magasin lundi.", vi: "Cửa hàng đóng cửa đặc biệt vào thứ Hai."}
+      - {fr: "La hausse des prix inquiète les consommateurs.", vi: "Việc giá tăng khiến người tiêu dùng lo lắng."}
+      - {fr: "Le départ du train est prévu à huit heures.", vi: "Tàu dự kiến khởi hành lúc tám giờ."}
+    pitfalls_vi: |
+      • Giống của danh từ thường theo đuôi: -tion, -sion, -té, -ure → giống cái; -ment, -age → giống đực (ngoại lệ: la page, la plage, l'image).
+      • Một số danh từ không theo quy tắc: partir → le départ, perdre → la perte, choisir → le choix.
+      • Trong câu hỏi đọc hiểu, đáp án thường là dạng danh từ của động từ trong bài (ví dụ bài viết « les prix ont augmenté », đáp án « la hausse des prix »).
+    quick_check:
+      - id: gn-nominalisation-qc1
+        prompt: "Les habitants protestent contre ___ de la piscine municipale."
+        options: ["le fermement", "la fermation", "la fermeture", "le fermage"]
+        answer: 2
+        explanation_vi: "Fermer → la fermeture."
+      - id: gn-nominalisation-qc2
+        prompt: "Le gouvernement a annoncé ___ du salaire minimum."
+        options: ["l'augmentement", "l'augmentage", "l'augmenture", "l'augmentation"]
+        answer: 3
+        explanation_vi: "Augmenter → l'augmentation."
+      - id: gn-nominalisation-qc3
+        prompt: "___ des travaux est prévu pour septembre."
+        options: ["La lançation", "Le lancement", "La lance", "Le lançage"]
+        answer: 1
+        explanation_vi: "Lancer → le lancement (giống đực, đuôi -ment)."
+
+  - id: gn-tip-format
+    level: A2
+    category: strategy
+    order: 1
+    title: "Mẹo TCF: hiểu cấu trúc bài thi"
+    body_md: |
+      TCF tout public có ba phần bắt buộc, làm trên máy hoặc trên giấy, câu hỏi trắc nghiệm 4 phương án:
+      • Nghe hiểu (compréhension orale): 29 câu trong 25 phút.
+      • Cấu trúc ngôn ngữ (maîtrise des structures de la langue): 18 câu trong 15 phút.
+      • Đọc hiểu (compréhension écrite): 29 câu trong 45 phút.
+      Câu hỏi được xếp từ dễ đến khó (A1 → C2). Nghe chỉ được nghe một lần. Điểm mỗi phần quy ra thang 100–699 và trình độ CEFR.
+      Vì câu khó nằm cuối, đừng hoảng khi không hiểu những câu cuối: mục tiêu B1 là làm chắc các câu ở nửa đầu.
+      Kiểm tra quy định mới nhất (thời gian, cách chấm) trên trang chính thức của France Éducation International trước khi thi.
+  - id: gn-tip-listening-before
+    level: A2
+    category: strategy
+    order: 2
+    title: "Mẹo nghe: đọc câu hỏi trước khi nghe"
+    body_md: |
+      • Trong vài giây trước khi audio bắt đầu, đọc câu hỏi và lướt bốn phương án. Gạch chân trong đầu từ để hỏi: qui, où, quand, pourquoi, combien.
+      • Đoán trước loại thông tin cần nghe: một giờ, một nơi, một lý do, một cảm xúc.
+      • Các phương án thường dùng lại từ có trong bài nhưng sai ý. Đừng chọn chỉ vì nghe thấy một từ quen.
+      • Trong app, hãy luyện thói quen này với ô « Chế độ thi thật (chỉ nghe một lần) » ở trang Nghe.
+  - id: gn-tip-listening-traps
+    level: B1
+    category: strategy
+    order: 3
+    title: "Mẹo nghe: những bẫy hay gặp"
+    body_md: |
+      • Thay đổi ý: sau « mais », « finalement », « en fait », « plutôt » thường là thông tin đúng. Ví dụ: « Samedi matin, je suis complet… je vous propose quatorze heures. »
+      • Phủ định: « je n'ai plus », « ce n'est pas… c'est… » đảo ngược nghĩa.
+      • Con số: soixante-dix (70), quatre-vingts (80), quatre-vingt-dix (90); giờ theo 24 h: « quatorze heures » = 2 giờ chiều.
+      • Người nói thứ hai thường sửa hoặc bổ sung ý của người thứ nhất: nghe đến hết.
+  - id: gn-tip-reading
+    level: A2
+    category: strategy
+    order: 4
+    title: "Mẹo đọc: đọc câu hỏi trước, tìm đúng chỗ"
+    body_md: |
+      • Đọc câu hỏi trước, rồi tìm trong bài đoạn chứa thông tin (tên, số, ngày, từ khóa).
+      • Đáp án đúng thường diễn đạt lại bằng từ khác (từ đồng nghĩa, danh từ hóa): « gratuit » = « on ne paie rien », « fermer » = « la fermeture ».
+      • Không cần hiểu từng từ. Với văn bản thông báo, email, quảng cáo: tìm ai viết, cho ai, để làm gì.
+      • Sau mỗi câu trong app, đọc phần giải thích và tìm lại trong bài câu chứng minh đáp án.
+  - id: gn-tip-time
+    level: B1
+    category: strategy
+    order: 5
+    title: "Mẹo: quản lý thời gian"
+    body_md: |
+      • Đọc hiểu: 45 phút cho 29 câu, khoảng 1 phút 30 giây mỗi câu. Câu đầu ngắn và dễ: làm nhanh để dành thời gian cho các bài dài ở cuối.
+      • Không mắc kẹt quá 2 phút ở một câu: chọn phương án hợp lý nhất rồi đi tiếp.
+      • Phần cấu trúc: 15 phút cho 18 câu, đọc cả câu trước khi chọn vì đáp án phụ thuộc vào ngữ cảnh (thì, giống, số).
+      • Thi thử trong app có đồng hồ đếm ngược cho từng phần: hãy làm ít nhất 2–3 lần trước kỳ thi.
+  - id: gn-tip-distractors
+    level: B1
+    category: strategy
+    order: 6
+    title: "Mẹo: nhận ra phương án sai"
+    body_md: |
+      • Quá tuyệt đối: « toujours », « jamais », « tous », « seulement » thường sai nếu bài nói « souvent », « certains », « parfois ».
+      • Đúng một nửa: một phần phương án đúng, phần còn lại sai (« Il part samedi matin » khi bài nói samedi après-midi).
+      • Đúng nhưng không trả lời câu hỏi: thông tin có trong bài nhưng không phải điều được hỏi.
+      • Loại trừ dần: bỏ những phương án chắc chắn sai, rồi so sánh hai phương án còn lại với đúng câu trong bài.
+  - id: gn-tip-daily
+    level: A2
+    category: strategy
+    order: 7
+    title: "Mẹo: luyện nghe mỗi ngày"
+    body_md: |
+      • Nghe ít nhưng đều: 20–30 phút mỗi ngày tốt hơn 3 giờ vào cuối tuần.
+      • Chép chính tả 5 câu mỗi ngày: cách nhanh nhất để nghe ra từng từ, liên âm và đuôi động từ.
+      • Nghe thêm tiếng Pháp thật (radio, podcast, video có phụ đề tiếng Pháp) và ghi số phút ở mục « Nghe ngoài » trên trang Hôm nay.
+      • Khi nghe lại một bài, hãy cố đoán nghĩa từ mới bằng ngữ cảnh trước khi tra từ điển.
