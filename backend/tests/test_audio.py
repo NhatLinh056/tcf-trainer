@@ -162,6 +162,32 @@ def test_human_audio_downloaded_once(session: Session, tmp_path: Path) -> None:
     assert (tmp_path / f"{d.audio_keys[0]}.mp3").read_bytes() == b"ID3fake-mp3"
 
 
+def test_failed_download_is_retried_then_skipped(session: Session, tmp_path: Path) -> None:
+    """A flaky or dead recording URL never aborts the build: retry, then report and go on."""
+    refs = [{"url": f"https://tatoeba.org/audio/download/{i}", "licence": "CC-BY-SA-4.0",
+             "author": "vlecomte"} for i in (1, 2, 3)]
+    session.add(Dictation(id="di-a2-9002", level="A2", topic="t", title="T", voice="f1",
+                          sentences=["Un.", "Deux.", "Trois."], audio_keys=[None] * 3,
+                          audio_refs=refs, active=True))
+    session.flush()
+    calls: list[str] = []
+
+    def flaky(url: str) -> bytes:
+        calls.append(url)
+        if url.endswith("/1") and calls.count(url) == 1:
+            raise ConnectionError("Remote end closed connection without response")
+        if url.endswith("/2"):
+            raise ConnectionError("gone")
+        return b"ID3ok"
+
+    report = build_audio(session, FakeSynth(), tmp_path, fetch_audio=flaky, delay=0)
+    assert report.downloaded == 2
+    assert report.failed == [refs[1]["url"]]
+    assert calls.count(refs[1]["url"]) == 3
+    d = session.get(Dictation, "di-a2-9002")
+    assert d is not None and all(k and k.startswith("h-") for k in d.audio_keys)
+
+
 def test_audio_url_mp3(tmp_path: Path) -> None:
     from tcf.audio.urls import audio_url_for
 

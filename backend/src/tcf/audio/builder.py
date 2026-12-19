@@ -10,7 +10,7 @@ import time
 import urllib.request
 import wave
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +29,7 @@ class BuildReport:
     generated: int = 0
     skipped: int = 0
     downloaded: int = 0
+    failed: list[str] = field(default_factory=list)
 
 
 def _hash(text: str) -> str:
@@ -52,6 +53,20 @@ def http_bytes(url: str) -> bytes:
     with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (content URLs)
         data: bytes = response.read()
     return data
+
+
+DOWNLOAD_ATTEMPTS = 3
+
+
+def _fetch_with_retries(fetch: Callable[[str], bytes], url: str, delay: float) -> bytes | None:
+    """The recording, or None after DOWNLOAD_ATTEMPTS failures (network errors only)."""
+    for attempt in range(DOWNLOAD_ATTEMPTS):
+        try:
+            return fetch(url)
+        except OSError:
+            if attempt + 1 < DOWNLOAD_ATTEMPTS and delay:
+                time.sleep(delay * 5 * (attempt + 1))
+    return None
 
 
 def concat_wav(chunks: list[bytes], pause_ms: int = 400) -> bytes:
@@ -158,7 +173,11 @@ def build_audio(
     for n, (key, url) in enumerate(downloads.items()):
         if n and delay:
             time.sleep(delay)
-        _write(audio_dir / f"{key}.mp3", fetch_audio(url))
+        data = _fetch_with_retries(fetch_audio, url, delay)
+        if data is None:
+            report.failed.append(url)  # tried again on the next build
+            continue
+        _write(audio_dir / f"{key}.mp3", data)
         report.downloaded += 1
 
     session.flush()
