@@ -1,0 +1,80 @@
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from tcf.practice.models import Attempt
+from tcf.vocab.models import VocabCard
+from tests.helpers import DAY, seed_fixture_content
+
+
+@pytest.fixture(autouse=True)
+def _content(session: Session) -> None:
+    seed_fixture_content(session)
+
+
+def _make_progress(client: TestClient) -> None:
+    client.put("/api/profile", json={"target_level": "B2", "exam_date": "2027-06-01",
+                                     "daily_minutes": 45, "ignore_punct": True,
+                                     "ignore_accents": False})
+    client.post("/api/attempts", json={"question_id": "st-b1-0001", "chosen": 1,
+                                       "mode": "practice", "day": DAY})
+    client.post("/api/vocab/personal", json={"fr": "la flânerie", "vi": "dạo chơi"})
+    client.post("/api/dictations/di-a2-0001/sentences/0/check", json={"typed": "le", "day": DAY})
+    client.get("/api/today", params={"day": DAY})
+
+
+def test_export_shape(client: TestClient) -> None:
+    _make_progress(client)
+    response = client.get("/api/backup")
+    assert response.status_code == 200
+    assert "tcf-backup-" in response.headers["content-disposition"]
+    data = response.json()
+    assert data["version"] == 1
+    assert data["profile"]["target_level"] == "B2"
+    assert len(data["attempts"]) == 1
+    assert data["personal_vocab"][0]["fr"] == "la flânerie"
+    assert len(data["study_days"]) == 1
+
+
+def test_roundtrip_restores_state(client: TestClient, session: Session) -> None:
+    _make_progress(client)
+    backup = client.get("/api/backup").json()
+
+    client.put("/api/profile", json={"target_level": "A2", "exam_date": None,
+                                     "daily_minutes": 30, "ignore_punct": True,
+                                     "ignore_accents": False})
+    client.post("/api/attempts", json={"question_id": "st-a2-0001", "chosen": 0,
+                                       "mode": "practice", "day": DAY})
+
+    response = client.post("/api/backup", json=backup)
+    assert response.status_code == 200, response.text
+    assert client.get("/api/profile").json()["target_level"] == "B2"
+    assert session.query(Attempt).count() == 1
+    assert session.query(VocabCard).count() == len(backup["vocab_cards"])
+    assert client.get("/api/backup").json()["personal_vocab"] == backup["personal_vocab"]
+
+
+def test_wrong_version_rejected_state_kept(client: TestClient, session: Session) -> None:
+    """Review Focus 5."""
+    _make_progress(client)
+    backup = client.get("/api/backup").json()
+    backup["version"] = 2
+    assert client.post("/api/backup", json=backup).status_code == 422
+    assert session.query(Attempt).count() == 1
+
+
+def test_malformed_rejected_state_kept(client: TestClient, session: Session) -> None:
+    _make_progress(client)
+    assert client.post("/api/backup", json={"version": 1, "attempts": "nope"}).status_code == 422
+    assert session.query(Attempt).count() == 1
+    assert client.get("/api/profile").json()["target_level"] == "B2"
+
+
+def test_unknown_question_id_rejected(client: TestClient, session: Session) -> None:
+    _make_progress(client)
+    backup = client.get("/api/backup").json()
+    backup["attempts"][0]["question_id"] = "does-not-exist"
+    response = client.post("/api/backup", json=backup)
+    assert response.status_code == 422
+    assert "does-not-exist" in response.text
+    assert session.query(Attempt).count() == 1

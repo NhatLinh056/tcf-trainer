@@ -1,0 +1,103 @@
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from tcf.content.models import VocabEntry
+from tcf.vocab import srs
+from tcf.vocab.models import VocabCard, VocabReview
+from tests.helpers import DAY, seed_fixture_content
+
+NOW = datetime(2027, 1, 10, 8, 0, tzinfo=UTC)
+
+
+@pytest.fixture(autouse=True)
+def _content(session: Session) -> None:
+    seed_fixture_content(session)
+
+
+def _card(session: Session, entry_id: str, due: datetime) -> None:
+    card = srs.new_card(due)
+    session.add(VocabCard(entry_id=entry_id, card=card, due=due))
+    session.flush()
+
+
+def test_again_due_before_good() -> None:
+    card = srs.new_card(NOW)
+    again = srs.due_of(srs.review(card, 1, NOW))
+    good = srs.due_of(srs.review(card, 3, NOW))
+    assert NOW <= again < good
+
+
+def test_review_queue_only_due(client: TestClient, session: Session) -> None:
+    past = datetime.now(UTC) - timedelta(hours=1)
+    _card(session, "vo-b1-travail-0001", past)
+    _card(session, "vo-a2-logement-0001", datetime.now(UTC) + timedelta(days=3))
+    queue = client.get("/api/vocab/review").json()
+    assert [c["entry"]["id"] for c in queue] == ["vo-b1-travail-0001"]
+    assert queue[0]["entry"]["vi"] == "kỳ nghỉ phép"
+
+
+def test_post_review_moves_due_and_logs(client: TestClient, session: Session) -> None:
+    _card(session, "vo-b1-travail-0001", datetime.now(UTC) - timedelta(hours=1))
+    response = client.post(
+        "/api/vocab/review", json={"entry_id": "vo-b1-travail-0001", "rating": 3, "day": DAY}
+    )
+    assert response.status_code == 200
+    card = session.get(VocabCard, "vo-b1-travail-0001")
+    assert card is not None and card.due > datetime.now(UTC)
+    assert session.query(VocabReview).count() == 1
+
+
+def test_review_without_card_404(client: TestClient) -> None:
+    response = client.post(
+        "/api/vocab/review", json={"entry_id": "vo-b1-travail-0001", "rating": 3, "day": DAY}
+    )
+    assert response.status_code == 404
+
+
+def test_learn_skips_existing_cards(client: TestClient, session: Session) -> None:
+    _card(session, "vo-b1-travail-0001", NOW)
+    learned = client.post("/api/vocab/learn", json={"count": 10, "day": DAY}).json()
+    ids = [e["id"] for e in learned]
+    assert sorted(ids) == ["vo-a2-logement-0001", "vo-b1-voyage-0001"]
+    assert session.query(VocabCard).count() == 3
+
+
+def test_learn_prefers_learner_level(client: TestClient) -> None:
+    learned = client.post("/api/vocab/learn", json={"count": 1, "day": DAY}).json()
+    assert learned[0]["level"] == "A2"  # learner starts at A2
+
+
+def test_lookup_ignores_article_and_case(client: TestClient) -> None:
+    found = client.get("/api/vocab/lookup", params={"word": "Congé"}).json()
+    assert [e["id"] for e in found] == ["vo-b1-travail-0001"]
+    assert client.get("/api/vocab/lookup", params={"word": "inconnu"}).json() == []
+
+
+def test_entries_filter(client: TestClient) -> None:
+    body = client.get("/api/vocab/entries", params={"level": "B1"}).json()
+    assert body["total"] == 2
+    body = client.get("/api/vocab/entries", params={"q": "loyer"}).json()
+    assert [e["id"] for e in body["items"]] == ["vo-a2-logement-0001"]
+
+
+def test_personal_word_crud(client: TestClient, session: Session) -> None:
+    created = client.post("/api/vocab/personal", json={"fr": "la flânerie", "vi": ""}).json()
+    entry_id = created["id"]
+    assert entry_id.startswith("pv-")
+    assert session.get(VocabCard, entry_id) is not None
+
+    patched = client.patch(f"/api/vocab/personal/{entry_id}", json={"vi": "sự dạo chơi"}).json()
+    assert patched["vi"] == "sự dạo chơi"
+    listed = client.get("/api/vocab/entries", params={"source": "personal"}).json()
+    assert listed["total"] == 1
+
+    assert client.delete(f"/api/vocab/personal/{entry_id}").status_code == 204
+    assert session.get(VocabEntry, entry_id) is None
+
+
+def test_cannot_patch_content_entry_404(client: TestClient) -> None:
+    response = client.patch("/api/vocab/personal/vo-b1-travail-0001", json={"vi": "x"})
+    assert response.status_code == 404

@@ -1,0 +1,138 @@
+import io
+import wave
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from tcf.audio.builder import audio_key, build_audio, concat_wav, script_key
+from tcf.config import Settings
+from tcf.content.models import Dictation, Question, VocabEntry
+from tcf.db import get_session
+from tcf.main import create_app
+from tests.helpers import seed_fixture_content
+
+RATE = 22050
+
+
+def wav_bytes(samples: int, rate: int = RATE) -> bytes:
+    buffer = io.BytesIO()
+    with wave.open(buffer, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(b"\x01\x00" * samples)
+    return buffer.getvalue()
+
+
+def frames(data: bytes) -> int:
+    with wave.open(io.BytesIO(data), "rb") as w:
+        return w.getnframes()
+
+
+class FakeSynth:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, str]] = []
+
+    def synthesize(self, text: str, voice: str) -> bytes:
+        self.calls.append((text, voice))
+        return wav_bytes(1000)
+
+
+def test_concat_inserts_pause() -> None:
+    out = concat_wav([wav_bytes(1000), wav_bytes(500), wav_bytes(200)], pause_ms=400)
+    assert frames(out) == 1700 + 2 * int(0.4 * RATE)
+
+
+def test_concat_rejects_mixed_rates() -> None:
+    with pytest.raises(ValueError):
+        concat_wav([wav_bytes(100, 22050), wav_bytes(100, 16000)])
+
+
+def test_key_changes_with_text_and_voice() -> None:
+    assert audio_key("f1", "Bonjour") != audio_key("f1", "Bonsoir")
+    assert audio_key("f1", "Bonjour") != audio_key("m1", "Bonjour")
+    assert len(audio_key("f1", "Bonjour")) == 16
+    turns = [{"voice": "f1", "text": "A"}, {"voice": "m1", "text": "B"}]
+    assert script_key(turns) != script_key(list(reversed(turns)))
+
+
+def test_build_generates_then_skips_existing(session: Session, tmp_path: Path) -> None:
+    seed_fixture_content(session)
+    synth = FakeSynth()
+    first = build_audio(session, synth, tmp_path)
+    # 1 listening question (2 turns) + 2 dictation sentences + 3 vocab words
+    assert first.generated == 1 + 2 + 3
+    question = session.get(Question, "li-b1-0001")
+    assert question is not None and question.audio_key
+    assert frames((tmp_path / f"{question.audio_key}.wav").read_bytes()) == (
+        2000 + int(0.4 * RATE)
+    )
+    dictation = session.get(Dictation, "di-a2-0001")
+    assert dictation is not None and all(dictation.audio_keys)
+    word = session.get(VocabEntry, "vo-a2-logement-0001")
+    assert word is not None and word.audio_key
+
+    second = build_audio(session, FakeSynth(), tmp_path)
+    assert (second.generated, second.skipped) == (0, 6)
+
+
+def test_build_regenerates_after_text_change(session: Session, tmp_path: Path) -> None:
+    seed_fixture_content(session)
+    build_audio(session, FakeSynth(), tmp_path)
+    dictation = session.get(Dictation, "di-a2-0001")
+    assert dictation is not None
+    old = dictation.audio_keys[0]
+    dictation.sentences = ["Une autre phrase.", dictation.sentences[1]]
+    session.flush()
+    report = build_audio(session, FakeSynth(), tmp_path)
+    assert report.generated == 1
+    assert dictation.audio_keys[0] != old
+
+
+@pytest.fixture()
+def audio_client(session: Session, tmp_path: Path) -> Iterator[TestClient]:
+    app = create_app(Settings(audio_dir=tmp_path))
+
+    def override() -> Iterator[Session]:
+        yield session
+
+    app.dependency_overrides[get_session] = override
+    with TestClient(app) as c:
+        yield c
+
+
+def test_audio_served_after_build(
+    audio_client: TestClient, session: Session, tmp_path: Path
+) -> None:
+    seed_fixture_content(session)
+    build_audio(session, FakeSynth(), tmp_path)
+    question = session.get(Question, "li-b1-0001")
+    assert question is not None
+    response = audio_client.get(f"/audio/{question.audio_key}.wav")
+    assert response.status_code == 200
+    assert response.headers["content-type"] in ("audio/wav", "audio/x-wav")
+
+
+class BatchSynth(FakeSynth):
+    def __init__(self) -> None:
+        super().__init__()
+        self.batches: list[tuple[str, list[str]]] = []
+
+    def synthesize_many(self, texts: list[str], voice: str) -> list[bytes]:
+        self.batches.append((voice, texts))
+        return [wav_bytes(1000) for _ in texts]
+
+
+def test_build_batches_per_voice(session: Session, tmp_path: Path) -> None:
+    seed_fixture_content(session)
+    synth = BatchSynth()
+    report = build_audio(session, synth, tmp_path)
+    assert report.generated == 6
+    assert synth.calls == []  # everything went through synthesize_many
+    voices = sorted(v for v, _ in synth.batches)
+    assert voices == ["f1", "m1"]
+    f1_texts = dict(synth.batches)["f1"]
+    assert "le loyer" in f1_texts and "Tu as fini le rapport pour demain ?" in f1_texts

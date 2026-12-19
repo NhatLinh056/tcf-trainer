@@ -1,0 +1,179 @@
+"""Export and restore all learner progress as one JSON document.
+
+Restore validates the whole document first (shape, version and references to
+content) and then replaces every progress table in a single transaction, so a
+bad file never leaves the database half-restored.
+"""
+
+from datetime import UTC, date, datetime
+from typing import Annotated, Any, Literal
+
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from tcf.content.models import Dictation, Question, VocabEntry
+from tcf.db import get_session
+from tcf.dictation.models import DictationAttempt
+from tcf.planner.models import StudyDay
+from tcf.practice.models import Attempt, SkillRating
+from tcf.profile.models import Profile
+from tcf.profile.service import get_profile
+from tcf.vocab.models import VocabCard, VocabReview
+
+router = APIRouter(tags=["backup"])
+SessionDep = Annotated[Session, Depends(get_session)]
+
+
+class ProfileData(BaseModel):
+    target_level: Literal["A2", "B1", "B2", "C1"]
+    exam_date: date | None
+    daily_minutes: int
+    ignore_punct: bool
+    ignore_accents: bool
+    placement_done: bool
+
+
+class RatingData(BaseModel):
+    section: str
+    topic: str
+    rating: float
+
+
+class AttemptData(BaseModel):
+    question_id: str
+    chosen: int
+    correct: bool
+    mode: Literal["practice", "placement"]
+    day: date
+
+
+class CardData(BaseModel):
+    entry_id: str
+    card: dict[str, Any]
+    due: datetime
+
+
+class ReviewData(BaseModel):
+    entry_id: str
+    rating: int
+    day: date
+
+
+class PersonalWord(BaseModel):
+    id: str
+    fr: str
+    vi: str
+    level: str
+    example_fr: str | None
+
+
+class DictationAttemptData(BaseModel):
+    dictation_id: str
+    sentence_index: int
+    typed: str
+    accuracy: float
+    day: date
+
+
+class StudyDayData(BaseModel):
+    day: date
+    plan: list[dict[str, Any]]
+
+
+class Backup(BaseModel):
+    version: Literal[1]
+    exported_at: datetime
+    profile: ProfileData
+    skill_ratings: list[RatingData]
+    attempts: list[AttemptData]
+    vocab_cards: list[CardData]
+    vocab_reviews: list[ReviewData]
+    personal_vocab: list[PersonalWord]
+    dictation_attempts: list[DictationAttemptData]
+    study_days: list[StudyDayData]
+
+
+def export_backup(session: Session) -> Backup:
+    p = get_profile(session)
+    return Backup(
+        version=1, exported_at=datetime.now(UTC),
+        profile=ProfileData(target_level=p.target_level,
+                            exam_date=p.exam_date, daily_minutes=p.daily_minutes,
+                            ignore_punct=p.ignore_punct, ignore_accents=p.ignore_accents,
+                            placement_done=p.placement_done),
+        skill_ratings=[RatingData(section=r.section, topic=r.topic, rating=r.rating)
+                       for r in session.scalars(select(SkillRating))],
+        attempts=[AttemptData(question_id=a.question_id, chosen=a.chosen, correct=a.correct,
+                              mode=a.mode, day=a.day)
+                  for a in session.scalars(select(Attempt).order_by(Attempt.id))],
+        vocab_cards=[CardData(entry_id=c.entry_id, card=c.card, due=c.due)
+                     for c in session.scalars(select(VocabCard))],
+        vocab_reviews=[ReviewData(entry_id=r.entry_id, rating=r.rating, day=r.day)
+                       for r in session.scalars(select(VocabReview).order_by(VocabReview.id))],
+        personal_vocab=[PersonalWord(id=e.id, fr=e.fr, vi=e.vi, level=e.level,
+                                     example_fr=e.example_fr)
+                        for e in session.scalars(select(VocabEntry)
+                                                 .where(VocabEntry.source == "personal")
+                                                 .order_by(VocabEntry.id))],
+        dictation_attempts=[
+            DictationAttemptData(dictation_id=d.dictation_id, sentence_index=d.sentence_index,
+                                 typed=d.typed, accuracy=d.accuracy, day=d.day)
+            for d in session.scalars(select(DictationAttempt).order_by(DictationAttempt.id))],
+        study_days=[StudyDayData(day=s.day, plan=s.plan)
+                    for s in session.scalars(select(StudyDay).order_by(StudyDay.day))],
+    )
+
+
+def _missing_references(session: Session, data: Backup) -> list[str]:
+    questions = set(session.scalars(select(Question.id)))
+    dictations = set(session.scalars(select(Dictation.id)))
+    entries = set(session.scalars(select(VocabEntry.id).where(VocabEntry.source == "content")))
+    entries |= {w.id for w in data.personal_vocab}
+    missing = {a.question_id for a in data.attempts} - questions
+    missing |= {d.dictation_id for d in data.dictation_attempts} - dictations
+    missing |= ({c.entry_id for c in data.vocab_cards}
+                | {r.entry_id for r in data.vocab_reviews}) - entries
+    return sorted(missing)
+
+
+@router.get("/backup")
+def get_backup(session: SessionDep) -> JSONResponse:
+    data = export_backup(session)
+    session.commit()
+    filename = f"tcf-backup-{date.today().isoformat()}.json"
+    return JSONResponse(
+        content=data.model_dump(mode="json"),
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.post("/backup")
+def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
+    missing = _missing_references(session, data)
+    if missing:
+        raise HTTPException(422, f"Backup refers to unknown content: {', '.join(missing)}")
+    try:
+        for model in (VocabReview, VocabCard, DictationAttempt, Attempt, SkillRating, StudyDay):
+            session.execute(delete(model))
+        session.execute(delete(VocabEntry).where(VocabEntry.source == "personal"))
+        session.execute(delete(Profile))
+        session.add(Profile(id=1, **data.profile.model_dump()))
+        session.add_all(VocabEntry(id=w.id, fr=w.fr, vi=w.vi, pos="other", gender=None,
+                                   level=w.level, theme="personnel", example_fr=w.example_fr,
+                                   example_vi=None, source="personal", active=True)
+                        for w in data.personal_vocab)
+        session.flush()
+        session.add_all(SkillRating(**r.model_dump()) for r in data.skill_ratings)
+        session.add_all(Attempt(**a.model_dump()) for a in data.attempts)
+        session.add_all(VocabCard(**c.model_dump()) for c in data.vocab_cards)
+        session.add_all(VocabReview(**r.model_dump()) for r in data.vocab_reviews)
+        session.add_all(DictationAttempt(**d.model_dump()) for d in data.dictation_attempts)
+        session.add_all(StudyDay(**s.model_dump()) for s in data.study_days)
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    return {"status": "restored"}
