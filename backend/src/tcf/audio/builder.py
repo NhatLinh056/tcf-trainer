@@ -9,6 +9,7 @@ well as their generated audio, so the learner can play either.
 import hashlib
 import io
 import time
+import urllib.error
 import urllib.request
 import wave
 from collections.abc import Callable, Iterable
@@ -50,25 +51,58 @@ def human_key(url: str) -> str:
     return "h-" + _hash(url)
 
 
+# Wikimedia throttles clients without a descriptive User-Agent much harder.
+USER_AGENT = ("TCFTrainer/0.1 (personal French study app run locally; low volume) "
+              "python-urllib/3")
+
+
+class RateLimited(OSError):
+    """HTTP 429: the server asks us to wait ``retry_after`` seconds."""
+
+    def __init__(self, retry_after: float) -> None:
+        super().__init__(f"rate limited, retry after {retry_after}s")
+        self.retry_after = retry_after
+
+
 def http_bytes(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "tcf-trainer"})
-    with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (content URLs)
-        data: bytes = response.read()
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (content URLs)
+            data: bytes = response.read()
+    except urllib.error.HTTPError as error:
+        if error.code == 429:
+            header = error.headers.get("Retry-After", "")
+            raise RateLimited(float(header) if header.isdigit() else 10.0) from error
+        raise
     return data
 
 
 DOWNLOAD_ATTEMPTS = 3
+RATE_LIMIT_ATTEMPTS = 20
+MAX_RETRY_AFTER = 120.0
 
 
 def _fetch_with_retries(fetch: Callable[[str], bytes], url: str, delay: float) -> bytes | None:
-    """The recording, or None after DOWNLOAD_ATTEMPTS failures (network errors only)."""
-    for attempt in range(DOWNLOAD_ATTEMPTS):
+    """The recording, or None after DOWNLOAD_ATTEMPTS network failures.
+
+    A 429 does not count as a failure: wait as long as the server asks (up to
+    RATE_LIMIT_ATTEMPTS times), since the file is fine and only the pace is not.
+    """
+    failures = limited = 0
+    while True:
         try:
             return fetch(url)
+        except RateLimited as error:
+            limited += 1
+            if limited > RATE_LIMIT_ATTEMPTS:
+                return None
+            time.sleep(min(error.retry_after, MAX_RETRY_AFTER))
         except OSError:
-            if attempt + 1 < DOWNLOAD_ATTEMPTS and delay:
-                time.sleep(delay * 5 * (attempt + 1))
-    return None
+            failures += 1
+            if failures >= DOWNLOAD_ATTEMPTS:
+                return None
+            if delay:
+                time.sleep(delay * 5 * failures)
 
 
 def concat_wav(chunks: list[bytes], pause_ms: int = 400) -> bytes:

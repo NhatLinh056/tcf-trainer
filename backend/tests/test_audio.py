@@ -257,3 +257,30 @@ def test_vocab_entry_offers_the_recording_with_its_credit(
         "url": f"/audio/{human_key(ref['url'])}.mp3", "author": "Speaker A",
         "licence": "CC-BY-SA-4.0"}
     assert items["vo-a2-x-9002"]["human_audio"] is None
+
+
+def test_rate_limited_download_waits_as_told_and_keeps_trying(
+    session: Session, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Wikimedia answers 429 with Retry-After: wait that long, without giving up after 3 tries."""
+    from tcf.audio import builder
+    from tcf.audio.builder import RateLimited
+
+    waits: list[float] = []
+    monkeypatch.setattr(builder.time, "sleep", waits.append)
+    ref = {"url": "https://upload.wikimedia.org/x/pain.wav.mp3", "licence": "CC0-1.0",
+           "author": "Speaker A"}
+    session.add(VocabEntry(id="vo-a2-x-9001", fr="le pain", vi="bánh mì", audio_ref=ref,
+                           source="content", active=True))
+    session.flush()
+    answers = iter([RateLimited(7.0)] * 5)
+
+    def limited(url: str) -> bytes:
+        error = next(answers, None)
+        if error:
+            raise error
+        return b"ID3pain"
+
+    report = build_audio(session, FakeSynth(), tmp_path, fetch_audio=limited, delay=0)
+    assert report.downloaded == 1 and report.failed == []
+    assert waits.count(7.0) == 5
