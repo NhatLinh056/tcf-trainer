@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
+import NoteText from '../components/NoteText'
 import QuestionCard from '../components/QuestionCard'
 import { localDay } from '../lib/today'
 
@@ -10,15 +11,16 @@ function PlayButton({ src, label }: { src: string; label: string }) {
   return (
     <button
       type="button"
-      className="secondary small"
+      className="play"
       aria-label={`Nghe: ${label}`}
+      title="Nghe"
       onClick={() => {
         audio.current ??= new Audio(src)
         audio.current.currentTime = 0
         void audio.current.play()
       }}
     >
-      Nghe
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
     </button>
   )
 }
@@ -54,11 +56,11 @@ export default function Lesson() {
   return (
     <article className="lesson">
       <p className="crumbs"><Link to="/knowledge">Kiến thức</Link></p>
-      <header className="page-head">
+      <header className="lesson-head">
+        <span className="level-tag">{n.level}</span>
         <h1 className="fr">{n.title}</h1>
-        <span className="counter">{n.level}</span>
       </header>
-      <div className="note-body">{n.body_md}</div>
+      <NoteText text={n.body_md} />
 
       {n.examples.length > 0 && (
         <section>
@@ -66,9 +68,9 @@ export default function Lesson() {
           <ul className="examples">
             {n.examples.map((ex) => (
               <li key={ex.fr}>
-                {ex.audio_url && <PlayButton src={ex.audio_url} label={ex.fr} />}
-                <span className="fr">{ex.fr}</span>
-                <span className="muted">{ex.vi}</span>
+                {ex.audio_url ? <PlayButton src={ex.audio_url} label={ex.fr} /> : <span className="play-gap" />}
+                <span className="fr ex-fr">{ex.fr}</span>
+                <span className="ex-vi">{ex.vi}</span>
               </li>
             ))}
           </ul>
@@ -78,7 +80,7 @@ export default function Lesson() {
       {n.pitfalls_vi && (
         <section className="pitfalls">
           <h2>Lỗi hay gặp</h2>
-          <div className="note-body">{n.pitfalls_vi}</div>
+          <NoteText text={n.pitfalls_vi} />
         </section>
       )}
 
@@ -92,7 +94,7 @@ export default function Lesson() {
         </section>
       ) : checks.length > 0 ? (
         !finishedChecks && (
-          <section>
+          <section className="quick-check">
             <h2>Kiểm tra nhanh <span className="counter">{step + 1} / {checks.length}</span></h2>
             <QuestionCard key={checks[step]} questionId={checks[step]} mode="practice"
               onNext={() => setStep((s) => s + 1)} />

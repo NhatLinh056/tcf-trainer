@@ -18,7 +18,12 @@ it('lists grammar notes by level in path order, tips and vocabulary themes', asy
   const link = await screen.findByRole('link', { name: /Les articles/ })
   expect(link).toHaveAttribute('href', '/knowledge/gn-articles')
   expect(link).toHaveTextContent('Đã học')
-  expect(screen.getByRole('heading', { name: 'B1' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /B1/ })).toBeInTheDocument()
+  expect(screen.getByText('1/1 bài đã học')).toBeInTheDocument()  // A2 progress
+  expect(screen.getByText('0/1 bài đã học')).toBeInTheDocument()  // B1 progress
+  // Lessons are numbered in path order across levels.
+  expect(link).toHaveTextContent(/^1/)
+  expect(screen.getByRole('link', { name: /Le subjonctif/ })).toHaveTextContent(/^2/)
   expect(screen.getByRole('link', { name: /Lire les questions avant/ })).toBeInTheDocument()
   const row = await screen.findByRole('row', { name: /travail/ })
   expect(row).toHaveTextContent('12/40')

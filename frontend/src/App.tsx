@@ -14,16 +14,21 @@ import Today from './pages/Today'
 import Vocab from './pages/Vocab'
 
 const NAV = [
-  { to: '/', label: 'Hôm nay' },
-  { to: '/path', label: 'Lộ trình' },
-  { to: '/knowledge', label: 'Kiến thức' },
-  { to: '/practice/listening', label: 'Nghe' },
-  { to: '/dictation', label: 'Chép chính tả' },
-  { to: '/practice/structures', label: 'Ngữ pháp' },
-  { to: '/practice/reading', label: 'Đọc' },
-  { to: '/vocab', label: 'Từ vựng' },
-  { to: '/exam', label: 'Thi thử' },
-  { to: '/settings', label: 'Cài đặt' },
+  { group: 'Học', items: [
+    { to: '/', label: 'Hôm nay' },
+    { to: '/path', label: 'Lộ trình' },
+    { to: '/knowledge', label: 'Kiến thức' },
+  ] },
+  { group: 'Luyện', items: [
+    { to: '/practice/listening', label: 'Nghe' },
+    { to: '/dictation', label: 'Chép chính tả' },
+    { to: '/practice/structures', label: 'Ngữ pháp' },
+    { to: '/practice/reading', label: 'Đọc' },
+    { to: '/vocab', label: 'Từ vựng' },
+  ] },
+  { group: 'Thi', items: [
+    { to: '/exam', label: 'Thi thử' },
+  ] },
 ]
 
 const SETUP_ROUTES = ['/onboarding', '/placement']
@@ -49,14 +54,20 @@ export default function App() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand">TCF <span>Trainer</span></div>
+        <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
         {!inSetup && (
           <nav className="nav" aria-label="Chính">
-            {NAV.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.to === '/'}>
-                {item.label}
-              </NavLink>
+            {NAV.map(({ group, items }) => (
+              <div key={group} className="nav-group">
+                <p className="nav-label">{group}</p>
+                {items.map((item) => (
+                  <NavLink key={item.to} to={item.to} end={item.to === '/'}>
+                    {item.label}
+                  </NavLink>
+                ))}
+              </div>
             ))}
+            <NavLink className="nav-settings" to="/settings">Cài đặt</NavLink>
           </nav>
         )}
       </aside>

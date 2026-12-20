@@ -5,28 +5,25 @@ import { themeName } from '../api/types'
 
 type Note = { id: string; level: string; title: string; category: string; read: boolean }
 
-function NoteList({ notes }: { notes: Note[] }) {
-  return (
-    <ul className="list">
-      {notes.map((n) => (
-        <li key={n.id}>
-          <Link className="row" to={`/knowledge/${n.id}`}>
-            <span className="fr">{n.title}</span>
-            <span className={n.read ? 'read-mark' : 'muted'}>{n.read ? 'Đã học' : n.level}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  )
+const LEVEL_NAMES: Record<string, string> = {
+  A1: 'Mới bắt đầu', A2: 'Sơ cấp', B1: 'Trung cấp', B2: 'Trên trung cấp', C1: 'Nâng cao',
+}
+
+function Meter({ value, total }: { value: number; total: number }) {
+  const pct = total > 0 ? Math.round((value / total) * 100) : 0
+  return <span className="meter" aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
 }
 
 export default function Knowledge() {
   const notes = useQuery({ queryKey: ['grammar-notes'], queryFn: () => unwrap(api.GET('/api/grammar-notes')) })
   const themes = useQuery({ queryKey: ['vocab-themes'], queryFn: () => unwrap(api.GET('/api/vocab/themes')) })
 
-  const grammar = (notes.data ?? []).filter((n) => n.category !== 'strategy')
-  const tips = (notes.data ?? []).filter((n) => n.category === 'strategy')
+  const grammar: Note[] = (notes.data ?? []).filter((n) => n.category !== 'strategy')
+  const tips: Note[] = (notes.data ?? []).filter((n) => n.category === 'strategy')
   const levels = [...new Set(grammar.map((n) => n.level))]
+  const number = new Map(grammar.map((n, i) => [n.id, i + 1]))
+  const nextId = grammar.find((n) => !n.read)?.id
+  const readCount = grammar.filter((n) => n.read).length
 
   return (
     <>
@@ -34,37 +31,68 @@ export default function Knowledge() {
       <p className="page-intro">
         Các bài ngữ pháp theo thứ tự của lộ trình, mẹo làm bài và vốn từ theo chủ đề. Mỗi bài có
         ví dụ để nghe và vài câu kiểm tra nhanh.
+        {grammar.length > 0 && ` Bạn đã học ${readCount}/${grammar.length} bài.`}
       </p>
       {notes.error && <p className="error">{notes.error.message}</p>}
 
-      <h2>Ngữ pháp</h2>
-      {levels.map((level) => (
-        <section key={level}>
-          <h3>{level}</h3>
-          <NoteList notes={grammar.filter((n) => n.level === level)} />
-        </section>
-      ))}
+      <h2 className="section-title">Ngữ pháp</h2>
+      {levels.map((level) => {
+        const list = grammar.filter((n) => n.level === level)
+        const read = list.filter((n) => n.read).length
+        return (
+          <section key={level} className="toc-level">
+            <header className="toc-head">
+              <h3><span className="toc-code">{level}</span> <span className="toc-name">{LEVEL_NAMES[level] ?? ''}</span></h3>
+              <span className="toc-progress">{read}/{list.length} bài đã học</span>
+              <Meter value={read} total={list.length} />
+            </header>
+            <ol className="toc">
+              {list.map((n) => {
+                const state = n.read ? 'read' : n.id === nextId ? 'next' : ''
+                return (
+                  <li key={n.id} className={state}>
+                    <Link className="toc-row" to={`/knowledge/${n.id}`}>
+                      <span className="toc-num">{number.get(n.id)}</span>
+                      <span className="toc-title fr">{n.title}</span>
+                      <span className="toc-status">{n.read ? 'Đã học' : state === 'next' ? 'Học tiếp' : ''}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+        )
+      })}
 
       {tips.length > 0 && (
-        <>
-          <h2>Mẹo làm bài TCF</h2>
-          <NoteList notes={tips} />
-        </>
+        <section className="tips-block">
+          <h2 className="section-title">Mẹo làm bài TCF</h2>
+          <ul className="tips">
+            {tips.map((t) => (
+              <li key={t.id} className={t.read ? 'read' : ''}>
+                <Link to={`/knowledge/${t.id}`}>
+                  <span>{t.title}</span>
+                  {t.read && <span className="toc-status">Đã đọc</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
-      <h2>Từ vựng theo chủ đề</h2>
+      <h2 className="section-title">Từ vựng theo chủ đề</h2>
       {themes.data && themes.data.length > 0 ? (
-        <table className="table">
+        <table className="table vocab-table">
           <thead>
             <tr><th>Chủ đề</th><th>Trình độ</th><th>Đã học</th><th>Đã nhớ chắc</th></tr>
           </thead>
           <tbody>
             {themes.data.map((t) => (
               <tr key={`${t.level}-${t.theme}`}>
-                <td>{themeName(t.theme)} <span className="muted fr">({t.theme})</span></td>
+                <td>{themeName(t.theme)} <span className="muted fr">{t.theme}</span></td>
                 <td>{t.level}</td>
-                <td>{t.learned}/{t.total}</td>
-                <td>{t.known}</td>
+                <td><span className="num">{t.learned}/{t.total}</span><Meter value={t.learned} total={t.total} /></td>
+                <td className="num">{t.known}</td>
               </tr>
             ))}
           </tbody>
