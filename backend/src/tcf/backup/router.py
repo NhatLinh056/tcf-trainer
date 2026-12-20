@@ -18,6 +18,7 @@ from tcf.content.models import Dictation, Question, QuestionFlag, VocabEntry
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
 from tcf.exam.models import ExamRelease, ExamSession
+from tcf.exam.router import ExamResultOut
 from tcf.path.models import CheckpointSession, ExternalListening, LessonView, UnitProgress
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
@@ -119,7 +120,7 @@ class ExamSessionData(BaseModel):
     started_at: datetime
     finished_at: datetime | None
     sections: list[dict[str, Any]]
-    result: dict[str, Any] | None
+    result: ExamResultOut | None
 
 
 class QuestionState(BaseModel):
@@ -203,7 +204,8 @@ def export_backup(session: Session) -> Backup:
                        for r in session.scalars(select(ExamRelease).order_by(ExamRelease.form))],
         exam_sessions=[ExamSessionData(form=e.form, day=e.day, started_at=e.started_at,
                                        finished_at=e.finished_at, sections=e.sections,
-                                       result=e.result)
+                                       result=ExamResultOut.model_validate(e.result)
+                                       if e.result else None)
                        for e in session.scalars(select(ExamSession)
                                                 .where(ExamSession.finished_at.is_not(None))
                                                 .order_by(ExamSession.id))],
@@ -216,7 +218,7 @@ def _missing_references(session: Session, data: Backup) -> list[str]:
     entries = set(session.scalars(select(VocabEntry.id).where(VocabEntry.source == "content")))
     entries |= {w.id for w in data.personal_vocab}
     missing = {a.question_id for a in data.attempts} - questions
-    missing |= set(data.question_state or {}) - questions
+    # Ignore state-only entries from retired packs. Answers and reports still require IDs.
     missing |= {f.question_id for f in data.question_flags or []} - questions
     missing |= {d.dictation_id for d in data.dictation_attempts} - dictations
     missing |= ({c.entry_id for c in data.vocab_cards}

@@ -177,7 +177,9 @@ def checkpoint_ids(session: Session, unit: Unit, day: date) -> list[str]:
 
 
 def start_unit(session: Session, unit_id: str, day: date) -> UnitProgress:
-    progress = session.get(UnitProgress, unit_id)
+    # One unit can have concurrent sittings, even before a progress row exists.
+    session.get(Unit, unit_id, with_for_update=True)
+    progress = session.get(UnitProgress, unit_id, with_for_update=True)
     if progress is None:
         progress = UnitProgress(unit_id=unit_id, status="learning", started_day=day)
         session.add(progress)
@@ -203,7 +205,9 @@ def finish_checkpoint(session: Session, unit_id: str, question_ids: list[str],
     score = sum(answers) / CHECKPOINT_SIZE
     passed = score >= PASS_SCORE
 
-    progress = session.get(UnitProgress, unit_id)
+    # One unit can have concurrent sittings, even before a progress row exists.
+    session.get(Unit, unit_id, with_for_update=True)
+    progress = session.get(UnitProgress, unit_id, with_for_update=True)
     if progress is None:
         progress = UnitProgress(unit_id=unit_id, status="skipped" if passed else "learning",
                                 started_day=None if passed else day)

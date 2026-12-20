@@ -10,6 +10,7 @@ from tcf.content.models import Question
 from tcf.exam.models import ExamRelease
 from tcf.exam.service import rasch_estimate
 from tcf.planner.service import select_items
+from tcf.practice.models import SkillRating
 from tcf.rating import LEVEL_RATING, MAX_RATING, MIN_RATING, level_for
 
 DAY = "2027-05-01"
@@ -84,6 +85,7 @@ def test_exam_attempts_do_not_change_difficulty(client: TestClient, session: Ses
     assert client.post("/api/attempts", json=attempt).status_code == 200
     session.refresh(before)
     assert before.difficulty == difficulty
+    assert session.query(SkillRating).count() == 0
     summary = client.get("/api/stats/summary", params={"day": DAY}).json()
     assert summary["listening"]["rating"] == 250
 

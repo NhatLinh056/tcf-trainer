@@ -83,6 +83,27 @@ def test_roundtrip_restores_state(client: TestClient, session: Session) -> None:
     assert client.get("/api/backup").json()["personal_vocab"] == backup["personal_vocab"]
 
 
+def test_restore_ignores_unreferenced_retired_question_state(client: TestClient) -> None:
+    backup = client.get("/api/backup").json()
+    backup["question_state"]["retired"] = {"difficulty": 250, "flagged": False}
+    assert client.post("/api/backup", json=backup).status_code == 200
+    backup["question_flags"] = [{"question_id": "retired", "reason": "error", "day": DAY}]
+    assert client.post("/api/backup", json=backup).status_code == 422
+
+
+def test_invalid_exam_result_rejected_before_restore(client: TestClient, session: Session) -> None:
+    _make_progress(client)
+    backup = client.get("/api/backup").json()
+    backup["attempts"] = []
+    backup["exam_sessions"] = [{
+        "day": DAY, "form": "A", "started_at": backup["exported_at"],
+        "finished_at": backup["exported_at"], "sections": [],
+        "result": {"session_id": 1, "form": "A", "sections": [{"score": 400}]},
+    }]
+    assert client.post("/api/backup", json=backup).status_code == 422
+    assert session.query(Attempt).count() == 1
+
+
 def test_wrong_version_rejected_state_kept(client: TestClient, session: Session) -> None:
     """Review Focus 5."""
     _make_progress(client)

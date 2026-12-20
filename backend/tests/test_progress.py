@@ -3,9 +3,23 @@ from datetime import UTC, date, datetime, timedelta
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from tcf.content.models import GrammarNote, Question
 from tcf.exam.models import ExamSession
 from tcf.practice.models import Attempt
 from tests.helpers import make_questions
+
+
+def test_progress_uses_readable_lesson_name(client: TestClient, session: Session) -> None:
+    session.add(GrammarNote(id="gn-test", title="Le futur", level="B1", body_md="-"))
+    qid = make_questions(session, "structures", "B1", 1)[0]
+    question = session.get(Question, qid)
+    assert question
+    question.topic = question.grammar_note_id = "gn-test"
+    session.add(Attempt(question_id=qid, chosen=1, correct=False,
+                        mode="practice", day=date(2027, 1, 10)))
+    session.flush()
+    data = client.get("/api/stats/progress?day=2027-01-10").json()
+    assert data["topics"][0]["topic"] == "Le futur"
 
 
 def test_progress_local_weeks_weak_topics_and_history(client: TestClient, session: Session) -> None:

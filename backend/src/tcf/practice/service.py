@@ -12,6 +12,7 @@ from tcf.content.router import get_active_question
 from tcf.exam.models import ExamSession
 from tcf.path.models import CheckpointSession
 from tcf.practice.models import Attempt, SkillRating
+from tcf.profile.models import Profile
 from tcf.rating import START_RATING, level_for, update
 
 Mode = Literal["practice", "placement", "checkpoint", "exam"]
@@ -66,16 +67,21 @@ def record_attempt(
             raise HTTPException(409, "Câu này đã được trả lời.")
     elif session_id is not None:
         raise HTTPException(422, "Chế độ này không dùng mã lượt làm bài.")
+    if mode != "exam":
+        # Overlapping tabs share the same learner ratings, including newly seen topics.
+        session.get(Profile, 1, with_for_update=True)
     question = get_active_question(session, question_id)
     correct = chosen == question.answer
-    k_user, k_item = K_FACTORS[mode]
-
-    section = get_rating(session, question.section)
-    topic = get_rating(session, question.section, question.topic)
-    section.rating, new_difficulty = update(section.rating, question.difficulty, correct,
-                                            k_user, k_item)
-    topic.rating, _ = update(topic.rating, question.difficulty, correct, k_user, k_item)
-    question.difficulty = new_difficulty
+    if mode == "exam":
+        stored = session.get(SkillRating, (question.section, ""))
+        rating = stored.rating if stored else START_RATING
+    else:
+        k_user, k_item = K_FACTORS[mode]
+        section = get_rating(session, question.section)
+        topic = get_rating(session, question.section, question.topic)
+        rating, difficulty = update(section.rating, question.difficulty, correct, k_user, k_item)
+        topic.rating, _ = update(topic.rating, question.difficulty, correct, k_user, k_item)
+        section.rating, question.difficulty = rating, difficulty
 
     session.add(Attempt(question_id=question.id, chosen=chosen, correct=correct,
                         mode=mode, day=day, session_id=session_id))
@@ -84,7 +90,7 @@ def record_attempt(
         correct=correct, answer=question.answer, explanation_vi=question.explanation_vi,
         transcript=question.script if question.section == "listening" else None,
         evidence=question.evidence,
-        grammar_note_id=question.grammar_note_id, section_rating=round(section.rating, 1),
+        grammar_note_id=question.grammar_note_id, section_rating=round(rating, 1),
     )
 
 

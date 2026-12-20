@@ -7,10 +7,10 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from tcf.content.models import Question
+from tcf.content.models import GrammarNote, Question
 from tcf.db import get_session
 from tcf.exam.models import ExamSession
 from tcf.exam.router import SectionResult
@@ -89,8 +89,10 @@ def progress(day: date, session: SessionDep) -> Progress:
     totals: Counter[tuple[str, str]] = Counter()
     errors: Counter[tuple[str, str]] = Counter()
     for d, right, section, topic in session.execute(
-        select(Attempt.day, Attempt.correct, Question.section, Question.topic)
+        select(Attempt.day, Attempt.correct, Question.section,
+               func.coalesce(GrammarNote.title, Question.topic))
         .join(Question, Question.id == Attempt.question_id)
+        .outerjoin(GrammarNote, GrammarNote.id == Question.grammar_note_id)
         .where(Attempt.mode == "practice", Attempt.day.between(start, day))
     ):
         week = weeks[(d - start).days // 7]

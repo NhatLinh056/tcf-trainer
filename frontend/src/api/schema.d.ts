@@ -1009,10 +1009,7 @@ export interface components {
             sections: {
                 [key: string]: unknown;
             }[];
-            /** Result */
-            result: {
-                [key: string]: unknown;
-            } | null;
+            result: components["schemas"]["ExamResultOut"] | null;
         };
         /** ExamStartOut */
         ExamStartOut: {
