@@ -1,0 +1,538 @@
+# Texts adapted (shortened, simplified, reorganised) from French Wikinews articles by
+# Wikinews contributors (https://fr.wikinews.org), retrieved 2026-12-20. Each item links the
+# exact revision used. Licence: CC BY-SA 4.0 — this whole pack (texts, questions and
+# explanations) is shared under CC BY-SA 4.0, unlike the MIT-licensed code (see CREDITS.md).
+kind: reading
+items:
+  - id: re-b2-0041
+    level: B2
+    topic: loisirs
+    format: article
+    title: "Le plus vieux carrousel du monde à l'arrêt"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=882248", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Montréal, juin 2023. Les chevaux de bois sculptés à la main du Galopant, considéré comme le plus ancien carrousel du monde, ont peut-être fait leurs derniers tours. Le manège, fabriqué en 1885, ne fonctionne plus, et son arrêt pourrait être définitif.
+      Construit en Belgique par Léon Bolland, il avait été conçu pour être déplacé facilement. Après avoir tourné près de Liège, il est parti à New York en 1964, puis à Montréal pour l'Exposition universelle de 1967. Il tourne depuis dans le parc d'attractions La Ronde.
+      « Il y a trop de pièces qui ne fonctionnent pas et qu'il faudrait refaire chacune à la main », explique une responsable du parc. La dernière grande restauration, en 2007, avait coûté plus d'un million de dollars.
+      Une association qui défend la mémoire de l'Expo 67 accuse le propriétaire du parc de manquer d'entretien et de ne pas être « à la hauteur du patrimoine » qui lui a été confié.
+    questions:
+      - id: re-b2-0041-q1
+        prompt: "Pourquoi le carrousel ne peut-il pas être réparé facilement ?"
+        options: ["Le parc a décidé de le vendre", "Beaucoup de pièces devraient être refaites à la main", "Il a été détruit pendant un incendie", "Personne ne sait plus qui l'a construit à l'origine"]
+        answer: 1
+        evidence: "Il y a trop de pièces qui ne fonctionnent pas et qu'il faudrait refaire chacune à la main"
+        explanation_vi: "Quá nhiều bộ phận hỏng, mỗi cái phải làm lại bằng tay."
+      - id: re-b2-0041-q2
+        prompt: "Pourquoi le carrousel a-t-il pu voyager dans plusieurs pays ?"
+        options: ["Il avait été conçu pour être déplacé facilement", "Il appartenait à un cirque international", "Il était offert à chaque Exposition", "Il était beaucoup plus petit que les autres manèges"]
+        answer: 0
+        evidence: "il avait été conçu pour être déplacé facilement"
+        explanation_vi: "Nó được thiết kế để dễ dàng di chuyển."
+      - id: re-b2-0041-q3
+        prompt: "Que reproche l'association au propriétaire du parc ?"
+        options: ["Un manque d'entretien", "Des billets trop chers", "Une restauration trop rapide", "Le départ du manège pour New York"]
+        answer: 0
+        evidence: "accuse le propriétaire du parc de manquer d'entretien"
+        explanation_vi: "Hội trách chủ công viên thiếu bảo trì."
+
+  - id: re-b2-0042
+    level: B2
+    topic: environnement
+    format: article
+    title: "L'île envahie par des millions de crabes rouges"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=872861", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Chaque année, à la saison des pluies, l'île Christmas, un territoire australien de l'océan Indien, est envahie par des dizaines de millions de crabes rouges. Ils sortent de la forêt tropicale et se précipitent vers la mer pour se reproduire : chaque femelle libère près de 100 000 œufs dans l'eau, puis retourne dans son terrier. L'île est le seul endroit au monde où ce phénomène prend une telle ampleur.
+      Les autorités ont même construit des ponts spéciaux pour permettre aux crabes de traverser les routes, et les quelque 2 500 habitants évitent certains trajets pendant la migration. Ces crabes, inoffensifs pour l'homme, sont une espèce protégée, car ils sont indispensables à la vie de la forêt.
+      Les visiteurs réagissent de façons très différentes : certains ont peur d'être entourés de millions de crabes, d'autres s'allongent par terre et se laissent recouvrir.
+    questions:
+      - id: re-b2-0042-q1
+        prompt: "Pourquoi les crabes se dirigent-ils vers la mer ?"
+        options: ["Pour se reproduire", "Pour fuir les pluies", "Pour trouver de la nourriture", "Pour échapper aux touristes"]
+        answer: 0
+        evidence: "se précipitent vers la mer pour se reproduire"
+        explanation_vi: "Cua di ra biển để sinh sản."
+      - id: re-b2-0042-q2
+        prompt: "Pourquoi les crabes sont-ils protégés ?"
+        options: ["Ils sont dangereux pour l'homme", "Ils attirent beaucoup de touristes", "Ils sont indispensables à la forêt", "Ils sont presque tous disparus"]
+        answer: 2
+        evidence: "car ils sont indispensables à la vie de la forêt"
+        explanation_vi: "Chúng không thể thiếu cho sự sống của khu rừng."
+
+  - id: re-b2-0043
+    level: B2
+    topic: ville
+    format: article
+    title: "Des toits verts pour le métro de Montréal"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=863305", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      La Société de transport de Montréal (STM) va installer des toits végétalisés sur plusieurs de ses bâtiments, dont la station de métro Mont-Royal. Ce sera son premier toit en pente couvert de plantes, et les usagers pourront le voir. La STM a déjà verdi les toits d'autres stations et de plusieurs centres de transport.
+      « Presque tous ses nouveaux projets en ont », note la directrice d'une entreprise spécialisée.
+      Les toits verts ont de nombreux avantages : ils réduisent les îlots de chaleur et le smog urbain, améliorent l'isolation thermique et acoustique des bâtiments et limitent le ruissellement de l'eau de pluie. Ils ont aussi des inconvénients : ils pèsent plus lourd sur la structure, leur installation peut coûter jusqu'à deux fois plus cher qu'un toit classique, et ils demandent plus d'entretien.
+    questions:
+      - id: re-b2-0043-q1
+        prompt: "Qu'est-ce qui rend le projet de la station Mont-Royal particulier ?"
+        options: ["C'est le seul toit vert de Montréal", "C'est le premier toit vert en pente de la STM", "Il est entièrement financé par les usagers du métro", "Il sera ouvert au public le dimanche"]
+        answer: 1
+        evidence: "Ce sera son premier toit en pente couvert de plantes"
+        explanation_vi: "Đây là mái dốc phủ cây đầu tiên của STM."
+      - id: re-b2-0043-q2
+        prompt: "Lequel de ces éléments est un inconvénient des toits verts ?"
+        options: ["Ils augmentent le smog urbain", "Ils rendent les bâtiments plus bruyants", "Ils retiennent trop la chaleur", "Leur entretien est plus important"]
+        answer: 3
+        evidence: "ils demandent plus d'entretien"
+        explanation_vi: "Mái xanh đòi hỏi bảo trì nhiều hơn."
+
+  - id: re-b2-0044
+    level: B2
+    topic: environnement
+    format: article
+    title: "Un papillon pour emblème"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=861707", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Le papillon amiral deviendra l'insecte emblématique du Québec dès qu'un projet de loi en ce sens sera adopté par l'Assemblée nationale. L'idée n'est pas nouvelle : elle est apparue en 1993. En 1996, l'Insectarium de Montréal a réuni un comité d'experts qui a sélectionné cinq candidats, soumis ensuite au vote du public. Le papillon amiral l'a emporté en 1998.
+      Pour le directeur de l'Insectarium, c'est « une porte vers le monde des insectes » et l'occasion de rappeler leur rôle dans les écosystèmes.
+      Le Québec compte 30 000 espèces d'insectes, mais la déforestation, l'urbanisation, les pesticides et les changements climatiques leur rendent la vie difficile. Certains, comme le bourdon à tache rousse, autrefois abondant, sont aujourd'hui menacés de disparition.
+    questions:
+      - id: re-b2-0044-q1
+        prompt: "Comment le papillon amiral a-t-il été choisi ?"
+        options: ["Par une décision prise par le seul Insectarium", "Par un concours entre écoles", "Par un vote du public parmi cinq candidats", "Par tirage au sort entre experts"]
+        answer: 2
+        evidence: "a sélectionné cinq candidats, soumis ensuite au vote du public"
+        explanation_vi: "Chuyên gia chọn năm ứng viên rồi công chúng bỏ phiếu."
+      - id: re-b2-0044-q2
+        prompt: "Que dit le texte du bourdon à tache rousse ?"
+        options: ["Il est devenu le deuxième emblème officiel du Québec", "Il est aujourd'hui menacé de disparition", "Il remplace le papillon amiral", "Il est plus nombreux qu'avant"]
+        answer: 1
+        evidence: "sont aujourd'hui menacés de disparition"
+        explanation_vi: "Loài ong này nay có nguy cơ tuyệt chủng."
+
+  - id: re-b2-0045
+    level: B2
+    topic: ville
+    format: article
+    title: "Paris : 68 euros pour un mégot jeté par terre"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=844631", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Depuis le 1er octobre 2015, jeter son mégot de cigarette dans la rue à Paris peut coûter 68 euros d'amende. Avant d'en arriver là, la mairie avait mené plusieurs campagnes de sensibilisation, en distribuant notamment des cendriers de poche et de faux procès-verbaux.
+      Cinq cents agents en civil sont chargés de verbaliser les fumeurs, mais seulement s'ils les prennent en flagrant délit. Comme ces agents ne portent pas d'uniforme, explique l'adjoint chargé de la propreté, cela devrait arriver assez souvent.
+      Chaque année, les services municipaux ramassent environ 350 tonnes de mégots. Or un seul mégot suffit à polluer plus de 500 litres d'eau, car il libère des substances toxiques comme la nicotine, le cadmium ou le plomb.
+    questions:
+      - id: re-b2-0045-q1
+        prompt: "Qu'a fait la mairie avant de mettre des amendes ?"
+        options: ["Des campagnes de sensibilisation", "Une hausse du prix des cigarettes", "L'interdiction de fumer dehors", "La fermeture des bureaux de tabac"]
+        answer: 0
+        evidence: "la mairie avait mené plusieurs campagnes de sensibilisation"
+        explanation_vi: "Trước đó thành phố đã làm nhiều chiến dịch nâng cao nhận thức."
+      - id: re-b2-0045-q2
+        prompt: "Pourquoi les agents pourraient-ils souvent surprendre les fumeurs ?"
+        options: ["Ils utilisent des caméras", "Ils ne portent pas d'uniforme", "Ils sont plus de cinq mille", "Les fumeurs doivent se déclarer"]
+        answer: 1
+        evidence: "Comme ces agents ne portent pas d'uniforme"
+        explanation_vi: "Vì nhân viên mặc thường phục, không mặc đồng phục."
+      - id: re-b2-0045-q3
+        prompt: "Selon le texte, un seul mégot peut polluer…"
+        options: ["environ 350 litres d'eau", "68 litres d'eau", "une tonne d'eau", "plus de 500 litres d'eau"]
+        answer: 3
+        evidence: "un seul mégot suffit à polluer plus de 500 litres d'eau"
+        explanation_vi: "Một mẩu thuốc lá có thể làm ô nhiễm hơn 500 lít nước."
+
+  - id: re-b2-0046
+    level: B2
+    topic: environnement
+    format: article
+    title: "Pic de pollution : la circulation alternée à Paris"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=849814", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Décembre 2016. Depuis une semaine, Paris connaît un pic de pollution exceptionnel : l'air contient 90 microgrammes de particules fines par mètre cube, alors que la limite recommandée est de 50. Du jamais vu depuis au moins dix ans. Ce nuage s'explique par une longue absence de vent, qui empêche les particules et le dioxyde d'azote de se disperser.
+      Pour réduire la pollution, la circulation alternée a été mise en place à Paris, à Lyon et à Villeurbanne : selon le jour, seuls les véhicules dont la plaque d'immatriculation se termine par un chiffre pair, ou impair, peuvent rouler. C'est la quatrième fois depuis 1997 que cette mesure est utilisée, mais la première fois qu'elle dure plusieurs jours de suite.
+    questions:
+      - id: re-b2-0046-q1
+        prompt: "Quelle est la cause principale de ce nuage de pollution ?"
+        options: ["Un incendie près de la ville", "L'absence prolongée de vent", "Une grève des transports", "Des travaux sur le périphérique"]
+        answer: 1
+        evidence: "une longue absence de vent"
+        explanation_vi: "Do không có gió trong thời gian dài."
+      - id: re-b2-0046-q2
+        prompt: "Qu'est-ce qui est nouveau cette fois-ci ?"
+        options: ["La circulation alternée est utilisée pour la première fois", "Les voitures électriques sont interdites", "La mesure dure plusieurs jours de suite", "Lyon applique la mesure avant Paris"]
+        answer: 2
+        evidence: "mais la première fois qu'elle dure plusieurs jours de suite"
+        explanation_vi: "Lần đầu biện pháp kéo dài nhiều ngày liền (đã dùng 4 lần từ 1997)."
+
+  - id: re-b2-0047
+    level: B2
+    topic: environnement
+    format: article
+    title: "Le crapaud arc-en-ciel retrouvé"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=858226", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      On ne l'avait plus vu depuis 1924, au point de croire l'espèce disparue. Le crapaud arc-en-ciel, un petit amphibien coloré aux pattes longues et fines, a été redécouvert sur l'île de Bornéo, après 87 ans d'absence.
+      Il faisait partie des dix amphibiens les plus recherchés au monde par un programme international de conservation. Après des mois de recherches nocturnes, un étudiant d'une équipe de l'université de Sarawak, en Malaisie, en a repéré trois au sommet d'un arbre.
+      L'espèce reste menacée, surtout par la perte de son habitat, qui n'est pas protégé par la loi. Et maintenant que sa redécouverte est connue, les scientifiques craignent que des marchands viennent capturer des spécimens pour les vendre.
+    questions:
+      - id: re-b2-0047-q1
+        prompt: "Où les crapauds ont-ils été trouvés ?"
+        options: ["En haut d'un arbre", "Au bord d'une rivière", "Dans une grotte", "Dans un jardin botanique"]
+        answer: 0
+        evidence: "en a repéré trois au sommet d'un arbre"
+        explanation_vi: "Ba con được phát hiện trên ngọn cây."
+      - id: re-b2-0047-q2
+        prompt: "Quelle nouvelle menace inquiète les scientifiques ?"
+        options: ["La capture de crapauds pour les vendre", "L'arrivée de touristes curieux", "Un nouveau virus des amphibiens", "La construction d'une université"]
+        answer: 0
+        evidence: "des marchands viennent capturer des spécimens pour les vendre"
+        explanation_vi: "Lo ngại thương lái đến bắt để bán."
+
+  - id: re-b2-0048
+    level: B2
+    topic: consommation
+    format: article
+    title: "Une nouvelle étiquette pour les pneus"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=854361", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      En mai 2020, le Parlement européen a approuvé une nouvelle étiquette pour les pneus. L'objectif : réduire la consommation de carburant, les émissions de gaz à effet de serre et le bruit. En effet, selon les modèles, 20 à 30 % de la consommation de carburant d'un véhicule dépend de la qualité de ses pneus.
+      L'étiquette indique la consommation de carburant, l'adhérence sur route mouillée, avec une échelle de A à G comme celle des appareils électroménagers, et le bruit en décibels. Des informations sur l'adhérence sur la neige et la glace seront ajoutées. Plus tard, quand une méthode de test fiable existera, on indiquera aussi l'usure des pneus, car leur frottement sur la route répand des microplastiques dans l'environnement.
+      L'étiquette est obligatoire depuis le 1er mai 2021.
+    questions:
+      - id: re-b2-0048-q1
+        prompt: "Pourquoi veut-on un jour indiquer l'usure des pneus ?"
+        options: ["Parce que les pneus usés coûtent plus cher à remplacer", "Parce que leur frottement répand des microplastiques", "Parce que la loi l'impose depuis 2021", "Parce que les clients le demandent"]
+        answer: 1
+        evidence: "leur frottement sur la route répand des microplastiques dans l'environnement"
+        explanation_vi: "Vì ma sát của lốp thải vi nhựa ra môi trường."
+      - id: re-b2-0048-q2
+        prompt: "Quelle information l'étiquette donne-t-elle déjà ?"
+        options: ["La durée de vie du pneu", "Le bruit en décibels", "Le pays de fabrication", "Le prix moyen en Europe"]
+        answer: 1
+        evidence: "et le bruit en décibels"
+        explanation_vi: "Nhãn đã ghi độ ồn (decibel)."
+
+  - id: re-b2-0049
+    level: B2
+    topic: loisirs
+    format: article
+    title: "Wiki Loves Monuments : la photo gagnante"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=869420", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Wiki Loves Monuments, littéralement « Wiki aime les monuments », est un concours de photographie organisé par les projets Wikimédia. Le principe : photographier des monuments historiques et publier les images sur Wikimedia Commons, la banque de médias utilisée notamment par Wikipédia.
+      L'édition 2013, qui s'est déroulée en septembre, a réuni plus de 365 000 participations dans 52 pays. Un jury de six membres a départagé les finalistes.
+      Le premier prix montre un train traversant le viaduc de Wiesen, en Suisse. Selon les organisateurs, la photo trouve une certaine harmonie entre le monument, l'homme et la nature, tandis que le train rouge attire le regard au centre de l'image.
+    questions:
+      - id: re-b2-0049-q1
+        prompt: "Que doivent faire les participants au concours ?"
+        options: ["Écrire des articles sur des monuments", "Voter pour le plus beau monument", "Restaurer des monuments abîmés", "Photographier des monuments et publier les images"]
+        answer: 3
+        evidence: "photographier des monuments historiques et publier les images sur Wikimedia Commons"
+        explanation_vi: "Chụp ảnh di tích lịch sử và đăng lên Wikimedia Commons."
+      - id: re-b2-0049-q2
+        prompt: "Selon les organisateurs, qu'est-ce qui attire l'attention sur la photo gagnante ?"
+        options: ["Le ciel bleu au-dessus du pont", "Les montagnes enneigées", "Les voyageurs aux fenêtres", "Le train rouge au centre"]
+        answer: 3
+        evidence: "le train rouge attire le regard au centre de l'image"
+        explanation_vi: "Đoàn tàu màu đỏ ở giữa thu hút ánh nhìn."
+
+  - id: re-b2-0050
+    level: B2
+    topic: environnement
+    format: article
+    title: "Naissance d'une tigresse blanche au Nicaragua"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=858240", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Le zoo national du Nicaragua a annoncé la naissance d'une petite tigresse blanche, un événement exceptionnel. Ses parents ont un pelage orange et noir, mais elle a hérité des gènes de son grand-père, un tigre blanc. Rejetée par sa mère, la petite « Nieve » (« neige ») est nourrie au biberon par un employé du zoo et soignée pour des problèmes respiratoires.
+      Le tigre blanc doit sa couleur à une mutation génétique du tigre du Bengale. On n'en a plus vu à l'état sauvage en Inde depuis 1950, et il n'en resterait que 300 dans le monde, tous dans des zoos.
+      Le tigre du Bengale lui-même est classé « en danger » : il en reste environ 3 800, contre plus de 100 000 il y a un siècle.
+    questions:
+      - id: re-b2-0050-q1
+        prompt: "Pourquoi la tigresse est-elle nourrie au biberon ?"
+        options: ["Sa mère est malade", "Elle est née trop petite", "Sa mère l'a rejetée", "Le zoo veut la vendre"]
+        answer: 2
+        evidence: "Rejetée par sa mère"
+        explanation_vi: "Vì bị mẹ ruồng bỏ."
+      - id: re-b2-0050-q2
+        prompt: "Où vivent aujourd'hui les tigres blancs ?"
+        options: ["Surtout dans les forêts de l'Inde", "Au Nicaragua, à l'état sauvage", "Dans les réserves d'Afrique", "Seulement dans des zoos"]
+        answer: 3
+        evidence: "il n'en resterait que 300 dans le monde, tous dans des zoos"
+        explanation_vi: "Khoảng 300 con, tất cả ở vườn thú."
+
+  - id: re-b2-0051
+    level: B2
+    topic: environnement
+    format: article
+    title: "Des jardins de pluie contre les débordements d'égouts"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=863059", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      À Bedford, au Québec, la ville et ses partenaires encouragent les habitants à débrancher leurs gouttières du drain de la maison et à envoyer l'eau du toit vers un « jardin de pluie ».
+      Une maison moyenne reçoit chaque année 700 litres d'eau par mètre carré de toit. Quand les gouttières sont reliées au drain, cette eau part directement dans les égouts, où elle se mélange souvent aux eaux usées. Lors de fortes pluies, les égouts risquent alors de déborder dans les rivières avant que l'eau ait pu être traitée.
+      Un jardin de pluie est un creux peu profond, creusé dans un sol perméable et planté de végétaux qui supportent d'être inondés quelque temps. Pendant l'averse, il se remplit, puis l'eau s'infiltre lentement dans le sol ou est absorbée par les plantes.
+    questions:
+      - id: re-b2-0051-q1
+        prompt: "Quel problème les jardins de pluie veulent-ils éviter ?"
+        options: ["Le manque d'eau pendant l'été", "Les inondations des caves", "La pollution des toits", "Le débordement des égouts dans les rivières"]
+        answer: 3
+        evidence: "les égouts risquent alors de déborder dans les rivières avant que l'eau ait pu être traitée"
+        explanation_vi: "Tránh cống tràn ra sông trước khi nước được xử lý."
+      - id: re-b2-0051-q2
+        prompt: "Quelles plantes met-on dans un jardin de pluie ?"
+        options: ["Des plantes qui ont besoin de peu d'eau", "Des arbres fruitiers", "Des plantes qui supportent d'être inondées un moment", "Des plantes venues d'Asie"]
+        answer: 2
+        evidence: "planté de végétaux qui supportent d'être inondés quelque temps"
+        explanation_vi: "Cây chịu được ngập nước tạm thời."
+
+  - id: re-b2-0052
+    level: B2
+    topic: environnement
+    format: article
+    title: "Le jour du dépassement de la Terre"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=863264", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Selon le Global Footprint Network, une organisation basée aux États-Unis et en Suisse, l'humanité avait consommé dès le 29 juillet 2021 toutes les ressources que la Terre peut produire en une année.
+      Ce « jour du dépassement » arrive de plus en plus tôt : il tombait le 29 décembre en 1970, le 23 septembre en 2000 et début août en 2010. Il n'avait reculé qu'une fois, en 2020, pendant la première année de la pandémie, où il était arrivé le 22 août.
+      Pour le calculer, l'organisation compare la demande de l'humanité en ressources avec la capacité de la planète à les produire. Selon sa directrice, les plans de relance après la crise sanitaire ne réussiront à long terme que s'ils s'appuient sur une gestion raisonnable des ressources naturelles.
+    questions:
+      - id: re-b2-0052-q1
+        prompt: "Que signifie le « jour du dépassement » ?"
+        options: ["Le jour le plus chaud de l'année", "Le jour où la population mondiale augmente", "Le jour où l'on a consommé les ressources de l'année", "Le jour où tous les pays signent un accord sur le climat"]
+        answer: 2
+        evidence: "toutes les ressources que la Terre peut produire en une année"
+        explanation_vi: "Ngày loài người đã dùng hết tài nguyên Trái Đất tạo ra trong một năm."
+      - id: re-b2-0052-q2
+        prompt: "Pourquoi le jour du dépassement est-il arrivé plus tard en 2020 ?"
+        options: ["À cause de la première année de la pandémie", "Grâce à un nouvel accord international", "Parce que la méthode de calcul a changé", "Parce que l'année 2020 était bissextile"]
+        answer: 0
+        evidence: "pendant la première année de la pandémie"
+        explanation_vi: "Do năm đầu của đại dịch (phong tỏa)."
+
+  - id: re-c1-0001
+    level: C1
+    topic: sciences
+    format: article
+    title: "Le cerveau des danseurs et celui des musiciens"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=872391", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Des chercheurs de trois universités montréalaises ont montré que la structure de la matière blanche du cerveau diffère selon que l'on pratique la danse ou la musique. Ils ont recruté vingt danseurs, vingt musiciens et vingt personnes sans expérience dans ces domaines, tous âgés de 18 à 40 ans, et ont utilisé une technique d'imagerie qui permet de visualiser les fibres de la matière blanche.
+      Les différences étaient particulièrement nettes dans trois zones : le circuit qui transmet l'information entre le corps et le cerveau, celui qui relie les deux hémisphères, et celui qui fait le lien entre la vision, l'audition et les mouvements.
+      Chez les danseurs, les fibres se ramifient largement et rejoignent de nombreuses parties du cerveau, ce qui correspondrait au mouvement simultané de plusieurs parties du corps. Chez les musiciens, au contraire, elles suivent une direction précise, signe d'une transmission efficace, en lien avec les gestes précis d'une seule partie du corps.
+    questions:
+      - id: re-c1-0001-q1
+        prompt: "Comment les chercheurs expliquent-ils la structure observée chez les musiciens ?"
+        options: ["Par les gestes précis d'une partie du corps", "Par l'écoute prolongée de la musique", "Par un entraînement commencé très jeune", "Par la coordination avec d'autres musiciens"]
+        answer: 0
+        evidence: "en lien avec les gestes précis d'une seule partie du corps"
+        explanation_vi: "Liên quan đến động tác chính xác của một bộ phận cơ thể."
+      - id: re-c1-0001-q2
+        prompt: "À quoi sert le groupe de vingt personnes sans expérience ?"
+        options: ["À tester une nouvelle technique de danse", "À apprendre un instrument pendant l'étude", "À vérifier les résultats d'une autre université", "À servir de point de comparaison"]
+        answer: 3
+        evidence: "vingt personnes sans expérience dans ces domaines"
+        explanation_vi: "Nhóm không có kinh nghiệm dùng làm nhóm đối chứng để so sánh."
+      - id: re-c1-0001-q3
+        prompt: "Que caractérise les fibres des danseurs ?"
+        options: ["Elles suivent une seule direction", "Elles se ramifient vers de nombreuses zones", "Elles sont moins nombreuses", "Elles relient seulement les deux hémisphères"]
+        answer: 1
+        evidence: "les fibres se ramifient largement et rejoignent de nombreuses parties du cerveau"
+        explanation_vi: "Sợi thần kinh phân nhánh rộng, nối tới nhiều vùng não."
+
+  - id: re-c1-0002
+    level: C1
+    topic: santé
+    format: article
+    title: "Un vaccin prometteur contre le paludisme"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=876336", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Alors que le monde était concentré sur la COVID-19, une équipe européenne dirigée par un chercheur de l'Institut de médecine moléculaire de Lisbonne a testé, en 2020, un nouveau candidat vaccin contre le paludisme. Cette maladie, causée par un parasite et transmise par les moustiques, est la maladie parasitaire la plus répandue au monde ; elle a fait environ 400 000 morts en 2018.
+      L'essai, mené sur 24 volontaires, montre des résultats encourageants. Selon l'institut, « bien qu'aucun des individus vaccinés n'ait été totalement protégé », l'infection du foie a diminué de 95 % chez les volontaires vaccinés par rapport aux autres. Le vaccin semble en outre sûr et bien toléré.
+      De nombreux essais restent cependant nécessaires avant une éventuelle commercialisation. Médecins sans frontières rappelle par ailleurs que beaucoup de nouveaux médicaments et vaccins restent hors de portée des malades à cause de leur prix.
+    questions:
+      - id: re-c1-0002-q1
+        prompt: "Quel résultat l'essai a-t-il donné ?"
+        options: ["Une protection complète et durable de tous les volontaires", "Une forte baisse de l'infection, sans protection totale", "Aucun effet mesurable sur l'infection", "Des effets secondaires trop graves"]
+        answer: 1
+        evidence: "« bien qu'aucun des individus vaccinés n'ait été totalement protégé », l'infection du foie a diminué de 95 %"
+        explanation_vi: "Không ai được bảo vệ hoàn toàn nhưng nhiễm trùng gan giảm 95 %."
+      - id: re-c1-0002-q2
+        prompt: "Quelle inquiétude exprime Médecins sans frontières ?"
+        options: ["Le prix pourrait rendre le vaccin inaccessible", "Le vaccin pourrait être dangereux", "Les essais sont trop rapides", "Les moustiques deviennent résistants"]
+        answer: 0
+        evidence: "restent hors de portée des malades à cause de leur prix"
+        explanation_vi: "Giá cao có thể khiến bệnh nhân không tiếp cận được thuốc và vắc-xin."
+
+  - id: re-c1-0003
+    level: C1
+    topic: sciences
+    format: article
+    title: "Recenser la vie marine grâce à l'ADN laissé dans l'eau"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=890845", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      En décembre 2024, l'UNESCO a présenté la première cartographie mondiale d'espèces marines réalisée grâce à l'ADN environnemental. Cette méthode consiste à analyser les traces d'ADN que les organismes laissent dans l'eau : elle permet d'identifier les espèces sans avoir à les observer directement, rapidement et sans les déranger.
+      De 2022 à 2024, 500 échantillons ont été prélevés dans 21 sites du patrimoine mondial, dans 19 pays, avec l'aide de plus de 250 écoliers. Résultat : 4 500 espèces identifiées, dont plus de 2 000 poissons, et 120 espèces figurant sur la liste rouge des espèces menacées.
+      La méthode réduit le temps de collecte de plusieurs années à quelques mois, pour un coût modeste : 25 euros par kit de prélèvement. Pour l'UNESCO, c'est un outil essentiel pour protéger 30 % des terres et des mers d'ici 2030, alors que seulement 8 % des océans sont protégés aujourd'hui. Toutes les données sont en accès libre.
+    questions:
+      - id: re-c1-0003-q1
+        prompt: "Quel est le principal avantage de l'ADN environnemental ?"
+        options: ["Capturer les animaux sans les blesser", "Compter précisément chaque individu", "Identifier des espèces sans les observer directement", "Remplacer les zones marines protégées"]
+        answer: 2
+        evidence: "elle permet d'identifier les espèces sans avoir à les observer directement"
+        explanation_vi: "Xác định loài mà không cần quan sát trực tiếp."
+      - id: re-c1-0003-q2
+        prompt: "Quelle part des océans est protégée aujourd'hui, selon le texte ?"
+        options: ["30 %", "21 %", "19 %", "8 %"]
+        answer: 3
+        evidence: "alors que seulement 8 % des océans sont protégés aujourd'hui"
+        explanation_vi: "Hiện chỉ 8 % đại dương được bảo vệ; mục tiêu 30 % vào 2030."
+      - id: re-c1-0003-q3
+        prompt: "Qui a participé à la collecte des échantillons ?"
+        options: ["Des pêcheurs professionnels", "Plus de 250 écoliers", "Des plongeurs de l'armée", "Des touristes en croisière"]
+        answer: 1
+        evidence: "avec l'aide de plus de 250 écoliers"
+        explanation_vi: "Hơn 250 học sinh đã tham gia lấy mẫu."
+
+  - id: re-c1-0004
+    level: C1
+    topic: logement
+    format: article
+    title: "La fin du chauffage au gaz dans les logements neufs"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=869377", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      La réglementation environnementale RE2020, entrée en vigueur à l'été 2021 pour les maisons individuelles, fixe un plafond très bas d'émissions de gaz à effet de serre par mètre carré. Elle rend ainsi pratiquement impossible l'installation d'une chaudière au gaz dans un logement neuf. Elle doit s'étendre aux immeubles collectifs en 2024.
+      La précédente réglementation avait au contraire favorisé le gaz : près des trois quarts des logements neufs en étaient équipés, ce que la ministre de la transition écologique jugeait intenable. Or le logement représente 18 % des émissions françaises, dont 75 % sont dues au chauffage.
+      En France, le chauffage électrique émet moins de CO2 que le gaz, grâce au nucléaire et aux énergies renouvelables, qui ont fourni plus de 92 % de l'électricité en 2019 : environ 147 grammes par kilowattheure, et 49 avec une pompe à chaleur, contre 227 pour une chaudière à gaz. Certains y voient aussi un moyen de dépendre moins des pays fournisseurs de gaz.
+    questions:
+      - id: re-c1-0004-q1
+        prompt: "Pourquoi la RE2020 rend-elle les chaudières à gaz presque impossibles ?"
+        options: ["Elle interdit le gaz dans tous les logements", "Elle augmente fortement le prix du gaz", "Elle fixe un plafond d'émissions très bas", "Elle impose des panneaux solaires"]
+        answer: 2
+        evidence: "fixe un plafond très bas d'émissions de gaz à effet de serre par mètre carré"
+        explanation_vi: "Quy định đặt mức trần phát thải rất thấp trên mỗi mét vuông."
+      - id: re-c1-0004-q2
+        prompt: "Pourquoi l'électricité française est-elle peu carbonée ?"
+        options: ["Grâce à l'importation d'électricité", "Parce que la consommation a baissé", "Grâce au nucléaire et aux énergies renouvelables", "Parce que les centrales au charbon sont modernes"]
+        answer: 2
+        evidence: "grâce au nucléaire et aux énergies renouvelables, qui ont fourni plus de 92 % de l'électricité en 2019"
+        explanation_vi: "Nhờ điện hạt nhân và năng lượng tái tạo (hơn 92 % năm 2019)."
+      - id: re-c1-0004-q3
+        prompt: "Quel système émet le moins de CO2 par kilowattheure ?"
+        options: ["La pompe à chaleur", "Le chauffage électrique classique", "La chaudière à gaz", "Ils émettent tous autant"]
+        answer: 0
+        evidence: "et 49 avec une pompe à chaleur"
+        explanation_vi: "Bơm nhiệt: khoảng 49 g CO2/kWh, thấp nhất."
+
+  - id: re-c1-0005
+    level: C1
+    topic: transports
+    format: article
+    title: "Le Québec dit adieu aux voitures neuves à essence"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=868894", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Le gouvernement du Québec a annoncé en 2020 que la vente de voitures neuves à essence y serait interdite à partir de 2035, au profit des véhicules électriques ou hybrides rechargeables. En 2019, les voitures électriques ne représentaient que 1,3 % du parc automobile.
+      Comme 99 % de l'électricité québécoise provient d'énergies renouvelables, surtout de barrages et d'éoliennes, la province est l'un des endroits où la voiture électrique pollue le moins sur l'ensemble de sa vie : après 150 000 kilomètres, elle a produit 65 % de gaz à effet de serre de moins qu'une voiture à essence.
+      Le bilan est pourtant plus nuancé : sa fabrication pollue beaucoup plus. Selon une étude remise à Hydro-Québec, il faut 50 000 kilomètres pour compenser son impact sur les écosystèmes, et même après 300 000 kilomètres, elle ne rattrape jamais l'empreinte de sa production sur l'épuisement des ressources.
+    questions:
+      - id: re-c1-0005-q1
+        prompt: "Pourquoi la voiture électrique est-elle particulièrement avantageuse au Québec ?"
+        options: ["Parce que les voitures y sont fabriquées", "Parce que les distances y sont courtes", "Parce que l'électricité y est presque entièrement renouvelable", "Parce que l'essence y est très chère"]
+        answer: 2
+        evidence: "Comme 99 % de l'électricité québécoise provient d'énergies renouvelables"
+        explanation_vi: "99 % điện ở Québec là năng lượng tái tạo."
+      - id: re-c1-0005-q2
+        prompt: "Quelle limite de la voiture électrique le texte souligne-t-il ?"
+        options: ["Elle ne peut pas rouler plus de 150 000 km", "Elle émet plus de gaz que l'essence", "Son impact sur l'épuisement des ressources n'est jamais compensé", "Elle est interdite en Californie"]
+        answer: 2
+        evidence: "elle ne rattrape jamais l'empreinte de sa production sur l'épuisement des ressources"
+        explanation_vi: "Tác động lên việc cạn kiệt tài nguyên khi sản xuất không bao giờ bù lại được."
+
+  - id: re-c1-0006
+    level: C1
+    topic: santé
+    format: article
+    title: "Crèmes solaires pour enfants : des substances préoccupantes"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=851043", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      À la veille des vacances d'été 2020, deux associations françaises de défense de l'environnement ont publié un rapport sur 71 crèmes solaires destinées aux enfants. Elles affirment y avoir trouvé 29 « substances préoccupantes », parmi lesquelles des perturbateurs endocriniens et des nanoparticules. Aucun produit n'en serait totalement exempt, et neuf contiendraient un « cocktail » d'au moins dix substances problématiques.
+      Les associations réclament l'interdiction des ingrédients les plus préoccupants dans les produits pour enfants. Elles demandent aussi à l'agence nationale de sécurité sanitaire d'évaluer le rapport entre les bénéfices et les risques de ces substances, et aux autorités de contrôle de vérifier que la présence de nanoparticules est bien indiquée sur les étiquettes, avec des sanctions dissuasives en cas d'infraction.
+    questions:
+      - id: re-c1-0006-q1
+        prompt: "Que révèle le rapport sur les 71 crèmes analysées ?"
+        options: ["Seules neuf d'entre elles contiennent des substances préoccupantes", "Elles sont toutes interdites aux enfants", "Elles ne protègent pas du soleil", "Aucune n'est totalement exempte de substances préoccupantes"]
+        answer: 3
+        evidence: "Aucun produit n'en serait totalement exempt"
+        explanation_vi: "Không sản phẩm nào hoàn toàn không có chất đáng lo ngại."
+      - id: re-c1-0006-q2
+        prompt: "Que demandent les associations aux autorités de contrôle ?"
+        options: ["Fermer les usines de crèmes solaires", "Interdire la vente de crèmes en été", "Vérifier l'étiquetage des nanoparticules", "Rembourser les familles"]
+        answer: 2
+        evidence: "vérifier que la présence de nanoparticules est bien indiquée sur les étiquettes"
+        explanation_vi: "Kiểm tra việc ghi nhãn có hạt nano."
+
+  - id: re-c1-0007
+    level: C1
+    topic: environnement
+    format: article
+    title: "Les Bretons favorables aux énergies renouvelables"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=868889", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Selon un sondage publié en février 2022, 88 % des Bretons souhaitent que le prochain président de la République développe les énergies renouvelables, et 47 % qu'il les développe « beaucoup plus ». Ils sont 65 % à soutenir les éoliennes terrestres, contre 60 % en moyenne en France.
+      Ces chiffres sont toutefois à nuancer, car le sondage ne porte que sur 454 personnes. Ils ne surprennent pas pour autant la région, qui avait obtenu des résultats comparables dans ses propres études.
+      Pour le syndicat des énergies renouvelables, le rejet des éoliennes est le fait d'une minorité, et les débats devraient reposer davantage sur des faits scientifiques. Il réclame un soutien plus net de l'État, car les entreprises ont besoin de visibilité pour programmer des investissements très lourds. Selon lui, la neutralité carbone en 2050 exigera près de 75 % d'énergies renouvelables, contre 20 % aujourd'hui.
+    questions:
+      - id: re-c1-0007-q1
+        prompt: "Pourquoi faut-il nuancer les résultats du sondage ?"
+        options: ["Parce qu'il a été entièrement payé par le syndicat", "Parce qu'il date de plusieurs années", "Parce qu'il ne concerne que les jeunes", "Parce qu'il a interrogé peu de personnes"]
+        answer: 3
+        evidence: "car le sondage ne porte que sur 454 personnes"
+        explanation_vi: "Vì chỉ khảo sát 454 người."
+      - id: re-c1-0007-q2
+        prompt: "Pourquoi les entreprises demandent-elles plus de visibilité ?"
+        options: ["Pour obtenir des réductions d'impôts", "Pour programmer des investissements très lourds", "Pour embaucher plus de personnel", "Pour exporter leur électricité"]
+        answer: 1
+        evidence: "les entreprises ont besoin de visibilité pour programmer des investissements très lourds"
+        explanation_vi: "Để lên kế hoạch cho những khoản đầu tư rất lớn."
+
+  - id: re-c1-0008
+    level: C1
+    topic: médias
+    format: article
+    title: "Pokémon Go, un succès qui rapporte gros"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=883708", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      Moins d'un mois après son lancement en juillet 2016, le jeu de réalité augmentée Pokémon Go aurait rapporté plus de 160 millions de dollars à son éditeur, Niantic. L'application est gratuite : elle gagne de l'argent grâce aux achats intégrés, qui permettent aux joueurs d'obtenir des options supplémentaires.
+      Son coût de développement, estimé entre 20 et 30 millions de dollars, est donc déjà largement amorti. Et les revenus ne devraient pas se tarir, puisque le jeu n'est lancé que progressivement dans le monde.
+      L'éditeur prévoit en outre des « emplacements sponsorisés » : un commerce, une ville ou un office de tourisme paierait pour faire apparaître des Pokémon ou un point d'intérêt près de chez lui, afin d'attirer des clients ou des visiteurs. Niantic avait déjà testé ce modèle, facturé à la visite, dans un jeu précédent.
+    questions:
+      - id: re-c1-0008-q1
+        prompt: "Comment le jeu gagne-t-il de l'argent alors qu'il est gratuit ?"
+        options: ["Grâce à un abonnement mensuel", "Grâce à la vente de téléphones", "Grâce aux dons des joueurs", "Grâce aux achats intégrés"]
+        answer: 3
+        evidence: "elle gagne de l'argent grâce aux achats intégrés"
+        explanation_vi: "Kiếm tiền nhờ mua hàng trong ứng dụng."
+      - id: re-c1-0008-q2
+        prompt: "À quoi serviraient les « emplacements sponsorisés » ?"
+        options: ["À attirer des clients chez un commerce", "À réduire le coût de développement", "À limiter le nombre de joueurs", "À protéger les données des joueurs"]
+        answer: 0
+        evidence: "afin d'attirer des clients ou des visiteurs"
+        explanation_vi: "Để thu hút khách hàng hoặc du khách."
+
+  - id: re-c1-0009
+    level: C1
+    topic: loisirs
+    format: article
+    title: "Un record de jonglage sur monocycle"
+    source: {name: "Wikinews", url: "https://fr.wikinews.org/w/index.php?oldid=887338", licence: CC-BY-SA-4.0, author: "Contributeurs de Wikinews", retrieved: 2026-12-20}
+    text: |
+      En mai 2023, James Cozen, un étudiant de 23 ans de l'université de Cambridge, a jonglé avec sept balles pendant 16,77 secondes tout en roulant sur un monocycle. L'exploit vient d'être validé par le Livre Guinness des records.
+      Il s'était mis à jongler sept ans plus tôt, « pour évacuer le stress ». En fréquentant des rencontres de jongleurs, il a constaté qu'il n'existait aucun logiciel d'entraînement pour ce sport, contrairement à presque tous les sports de balle. Il en a donc développé un prototype, d'abord comme projet personnel, puis dans le cadre de son master d'ingénieur.
+      Ce programme l'a aidé à progresser : il dit avoir gagné en concentration et appris à mieux prévoir la trajectoire des objets dans l'air. Il recommande d'ailleurs la jonglerie à tous ceux qui « ont du mal à jongler avec les balles de la vie ».
+    questions:
+      - id: re-c1-0009-q1
+        prompt: "Pourquoi James Cozen a-t-il créé un logiciel ?"
+        options: ["Parce qu'aucun outil d'entraînement n'existait pour la jonglerie", "Pour vendre une application aux écoles", "Parce que son professeur le lui a imposé pour son diplôme", "Pour mesurer son record officiel"]
+        answer: 0
+        evidence: "il a constaté qu'il n'existait aucun logiciel d'entraînement pour ce sport"
+        explanation_vi: "Vì chưa có phần mềm luyện tập nào cho môn tung hứng."
+      - id: re-c1-0009-q2
+        prompt: "Que veut dire l'expression « jongler avec les balles de la vie » ?"
+        options: ["Gérer en même temps de nombreuses obligations", "Pratiquer plusieurs sports de balle à la fois", "Changer souvent de métier", "Prendre des risques inutiles"]
+        answer: 0
+        evidence: "« ont du mal à jongler avec les balles de la vie »"
+        explanation_vi: "Nghĩa bóng: xoay xở cùng lúc nhiều việc trong cuộc sống."

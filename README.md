@@ -94,7 +94,7 @@ The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
 | Grammar lessons | 30, each with 3 spoken examples, common mistakes and 3 quick checks, plus 7 TCF tips |
 | Structures questions | about 250, at least 8 per grammar lesson |
 | Listening questions | 160 (A2 45, B1 75, B2 40), read by four Piper voices |
-| Reading texts | 45, of which 16 adapted from Service-Public.gouv.fr |
+| Reading texts | 100 (A2 14, B1 40, B2 37, C1 9): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
 | Dictations | 36, of which 6 recorded by a real speaker (Tatoeba) |
 | Vocabulary | about 600 words by theme |
 | Mock exam | form A: 29 listening, 18 structures, 29 reading questions (A1–C1), held out from practice |

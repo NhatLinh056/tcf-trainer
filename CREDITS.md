@@ -15,9 +15,19 @@ Model files come from [rhasspy/piper-voices](https://huggingface.co/rhasspy/pipe
 
 ## Learning content
 
-All exercises, texts, word lists and explanations in `content/` were written for this
+Most exercises, texts, word lists and explanations in `content/` were written for this
 project. They imitate the *format* of the TCF tout public as publicly described by
 France Éducation international; no official test material is included.
+
+Some reading texts are adapted from openly licensed sources. Each of those items names
+its source page, licence and retrieval date:
+
+- `content/reading/service-public-*.yaml`: adapted from Service-Public.gouv.fr / DILA,
+  Licence Ouverte 2.0 (Etalab).
+- `content/reading/wikinews.yaml`: adapted from French Wikinews articles by Wikinews
+  contributors, CC BY-SA 4.0. Each item links the exact article revision. Because of the
+  share-alike clause, that file as a whole (texts, questions, explanations) is shared
+  under CC BY-SA 4.0.
 
 ## Open data used by the content tools
 
@@ -30,6 +40,7 @@ built from them records its source, licence and author on each item.
 | Tatoeba recordings | dictation audio by real speakers | per recording: CC BY-SA 4.0 or CC BY 4.0 in `content/`; CC BY-NC 4.0 only in `content-local/`; recordings without a licence are never used |
 | [Lexique 4](http://www.lexique.org/) — New, Pallier, Schalchli, Bourgin & Gimenes (2026), *Behavior Research Methods* 58(5) | word frequencies for the level tagger | CC BY-SA 4.0 |
 | [FLELex](https://cental.uclouvain.be/cefrlex/flelex/) — François, Gala, Watrin & Fairon (2014), LREC | CEFR levels of words for the level tagger | CC BY-NC-SA 4.0 — used locally only, never redistributed |
+| [Wikinews en français](https://fr.wikinews.org/) | B2–C1 news reading texts | CC BY-SA 4.0 — "Wikinews contributors" with a link to the revision |
 | [Service-Public.gouv.fr](https://www.service-public.gouv.fr/) "vos droits" (DILA) | reading texts about everyday administration | Licence Ouverte 2.0 (Etalab) — "Service-Public.gouv.fr / DILA" with the page URL and date |
 
 ## Listening to real voices
