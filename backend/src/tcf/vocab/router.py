@@ -4,7 +4,7 @@ import uuid
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
@@ -166,7 +166,7 @@ def learn(body: LearnIn, session: SessionDep, settings: SettingsDep) -> list[Ent
 def list_entries(
     session: SessionDep, settings: SettingsDep, q: str | None = None, theme: str | None = None,
     level: str | None = None, source: Literal["content", "personal"] | None = None,
-    page: int = 1,
+    page: Annotated[int, Query(ge=1)] = 1,
 ) -> EntryPage:
     stmt = select(VocabEntry).where(VocabEntry.active.is_(True))
     if q:
@@ -179,7 +179,8 @@ def list_entries(
     if source:
         stmt = stmt.where(VocabEntry.source == source)
     total = session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
-    rows = session.scalars(stmt.order_by(VocabEntry.fr).offset((page - 1) * 50).limit(50))
+    rows = session.scalars(
+        stmt.order_by(VocabEntry.fr, VocabEntry.id).offset((page - 1) * 50).limit(50))
     return EntryPage(total=total, items=[entry_out(e, settings) for e in rows])
 
 

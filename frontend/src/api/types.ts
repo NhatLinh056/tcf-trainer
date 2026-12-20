@@ -23,6 +23,7 @@ export interface PlanTask {
   planned: number
   done: number
   item_ids: string[]
+  remaining_ids?: string[]
 }
 
 export interface Today {

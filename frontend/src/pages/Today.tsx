@@ -7,12 +7,14 @@ import { type PlanTask, SECTION_NAMES, themeName } from '../api/types'
 import { localDay } from '../lib/today'
 
 const ROUTES: Record<PlanTask['kind'], string> = {
-  lesson: '/knowledge', vocab_review: '/vocab', vocab_new: '/vocab', listening: '/practice/listening',
+  lesson: '/knowledge', vocab_review: '/vocab', vocab_new: '/vocab?tab=new', listening: '/practice/listening',
   dictation: '/dictation', structures: '/practice/structures', reading: '/practice/reading',
 }
 
 function routeFor(task: PlanTask): string {
-  if (task.kind === 'lesson' && task.item_ids.length > 0) return `/knowledge/${task.item_ids[0]}`
+  if (task.kind === 'lesson' && task.item_ids.length > 0) {
+    return `/knowledge/${task.remaining_ids?.[0] ?? task.item_ids[0]}`
+  }
   return ROUTES[task.kind]
 }
 

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import type { VocabEntry } from '../api/types'
@@ -23,6 +24,7 @@ function Review() {
     },
   })
 
+  if (queue.error) return <p role="alert" className="error">{queue.error.message}</p>
   if (!queue.data) return <p className="muted">Đang tải…</p>
   const remaining = queue.data.filter((c) => !doneIds.includes(c.entry.id))
   const current = remaining[0]
@@ -77,8 +79,9 @@ function NewWords({ onLearned }: { onLearned: () => void }) {
     },
   })
 
+  if (today.error) return <p role="alert" className="error">{today.error.message}</p>
   if (!task) return <p className="muted">Đang tải…</p>
-  const pending = task.planned - task.done
+  const pending = task.remaining_ids ?? task.item_ids
   return (
     <div>
       <p className="page-intro">
@@ -86,9 +89,9 @@ function NewWords({ onLearned }: { onLearned: () => void }) {
         từng từ.
       </p>
       <div className="actions">
-        {task.item_ids.length > 0 && pending > 0 && (
-          <button type="button" onClick={() => learn.mutate(task.item_ids)} disabled={learn.isPending}>
-            Học {task.item_ids.length} từ mới hôm nay
+        {pending.length > 0 && (
+          <button type="button" onClick={() => learn.mutate(pending)} disabled={learn.isPending}>
+            Học {pending.length} từ mới hôm nay
           </button>
         )}
         <button type="button" className="secondary" onClick={() => more.mutate()} disabled={more.isPending}>
@@ -105,14 +108,17 @@ function WordBook() {
   const [q, setQ] = useState('')
   const [level, setLevel] = useState('')
   const [source, setSource] = useState<'' | 'content' | 'personal'>('')
+  const [page, setPage] = useState(1)
   const [fr, setFr] = useState('')
   const [vi, setVi] = useState('')
   const entries = useQuery({
-    queryKey: ['vocab-entries', q, level, source],
+    queryKey: ['vocab-entries', q, level, source, page],
     queryFn: () => unwrap(api.GET('/api/vocab/entries', {
-      params: { query: { q: q || undefined, level: level || undefined, source: source || undefined } },
+      params: { query: { q: q || undefined, level: level || undefined, source: source || undefined, page } },
     })),
   })
+  const pages = entries.data && Math.max(1, Math.ceil(entries.data.total / 50))
+  if (pages && page > pages) setPage(pages)
   const refresh = () => qc.invalidateQueries({ queryKey: ['vocab-entries'] })
   const add = useMutation({
     mutationFn: () => unwrap(api.POST('/api/vocab/personal', { body: { fr, vi } })),
@@ -124,7 +130,10 @@ function WordBook() {
     onSuccess: () => void refresh(),
   })
   const remove = useMutation({
-    mutationFn: (id: string) => api.DELETE('/api/vocab/personal/{entry_id}', { params: { path: { entry_id: id } } }),
+    mutationFn: async (id: string) => {
+      const { response } = await api.DELETE('/api/vocab/personal/{entry_id}', { params: { path: { entry_id: id } } })
+      if (!response.ok) throw new Error(`Không thể xoá từ (${response.status})`)
+    },
     onSuccess: () => void refresh(),
   })
 
@@ -140,7 +149,7 @@ function WordBook() {
         <input aria-label="Nghĩa tiếng Việt" placeholder="Nghĩa tiếng Việt" value={vi} onChange={(e) => setVi(e.target.value)} />
         <button type="submit" disabled={!fr.trim() || add.isPending}>Thêm vào sổ từ</button>
       </form>
-      <div className="filters">
+      <div className="filters" onChange={() => setPage(1)}>
         <input aria-label="Tìm từ" placeholder="Tìm từ hoặc nghĩa" value={q} onChange={(e) => setQ(e.target.value)} />
         <select aria-label="Cấp độ" value={level} onChange={(e) => setLevel(e.target.value)}>
           <option value="">Mọi cấp độ</option>
@@ -152,7 +161,19 @@ function WordBook() {
           <option value="personal">Từ của tôi</option>
         </select>
       </div>
+      {entries.isPending && <p className="muted">Đang tải…</p>}
+      {entries.error && <p role="alert" className="error">{entries.error.message}</p>}
+      {add.error && <p role="alert" className="error">{add.error.message}</p>}
+      {edit.error && <p role="alert" className="error">{edit.error.message}</p>}
+      {remove.error && <p role="alert" className="error">{remove.error.message}</p>}
       {entries.data && <p className="muted">{entries.data.total} từ</p>}
+      {pages && pages > 1 && (
+        <div className="actions">
+          <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Trang trước</button>
+          <span aria-live="polite">Trang {page} / {pages}</span>
+          <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)}>Trang sau</button>
+        </div>
+      )}
       <table className="words">
         <tbody>
           {entries.data?.items.map((e: VocabEntry) => (
@@ -167,7 +188,7 @@ function WordBook() {
               <td className="muted">{e.level}</td>
               <td>
                 {e.source === 'personal' && (
-                  <button type="button" className="link" onClick={() => remove.mutate(e.id)}>Xoá</button>
+                  <button type="button" className="link" disabled={remove.isPending} onClick={() => remove.mutate(e.id)}>Xoá</button>
                 )}
               </td>
             </tr>
@@ -179,7 +200,10 @@ function WordBook() {
 }
 
 export default function Vocab() {
-  const [tab, setTab] = useState<Tab>('review')
+  const [params, setParams] = useSearchParams()
+  const selected = params.get('tab')
+  const tab = selected === 'new' || selected === 'book' ? selected : 'review'
+  const setTab = (id: Tab) => setParams(id === 'review' ? {} : { tab: id }, { replace: true })
   const tabs: { id: Tab; label: string }[] = [
     { id: 'review', label: 'Ôn tập' }, { id: 'new', label: 'Từ mới' }, { id: 'book', label: 'Sổ từ' },
   ]

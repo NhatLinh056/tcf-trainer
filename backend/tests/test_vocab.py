@@ -83,6 +83,24 @@ def test_entries_filter(client: TestClient) -> None:
     assert [e["id"] for e in body["items"]] == ["vo-a2-logement-0001"]
 
 
+def test_entries_page_break_is_stable_for_identical_words(
+    client: TestClient, session: Session,
+) -> None:
+    ids = [f"pv-{i:02d}" for i in range(51)]
+    for entry_id in reversed(ids):
+        session.add(VocabEntry(id=entry_id, fr="livre", vi="sách", pos="noun", level="A2",
+                               theme="t", source="personal", active=True))
+    session.flush()
+    for page, expected in [(1, ids[:50]), (2, ids[50:])]:
+        body = client.get("/api/vocab/entries", params={"source": "personal", "page": page}).json()
+        assert body["total"] == 51
+        assert [e["id"] for e in body["items"]] == expected
+
+
+def test_entries_rejects_page_zero(client: TestClient) -> None:
+    assert client.get("/api/vocab/entries?page=0").status_code == 422
+
+
 def test_personal_word_crud(client: TestClient, session: Session) -> None:
     created = client.post("/api/vocab/personal", json={"fr": "la flânerie", "vi": ""}).json()
     entry_id = created["id"]

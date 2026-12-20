@@ -1,0 +1,75 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { expect, it } from 'vitest'
+import { mockApi, renderWithProviders } from '../test/utils'
+import Vocab from './Vocab'
+
+it('opens new words from Today and switches to review after learning', async () => {
+  mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', streak: 0, days_left: null, thin_sections: [],
+      tasks: [{ kind: 'vocab_new', title_vi: 'Học từ mới', planned: 2, done: 1,
+        item_ids: ['vo-1', 'vo-2'], remaining_ids: ['vo-1'] }],
+    }),
+    'POST /api/vocab/learn': () => [],
+    'GET /api/vocab/review': () => [],
+  })
+  renderWithProviders(<Vocab />, '/vocab?tab=new')
+  expect(screen.getByRole('tab', { name: 'Từ mới', selected: true })).toBeInTheDocument()
+  await userEvent.click(await screen.findByRole('button', { name: 'Học 1 từ mới hôm nay' }))
+  expect(await screen.findByRole('tab', { name: 'Ôn tập', selected: true })).toBeInTheDocument()
+})
+
+const words = Array.from({ length: 51 }, (_, i) => ({
+  id: `pv-${i}`, fr: `mot${i}`, vi: 'từ', source: 'personal', level: 'B1', theme: 'personnel',
+  pos: 'noun', gender: null, example_fr: null, example_vi: null, audio_url: null, human_audio: null,
+}))
+
+function entries(url: URL, items: typeof words) {
+  const start = (Number(url.searchParams.get('page') ?? 1) - 1) * 50
+  const filtered = items.filter((word) => word.fr.includes(url.searchParams.get('q') ?? ''))
+  return { total: filtered.length, items: filtered.slice(start, start + 50) }
+}
+
+async function openBook() {
+  renderWithProviders(<Vocab />, '/vocab')
+  await userEvent.click(screen.getByRole('tab', { name: 'Sổ từ' }))
+}
+
+it('returns to the first page when filtering', async () => {
+  mockApi({ 'GET /api/vocab/review': () => [], 'GET /api/vocab/entries': (url) => entries(url, words) })
+  await openBook()
+  await userEvent.click(await screen.findByRole('button', { name: 'Trang sau' }))
+  expect(await screen.findByText('mot50')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Trang sau' })).toBeDisabled()
+  await userEvent.type(screen.getByLabelText('Tìm từ'), '9')
+  expect(await screen.findByText('mot9')).toBeInTheDocument()
+})
+
+it('returns to page one after deleting the only word on page two', async () => {
+  const items = [...words]
+  mockApi({
+    'GET /api/vocab/review': () => [],
+    'GET /api/vocab/entries': (url) => entries(url, items),
+    'DELETE /api/vocab/personal/pv-50': () => { items.pop(); return null },
+  })
+  await openBook()
+  await userEvent.click(await screen.findByRole('button', { name: 'Trang sau' }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Xoá' }))
+  expect(await screen.findByText('mot0')).toBeInTheDocument()
+  expect(await screen.findByText('50 từ')).toBeInTheDocument()
+})
+
+it('reports a failed word list request', async () => {
+  mockApi({ 'GET /api/vocab/review': () => [] })
+  await openBook()
+  expect(await screen.findByRole('alert')).toHaveTextContent('404')
+})
+
+it('keeps the row visible and reports a failed delete', async () => {
+  mockApi({ 'GET /api/vocab/review': () => [], 'GET /api/vocab/entries': () => ({ total: 1, items: [words[0]] }) })
+  await openBook()
+  await userEvent.click(await screen.findByRole('button', { name: 'Xoá' }))
+  expect(await screen.findByRole('alert')).toHaveTextContent('404')
+  expect(screen.getByText('mot0')).toBeInTheDocument()
+})

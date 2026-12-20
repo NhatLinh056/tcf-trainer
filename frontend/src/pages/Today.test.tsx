@@ -32,7 +32,11 @@ it('shows the current unit, links the lesson task and logs outside listening', a
   const calls = mockApi({
     'GET /api/today': () => ({
       day: '2027-01-10', days_left: null, streak: 0, thin_sections: [],
-      tasks: [{ kind: 'lesson', title_vi: 'Học bài: Le subjonctif', planned: 1, done: 0, item_ids: ['gn-subjonctif'] }],
+      tasks: [
+        { kind: 'lesson', title_vi: 'Học bài: Le présent, Le subjonctif', planned: 2, done: 1,
+          item_ids: ['gn-present', 'gn-subjonctif'], remaining_ids: ['gn-subjonctif'] },
+        { kind: 'vocab_new', title_vi: 'Học từ mới', planned: 1, done: 0, item_ids: ['vo-1'] },
+      ],
     }),
     'GET /api/stats/summary': () => ({
       listening: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
@@ -42,14 +46,15 @@ it('shows the current unit, links the lesson task and logs outside listening', a
     'GET /api/path': () => ({
       start_level: 'B1', target_level: 'B1',
       units: [{ id: 'unit-b1-08', level: 'B1', order: 8, title_vi: 'Subjonctif sau il faut que',
-        theme: 'santé', grammar_note_ids: ['gn-subjonctif'], format_focus: null, status: 'current', best_score: null }],
+        theme: 'santé', grammar_note_ids: ['gn-present', 'gn-subjonctif'], format_focus: null, status: 'current', best_score: null }],
       pace: { units_left: 5, weeks_left: 10, per_week: 0.5, warning: null },
     }),
     'POST /api/external-listening': () => ({ id: 1 }),
   })
   renderWithProviders(<Today />)
-  expect(await screen.findByRole('link', { name: /Học bài: Le subjonctif/ }))
+  expect(await screen.findByRole('link', { name: /Học bài: Le présent, Le subjonctif/ }))
     .toHaveAttribute('href', '/knowledge/gn-subjonctif')
+  expect(screen.getByRole('link', { name: /Học từ mới/ })).toHaveAttribute('href', '/vocab?tab=new')
   expect(await screen.findByText('Subjonctif sau il faut que')).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /RFI/ })).toHaveAttribute('href', 'https://francaisfacile.rfi.fr/')
   const minutes = screen.getByLabelText('Số phút')

@@ -87,6 +87,29 @@ def test_done_counts_by_client_day(client: TestClient, session: Session) -> None
     assert _tasks(client, "2027-01-09")["structures"]["done"] == 0
 
 
+def test_resume_after_lesson_quiz_skips_only_the_answered_question(
+    client: TestClient, session: Session,
+) -> None:
+    make_questions(session, "structures", "A2", 12)
+    ids = _tasks(client)["structures"]["item_ids"]
+
+    def answer(qid: str) -> None:
+        response = client.post("/api/attempts", json={
+            "question_id": qid, "chosen": 0, "mode": "practice", "day": DAY,
+        })
+        assert response.status_code == 200
+
+    answer(ids[4])
+    task = _tasks(client)["structures"]
+    assert task["remaining_ids"] == ids[:4] + ids[5:]
+    for qid in task["remaining_ids"]:
+        answer(qid)
+    complete = _tasks(client)["structures"]
+    assert complete["item_ids"] == ids
+    assert complete["done"] == complete["planned"] == 12
+    assert complete["remaining_ids"] == []
+
+
 def test_dictation_done_counts_sentences(client: TestClient, session: Session) -> None:
     _seed_full_pool(session)
     did = _tasks(client)["dictation"]["item_ids"][0]
@@ -251,6 +274,18 @@ def test_lesson_task_on_first_unit_day(client: TestClient, session: Session) -> 
     client.post("/api/lessons/gn-u/done", json={"day": DAY})
     assert _tasks(client)["lesson"]["done"] == 1
     assert "lesson" not in _tasks(client, "2027-01-11")
+
+
+def test_resume_second_lesson(client: TestClient, session: Session) -> None:
+    from tcf.content.models import GrammarNote
+
+    unit = _path_unit(session)
+    session.add(GrammarNote(id="gn-v", level="B1", title="Le passé", body_md="-", active=True))
+    unit.grammar_note_ids = ["gn-u", "gn-v"]
+    session.flush()
+    assert _tasks(client)["lesson"]["item_ids"] == ["gn-u", "gn-v"]
+    client.post("/api/lessons/gn-u/done", json={"day": DAY})
+    assert _tasks(client)["lesson"]["remaining_ids"] == ["gn-v"]
 
 
 def test_vocab_new_prefers_unit_theme(client: TestClient, session: Session) -> None:

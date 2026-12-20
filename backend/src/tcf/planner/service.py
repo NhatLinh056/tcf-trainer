@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
-from sqlalchemy import distinct, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from tcf.content.models import Dictation, GrammarNote, Passage, Question, Unit
@@ -296,32 +296,32 @@ def get_plan(session: Session, day: date) -> list[dict[str, Any]]:
     return stored.plan
 
 
-def done_count(session: Session, kind: str, item_ids: list[str], day: date) -> int:
+def _progress(session: Session, task: dict[str, Any], day: date) -> dict[str, Any]:
+    kind, item_ids = task["kind"], task["item_ids"]
     if not item_ids:
-        return 0
+        return {**task, "done": 0, "remaining_ids": []}
+    if kind == "dictation":
+        # Dictation counts sentences, not whole items.
+        sentences = select(DictationAttempt.dictation_id, DictationAttempt.sentence_index).where(
+            DictationAttempt.day == day, DictationAttempt.dictation_id.in_(item_ids))
+        done = session.scalar(select(func.count()).select_from(sentences.distinct().subquery()))
+        return {**task, "done": min(task["planned"], done or 0)}
     if kind == "lesson":
-        stmt: Any = select(func.count(distinct(LessonView.note_id))).where(
+        stmt = select(LessonView.note_id).where(
             LessonView.day == day, LessonView.note_id.in_(item_ids))
     elif kind in ("vocab_review", "vocab_new"):
-        stmt = select(func.count(distinct(VocabReview.entry_id))).where(
+        stmt = select(VocabReview.entry_id).where(
             VocabReview.day == day, VocabReview.entry_id.in_(item_ids))
-    elif kind == "dictation":
-        stmt = select(func.count()).select_from(
-            select(DictationAttempt.dictation_id, DictationAttempt.sentence_index)
-            .where(DictationAttempt.day == day, DictationAttempt.dictation_id.in_(item_ids))
-            .distinct().subquery())
     else:
-        stmt = select(func.count(distinct(Attempt.question_id))).where(
+        stmt = select(Attempt.question_id).where(
             Attempt.day == day, Attempt.mode == "practice", Attempt.question_id.in_(item_ids))
-    return int(session.scalar(stmt) or 0)
+    completed = set(session.scalars(stmt))
+    return {**task, "done": min(task["planned"], len(completed)),
+            "remaining_ids": [i for i in item_ids if i not in completed]}
 
 
 def tasks_with_progress(session: Session, day: date) -> list[dict[str, Any]]:
-    return [
-        {**task, "done": min(task["planned"],
-                             done_count(session, task["kind"], task["item_ids"], day))}
-        for task in get_plan(session, day)
-    ]
+    return [_progress(session, task, day) for task in get_plan(session, day)]
 
 
 def _completed_any(session: Session, day: date) -> bool:
@@ -329,7 +329,7 @@ def _completed_any(session: Session, day: date) -> bool:
     if stored is None:
         return False
     return any(
-        t["planned"] > 0 and done_count(session, t["kind"], t["item_ids"], day) >= t["planned"]
+        t["planned"] > 0 and _progress(session, t, day)["done"] >= t["planned"]
         for t in stored.plan
     )
 
