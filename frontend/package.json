@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:e2e": "node e2e/learning.mjs",
     "gen:api": "cd ../backend && uv run python -c \"import json; from tcf.main import create_app; print(json.dumps(create_app().openapi(), ensure_ascii=False))\" > ../frontend/openapi.json && cd ../frontend && npx -y openapi-typescript@7 openapi.json -o src/api/schema.d.ts"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^29.1.1",
     "oxlint": "^1.97.0",
+    "playwright": "1.65.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"

@@ -61,3 +61,6 @@ jobs:
       - run: npx tsc -b
       - run: npm test
       - run: npm run build
+      - uses: astral-sh/setup-uv@v5
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
