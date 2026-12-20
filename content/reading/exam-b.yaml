@@ -251,7 +251,7 @@ items:
     title: "Un billet pour toute la vallée"
     text: |
       Le billet unique lancé au printemps devait simplifier les déplacements entre les villages de la vallée. Jusque-là, changer de compagnie en cours de route obligeait à acheter un second titre de transport. Les trois réseaux ont fini par s'entendre sur un tarif commun. La question de la répartition des recettes, elle, a occupé les négociateurs tout l'hiver.
-      La première formule retenue attribuait la totalité du prix du billet à la compagnie qui le vendait. Or les petits autocars de montagne assurent surtout la dernière partie du trajet des voyageurs descendus du train. Leurs exploitants ont fait valoir qu'ils pouvaient ainsi transporter des cars entiers sans toucher un centime. Désormais, le voyageur valide son billet à chaque montée. C'est sur la base de ces validations que les compagnies se partagent les recettes.
+      La première formule retenue attribuait la totalité du prix du billet à la compagnie qui le vendait. Or les petits autocars de montagne assurent surtout la dernière partie du trajet des voyageurs descendus du train. Leurs exploitants ont fait valoir qu'ils pouvaient ainsi faire rouler des cars pleins sans toucher un centime. Désormais, le voyageur valide son billet à chaque montée. C'est sur la base de ces validations que les compagnies se partagent les recettes.
     questions:
       - id: ex-b-re-12-q1
         prompt: "Quel point a été particulièrement difficile à régler ?"
@@ -284,7 +284,7 @@ items:
       « Nous avions beau répéter que seule la dernière version serait notée, ils tenaient à nous montrer des étapes bien ordonnées », raconte une enseignante. Elle a depuis renoncé à recueillir les feuilles. À la place, elle invite chaque élève à choisir une phrase dont il a changé la formulation et à raconter à un camarade ce qui l'a fait hésiter. Les discussions portent parfois sur une simple virgule, avec une précision qui la surprend encore.
     questions:
       - id: ex-b-re-13-q1
-        prompt: "Pourquoi les premières feuilles recueillies ont-elles perdu de leur intérêt pédagogique ?"
+        prompt: "Pourquoi les feuilles de brouillon recueillies ont-elles perdu de leur intérêt pédagogique ?"
         options: ["Elles reproduisaient les remarques des professeurs.", "Elles contenaient trop de corrections pour être lisibles.", "Elles masquaient les tâtonnements de l'écriture.", "Elles avaient été rédigées à plusieurs mains."]
         answer: 2
         evidence: "Les élèves recopiaient leurs brouillons au propre avant de les joindre à la copie finale."

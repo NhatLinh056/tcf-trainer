@@ -38,11 +38,11 @@ items:
       - {voice: f2, text: "Alors, ton cours de poterie ? Tu as réussi à faire les six bols que tu voulais offrir à tes parents ?"}
       - {voice: m1, text: "J'en ai fait deux. Enfin, deux qui tiennent debout ! La prof m'a proposé de terminer les autres à ma place."}
       - {voice: f2, text: "Tu as accepté ? Leur anniversaire de mariage, c'est dimanche, non ?"}
-      - {voice: m1, text: "Justement, je voulais leur offrir quelque chose fait de mes mains. Ils auront chacun un bol, et voilà."}
+      - {voice: m1, text: "Justement, je voulais leur offrir quelque chose que j’ai fait de mes mains. Ils auront chacun un bol, et voilà."}
     prompt: "Pourquoi l'homme se contente-t-il de deux bols ?"
     options: ["Il tient à les fabriquer lui-même.", "Ses parents ont peu de place chez eux.", "Son professeur manque de temps.", "Il préfère garder les autres pour lui."]
     answer: 0
-    evidence: "je voulais leur offrir quelque chose fait de mes mains."
+    evidence: "je voulais leur offrir quelque chose que j’ai fait de mes mains."
     explanation_vi: "Anh muốn tự tay làm quà nên chỉ tặng hai chiếc bát mình làm được, dù cô giáo đề nghị làm nốt số còn lại."
 
   - id: li-b1-0079

@@ -239,9 +239,9 @@ items:
     topic: transports
     format: news
     script:
-      - {voice: m2, text: "Le dernier bateau pour l'île partira désormais à vingt-deux heures au lieu de dix-neuf heures le vendredi. Les restaurateurs espèrent ainsi garder les visiteurs pour le dîner. Mais la demande venait au départ des jeunes de l'île, qui rataient souvent la dernière traversée en sortant de cours sur le continent."}
+      - {voice: m2, text: "Le dernier bateau pour l'île partira désormais à vingt-deux heures au lieu de dix-neuf heures le vendredi. Les restaurateurs du continent espèrent ainsi garder les visiteurs pour le dîner. Mais la demande venait au départ des jeunes de l'île, qui rataient souvent la dernière traversée en sortant de cours sur le continent."}
     prompt: "Qui a réclamé ce changement en premier ?"
-    options: ["Les restaurateurs de l'île.", "Les touristes du week-end.", "Les jeunes qui étudient à terre.", "Les employés de la compagnie."]
+    options: ["Les restaurateurs du continent.", "Les touristes du week-end.", "Les jeunes qui étudient à terre.", "Les employés de la compagnie."]
     answer: 2
     evidence: "la demande venait au départ des jeunes de l'île, qui rataient souvent la dernière traversée en sortant de cours sur le continent"
     explanation_vi: "« Au départ » chỉ nguồn gốc đề nghị. Học sinh trên đảo hay lỡ chuyến về sau giờ học trên đất liền."
@@ -377,7 +377,7 @@ items:
     options: ["Il doute de la date de la prise de vue.", "Il veut raccourcir son intervention.", "Elle éclipsait le sujet de son exposé.", "Elle contredisait les mesures présentées."]
     answer: 2
     evidence: "je venais de passer quarante minutes à expliquer comment on date les bulles d'air emprisonnées dans la glace. Là-dessus, pas une seule question"
-    explanation_vi: "Ảnh thu hút mọi chú ý vào tốc độ tan của sông băng. Không ai hỏi về chủ đề chính là xác định tuổi bọt khí."
+    explanation_vi: "Ảnh thu hút mọi chú ý vào tốc độ lùi của lưỡi băng. Không ai hỏi về chủ đề chính là xác định tuổi bọt khí."
 
   - id: ex-b-li-25
     level: B2

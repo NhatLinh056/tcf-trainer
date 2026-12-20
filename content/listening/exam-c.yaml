@@ -113,12 +113,12 @@ items:
     script:
       - {voice: m2, text: "Vous louez des patins à glace ?"}
       - {voice: f1, text: "Oui, quatre euros la paire pour les adultes et deux pour les enfants."}
-      - {voice: m2, text: "Et le casque pour mon fils ?"}
+      - {voice: m2, text: "Et le casque pour mon fils de huit ans ?"}
       - {voice: f1, text: "C'est compris dans le prix."}
     prompt: "Combien coûte la location des patins avec casque pour le fils ?"
     options: ["4 euros.", "6 euros.", "2 euros.", "8 euros."]
     answer: 2
-    evidence: "deux pour les enfants. Et le casque pour mon fils ? C'est compris dans le prix."
+    evidence: "deux pour les enfants. Et le casque pour mon fils de huit ans ? C'est compris dans le prix."
     explanation_vi: "Giá thuê giày cho trẻ em là 2 euro. « Compris dans le prix » nghĩa là đã bao gồm cả mũ."
 
   - id: ex-c-li-09
