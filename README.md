@@ -85,6 +85,11 @@ the audio and puts a **TCF Trainer** shortcut on the desktop (it opens the app i
 Edge window). Afterwards the app starts with Docker Desktop; open the shortcut or
 <http://localhost:8080>.
 
+Recordings by real speakers come from Wikimedia Commons, which throttles anonymous downloads
+hard. To download them faster, put a contact address in a `.env` file next to
+`docker-compose.yml` (it is git-ignored): `TCF_DOWNLOAD_CONTACT=you@example.org`. It is sent
+only in the User-Agent of those downloads, as Wikimedia's robot policy asks.
+
 ## Content
 
 The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
