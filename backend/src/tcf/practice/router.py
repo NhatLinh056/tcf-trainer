@@ -27,6 +27,7 @@ class AttemptOut(BaseModel):
     answer: int
     explanation_vi: str
     transcript: list[dict[str, Any]] | None
+    evidence: str | None = None
     grammar_note_id: str | None
     section_rating: float
 

@@ -36,7 +36,7 @@ export default function Path() {
 
       {levels.map((level) => (
         <section key={level}>
-          <h2>{level}</h2>
+          <h2 className="level-heading">{level}</h2>
           <ol className="units">
             {units.filter((u) => u.level === level).map((u) => (
               <li key={u.id} className={`unit ${u.status}`}>

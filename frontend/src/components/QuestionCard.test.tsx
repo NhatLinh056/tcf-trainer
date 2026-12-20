@@ -136,3 +136,17 @@ it('lets the learner replay the audio and read the script after a single-listen 
   expect(screen.getByRole('button', { name: /Nghe lại|Đang phát/ })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /Chậm/ })).toBeInTheDocument()
 })
+
+it('quotes the sentence of the text that gives the answer', async () => {
+  mockApi({
+    'GET /api/questions/st-b1-0001': () => question,
+    'POST /api/attempts': () => ({
+      correct: false, answer: 1, explanation_vi: 'Xem câu thứ hai.', transcript: null,
+      evidence: 'La bibliothèque est fermée le lundi.', grammar_note_id: null, section_rating: 240,
+    }),
+  })
+  renderWithProviders(<QuestionCard questionId="st-b1-0001" mode="practice" onNext={() => {}} />)
+  await userEvent.click(await screen.findByRole('button', { name: /viens$/ }))
+  const quote = await screen.findByText('La bibliothèque est fermée le lundi.')
+  expect(quote.closest('blockquote')).not.toBeNull()
+})

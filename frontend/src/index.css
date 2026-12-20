@@ -73,14 +73,17 @@ a { color: var(--ink); }
 .nav a:hover { background: var(--paper); color: var(--ink); }
 .nav a.active { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--ink); }
 .nav .nav-settings { margin-top: auto; }
-.main { padding: 44px 64px 80px; max-width: 880px; width: 100%; min-width: 0; }
+.main { padding: 44px 64px 80px; max-width: 880px; width: 100%; min-width: 0; margin-inline: auto; }
 .page-intro { color: var(--ink-soft); max-width: 62ch; }
 
 @media (max-width: 760px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { min-width: 0; }
   .sidebar { position: static; height: auto; padding: 12px; }
   .sidebar { border-right: 0; border-bottom: 2px solid color-mix(in srgb, var(--margin) 55%, transparent); }
-  .nav, .nav-group { flex-direction: row; flex-wrap: wrap; margin: 0; }
+  .nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px; padding: 0 12px 4px; scrollbar-width: none; }
+  .nav-group { display: contents; }
+  .nav a { white-space: nowrap; }
   .nav-label { display: none; }
   .nav .nav-settings { margin-top: 0; }
   .brand { margin-bottom: 8px; }
@@ -172,6 +175,11 @@ input, select, textarea {
 .feedback.ok { border-color: var(--ok); }
 .feedback.bad { border-color: var(--margin); }
 .feedback h3 { font-size: var(--step-0); }
+.evidence {
+  margin: 0 0 12px; padding: 6px 12px; border-left: 3px solid var(--rule-strong); color: var(--ink);
+}
+.evidence::before { content: 'Căn cứ trong bài'; display: block; font-size: var(--step--1); color: var(--ink-soft); }
+.evidence .fr { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
 .transcript { border-top: 1px dashed var(--rule-strong); padding-top: 10px; margin-top: 10px; }
 .transcript p { margin: 0 0 6px; }
 .speaker { font-family: var(--ui); font-size: var(--step--1); color: var(--ink-soft); display: inline-block; width: 2.6em; }
@@ -301,10 +309,10 @@ button.danger { border-color: var(--margin); color: var(--margin); }
   font-family: var(--text); font-style: italic; color: var(--margin); text-align: right;
   padding-right: 12px; font-variant-numeric: tabular-nums;
 }
-.toc-title { font-size: 1.05rem; justify-self: start; }
+.toc-title { font-size: 1.05rem; }
 .toc-status { font-size: var(--step--1); color: var(--ok); white-space: nowrap; }
 .toc li.read .toc-title { color: var(--ink-soft); }
-.toc li.next .toc-title { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
+.toc li.next .toc-title span { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
 .toc li.next .toc-status { color: var(--ink); font-weight: 600; }
 .tips {
   list-style: none; padding: 0; margin: 12px 0 0; max-width: 680px;
@@ -319,6 +327,7 @@ button.danger { border-color: var(--margin); color: var(--margin); }
 .table th, .table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
 .table th { font-weight: 500; color: var(--ink-soft); font-size: 0.875rem; border-bottom: 2px solid var(--ink); }
 .num { font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; max-width: 680px; }
 .vocab-table td .meter { width: 96px; margin-top: 5px; }
 
 /* Lesson */
@@ -385,6 +394,13 @@ button.small { padding: 3px 10px; font-size: 0.85rem; }
 .inline-form input { width: 6em; }
 
 /* Mock exam and question reports */
+.exam-forms { list-style: none; padding: 0; margin: 20px 0; max-width: 680px; border-top: 2px solid var(--ink); }
+.exam-forms li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--rule);
+}
+.exam-form-name { font-family: var(--text); font-size: 1.5rem; font-weight: 500; }
+.exam-form-counts { color: var(--ink-soft); }
 .countdown { font-variant-numeric: tabular-nums; font-weight: 600; padding: 2px 10px; border: 1px solid var(--rule-strong); border-radius: var(--radius); }
 .countdown.low { color: var(--margin); border-color: var(--margin); }
 .flag-form { display: grid; gap: 8px; max-width: 480px; margin-top: 10px; }
@@ -401,3 +417,4 @@ button.small { padding: 3px 10px; font-size: 0.85rem; }
 .review-options li.right { border-color: var(--ok); background: var(--ok-bg); }
 .review-options li.wrong { border-color: var(--margin); background: var(--bad-bg); }
 .review-options .letter { font-weight: 600; color: var(--ink-soft); }
+.level-heading { font-family: var(--text); font-size: 1.9rem; font-weight: 500; margin: 28px 0 10px; }

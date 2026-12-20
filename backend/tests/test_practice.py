@@ -135,3 +135,11 @@ def test_stats_summary(client: TestClient) -> None:
     assert stats["structures"]["accuracy_14d"] == 0.5
     assert stats["listening"]["accuracy_14d"] is None
     assert stats["listening"]["level"] == "A2"
+
+
+def test_result_quotes_the_evidence_sentence(client: TestClient, session: Session) -> None:
+    question = session.get(Question, "li-b1-0001")
+    assert question is not None
+    question.evidence = "Pas encore"
+    session.flush()
+    assert _attempt(client, "li-b1-0001", 1)["evidence"] == "Pas encore"

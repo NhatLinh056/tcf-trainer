@@ -24,6 +24,7 @@ class AttemptResult:
     answer: int
     explanation_vi: str
     transcript: list[dict[str, Any]] | None
+    evidence: str | None
     grammar_note_id: str | None
     section_rating: float
 
@@ -56,6 +57,7 @@ def record_attempt(
     return AttemptResult(
         correct=correct, answer=question.answer, explanation_vi=question.explanation_vi,
         transcript=question.script if question.section == "listening" else None,
+        evidence=question.evidence,
         grammar_note_id=question.grammar_note_id, section_rating=round(section.rating, 1),
     )
 

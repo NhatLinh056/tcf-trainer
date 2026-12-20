@@ -35,6 +35,9 @@ export default function ReviewList({ items }: { items: Reviewed[] }) {
               ))}
             </ul>
             <p>{result.explanation_vi}</p>
+            {result.evidence && (
+              <blockquote className="evidence"><span className="fr">{result.evidence}</span></blockquote>
+            )}
             {result.transcript && (
               <div className="transcript fr">
                 {result.transcript.map((turn, i) => (

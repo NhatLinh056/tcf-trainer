@@ -53,7 +53,7 @@ export default function Knowledge() {
                   <li key={n.id} className={state}>
                     <Link className="toc-row" to={`/knowledge/${n.id}`}>
                       <span className="toc-num">{number.get(n.id)}</span>
-                      <span className="toc-title fr">{n.title}</span>
+                      <span className="toc-title fr"><span>{n.title}</span></span>
                       <span className="toc-status">{n.read ? 'Đã học' : state === 'next' ? 'Học tiếp' : ''}</span>
                     </Link>
                   </li>
@@ -82,7 +82,7 @@ export default function Knowledge() {
 
       <h2 className="section-title">Từ vựng theo chủ đề</h2>
       {themes.data && themes.data.length > 0 ? (
-        <table className="table vocab-table">
+        <div className="table-scroll"><table className="table vocab-table">
           <thead>
             <tr><th>Chủ đề</th><th>Trình độ</th><th>Đã học</th><th>Đã nhớ chắc</th></tr>
           </thead>
@@ -96,7 +96,7 @@ export default function Knowledge() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : (
         themes.isSuccess && <p className="muted">Chưa có từ vựng. Chạy scripts/import.ps1 để nhập bộ từ.</p>
       )}

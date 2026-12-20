@@ -659,6 +659,8 @@ export interface components {
             transcript: {
                 [key: string]: unknown;
             }[] | null;
+            /** Evidence */
+            evidence?: string | null;
             /** Grammar Note Id */
             grammar_note_id: string | null;
             /** Section Rating */

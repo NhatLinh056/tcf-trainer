@@ -87,3 +87,11 @@ def test_vocab_themes_counts(client: TestClient, session: Session) -> None:
         {"theme": "logement", "level": "A2", "total": 1, "learned": 0, "known": 0},
         {"theme": "travail", "level": "B1", "total": 3, "learned": 2, "known": 1},
     ]
+
+
+def test_tips_follow_their_order_across_levels(client: TestClient, session: Session) -> None:
+    _note(session, "tip-b1-first", "B1", category="strategy", order=1)
+    _note(session, "tip-a2-second", "A2", category="strategy", order=2)
+    session.flush()
+    notes = client.get("/api/grammar-notes").json()
+    assert [n["id"] for n in notes] == ["tip-b1-first", "tip-a2-second"]

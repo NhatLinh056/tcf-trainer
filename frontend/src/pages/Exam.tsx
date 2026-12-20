@@ -147,11 +147,12 @@ export default function Exam() {
       {forms.data && forms.data.length === 0 && (
         <p className="notice">Chưa có đề thi thử. Đề sẽ có trong bộ nội dung tiếp theo.</p>
       )}
-      <ul className="list">
+      <ul className="exam-forms">
         {(forms.data ?? []).map((f) => (
-          <li key={f.form} className="row">
-            <span>
-              Đề {f.form}: {Object.entries(f.counts).map(([s, n]) => `${sectionName(s)} ${n}`).join(', ')}
+          <li key={f.form}>
+            <span className="exam-form-name">Đề {f.form}</span>
+            <span className="exam-form-counts">
+              {Object.entries(f.counts).map(([s, n]) => `${sectionName(s)} ${n} câu`).join(', ')}
               {f.taken ? ' (đã làm)' : ''}
             </span>
             <button type="button" onClick={() => start.mutate(f.form)} disabled={start.isPending}>

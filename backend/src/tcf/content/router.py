@@ -144,8 +144,12 @@ def list_grammar_notes(session: SessionDep) -> list[GrammarNoteSummary]:
             unit_ids[note_id].append(unit.id)
     read = set(session.scalars(select(LessonView.note_id)))
     notes = session.scalars(select(GrammarNote).where(GrammarNote.active.is_(True))).all()
-    notes = sorted(notes, key=lambda n: (n.category == "strategy", rank.get(n.id, len(rank)),
-                                         _LEVELS.index(n.level), n.order, n.id))
+    def key(n: GrammarNote) -> tuple[bool, int, int, int, str]:
+        if n.category == "strategy":  # tips: their own 1..n order, whatever the level
+            return (True, 0, 0, n.order, n.id)
+        return (False, rank.get(n.id, len(rank)), _LEVELS.index(n.level), n.order, n.id)
+
+    notes = sorted(notes, key=key)
     return [GrammarNoteSummary(id=n.id, level=n.level, title=n.title, category=n.category,
                                unit_ids=unit_ids.get(n.id, []), read=n.id in read)
             for n in notes]

@@ -131,6 +131,9 @@ export default function QuestionCard({ questionId, mode, onNext, onAnswered }: P
         <section className={`feedback ${result.correct ? 'ok' : 'bad'}`} aria-live="polite">
           <h3>{result.correct ? 'Đúng rồi' : 'Chưa đúng'}</h3>
           <p>{result.explanation_vi}</p>
+          {result.evidence && (
+            <blockquote className="evidence"><span className="fr">{result.evidence}</span></blockquote>
+          )}
           {result.transcript && (
             <div className="transcript fr">
               {result.transcript.map((turn, i) => (
