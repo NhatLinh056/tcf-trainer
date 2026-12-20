@@ -28,6 +28,15 @@ SessionDep = Annotated[Session, Depends(get_session)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 
 
+class SourceCredit(BaseModel):
+    """Where an adapted text comes from, as its licence asks to credit it."""
+
+    name: str
+    url: str
+    licence: str
+    author: str | None = None
+
+
 class PassageOut(BaseModel):
     id: str
     level: str
@@ -36,6 +45,7 @@ class PassageOut(BaseModel):
     title: str
     text: str
     question_ids: list[str]
+    source: SourceCredit | None = None
 
 
 class QuestionOut(BaseModel):
@@ -81,6 +91,7 @@ def passage_out(passage: Passage) -> PassageOut:
         id=passage.id, level=passage.level, topic=passage.topic, format=passage.format,
         title=passage.title, text=passage.text,
         question_ids=[q.id for q in passage.questions if q.active],
+        source=SourceCredit.model_validate(passage.source_info) if passage.source_info else None,
     )
 
 

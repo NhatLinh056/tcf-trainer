@@ -852,6 +852,11 @@ export interface components {
             sentence_count: number;
             /** Audio Urls */
             audio_urls: (string | null)[];
+            /**
+             * Speakers
+             * @default []
+             */
+            speakers: components["schemas"]["SpeakerCredit"][];
         };
         /** DictationSummary */
         DictationSummary: {
@@ -1130,6 +1135,7 @@ export interface components {
             text: string;
             /** Question Ids */
             question_ids: string[];
+            source?: components["schemas"]["SourceCredit"] | null;
         };
         /** PathOut */
         PathOut: {
@@ -1305,6 +1311,27 @@ export interface components {
             tokens: components["schemas"]["TokenResult"][];
             /** Accuracy */
             accuracy: number;
+        };
+        /**
+         * SourceCredit
+         * @description Where an adapted text comes from, as its licence asks to credit it.
+         */
+        SourceCredit: {
+            /** Name */
+            name: string;
+            /** Url */
+            url: string;
+            /** Licence */
+            licence: string;
+            /** Author */
+            author?: string | null;
+        };
+        /** SpeakerCredit */
+        SpeakerCredit: {
+            /** Author */
+            author: string;
+            /** Licence */
+            licence: string;
         };
         /** StudyDayData */
         StudyDayData: {

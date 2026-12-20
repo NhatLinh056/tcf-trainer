@@ -150,3 +150,20 @@ it('quotes the sentence of the text that gives the answer', async () => {
   const quote = await screen.findByText('La bibliothèque est fermée le lundi.')
   expect(quote.closest('blockquote')).not.toBeNull()
 })
+
+it('credits the source of an adapted reading text', async () => {
+  mockApi({
+    'GET /api/questions/re-b2-0041-q1': () => ({
+      ...question, id: 're-b2-0041-q1', section: 'reading',
+      passage: { id: 're-b2-0041', level: 'B2', topic: 'loisirs', format: 'article', title: 'Le carrousel',
+        text: 'Le manège ne fonctionne plus.', question_ids: ['re-b2-0041-q1'],
+        source: { name: 'Wikinews', url: 'https://fr.wikinews.org/w/index.php?oldid=882248',
+          licence: 'CC-BY-SA-4.0', author: 'Contributeurs de Wikinews' } },
+    }),
+  })
+  renderWithProviders(<QuestionCard questionId="re-b2-0041-q1" mode="practice" onNext={() => {}} />)
+  expect(await screen.findByRole('link', { name: 'Wikinews' }))
+    .toHaveAttribute('href', 'https://fr.wikinews.org/w/index.php?oldid=882248')
+  expect(screen.getByText(/Phỏng theo/)).toHaveTextContent(
+    'Phỏng theo Wikinews (Contributeurs de Wikinews), CC BY-SA 4.0')
+})

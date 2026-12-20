@@ -176,3 +176,18 @@ def test_hint_gives_first_letters_only(client: TestClient) -> None:
     body = client.get("/api/dictations/di-a2-0001/sentences/0/hint").json()
     assert body == {"hint": "L_ l____ e__ c___."}
     assert client.get("/api/dictations/di-a2-0001/sentences/9/hint").status_code == 404
+
+
+def test_dictation_credits_its_real_speakers(
+    client: TestClient, session: Session, seeded: None
+) -> None:
+    from tcf.content.models import Dictation
+
+    d = session.get(Dictation, "di-a2-0001")
+    assert d is not None
+    assert client.get("/api/dictations/di-a2-0001").json()["speakers"] == []
+    ref = {"url": "https://tatoeba.org/audio/download/1", "licence": "CC-BY-4.0", "author": "Rx"}
+    d.audio_refs = [ref, {**ref, "url": "https://tatoeba.org/audio/download/2"}]
+    session.flush()
+    assert client.get("/api/dictations/di-a2-0001").json()["speakers"] == [
+        {"author": "Rx", "licence": "CC-BY-4.0"}]

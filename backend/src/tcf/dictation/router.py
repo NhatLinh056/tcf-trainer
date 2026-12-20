@@ -32,8 +32,14 @@ class DictationSummary(BaseModel):
     sentence_count: int
 
 
+class SpeakerCredit(BaseModel):
+    author: str
+    licence: str
+
+
 class DictationDetail(DictationSummary):
     audio_urls: list[str | None]
+    speakers: list[SpeakerCredit] = []  # real people whose recordings are played
 
 
 class CheckIn(BaseModel):
@@ -84,8 +90,10 @@ def list_dictations(session: SessionDep, level: str | None = None) -> list[Dicta
 def get_dictation(dictation_id: str, session: SessionDep, settings: SettingsDep) -> DictationDetail:
     d = _get(session, dictation_id)
     keys = d.audio_keys if len(d.audio_keys) == len(d.sentences) else [None] * len(d.sentences)
+    speakers = {(r["author"], r["licence"]): None for r in d.audio_refs or []}
     return DictationDetail(**_summary(d).model_dump(),
-                           audio_urls=[audio_url_for(k, settings.audio_dir) for k in keys])
+                           audio_urls=[audio_url_for(k, settings.audio_dir) for k in keys],
+                           speakers=[SpeakerCredit(author=a, licence=lic) for a, lic in speakers])
 
 
 _WORD = re.compile(r"[^\W\d_](?:[^\W\d_]|['’-])*")

@@ -9,6 +9,7 @@ import DiffView from '../components/DiffView'
 import MarksView from '../components/MarksView'
 import { useCtrlTap } from '../lib/ctrlTap'
 import { insertAtCursor } from '../lib/insertAtCursor'
+import { licenceInfo } from '../lib/licence'
 import { localDay } from '../lib/today'
 
 function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => void }) {
@@ -88,6 +89,11 @@ function Exercise({ dictationId, onBack }: { dictationId: string; onBack: () => 
         <span className="counter">Câu {index + 1} / {d.sentence_count}</span>
       </header>
       <AudioPlayer key={`${d.id}-${index}`} src={d.audio_urls[index]} mode="practice" replay={replay} />
+      {d.speakers && d.speakers.length > 0 && (
+        <p className="hint credit">
+          Giọng đọc: {d.speakers.map((s) => `${s.author}, Tatoeba (${licenceInfo(s.licence).name})`).join('; ')}
+        </p>
+      )}
 
       <div className="seyes">
         <textarea

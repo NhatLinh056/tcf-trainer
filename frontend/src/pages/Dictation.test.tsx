@@ -122,3 +122,12 @@ it('after corrections, shows the first-check score instead of "Chính xác"', as
   expect(screen.queryByText('Chính xác')).not.toBeInTheDocument()
   expect(screen.getByLabelText('Kết quả từng từ')).toHaveTextContent('loyé')
 })
+
+it('names the real speakers of the recordings', async () => {
+  mockApi({
+    'GET /api/dictations': () => listing,
+    'GET /api/dictations/di-a2-0001': () => ({ ...detail, speakers: [{ author: 'Rx', licence: 'CC-BY-4.0' }] }),
+  })
+  await open()
+  expect(screen.getByText(/Giọng đọc/)).toHaveTextContent('Giọng đọc: Rx, Tatoeba (CC BY 4.0)')
+})

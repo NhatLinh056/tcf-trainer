@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { api, unwrap } from '../api/client'
 import type { AttemptResult } from '../api/types'
+import { licenceInfo } from '../lib/licence'
 import { localDay } from '../lib/today'
 import AudioPlayer from './AudioPlayer'
 import ClickableText from './ClickableText'
@@ -110,6 +111,12 @@ export default function QuestionCard({ questionId, mode, onNext, onAnswered }: P
         <section className="passage">
           <h2 className="fr">{q.passage.title}</h2>
           <ClickableText text={q.passage.text} />
+          {q.passage.source && (
+            <p className="hint credit">
+              Phỏng theo <a href={q.passage.source.url} target="_blank" rel="noreferrer">{q.passage.source.name}</a>
+              {q.passage.source.author && ` (${q.passage.source.author})`}, {licenceInfo(q.passage.source.licence).name}
+            </p>
+          )}
         </section>
       )}
       {q.section === 'listening' && (

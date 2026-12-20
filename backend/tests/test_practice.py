@@ -143,3 +143,19 @@ def test_result_quotes_the_evidence_sentence(client: TestClient, session: Sessio
     question.evidence = "Pas encore"
     session.flush()
     assert _attempt(client, "li-b1-0001", 1)["evidence"] == "Pas encore"
+
+
+def test_passage_names_its_source(client: TestClient, session: Session) -> None:
+    """Adapted texts carry the credit their licence asks for; original ones carry none."""
+    from tcf.content.models import Passage
+
+    passage = session.get(Passage, "re-a2-0001")
+    assert passage is not None
+    assert client.get("/api/passages/re-a2-0001").json()["source"] is None
+    passage.source_info = {"name": "Wikinews", "url": "https://fr.wikinews.org/w/index.php?oldid=1",
+                           "licence": "CC-BY-SA-4.0", "author": "Contributeurs de Wikinews",
+                           "retrieved": "2026-12-20"}
+    session.flush()
+    assert client.get("/api/passages/re-a2-0001").json()["source"] == {
+        "name": "Wikinews", "url": "https://fr.wikinews.org/w/index.php?oldid=1",
+        "licence": "CC-BY-SA-4.0", "author": "Contributeurs de Wikinews"}
