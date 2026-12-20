@@ -284,3 +284,12 @@ def test_rate_limited_download_waits_as_told_and_keeps_trying(
     report = build_audio(session, FakeSynth(), tmp_path, fetch_audio=limited, delay=0)
     assert report.downloaded == 1 and report.failed == []
     assert waits.count(7.0) == 5
+
+
+def test_user_agent_names_a_contact_only_when_one_is_configured() -> None:
+    from tcf.audio.builder import user_agent
+
+    assert "@" not in user_agent(None)
+    assert user_agent("learner@example.org").startswith(
+        "TCFTrainer/0.1 (personal French study app run locally; low volume; "
+        "learner@example.org)")

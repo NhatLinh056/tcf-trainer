@@ -22,6 +22,7 @@ services:
     environment:
       TCF_DATABASE_URL: postgresql+psycopg://tcf:tcf@db:5432/tcf
       TCF_LOCAL_CONTENT_DIR: /content-local
+      TCF_DOWNLOAD_CONTACT: ${TCF_DOWNLOAD_CONTACT:-}  # optional, set in .env (git-ignored)
     volumes:
       - ./content:/content:ro
       - ./content-local:/content-local:ro

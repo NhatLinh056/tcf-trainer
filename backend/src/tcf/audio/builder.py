@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 
 from tcf.audio.synth import Synthesizer
 from tcf.audio.voices import VOICE_MAP
+from tcf.config import get_settings
 from tcf.content.models import Dictation, GrammarNote, Question, VocabEntry
 
 VOCAB_VOICE = "f1"
@@ -51,9 +52,14 @@ def human_key(url: str) -> str:
     return "h-" + _hash(url)
 
 
-# Wikimedia throttles clients without a descriptive User-Agent much harder.
-USER_AGENT = ("TCFTrainer/0.1 (personal French study app run locally; low volume) "
-              "python-urllib/3")
+def user_agent(contact: str | None) -> str:
+    """A descriptive User-Agent; Wikimedia throttles clients without one much harder.
+
+    Its policy also asks for a way to reach the operator: ``TCF_DOWNLOAD_CONTACT``
+    (never committed) adds one.
+    """
+    about = "personal French study app run locally; low volume"
+    return f"TCFTrainer/0.1 ({about}{'; ' + contact if contact else ''}) python-urllib/3"
 
 
 class RateLimited(OSError):
@@ -65,7 +71,8 @@ class RateLimited(OSError):
 
 
 def http_bytes(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    contact = get_settings().download_contact
+    request = urllib.request.Request(url, headers={"User-Agent": user_agent(contact)})
     try:
         with urllib.request.urlopen(request, timeout=60) as response:  # noqa: S310 (content URLs)
             data: bytes = response.read()

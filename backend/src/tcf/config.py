@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     audio_dir: Path = Path("../data/audio")
     voices_dir: Path = Path("../data/voices")
     data_dir: Path = Path("../data")
+    download_contact: str | None = None  # named in the User-Agent of recording downloads
 
     @property
     def sources_dir(self) -> Path:
