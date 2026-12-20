@@ -33,3 +33,22 @@ it('shows the server message when a restore is rejected', async () => {
   await userEvent.upload(await screen.findByLabelText('Khôi phục từ file'), file)
   expect(await screen.findByText(/unknown content: x/)).toBeInTheDocument()
 })
+
+it('backs up, then reopens the placement test after a confirmation', async () => {
+  const { mockApi } = await import('../test/utils')
+  const { Route, Routes } = await import('react-router-dom')
+  const calls = mockApi({
+    'GET /api/profile': () => profile,
+    'POST /api/placement/restart': () => ({ backup_file: 'tcf-backup-2026-12-20-081500.json' }),
+  })
+  renderWithProviders(
+    <Routes>
+      <Route path="/settings" element={<Settings />} />
+      <Route path="/placement" element={<p>Trang kiểm tra đầu vào</p>} />
+    </Routes>, '/settings')
+  await userEvent.click(await screen.findByRole('button', { name: 'Làm lại bài kiểm tra trình độ' }))
+  expect(calls.some((c) => c.path === '/api/placement/restart')).toBe(false)
+  await userEvent.click(screen.getByRole('button', { name: 'Sao lưu và bắt đầu' }))
+  expect(await screen.findByText('Trang kiểm tra đầu vào')).toBeInTheDocument()
+  expect(calls.find((c) => c.path === '/api/placement/restart')?.method).toBe('POST')
+})

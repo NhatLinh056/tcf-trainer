@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import QuestionCard from '../components/QuestionCard'
+import ReviewList, { type Reviewed } from '../components/ReviewList'
 import { localDay } from '../lib/today'
 
 export default function Checkpoint() {
@@ -10,6 +11,7 @@ export default function Checkpoint() {
   const qc = useQueryClient()
   const [day] = useState(localDay)
   const [step, setStep] = useState(0)
+  const [answers, setAnswers] = useState<Reviewed[]>([])
   const test = useQuery({
     queryKey: ['checkpoint', unitId, day],
     queryFn: () => unwrap(api.GET('/api/units/{unit_id}/checkpoint', {
@@ -65,6 +67,7 @@ export default function Checkpoint() {
             <div className="actions"><Link className="button" to="/path">Về lộ trình</Link></div>
           </section>
         )}
+        {result && <ReviewList items={answers} />}
       </>
     )
   }
@@ -76,7 +79,8 @@ export default function Checkpoint() {
         <span className="counter">Câu {step + 1} / {ids.length}</span>
       </header>
       <p className="muted">Không hiện đáp án trong lúc làm. Kết quả có ở cuối bài.</p>
-      <QuestionCard key={ids[step]} questionId={ids[step]} mode="checkpoint" onNext={() => setStep((s) => s + 1)} />
+      <QuestionCard key={ids[step]} questionId={ids[step]} mode="checkpoint" onNext={() => setStep((s) => s + 1)}
+        onAnswered={(a) => setAnswers((list) => [...list, a])} />
     </>
   )
 }

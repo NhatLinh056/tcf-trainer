@@ -413,6 +413,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/placement/restart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Restart Placement
+         * @description Save a backup to data/backups, then reopen the placement test. Progress is kept: the
+         *     new answers move the ratings from where they are.
+         */
+        post: operations["restart_placement_api_placement_restart_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/today": {
         parameters: {
             query?: never;
@@ -601,7 +622,7 @@ export interface components {
              * Mode
              * @enum {string}
              */
-            mode: "practice" | "placement";
+            mode: "practice" | "placement" | "checkpoint" | "exam";
             /**
              * Day
              * Format: date
@@ -685,6 +706,16 @@ export interface components {
              * @default []
              */
             external_listening: components["schemas"]["ExternalListeningData"][];
+            /**
+             * Exam Releases
+             * @default []
+             */
+            exam_releases: components["schemas"]["ExamReleaseData"][];
+            /**
+             * Exam Sessions
+             * @default []
+             */
+            exam_sessions: components["schemas"]["ExamSessionData"][];
         };
         /** CardData */
         CardData: {
@@ -726,7 +757,8 @@ export interface components {
         };
         /**
          * CheckOut
-         * @description Until the sentence is right or revealed, ``score`` and ``expected`` are null.
+         * @description Until the sentence is right or revealed, ``score`` and ``expected`` are null; then
+         *     ``score`` is that of the first check (what was typed before any correction).
          */
         CheckOut: {
             /** Marks */
@@ -877,6 +909,16 @@ export interface components {
             /** Released */
             released: boolean;
         };
+        /** ExamReleaseData */
+        ExamReleaseData: {
+            /** Form */
+            form: string;
+            /**
+             * Released Day
+             * Format: date
+             */
+            released_day: string;
+        };
         /** ExamResultOut */
         ExamResultOut: {
             /** Session Id */
@@ -894,6 +936,31 @@ export interface components {
             minutes: number;
             /** Question Ids */
             question_ids: string[];
+        };
+        /** ExamSessionData */
+        ExamSessionData: {
+            /** Form */
+            form: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Sections */
+            sections: {
+                [key: string]: unknown;
+            }[];
+            /** Result */
+            result: {
+                [key: string]: unknown;
+            } | null;
         };
         /** ExamStartOut */
         ExamStartOut: {
@@ -2087,6 +2154,41 @@ export interface operations {
                 content: {
                     "application/json": {
                         [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    restart_placement_api_placement_restart_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
                     };
                 };
             };

@@ -47,7 +47,9 @@ it('runs timed sections, moves on when time is up, then shows the estimate', asy
 
   expect(await screen.findByText(/Điểm là ước tính/)).toBeInTheDocument()
   expect(screen.getByText(/699 ± 300/)).toBeInTheDocument()
-  expect(screen.queryByText('secret')).not.toBeInTheDocument()
+  // The review lists the answered question only (q1 ran out of time).
+  expect(screen.getByRole('heading', { name: 'Xem lại đáp án' })).toBeInTheDocument()
+  expect(screen.getAllByText('secret')).toHaveLength(1)
   const attempt = calls.find((c) => c.path === '/api/attempts')
   expect(attempt?.body).toMatchObject({ question_id: 'q2', mode: 'exam' })
   expect(calls.some((c) => c.path === '/api/exams/7/finish')).toBe(true)

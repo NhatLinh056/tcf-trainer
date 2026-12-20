@@ -99,3 +99,40 @@ it('reports a wrong question after answering', async () => {
   expect(await screen.findByText(/Đã báo lỗi/)).toBeInTheDocument()
   expect(calls.find((c) => c.path.endsWith('/flag'))?.body).toMatchObject({ reason: 'Hai đáp án đều đúng' })
 })
+
+it('reports the answer and its explanation to the page in checkpoint mode', async () => {
+  const result = {
+    correct: false, answer: 1, explanation_vi: 'Sau "il faut que" dùng subjonctif.',
+    transcript: null, grammar_note_id: null, section_rating: 240,
+  }
+  mockApi({ 'GET /api/questions/st-b1-0001': () => question, 'POST /api/attempts': () => result })
+  const answered = vi.fn()
+  renderWithProviders(
+    <QuestionCard questionId="st-b1-0001" mode="checkpoint" onNext={() => {}} onAnswered={answered} />,
+  )
+  await userEvent.click(await screen.findByRole('button', { name: /viens$/ }))
+  await waitFor(() => expect(answered).toHaveBeenCalledTimes(1))
+  expect(answered.mock.calls[0][0]).toMatchObject({
+    chosen: 0, result, question: { id: 'st-b1-0001', prompt: question.prompt },
+  })
+})
+
+it('lets the learner replay the audio and read the script after a single-listen answer', async () => {
+  mockApi({
+    'GET /api/questions/li-b1-0001': () => ({
+      ...question, id: 'li-b1-0001', section: 'listening', audio_url: '/audio/x.wav',
+    }),
+    'POST /api/attempts': () => ({
+      correct: true, answer: 1, explanation_vi: 'ok', grammar_note_id: null, section_rating: 300,
+      transcript: [{ voice: 'f1', text: 'Bonjour, je suis en retard.' }],
+    }),
+  })
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  renderWithProviders(<QuestionCard questionId="li-b1-0001" mode="exam" onNext={() => {}} />)
+  await userEvent.click(await screen.findByRole('button', { name: 'Nghe' }))
+  expect(screen.getByRole('button', { name: /Đang phát|Đã nghe/ })).toBeDisabled()
+  await userEvent.click(screen.getByRole('button', { name: /viennes$/ }))
+  expect(await screen.findByText('Bonjour, je suis en retard.')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /Nghe lại|Đang phát/ })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: /Chậm/ })).toBeInTheDocument()
+})

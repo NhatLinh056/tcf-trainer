@@ -1,12 +1,13 @@
 """Learner settings and the placement test."""
 
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from tcf.config import Settings, get_settings
 from tcf.content.router import coverage
 from tcf.db import get_session
 from tcf.practice.service import SECTIONS, get_rating
@@ -17,6 +18,7 @@ from tcf.rating import level_for
 
 router = APIRouter(tags=["profile"])
 SessionDep = Annotated[Session, Depends(get_session)]
+SettingsDep = Annotated[Settings, Depends(get_settings)]
 TargetLevel = Literal["A2", "B1", "B2", "C1"]
 THIN_THRESHOLD = 20
 
@@ -86,3 +88,18 @@ def complete_placement(body: DayIn, session: SessionDep) -> dict[str, Any]:
         result[section] = {"rating": round(rating, 1), "level": level_for(rating)}
     session.commit()
     return result
+
+
+@router.post("/placement/restart")
+def restart_placement(body: DayIn, session: SessionDep, settings: SettingsDep) -> dict[str, str]:
+    """Save a backup to data/backups, then reopen the placement test. Progress is kept: the
+    new answers move the ratings from where they are."""
+    from tcf.backup.router import export_backup
+
+    folder = settings.data_dir / "backups"
+    folder.mkdir(parents=True, exist_ok=True)
+    name = f"tcf-backup-{body.day.isoformat()}-{datetime.now().strftime('%H%M%S')}.json"
+    (folder / name).write_text(export_backup(session).model_dump_json(indent=2), encoding="utf-8")
+    get_profile(session).placement_done = False
+    session.commit()
+    return {"backup_file": name}

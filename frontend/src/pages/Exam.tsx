@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { api, unwrap } from '../api/client'
 import { SECTION_NAMES } from '../api/types'
 import QuestionCard from '../components/QuestionCard'
+import ReviewList, { type Reviewed } from '../components/ReviewList'
 import { localDay } from '../lib/today'
 
 type Started = { session_id: number; form: string; sections: { section: string; minutes: number; question_ids: string[] }[] }
@@ -39,6 +40,7 @@ function Sitting({ exam }: { exam: Started }) {
   const [index, setIndex] = useState(0)
   const [deadline, setDeadline] = useState<number | null>(null)
   const [timedOut, setTimedOut] = useState(false)
+  const [answers, setAnswers] = useState<Reviewed[]>([])
   const finish = useMutation({
     mutationFn: () => unwrap(api.POST('/api/exams/{session_id}/finish', {
       params: { path: { session_id: exam.session_id } }, body: { day: localDay() },
@@ -81,6 +83,7 @@ function Sitting({ exam }: { exam: Started }) {
               Điểm là ước tính trên thang TCF (100–699) từ đề luyện tập của app, không phải điểm thi
               chính thức. Đề ít câu thì sai số (±) lớn. Các câu của đề này giờ được dùng trong phần luyện tập.
             </p>
+            <ReviewList items={answers} />
           </>
         )}
       </section>
@@ -112,6 +115,7 @@ function Sitting({ exam }: { exam: Started }) {
         key={current.question_ids[index]}
         questionId={current.question_ids[index]}
         mode="mock"
+        onAnswered={(a) => setAnswers((list) => [...list, a])}
         onNext={() => {
           if (index + 1 < current.question_ids.length) setIndex((i) => i + 1)
           else endSection(false)

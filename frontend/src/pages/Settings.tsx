@@ -1,8 +1,10 @@
-import { useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useProfile, useSaveProfile } from '../api/hooks'
 import { type ProfileIn, SECTION_NAMES } from '../api/types'
+import { localDay } from '../lib/today'
 
 export default function Settings() {
   const profile = useProfile()
@@ -106,6 +108,43 @@ export default function Settings() {
       {restoreMessage && (
         <p className={restoreMessage.ok ? 'notice' : 'error'}>{restoreMessage.text}</p>
       )}
+
+      <RetakePlacement />
+    </>
+  )
+}
+
+/** Save a backup on this computer, then take the placement test again. */
+function RetakePlacement() {
+  const navigate = useNavigate()
+  const qc = useQueryClient()
+  const [asking, setAsking] = useState(false)
+  const restart = useMutation({
+    mutationFn: () => unwrap(api.POST('/api/placement/restart', { body: { day: localDay() } })),
+    onSuccess: async (data) => {
+      await qc.invalidateQueries({ queryKey: ['placement'] })
+      navigate('/placement', { state: { backupFile: data.backup_file } })
+      void qc.invalidateQueries({ queryKey: ['profile'] })
+    },
+  })
+  return (
+    <>
+      <h2 style={{ marginTop: 40 }}>Kiểm tra lại trình độ</h2>
+      <p className="page-intro">
+        Làm lại bài kiểm tra đầu vào (20 câu, ưu tiên câu bạn chưa làm) để cập nhật trình độ hiện tại.
+        Trước đó app tự lưu một bản sao lưu vào thư mục data/backups. Tiến độ học vẫn được giữ.
+      </p>
+      {!asking ? (
+        <div className="actions">
+          <button type="button" className="secondary" onClick={() => setAsking(true)}>Làm lại bài kiểm tra trình độ</button>
+        </div>
+      ) : (
+        <div className="actions">
+          <button type="button" onClick={() => restart.mutate()} disabled={restart.isPending}>Sao lưu và bắt đầu</button>
+          <button type="button" className="secondary" onClick={() => setAsking(false)}>Thôi</button>
+        </div>
+      )}
+      {restart.error && <p className="error">{restart.error.message}</p>}
     </>
   )
 }

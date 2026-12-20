@@ -5,6 +5,7 @@ import type { AttemptResult } from '../api/types'
 import { localDay } from '../lib/today'
 import AudioPlayer from './AudioPlayer'
 import ClickableText from './ClickableText'
+import type { Reviewed } from './ReviewList'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 /** A click this soon after the previous answer is a stray double-click, not a new answer. */
@@ -17,6 +18,8 @@ interface Props {
    *  feedback, the next question comes straight away. */
   mode: 'practice' | 'exam' | 'placement' | 'checkpoint' | 'mock'
   onNext: () => void
+  /** Called with every answer, so test pages can review the answers at the end. */
+  onAnswered?: (answered: Reviewed) => void
 }
 
 function FlagQuestion({ questionId }: { questionId: string }) {
@@ -55,7 +58,7 @@ function GrammarNote({ id }: { id: string }) {
   )
 }
 
-export default function QuestionCard({ questionId, mode, onNext }: Props) {
+export default function QuestionCard({ questionId, mode, onNext, onAnswered }: Props) {
   const qc = useQueryClient()
   const [chosen, setChosen] = useState<number | null>(null)
   const [result, setResult] = useState<AttemptResult | null>(null)
@@ -72,7 +75,8 @@ export default function QuestionCard({ questionId, mode, onNext }: Props) {
           mode: mode === 'mock' ? 'exam' : mode === 'placement' || mode === 'checkpoint' ? mode : 'practice',
         },
       })),
-    onSuccess: (data) => {
+    onSuccess: (data, index) => {
+      if (question.data) onAnswered?.({ question: question.data, chosen: index, result: data })
       void qc.invalidateQueries({ queryKey: ['today'] })
       void qc.invalidateQueries({ queryKey: ['stats'] })
       if (mode === 'placement' || mode === 'checkpoint' || mode === 'mock') onNext()
@@ -109,7 +113,8 @@ export default function QuestionCard({ questionId, mode, onNext }: Props) {
         </section>
       )}
       {q.section === 'listening' && (
-        <AudioPlayer key={q.id} src={q.audio_url} mode={mode === 'practice' ? 'practice' : 'exam'} />
+        <AudioPlayer key={q.id} src={q.audio_url}
+          mode={mode === 'practice' || result ? 'practice' : 'exam'} />
       )}
       <p className="prompt fr">{q.prompt}</p>
       <div className="options">

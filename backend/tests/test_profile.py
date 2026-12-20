@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
@@ -77,3 +80,39 @@ def test_thin_sections_reported_for_c1(client: TestClient, session: Session) -> 
     profile = client.put("/api/profile", json=body).json()
     assert "structures" not in profile["thin_sections"]
     assert {"listening", "reading", "dictation"} <= set(profile["thin_sections"])
+
+
+def _answer_placement(client: TestClient, ids: list[str]) -> None:
+    for qid in ids:
+        client.post("/api/attempts", json={"question_id": qid, "chosen": 0, "mode": "placement",
+                                           "day": DAY})
+
+
+def test_placement_retake_prefers_unanswered_questions(client: TestClient,
+                                                       session: Session) -> None:
+    _seed_pool(session)
+    first = client.get("/api/placement").json()["question_ids"]
+    _answer_placement(client, first)
+    second = client.get("/api/placement").json()["question_ids"]
+    assert len(second) == len(first)
+    assert set(first).isdisjoint(second)
+
+
+def test_restart_placement_saves_a_backup_and_reopens_the_test(
+        client: TestClient, session: Session, tmp_path: Path) -> None:
+    from tcf.config import Settings, get_settings
+    from tcf.practice.models import Attempt
+
+    client.app.dependency_overrides[get_settings] = lambda: Settings(  # type: ignore[attr-defined]
+        data_dir=tmp_path, audio_dir=tmp_path / "audio")
+    _seed_pool(session)
+    _answer_placement(client, client.get("/api/placement").json()["question_ids"][:1])
+    client.post("/api/placement/complete", json={"day": DAY})
+
+    response = client.post("/api/placement/restart", json={"day": DAY})
+    assert response.status_code == 200, response.text
+    saved = tmp_path / "backups" / response.json()["backup_file"]
+    backup = json.loads(saved.read_text(encoding="utf-8"))
+    assert backup["profile"]["placement_done"] is True and len(backup["attempts"]) == 1
+    assert client.get("/api/profile").json()["placement_done"] is False
+    assert session.query(Attempt).count() == 1  # progress is kept

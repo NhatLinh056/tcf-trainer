@@ -36,4 +36,7 @@ it('runs the questions without feedback, then shows the levels', async () => {
 
   await waitFor(() => expect(calls.some((c) => c.path === '/api/placement/complete')).toBe(true))
   expect(await screen.findByText(/Ngữ pháp: B1/)).toBeInTheDocument()
+  // Once the levels are set, the answers can be reviewed.
+  expect(screen.getByRole('heading', { name: 'Xem lại đáp án' })).toBeInTheDocument()
+  expect(screen.getAllByText('GIẢI THÍCH')).toHaveLength(2)
 })
