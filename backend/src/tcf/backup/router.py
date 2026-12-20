@@ -10,15 +10,15 @@ from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from tcf.content.models import Dictation, Question, VocabEntry
+from tcf.content.models import Dictation, Question, QuestionFlag, VocabEntry
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
 from tcf.exam.models import ExamRelease, ExamSession
-from tcf.path.models import ExternalListening, LessonView, UnitProgress
+from tcf.path.models import CheckpointSession, ExternalListening, LessonView, UnitProgress
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import Mode
@@ -122,12 +122,25 @@ class ExamSessionData(BaseModel):
     result: dict[str, Any] | None
 
 
+class QuestionState(BaseModel):
+    difficulty: float = Field(ge=100, le=699)
+    flagged: bool
+
+
+class FlagData(BaseModel):
+    question_id: str
+    reason: str
+    day: date
+
+
 class Backup(BaseModel):
     version: Literal[1]
     exported_at: datetime
     profile: ProfileData
     skill_ratings: list[RatingData]
     attempts: list[AttemptData]
+    question_state: dict[str, QuestionState] | None = None
+    question_flags: list[FlagData] | None = None
     vocab_cards: list[CardData]
     vocab_reviews: list[ReviewData]
     personal_vocab: list[PersonalWord]
@@ -150,6 +163,13 @@ def export_backup(session: Session) -> Backup:
                             placement_done=p.placement_done),
         skill_ratings=[RatingData(section=r.section, topic=r.topic, rating=r.rating)
                        for r in session.scalars(select(SkillRating))],
+        question_state={
+            qid: QuestionState(difficulty=difficulty, flagged=flagged)
+            for qid, difficulty, flagged in session.execute(
+                select(Question.id, Question.difficulty, Question.flagged).order_by(Question.id))
+        },
+        question_flags=[FlagData(question_id=f.question_id, reason=f.reason, day=f.day)
+                        for f in session.scalars(select(QuestionFlag).order_by(QuestionFlag.id))],
         attempts=[AttemptData(question_id=a.question_id, chosen=a.chosen, correct=a.correct,
                               mode=a.mode, day=a.day)
                   for a in session.scalars(select(Attempt).order_by(Attempt.id))],
@@ -196,6 +216,8 @@ def _missing_references(session: Session, data: Backup) -> list[str]:
     entries = set(session.scalars(select(VocabEntry.id).where(VocabEntry.source == "content")))
     entries |= {w.id for w in data.personal_vocab}
     missing = {a.question_id for a in data.attempts} - questions
+    missing |= set(data.question_state or {}) - questions
+    missing |= {f.question_id for f in data.question_flags or []} - questions
     missing |= {d.dictation_id for d in data.dictation_attempts} - dictations
     missing |= ({c.entry_id for c in data.vocab_cards}
                 | {r.entry_id for r in data.vocab_reviews}) - entries
@@ -220,8 +242,16 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
         raise HTTPException(422, f"Backup refers to unknown content: {', '.join(missing)}")
     try:
         for model in (VocabReview, VocabCard, DictationAttempt, Attempt, SkillRating, StudyDay,
-                      UnitProgress, LessonView, ExternalListening, ExamSession, ExamRelease):
+                      UnitProgress, LessonView, ExternalListening, ExamSession, ExamRelease,
+                      CheckpointSession):
             session.execute(delete(model))
+        if data.question_state:
+            for q in session.scalars(select(Question).where(Question.id.in_(data.question_state))):
+                state = data.question_state[q.id]
+                q.difficulty, q.flagged = state.difficulty, state.flagged
+        if data.question_flags is not None:
+            session.execute(delete(QuestionFlag))
+            session.add_all(QuestionFlag(**f.model_dump()) for f in data.question_flags)
         session.execute(delete(VocabEntry).where(VocabEntry.source == "personal"))
         session.execute(delete(Profile))
         session.add(Profile(id=1, **data.profile.model_dump()))
@@ -240,8 +270,14 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
         session.add_all(LessonView(**v.model_dump()) for v in data.lesson_views)
         session.add_all(ExternalListening(**e.model_dump()) for e in data.external_listening)
         session.add_all(ExamRelease(**r.model_dump()) for r in data.exam_releases)
-        # Only finished sittings are exported: attempt ids change on restore.
-        session.add_all(ExamSession(**e.model_dump(), attempt_floor=0) for e in data.exam_sessions)
+        # Historical attempts are unassigned. Restored results use the new session IDs.
+        exams = [ExamSession(**e.model_dump(), attempt_floor=0) for e in data.exam_sessions
+                 if e.finished_at is not None]
+        session.add_all(exams)
+        session.flush()
+        for exam in exams:
+            if exam.result is not None:
+                exam.result = {**exam.result, "session_id": exam.id}
         session.commit()
     except Exception:
         session.rollback()

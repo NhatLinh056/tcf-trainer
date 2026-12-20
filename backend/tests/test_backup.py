@@ -36,6 +36,35 @@ def test_export_shape(client: TestClient) -> None:
     assert len(data["study_days"]) == 1
 
 
+def test_question_progress_roundtrip_and_old_backups(client: TestClient, session: Session) -> None:
+    from tcf.content.models import Question, QuestionFlag
+    from tcf.path.models import CheckpointSession
+
+    q = session.get(Question, "st-b1-0001")
+    assert q is not None
+    q.difficulty = 312.5
+    q.flagged = True
+    session.add(QuestionFlag(question_id=q.id, reason="incorrect", day=DAY))
+    session.flush()
+    saved = client.get("/api/backup").json()
+    q.difficulty = 350
+    q.flagged = False
+    session.query(QuestionFlag).delete()
+    session.add(CheckpointSession(unit_id="unit", question_ids=[q.id], day=DAY))
+    session.flush()
+    assert client.post("/api/backup", json=saved).status_code == 200
+    session.refresh(q)
+    assert (q.difficulty, q.flagged) == (312.5, True)
+    assert session.query(QuestionFlag).one().reason == "incorrect"
+    assert session.query(CheckpointSession).count() == 0
+    saved.pop("question_state")
+    saved.pop("question_flags")
+    assert client.post("/api/backup", json=saved).status_code == 200
+    session.refresh(q)
+    assert (q.difficulty, q.flagged) == (312.5, True)
+    assert session.query(QuestionFlag).one().reason == "incorrect"
+
+
 def test_roundtrip_restores_state(client: TestClient, session: Session) -> None:
     _make_progress(client)
     backup = client.get("/api/backup").json()
@@ -123,13 +152,15 @@ def test_roundtrip_keeps_mock_exams(client: TestClient, session: Session) -> Non
     assert session.get(ExamRelease, "A") is not None
     restored = session.query(ExamSession).one()
     assert restored.result is not None and restored.finished_at is not None
+    assert restored.result["session_id"] == restored.id
 
 
 @pytest.mark.parametrize("mode", ["checkpoint", "exam"])
 def test_backup_keeps_checkpoint_and_exam_answers(client: TestClient, session: Session,
                                                   mode: str) -> None:
-    client.post("/api/attempts", json={"question_id": "st-b1-0001", "chosen": 1,
-                                       "mode": mode, "day": DAY})
+    # Historical answers have no session reference in v1 backups.
+    session.add(Attempt(question_id="st-b1-0001", chosen=1, correct=True, mode=mode, day=DAY))
+    session.flush()
     response = client.get("/api/backup")
     assert response.status_code == 200, response.text
     backup = response.json()

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { type ChangeEvent, type FormEvent, useEffect, useState } from 'react'
+import { type ChangeEvent, type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useProfile, useSaveProfile } from '../api/hooks'
@@ -10,26 +10,20 @@ export default function Settings() {
   const profile = useProfile()
   const save = useSaveProfile()
   const qc = useQueryClient()
-  const [form, setForm] = useState<ProfileIn | null>(null)
+  const [draft, setForm] = useState<ProfileIn | null>(null)
   const [restoreMessage, setRestoreMessage] = useState<{ ok: boolean; text: string } | null>(null)
 
-  useEffect(() => {
-    if (profile.data && !form) {
-      const { placement_done: _p, thin_sections: _t, ...rest } = profile.data
-      setForm(rest as ProfileIn)
-    }
-  }, [profile.data, form])
-
-  if (!profile.data || !form) return <p className="muted">Đang tải…</p>
-  const thin = profile.data.thin_sections
+  if (!profile.data) return <p className="muted">Đang tải…</p>
+  const { placement_done: _p, thin_sections: thin, ...saved } = profile.data
+  const form = draft ?? saved
 
   function update<K extends keyof ProfileIn>(key: K, value: ProfileIn[K]) {
-    setForm((f) => (f ? { ...f, [key]: value } : f))
+    setForm({ ...form, [key]: value })
   }
 
-  async function submit(event: FormEvent) {
+  function submit(event: FormEvent) {
     event.preventDefault()
-    if (form) await save.mutateAsync(form)
+    save.mutate(form)
   }
 
   async function restore(event: ChangeEvent<HTMLInputElement>) {

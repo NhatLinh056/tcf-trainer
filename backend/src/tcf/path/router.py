@@ -10,8 +10,9 @@ from sqlalchemy.orm import Session
 
 from tcf.content.models import GrammarNote, Unit
 from tcf.db import get_session
-from tcf.path.models import ExternalListening, LessonView
+from tcf.path.models import CheckpointSession, ExternalListening, LessonView
 from tcf.path.service import (
+    CHECKPOINT_SIZE,
     checkpoint_ids,
     current_unit,
     finish_checkpoint,
@@ -57,8 +58,13 @@ class CheckpointOut(BaseModel):
     question_ids: list[str]
 
 
+class StartedCheckpoint(CheckpointOut):
+    session_id: int | None
+
+
 class CheckpointIn(BaseModel):
-    question_ids: list[str] = Field(min_length=1, max_length=20)
+    session_id: int
+    question_ids: list[str] = Field(min_length=CHECKPOINT_SIZE, max_length=CHECKPOINT_SIZE)
     day: date
 
 
@@ -105,10 +111,21 @@ def get_checkpoint(unit_id: str, day: date, session: SessionDep) -> CheckpointOu
     return CheckpointOut(unit_id=unit.id, question_ids=checkpoint_ids(session, unit, day))
 
 
+@router.post("/units/{unit_id}/checkpoint/start")
+def start_checkpoint(unit_id: str, body: DayIn, session: SessionDep) -> StartedCheckpoint:
+    ids = checkpoint_ids(session, _unit(session, unit_id), body.day)
+    if len(ids) != CHECKPOINT_SIZE:
+        return StartedCheckpoint(unit_id=unit_id, session_id=None, question_ids=[])
+    test = CheckpointSession(unit_id=unit_id, day=body.day, question_ids=ids)
+    session.add(test)
+    session.commit()
+    return StartedCheckpoint(unit_id=unit_id, session_id=test.id, question_ids=ids)
+
+
 @router.post("/units/{unit_id}/checkpoint", response_model=CheckpointResultOut)
 def post_checkpoint(unit_id: str, body: CheckpointIn, session: SessionDep) -> CheckpointResultOut:
     _unit(session, unit_id)
-    result = finish_checkpoint(session, unit_id, body.question_ids, body.day)
+    result = finish_checkpoint(session, unit_id, body.question_ids, body.day, body.session_id)
     return CheckpointResultOut(score=result.score, passed=result.passed, status=result.status)
 
 

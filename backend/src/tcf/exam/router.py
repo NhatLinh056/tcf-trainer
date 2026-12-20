@@ -71,7 +71,7 @@ def post_start(form: str, body: DayIn, session: SessionDep) -> ExamStartOut:
 
 @router.post("/exams/{session_id}/finish", response_model=ExamResultOut)
 def post_finish(session_id: int, body: DayIn, session: SessionDep) -> dict[str, Any]:
-    exam = session.get(ExamSession, session_id)
+    exam = session.get(ExamSession, session_id, with_for_update=True)
     if exam is None:
         raise HTTPException(404, "Exam session not found")
     if exam.finished_at is not None:

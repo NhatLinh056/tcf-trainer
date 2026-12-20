@@ -2,10 +2,20 @@
 
 from datetime import date
 
-from sqlalchemy import Date, Float, Integer, String
+from sqlalchemy import JSON, Date, Float, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from tcf.db import Base
+
+
+class CheckpointSession(Base):
+    __tablename__ = "checkpoint_sessions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    unit_id: Mapped[str] = mapped_column(String(64))
+    question_ids: Mapped[list[str]] = mapped_column(JSON)
+    day: Mapped[date] = mapped_column(Date)
+    finished: Mapped[bool] = mapped_column(default=False)
 
 
 class UnitProgress(Base):

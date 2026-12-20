@@ -19,8 +19,7 @@ class ExamRelease(Base):
 
 
 class ExamSession(Base):
-    """One sitting of a mock exam. ``attempt_floor`` is the last attempt id before it
-    started: only later exam-mode answers count."""
+    """One sitting of a mock exam. attempt_floor is retained for legacy databases."""
 
     __tablename__ = "exam_sessions"
 

@@ -4,10 +4,13 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any, Literal
 
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from tcf.content.router import get_active_question
+from tcf.exam.models import ExamSession
+from tcf.path.models import CheckpointSession
 from tcf.practice.models import Attempt, SkillRating
 from tcf.rating import START_RATING, level_for, update
 
@@ -38,8 +41,31 @@ def get_rating(session: Session, section: str, topic: str = "") -> SkillRating:
 
 
 def record_attempt(
-    session: Session, question_id: str, chosen: int, mode: Mode, day: date
+    session: Session, question_id: str, chosen: int, mode: Mode, day: date,
+    session_id: int | None = None,
 ) -> AttemptResult:
+    if mode in ("exam", "checkpoint"):
+        if session_id is None:
+            raise HTTPException(422, "Thiếu mã lượt làm bài.")
+        if mode == "exam":
+            exam = session.get(ExamSession, session_id, with_for_update=True)
+            if not exam or exam.finished_at is not None:
+                raise HTTPException(409, "Lượt thi không còn mở.")
+            ids = [qid for part in exam.sections for qid in part["question_ids"]]
+        else:
+            test = session.get(CheckpointSession, session_id, with_for_update=True)
+            if not test or test.finished:
+                raise HTTPException(409, "Lượt kiểm tra không còn mở.")
+            ids = test.question_ids
+        if question_id not in ids:
+            raise HTTPException(422, "Câu hỏi không thuộc lượt làm bài này.")
+        if session.scalar(select(Attempt.id).where(
+            Attempt.mode == mode, Attempt.session_id == session_id,
+            Attempt.question_id == question_id,
+        )) is not None:
+            raise HTTPException(409, "Câu này đã được trả lời.")
+    elif session_id is not None:
+        raise HTTPException(422, "Chế độ này không dùng mã lượt làm bài.")
     question = get_active_question(session, question_id)
     correct = chosen == question.answer
     k_user, k_item = K_FACTORS[mode]
@@ -52,7 +78,7 @@ def record_attempt(
     question.difficulty = new_difficulty
 
     session.add(Attempt(question_id=question.id, chosen=chosen, correct=correct,
-                        mode=mode, day=day))
+                        mode=mode, day=day, session_id=session_id))
     session.commit()
     return AttemptResult(
         correct=correct, answer=question.answer, explanation_vi=question.explanation_vi,

@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { api, unwrap } from '../api/client'
 import { SECTION_NAMES } from '../api/types'
@@ -16,7 +16,10 @@ function clock(ms: number): string {
 }
 
 /** Counts down to ``deadline`` and calls ``onTimeUp`` once when it is reached. */
-function Countdown({ deadline, onTimeUp }: { deadline: number; onTimeUp: () => void }) {
+function Countdown({ deadline, sessionId, onTimeUp }: {
+  deadline: number; sessionId: number; onTimeUp: () => void
+}) {
+  const submitting = useIsMutating({ mutationKey: ['answer', 'mock', sessionId] })
   const [now, setNow] = useState(() => Date.now())
   const fired = useRef(false)
   useEffect(() => {
@@ -25,11 +28,11 @@ function Countdown({ deadline, onTimeUp }: { deadline: number; onTimeUp: () => v
   }, [])
   const left = Math.max(0, deadline - now)
   useEffect(() => {
-    if (left === 0 && !fired.current) {
+    if (left === 0 && !submitting && !fired.current) {
       fired.current = true
       onTimeUp()
     }
-  }, [left, onTimeUp])
+  }, [left, submitting, onTimeUp])
   return <span className={`countdown${left < 60_000 ? ' low' : ''}`} aria-label="Thời gian còn lại">{clock(left)}</span>
 }
 
@@ -109,14 +112,18 @@ function Sitting({ exam }: { exam: Started }) {
       <header className="page-head">
         <h2>{sectionName(current.section)}</h2>
         <span className="counter">Câu {index + 1} / {current.question_ids.length}</span>
-        <Countdown key={part} deadline={deadline} onTimeUp={() => endSection(true)} />
+        <Countdown key={part} sessionId={exam.session_id} deadline={deadline} onTimeUp={() => endSection(true)} />
       </header>
       <QuestionCard
         key={current.question_ids[index]}
         questionId={current.question_ids[index]}
         mode="mock"
+        sessionId={exam.session_id}
+        deadline={deadline}
         onAnswered={(a) => setAnswers((list) => [...list, a])}
         onNext={() => {
+          // A pre-deadline answer may arrive after zero. Only Countdown advances then.
+          if (Date.now() >= deadline) return
           if (index + 1 < current.question_ids.length) setIndex((i) => i + 1)
           else endSection(false)
         }}
@@ -140,8 +147,7 @@ export default function Exam() {
       <h1>Thi thử</h1>
       <p className="page-intro">
         Đề thi thử theo dạng TCF: Nghe 25 phút, Ngữ pháp 15 phút, Đọc 45 phút, có đếm giờ và không
-        xem đáp án trong lúc làm. Đề được giữ riêng, chưa từng xuất hiện trong phần luyện tập, để đo
-        tiến bộ thật. Nên làm trong 4 tuần cuối trước kỳ thi.
+        xem đáp án trong lúc làm. Mỗi đề được giữ riêng đến lần nộp đầu tiên, sau đó các câu hỏi sẽ xuất hiện trong phần luyện tập. Nên làm trong 4 tuần cuối trước kỳ thi.
       </p>
       {forms.error && <p className="error">{forms.error.message}</p>}
       {forms.data && forms.data.length === 0 && (

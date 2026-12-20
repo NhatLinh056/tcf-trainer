@@ -11,14 +11,14 @@ from tcf.content.models import (
 )
 from tcf.dictation.models import DictationAttempt
 from tcf.exam.models import ExamRelease, ExamSession
-from tcf.path.models import ExternalListening, LessonView, UnitProgress
+from tcf.path.models import CheckpointSession, ExternalListening, LessonView, UnitProgress
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
 from tcf.profile.models import Profile
 from tcf.vocab.models import VocabCard, VocabReview
 
 __all__ = [
-    "Attempt", "Dictation", "DictationAttempt", "ExamRelease", "ExamSession",
+    "Attempt", "CheckpointSession", "Dictation", "DictationAttempt", "ExamRelease", "ExamSession",
     "ExternalListening",
     "GrammarNote", "LessonView", "Passage", "Profile", "Question", "QuestionFlag",
     "SkillRating", "StudyDay", "Unit", "UnitProgress", "VocabCard", "VocabEntry",

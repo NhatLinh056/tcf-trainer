@@ -45,6 +45,21 @@ def _exam_questions(session: Session) -> dict[str, list[str]]:
     return ids
 
 
+def test_overlapping_exams_are_isolated(client: TestClient, session: Session) -> None:
+    _exam_questions(session)
+    a, b = [client.post("/api/exams/A/start", json={"day": DAY}).json()["session_id"]
+            for _ in range(2)]
+    attempt = {"mode": "exam", "question_id": "ex-li-0", "day": DAY, "chosen": 0}
+    assert client.post("/api/attempts", json={**attempt, "session_id": a}).status_code == 200
+    empty = client.post(f"/api/exams/{b}/finish", json={"day": DAY}).json()
+    assert empty["sections"][0]["answered"] == 0
+    assert client.post("/api/attempts", json=attempt).status_code == 422
+    for sid in (a, b):
+        assert client.post("/api/attempts", json={**attempt, "session_id": sid}).status_code == 409
+    scored = client.post(f"/api/exams/{a}/finish", json={"day": DAY}).json()
+    assert scored["sections"][0]["correct"] == 1
+
+
 def test_exam_list_and_start(client: TestClient, session: Session) -> None:
     _exam_questions(session)
     assert client.get("/api/exams").json() == [
@@ -63,8 +78,10 @@ def test_exam_attempts_do_not_change_difficulty(client: TestClient, session: Ses
     before = session.get(Question, "ex-li-0")
     assert before is not None
     difficulty = before.difficulty
-    client.post("/api/attempts", json={"question_id": "ex-li-0", "chosen": 1, "mode": "exam",
-                                       "day": DAY})
+    sid = client.post("/api/exams/A/start", json={"day": DAY}).json()["session_id"]
+    attempt = {"question_id": "ex-li-0", "chosen": 1, "mode": "exam", "day": DAY,
+               "session_id": sid}
+    assert client.post("/api/attempts", json=attempt).status_code == 200
     session.refresh(before)
     assert before.difficulty == difficulty
     summary = client.get("/api/stats/summary", params={"day": DAY}).json()
@@ -75,14 +92,15 @@ def test_finish_releases_form_to_practice(client: TestClient, session: Session) 
     ids = _exam_questions(session)
     assert not set(select_items(session, "listening", 10, date(2027, 5, 1)))
     # An exam answer made before this session does not count.
-    client.post("/api/attempts", json={"question_id": "ex-li-0", "chosen": 0, "mode": "exam",
-                                       "day": DAY})
+    earlier = client.post("/api/exams/A/start", json={"day": DAY}).json()["session_id"]
+    client.post("/api/attempts", json={"question_id": "ex-li-2", "chosen": 0, "mode": "exam",
+                                       "day": DAY, "session_id": earlier})
     session_id = client.post("/api/exams/A/start", json={"day": DAY}).json()["session_id"]
     for qid in ids["listening"][:2]:
         client.post("/api/attempts", json={"question_id": qid, "chosen": 0, "mode": "exam",
-                                           "day": DAY})
+                                           "day": DAY, "session_id": session_id})
     client.post("/api/attempts", json={"question_id": "ex-st-0", "chosen": 3, "mode": "exam",
-                                       "day": DAY})
+                                       "day": DAY, "session_id": session_id})
     result = client.post(f"/api/exams/{session_id}/finish", json={"day": DAY}).json()
     by_section = {s["section"]: s for s in result["sections"]}
     assert (by_section["listening"]["correct"], by_section["listening"]["total"]) == (2, 3)

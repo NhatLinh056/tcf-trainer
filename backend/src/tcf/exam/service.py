@@ -11,7 +11,8 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from tcf.content.models import Question
@@ -81,14 +82,13 @@ def start_exam(session: Session, form: str, day: date) -> tuple[ExamSession, lis
     questions = _form_questions(session, form)
     if not questions:
         raise LookupError(form)
-    floor = session.scalar(select(func.max(Attempt.id))) or 0
     sections = [
         {"section": section, "minutes": minutes,
          "question_ids": [q.id for q in sorted(questions, key=lambda q: (q.difficulty, q.id))
                           if q.section == section]}
         for section, minutes in SECTION_MINUTES.items()
     ]
-    exam = ExamSession(form=form, day=day, started_at=datetime.now(UTC), attempt_floor=floor,
+    exam = ExamSession(form=form, day=day, started_at=datetime.now(UTC), attempt_floor=0,
                        sections=sections)
     session.add(exam)
     session.commit()
@@ -96,13 +96,12 @@ def start_exam(session: Session, form: str, day: date) -> tuple[ExamSession, lis
 
 
 def finish_exam(session: Session, exam: ExamSession, day: date) -> dict[str, Any]:
-    """Score each section from the exam-mode answers given since the session started
-    (latest answer per question; unanswered counts as wrong), then release the form."""
+    """Score this sitting only. Unanswered questions count as wrong."""
     ids = [qid for s in exam.sections for qid in s["question_ids"]]
     latest: dict[str, bool] = {}
     for qid, correct in session.execute(
         select(Attempt.question_id, Attempt.correct)
-        .where(Attempt.mode == "exam", Attempt.id > exam.attempt_floor,
+        .where(Attempt.mode == "exam", Attempt.session_id == exam.id,
                Attempt.question_id.in_(ids))
         .order_by(Attempt.id)
     ):
@@ -123,8 +122,8 @@ def finish_exam(session: Session, exam: ExamSession, day: date) -> dict[str, Any
     result = {"session_id": exam.id, "form": exam.form, "sections": results}
     exam.finished_at = datetime.now(UTC)
     exam.result = result
-    if session.get(ExamRelease, exam.form) is None:
-        session.add(ExamRelease(form=exam.form, released_day=day))
+    session.execute(insert(ExamRelease).values(form=exam.form, released_day=day)
+                    .on_conflict_do_nothing())
     session.commit()
     return result
 

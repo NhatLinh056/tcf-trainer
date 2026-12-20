@@ -2,7 +2,17 @@
 
 from datetime import date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Integer, String, func
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from tcf.db import Base
@@ -10,6 +20,11 @@ from tcf.db import Base
 
 class Attempt(Base):
     __tablename__ = "attempts"
+    __table_args__ = (UniqueConstraint("mode", "session_id", "question_id",
+                                      name="uq_attempt_session_question"),)
+
+    # Mode identifies the session table. Ordinary practice and legacy rows have no session.
+    session_id: Mapped[int | None] = mapped_column(Integer)
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), index=True)

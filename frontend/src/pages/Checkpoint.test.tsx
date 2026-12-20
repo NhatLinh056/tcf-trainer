@@ -17,7 +17,7 @@ const question = (id: string) => ({
 
 it('answers every question in checkpoint mode, then shows the result', async () => {
   const calls = mockApi({
-    'GET /api/units/unit-a2-01/checkpoint': () => ({ unit_id: 'unit-a2-01', question_ids: ['q1', 'q2'] }),
+    'POST /api/units/unit-a2-01/checkpoint/start': () => ({ session_id: 12, unit_id: 'unit-a2-01', question_ids: ['q1', 'q2'] }),
     'GET /api/questions/q1': () => question('q1'),
     'GET /api/questions/q2': () => question('q2'),
     'POST /api/attempts': () => ({ correct: true, answer: 0, explanation_vi: 'secret', transcript: null,
@@ -34,14 +34,15 @@ it('answers every question in checkpoint mode, then shows the result', async () 
   await userEvent.click(screen.getByRole('button', { name: /deux$/ }))
   expect(await screen.findByText(/Đạt 2\/2/)).toBeInTheDocument()
   const attempts = calls.filter((c) => c.path === '/api/attempts')
+  expect(attempts[0].body).toMatchObject({ session_id: 12 })
   expect(attempts.map((c) => (c.body as { mode: string }).mode)).toEqual(['checkpoint', 'checkpoint'])
   expect(calls.find((c) => c.path === '/api/units/unit-a2-01/checkpoint' && c.method === 'POST')?.body)
-    .toMatchObject({ question_ids: ['q1', 'q2'] })
+    .toMatchObject({ session_id: 12, question_ids: ['q1', 'q2'] })
 })
 
 it('explains a failed checkpoint', async () => {
   mockApi({
-    'GET /api/units/u/checkpoint': () => ({ unit_id: 'u', question_ids: ['q1'] }),
+    'POST /api/units/u/checkpoint/start': () => ({ session_id: 12, unit_id: 'u', question_ids: ['q1'] }),
     'GET /api/questions/q1': () => question('q1'),
     'POST /api/attempts': () => ({ correct: false, answer: 1, explanation_vi: '-', transcript: null,
       grammar_note_id: null, section_rating: 240 }),
@@ -56,7 +57,7 @@ it('explains a failed checkpoint', async () => {
 
 it('reviews every question with the right answer and explanation at the end', async () => {
   mockApi({
-    'GET /api/units/u/checkpoint': () => ({ unit_id: 'u', question_ids: ['q1'] }),
+    'POST /api/units/u/checkpoint/start': () => ({ session_id: 12, unit_id: 'u', question_ids: ['q1'] }),
     'GET /api/questions/q1': () => question('q1'),
     'POST /api/attempts': () => ({ correct: false, answer: 1, explanation_vi: 'Phải dùng deux.',
       transcript: null, grammar_note_id: null, section_rating: 240 }),

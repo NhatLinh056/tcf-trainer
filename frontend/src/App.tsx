@@ -9,6 +9,7 @@ import Onboarding from './pages/Onboarding'
 import Path from './pages/Path'
 import Placement from './pages/Placement'
 import Practice from './pages/Practice'
+import Progress from './pages/Progress'
 import Settings from './pages/Settings'
 import Today from './pages/Today'
 import Vocab from './pages/Vocab'
@@ -28,6 +29,7 @@ const NAV = [
   ] },
   { group: 'Thi', items: [
     { to: '/exam', label: 'Thi thử' },
+    { to: '/progress', label: 'Tiến độ' },
   ] },
 ]
 
@@ -78,6 +80,7 @@ export default function App() {
           <Route path="/path/:unitId/checkpoint" element={<Checkpoint />} />
           <Route path="/knowledge" element={<Knowledge />} />
           <Route path="/exam" element={<Exam />} />
+          <Route path="/progress" element={<Progress />} />
           <Route path="/knowledge/:noteId" element={<Lesson />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="/placement" element={<Placement />} />

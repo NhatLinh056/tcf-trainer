@@ -35,6 +35,11 @@ def update(
     return _clamp(user + k_user * surprise), _clamp(item - k_item * surprise)
 
 
+def level_threshold(level: str) -> int:
+    """Minimum displayed score for a target level."""
+    return int(LEVEL_RATING[level] - 50)
+
+
 def level_for(rating: float) -> str:
     """CEFR level matching a rating on the TCF scale."""
     for upper, level in _BANDS:

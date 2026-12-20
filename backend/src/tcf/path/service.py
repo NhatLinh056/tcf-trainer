@@ -6,17 +6,17 @@ starting level can be skipped by passing their checkpoint.
 """
 
 import random
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Literal
 
+from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from tcf.content.models import Dictation, Question, Unit
 from tcf.content.pool import practice_filter
-from tcf.path.models import UnitProgress
+from tcf.path.models import CheckpointSession, UnitProgress
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import SECTIONS
 from tcf.profile.service import get_profile
@@ -184,18 +184,23 @@ def start_unit(session: Session, unit_id: str, day: date) -> UnitProgress:
     return progress
 
 
-def finish_checkpoint(session: Session, unit_id: str, question_ids: Sequence[str],
-                      day: date) -> CheckpointResult:
-    """Score the day's checkpoint answers (latest answer per question; unanswered = wrong)."""
-    latest: dict[str, bool] = {}
-    for qid, correct in session.execute(
-        select(Attempt.question_id, Attempt.correct)
-        .where(Attempt.mode == "checkpoint", Attempt.day == day,
-               Attempt.question_id.in_(question_ids))
-        .order_by(Attempt.id)
-    ):
-        latest[qid] = correct
-    score = round(sum(latest.values()) / len(question_ids), 4) if question_ids else 0.0
+def finish_checkpoint(session: Session, unit_id: str, question_ids: list[str],
+                      day: date, session_id: int) -> CheckpointResult:
+    test = session.get(CheckpointSession, session_id, with_for_update=True)
+    if test is None or test.unit_id != unit_id or test.day != day:
+        raise HTTPException(422, "Lượt kiểm tra không khớp.")
+    if test.finished:
+        raise HTTPException(409, "Đã chấm lượt kiểm tra này.")
+    if len(question_ids) != CHECKPOINT_SIZE or set(question_ids) != set(test.question_ids):
+        raise HTTPException(422, "Danh sách câu hỏi không khớp với đề đã cấp.")
+    answers = list(session.scalars(select(Attempt.correct).where(
+        Attempt.mode == "checkpoint", Attempt.session_id == test.id,
+        Attempt.question_id.in_(test.question_ids),
+    )))
+    if len(answers) != CHECKPOINT_SIZE:
+        raise HTTPException(409, "Chưa trả lời đủ 10 câu.")
+    test.finished = True
+    score = sum(answers) / CHECKPOINT_SIZE
     passed = score >= PASS_SCORE
 
     progress = session.get(UnitProgress, unit_id)

@@ -8,12 +8,15 @@ interface Props {
 }
 
 /** Exam mode: one listen, like the real test. Practice mode: replay and slow speed. */
-export default function AudioPlayer({ src, mode, replay = 0 }: Props) {
+export default function AudioPlayer(props: Props) {
+  return <Player key={props.src} {...props} />
+}
+
+function Player({ src, mode, replay = 0 }: Props) {
   const audio = useRef<HTMLAudioElement>(null)
   const [state, setState] = useState<'idle' | 'playing' | 'played'>('idle')
   const [slow, setSlow] = useState(false)
 
-  useEffect(() => setState('idle'), [src])
   useEffect(() => {
     if (!audio.current) return
     audio.current.playbackRate = slow ? 0.8 : 1

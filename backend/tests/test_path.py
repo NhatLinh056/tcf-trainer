@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from tcf.content.models import GrammarNote, Question, Unit
-from tcf.path.models import UnitProgress
+from tcf.path.models import CheckpointSession, UnitProgress
 from tcf.path.service import (
     checkpoint_ids,
     finish_checkpoint,
@@ -197,31 +197,62 @@ def test_checkpoint_mixes_sections(session: Session) -> None:
     assert (sections.count("st"), sections.count("li"), sections.count("re")) == (5, 3, 2)
 
 
-def _answer(session: Session, ids: list[str], right: int) -> None:
+def _answer(session: Session, ids: list[str], right: int, unit: str = "u-a2-1") -> int:
+    test = CheckpointSession(unit_id=unit, day=DAY, question_ids=ids)
+    session.add(test)
+    session.flush()
     for n, qid in enumerate(ids):
         session.add(Attempt(question_id=qid, chosen=0, correct=n < right, mode="checkpoint",
-                            day=DAY))
+                            day=DAY, session_id=test.id))
     session.flush()
+    return test.id
 
 
 @pytest.mark.usefixtures("course")
 def test_checkpoint_pass_marks_passed_or_skipped(session: Session) -> None:
     ids = [_question(session, f"st-{i:02d}", "structures", "A2", note="gn-a") for i in range(10)]
     session.flush()
-    _answer(session, ids, right=7)
-    result = finish_checkpoint(session, "u-a2-1", ids, DAY)
+    sid = _answer(session, ids, right=7)
+    result = finish_checkpoint(session, "u-a2-1", ids, DAY, sid)
     assert (result.score, result.passed) == (0.7, False)
     progress = session.get(UnitProgress, "u-a2-1")
     assert progress is not None and progress.status == "learning"
 
-    _answer(session, ids, right=8)  # the latest answer to each question counts
-    result = finish_checkpoint(session, "u-a2-1", ids, DAY)
+    sid = _answer(session, ids, right=8)
+    result = finish_checkpoint(session, "u-a2-1", ids, DAY, sid)
     assert (result.score, result.passed, result.status) == (0.8, True, "passed")
     assert progress.best_score == 0.8 and progress.finished_day == DAY
 
     # A unit never started and passed straight away is skipped.
-    _answer(session, ids, right=10)
-    assert finish_checkpoint(session, "u-a2-2", ids, DAY).status == "skipped"
+    sid = _answer(session, ids, right=10, unit="u-a2-2")
+    assert finish_checkpoint(session, "u-a2-2", ids, DAY, sid).status == "skipped"
+
+
+@pytest.mark.usefixtures("course")
+def test_checkpoint_requires_issued_set_and_own_answers(
+    client: TestClient, session: Session,
+) -> None:
+    path = "/api/units/u-a2-1/checkpoint"
+    day = {"day": DAY.isoformat()}
+    for i in range(10):
+        _question(session, f"st-{i}", "structures", "A2", note="gn-a")
+    session.flush()
+    started = client.post(path + "/start", json=day)
+    assert started.status_code == 200
+    test = started.json()
+    ids = test["question_ids"]
+    sid = test["session_id"]
+    finish = {**day, "question_ids": ids, "session_id": sid}
+    for bad in (ids[:1], ids[:1] * 10, [*ids[1:], "other"]):
+        assert client.post(path, json={**finish, "question_ids": bad}).status_code == 422
+    for i, qid in enumerate(ids):
+        answer = {**day, "mode": "checkpoint", "session_id": sid,
+                  "question_id": qid, "chosen": int(i >= 8)}
+        assert client.post("/api/attempts", json=answer).status_code == 200
+    other = client.post(path + "/start", json=day).json()
+    assert client.post(path, json={**finish, "session_id": other["session_id"]}).status_code == 409
+    assert client.post(path, json=finish).json()["score"] == 0.8
+    assert client.post(path, json=finish).status_code == 409
 
 
 def test_path_routes(client: TestClient, session: Session) -> None:
@@ -238,11 +269,14 @@ def test_path_routes(client: TestClient, session: Session) -> None:
 
     got = client.get("/api/units/u-a2-1/checkpoint", params={"day": DAY.isoformat()}).json()
     assert sorted(got["question_ids"]) == ids
+    started = client.post("/api/units/u-a2-1/checkpoint/start", json={"day": DAY.isoformat()})
+    sid = started.json()["session_id"]
     for qid in ids:
         client.post("/api/attempts", json={"question_id": qid, "chosen": 0, "mode": "checkpoint",
-                                           "day": DAY.isoformat()})
+                                           "day": DAY.isoformat(), "session_id": sid})
     result = client.post("/api/units/u-a2-1/checkpoint",
-                         json={"question_ids": ids, "day": DAY.isoformat()}).json()
+                         json={"question_ids": ids, "day": DAY.isoformat(),
+                               "session_id": sid}).json()
     assert result == {"score": 1.0, "passed": True, "status": "skipped"}
     assert client.get("/api/units/nope/checkpoint",
                       params={"day": DAY.isoformat()}).status_code == 404

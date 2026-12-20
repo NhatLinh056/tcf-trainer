@@ -15,6 +15,8 @@ let lastAnswerAt = 0
 
 interface Props {
   questionId: string
+  sessionId?: number
+  deadline?: number
   /** exam: one listen, with feedback. placement, checkpoint and mock (mock exam): no
    *  feedback, the next question comes straight away. */
   mode: 'practice' | 'exam' | 'placement' | 'checkpoint' | 'mock'
@@ -59,7 +61,7 @@ function GrammarNote({ id }: { id: string }) {
   )
 }
 
-export default function QuestionCard({ questionId, mode, onNext, onAnswered }: Props) {
+export default function QuestionCard({ questionId, sessionId, deadline, mode, onNext, onAnswered }: Props) {
   const qc = useQueryClient()
   const [chosen, setChosen] = useState<number | null>(null)
   const [result, setResult] = useState<AttemptResult | null>(null)
@@ -69,10 +71,11 @@ export default function QuestionCard({ questionId, mode, onNext, onAnswered }: P
     queryFn: () => unwrap(api.GET('/api/questions/{question_id}', { params: { path: { question_id: questionId } } })),
   })
   const attempt = useMutation({
+    mutationKey: ['answer', mode, sessionId],
     mutationFn: (index: number) =>
       unwrap(api.POST('/api/attempts', {
         body: {
-          question_id: questionId, chosen: index, day: localDay(),
+          question_id: questionId, session_id: sessionId, chosen: index, day: localDay(),
           mode: mode === 'mock' ? 'exam' : mode === 'placement' || mode === 'checkpoint' ? mode : 'practice',
         },
       })),
@@ -90,7 +93,7 @@ export default function QuestionCard({ questionId, mode, onNext, onAnswered }: P
   const q = question.data
 
   function choose(index: number) {
-    if (result || attempt.isPending) return
+    if (result || attempt.isPending || (deadline !== undefined && Date.now() >= deadline)) return
     const sinceLast = Date.now() - lastAnswerAt
     if (sinceLast >= 0 && sinceLast < CLICK_GUARD_MS) return
     lastAnswerAt = Date.now()

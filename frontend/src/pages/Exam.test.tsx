@@ -51,7 +51,7 @@ it('runs timed sections, moves on when time is up, then shows the estimate', asy
   expect(screen.getByRole('heading', { name: 'Xem lại đáp án' })).toBeInTheDocument()
   expect(screen.getAllByText('secret')).toHaveLength(1)
   const attempt = calls.find((c) => c.path === '/api/attempts')
-  expect(attempt?.body).toMatchObject({ question_id: 'q2', mode: 'exam' })
+  expect(attempt?.body).toMatchObject({ question_id: 'q2', mode: 'exam', session_id: 7 })
   expect(calls.some((c) => c.path === '/api/exams/7/finish')).toBe(true)
 })
 

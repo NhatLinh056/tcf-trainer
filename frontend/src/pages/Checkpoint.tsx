@@ -14,15 +14,17 @@ export default function Checkpoint() {
   const [answers, setAnswers] = useState<Reviewed[]>([])
   const test = useQuery({
     queryKey: ['checkpoint', unitId, day],
-    queryFn: () => unwrap(api.GET('/api/units/{unit_id}/checkpoint', {
-      params: { path: { unit_id: unitId }, query: { day } },
+    queryFn: () => unwrap(api.POST('/api/units/{unit_id}/checkpoint/start', {
+      params: { path: { unit_id: unitId } }, body: { day },
     })),
     staleTime: Infinity,
+    gcTime: 0,
+    retry: false,
   })
   const ids = test.data?.question_ids ?? []
   const finish = useMutation({
-    mutationFn: () => unwrap(api.POST('/api/units/{unit_id}/checkpoint', {
-      params: { path: { unit_id: unitId } }, body: { question_ids: ids, day },
+    mutationFn: (session_id: number) => unwrap(api.POST('/api/units/{unit_id}/checkpoint', {
+      params: { path: { unit_id: unitId } }, body: { question_ids: ids, day, session_id },
     })),
     onSuccess: () => {
       for (const key of ['path', 'today']) void qc.invalidateQueries({ queryKey: [key] })
@@ -30,9 +32,10 @@ export default function Checkpoint() {
   })
   const answeredAll = ids.length > 0 && step >= ids.length
   const { mutate, isIdle } = finish
+  const sessionId = test.data?.session_id
   useEffect(() => {
-    if (answeredAll && isIdle) mutate()
-  }, [answeredAll, isIdle, mutate])
+    if (answeredAll && isIdle && sessionId) mutate(sessionId)
+  }, [answeredAll, isIdle, mutate, sessionId])
 
   if (test.error) return <p className="error">{test.error.message}</p>
   if (!test.data) return <p className="muted">Đang tải…</p>
@@ -79,7 +82,8 @@ export default function Checkpoint() {
         <span className="counter">Câu {step + 1} / {ids.length}</span>
       </header>
       <p className="muted">Không hiện đáp án trong lúc làm. Kết quả có ở cuối bài.</p>
-      <QuestionCard key={ids[step]} questionId={ids[step]} mode="checkpoint" onNext={() => setStep((s) => s + 1)}
+      <QuestionCard key={ids[step]} questionId={ids[step]} mode="checkpoint" sessionId={test.data.session_id ?? undefined}
+        onNext={() => setStep((s) => s + 1)}
         onAnswered={(a) => setAnswers((list) => [...list, a])} />
     </>
   )
