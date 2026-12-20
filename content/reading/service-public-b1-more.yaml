@@ -1,0 +1,560 @@
+# Texts adapted (shortened and reorganised) from Service-Public.gouv.fr "vos droits" pages
+# (DILA, Licence Ouverte 2.0 / Etalab), archive vosdroits-latest.zip retrieved 2026-12-19.
+# Facts are kept; wording is simplified for B1 learners. Questions and explanations are original.
+kind: reading
+items:
+  - id: re-b1-0049
+    level: B1
+    topic: logement
+    format: notice
+    title: "Les clés du logement loué"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12244", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Un propriétaire peut-il garder un double des clés de l'appartement qu'il loue ? Oui, il en a le droit. Mais il ne peut pas entrer dans le logement sans l'accord du locataire.
+      Même en cas d'urgence, par exemple un dégât des eaux, il doit d'abord demander l'autorisation du locataire.
+      S'il entre sans accord, le locataire peut porter plainte pour violation de domicile. Le propriétaire risque alors jusqu'à 3 ans de prison et 45 000 € d'amende.
+      À savoir : pendant le bail, le locataire peut changer la serrure de la porte. Il doit seulement remettre l'ancienne serrure quand il quitte définitivement le logement.
+    questions:
+      - id: re-b1-0049-q1
+        prompt: "En cas de fuite d'eau, le propriétaire peut entrer dans l'appartement…"
+        options: ["à n'importe quel moment, même sans prévenir", "s'il prévient les voisins avant", "avec l'aide d'un serrurier agréé", "seulement si le locataire est d'accord"]
+        answer: 3
+        evidence: "Même en cas d'urgence, par exemple un dégât des eaux, il doit d'abord demander l'autorisation du locataire."
+        explanation_vi: "Kể cả khi khẩn cấp (nước rò rỉ), chủ nhà vẫn phải xin phép người thuê trước."
+      - id: re-b1-0049-q2
+        prompt: "Que peut faire le locataire avec la serrure ?"
+        options: ["La changer seulement avec l'accord écrit", "Rien, elle appartient au propriétaire", "La changer seulement si le bail dure plus d'un an", "La changer, puis remettre l'ancienne en partant"]
+        answer: 3
+        evidence: "le locataire peut changer la serrure de la porte. Il doit seulement remettre l'ancienne serrure quand il quitte définitivement le logement"
+        explanation_vi: "Người thuê được thay ổ khóa, chỉ cần lắp lại ổ cũ khi dọn đi hẳn."
+
+  - id: re-b1-0050
+    level: B1
+    topic: logement
+    format: notice
+    title: "Qu'est-ce qu'une quittance de loyer ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F35247", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Une quittance de loyer est un document qui prouve que vous avez payé tout le loyer et les charges du mois.
+      Si vous la demandez, le propriétaire, l'agence immobilière ou le bailleur social doit vous la donner gratuitement. Il peut vous l'envoyer par mail, mais seulement si vous êtes d'accord.
+      La quittance indique le détail des sommes versées : d'un côté le loyer, de l'autre les charges.
+      Attention : si vous n'avez payé qu'une partie du loyer, vous ne recevez pas de quittance, mais un simple reçu.
+    questions:
+      - id: re-b1-0050-q1
+        prompt: "Combien coûte une quittance de loyer ?"
+        options: ["Le prix d'un timbre postal", "Un petit pourcentage du loyer", "Cela dépend de l'agence", "Rien, elle est gratuite"]
+        answer: 3
+        evidence: "doit vous la donner gratuitement"
+        explanation_vi: "Chủ nhà phải đưa giấy biên nhận tiền thuê miễn phí khi bạn yêu cầu."
+      - id: re-b1-0050-q2
+        prompt: "Que reçoit un locataire qui a payé seulement la moitié du loyer ?"
+        options: ["Une quittance avec une remarque", "Une lettre de rappel automatique", "Aucun document écrit", "Un reçu, pas une quittance"]
+        answer: 3
+        evidence: "vous ne recevez pas de quittance, mais un simple reçu"
+        explanation_vi: "Trả thiếu thì chỉ nhận một biên nhận (reçu), không phải quittance."
+
+  - id: re-b1-0051
+    level: B1
+    topic: logement
+    format: notice
+    title: "Le dernier mois de loyer et le dépôt de garantie"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31629", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous quittez votre appartement le mois prochain ? Vous ne pouvez pas utiliser votre dépôt de garantie pour payer le dernier loyer. C'est interdit : vous devez payer le loyer et les charges jusqu'à la fin du bail.
+      Si vous ne payez pas, le propriétaire ne vous donnera pas de quittance de loyer. Or ce document est nécessaire pour recevoir une aide au logement. Le propriétaire peut aussi bloquer la somme sur votre compte bancaire, ou demander au juge de vous faire payer le loyer et des dommages et intérêts.
+      Le dépôt de garantie sert à payer d'éventuels problèmes, par exemple une réparation que le locataire n'a pas faite. Il est rendu après la fin du bail, dans un certain délai.
+    questions:
+      - id: re-b1-0051-q1
+        prompt: "Selon le texte, payer le dernier loyer avec le dépôt de garantie est…"
+        options: ["possible avec l'accord de l'agence", "conseillé pour gagner du temps", "interdit", "obligatoire pour les étudiants"]
+        answer: 2
+        evidence: "Vous ne pouvez pas utiliser votre dépôt de garantie pour payer le dernier loyer. C'est interdit"
+        explanation_vi: "Không được dùng tiền đặt cọc để trả tháng thuê cuối, điều này bị cấm."
+      - id: re-b1-0051-q2
+        prompt: "Pourquoi la quittance de loyer est-elle importante ?"
+        options: ["Pour signer un nouveau bail", "Pour recevoir une aide au logement", "Pour récupérer les clés", "Pour ouvrir un compte bancaire à son nom"]
+        answer: 1
+        evidence: "ce document est nécessaire pour recevoir une aide au logement"
+        explanation_vi: "Quittance cần thiết để được nhận trợ cấp nhà ở."
+      - id: re-b1-0051-q3
+        prompt: "À quoi sert le dépôt de garantie ?"
+        options: ["À payer les charges du dernier mois", "À rémunérer l'agence immobilière", "À assurer le logement contre le vol et l'incendie", "À payer une réparation non faite par le locataire"]
+        answer: 3
+        evidence: "par exemple une réparation que le locataire n'a pas faite"
+        explanation_vi: "Tiền đặt cọc để bù các vấn đề như việc sửa chữa người thuê chưa làm."
+
+  - id: re-b1-0052
+    level: B1
+    topic: consommation
+    format: notice
+    title: "Changer de fournisseur d'électricité ou de gaz"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F18116", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      En France, plusieurs entreprises vendent de l'électricité et du gaz. Vous pouvez changer de fournisseur autant de fois que vous voulez, et même revenir chez l'ancien. Il n'y a pas de durée minimale d'engagement et le changement est gratuit.
+      Vous pouvez avoir un fournisseur pour l'électricité et un autre pour le gaz, ou un seul pour les deux. Un comparateur d'offres en ligne peut vous aider à choisir.
+      Vous gardez le même compteur. Une fois le nouveau contrat signé, vous n'avez rien d'autre à faire : l'ancien contrat est résilié automatiquement.
+      En cas de problème, contactez d'abord le service clients, puis faites une réclamation écrite. Si le litige continue, vous pouvez saisir gratuitement le médiateur national de l'énergie.
+    questions:
+      - id: re-b1-0052-q1
+        prompt: "Que faut-il faire pour résilier l'ancien contrat ?"
+        options: ["Rien, c'est automatique", "Envoyer une lettre recommandée", "Appeler l'ancien fournisseur", "Payer des frais de résiliation"]
+        answer: 0
+        evidence: "vous n'avez rien d'autre à faire : l'ancien contrat est résilié automatiquement"
+        explanation_vi: "Ký hợp đồng mới xong là hợp đồng cũ tự động chấm dứt."
+      - id: re-b1-0052-q2
+        prompt: "Quand peut-on contacter le médiateur de l'énergie ?"
+        options: ["Quand le litige continue après une réclamation écrite", "Avant de choisir un nouveau fournisseur", "Dès le premier appel au service clients, sans attendre", "Seulement pour changer de compteur"]
+        answer: 0
+        evidence: "Si le litige continue, vous pouvez saisir gratuitement le médiateur national de l'énergie"
+        explanation_vi: "Chỉ khi tranh chấp vẫn chưa giải quyết sau khi khiếu nại bằng văn bản."
+
+  - id: re-b1-0053
+    level: B1
+    topic: santé
+    format: notice
+    title: "La qualité de l'eau du robinet"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F664", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Les informations sur la qualité de l'eau du robinet sont publiques. Il y a trois façons de les obtenir.
+      Sur internet : le site du ministère de la santé donne les résultats des analyses pour chaque commune. Ils sont mis à jour régulièrement.
+      À la mairie : les résultats sont affichés à la mairie et sur son site internet.
+      Sur la facture d'eau : une fois par an, une note sur la qualité de l'eau est jointe à la facture. Si vous êtes locataire et que vous ne recevez pas cette facture, demandez la note à votre propriétaire ou au syndic de l'immeuble. Les coordonnées du syndic sont souvent affichées dans le hall.
+    questions:
+      - id: re-b1-0053-q1
+        prompt: "Combien de fois par an reçoit-on une note sur la qualité de l'eau avec la facture ?"
+        options: ["Deux fois", "Une fois", "Chaque mois", "Tous les trois ans"]
+        answer: 1
+        evidence: "une fois par an, une note sur la qualité de l'eau est jointe à la facture"
+        explanation_vi: "Mỗi năm một lần, kèm theo hóa đơn nước."
+      - id: re-b1-0053-q2
+        prompt: "Un locataire qui ne reçoit pas la facture d'eau peut…"
+        options: ["appeler directement le ministère", "demander la note au propriétaire ou au syndic", "faire analyser l'eau lui-même", "attendre patiemment la facture de l'année suivante"]
+        answer: 1
+        evidence: "demandez la note à votre propriétaire ou au syndic de l'immeuble"
+        explanation_vi: "Người thuê hỏi chủ nhà hoặc ban quản lý tòa nhà (syndic)."
+
+  - id: re-b1-0054
+    level: B1
+    topic: logement
+    format: notice
+    title: "Fleurs, linge et décorations au balcon"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31527", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      En principe, on peut accrocher des objets à sa fenêtre ou à son balcon, que l'on soit propriétaire ou locataire. Mais il faut vérifier plusieurs points.
+      D'abord, le règlement de copropriété peut interdire ou limiter certaines choses, comme faire sécher le linge au balcon ou installer des décorations visibles de la rue.
+      Ensuite, l'objet ne doit pas être dangereux pour les voisins ou les passants. Enfin, une grande installation qui change l'aspect de la façade peut demander une autorisation de la mairie.
+      Attention : si un pot de fleurs mal fixé tombe et blesse quelqu'un ou abîme une voiture, c'est l'occupant de l'appartement qui est responsable.
+    questions:
+      - id: re-b1-0054-q1
+        prompt: "Quel document peut interdire de sécher le linge au balcon ?"
+        options: ["Le contrat d'assurance habitation", "La facture d'électricité", "Le règlement de copropriété", "Le code de la route"]
+        answer: 2
+        evidence: "le règlement de copropriété peut interdire ou limiter certaines choses, comme faire sécher le linge au balcon"
+        explanation_vi: "Nội quy chung cư (règlement de copropriété) có thể cấm phơi đồ ngoài ban công."
+      - id: re-b1-0054-q2
+        prompt: "Un pot de fleurs tombe sur une voiture. Qui est responsable ?"
+        options: ["Le propriétaire de la voiture", "La mairie de la commune", "Le magasin qui a vendu le pot de fleurs", "La personne qui habite l'appartement"]
+        answer: 3
+        evidence: "c'est l'occupant de l'appartement qui est responsable"
+        explanation_vi: "Người đang ở căn hộ phải chịu trách nhiệm."
+
+  - id: re-b1-0055
+    level: B1
+    topic: logement
+    format: notice
+    title: "Loyer payé en retard : pas de pénalités"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2889", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Votre loyer arrive en retard ? Le propriétaire ou l'agence n'a pas le droit de vous faire payer des frais de retard, une amende ou des pénalités, même si elles sont écrites dans le bail. Une telle clause est abusive : on fait comme si elle n'existait pas.
+      En revanche, si le locataire paie souvent en retard, le propriétaire peut refuser de renouveler le bail.
+      Pour un conseil gratuit, locataires et propriétaires peuvent appeler SOS loyers impayés au 0 805 160 075, du lundi au vendredi. L'appel est gratuit depuis un fixe ou un mobile.
+    questions:
+      - id: re-b1-0055-q1
+        prompt: "Une pénalité de retard écrite dans le bail est…"
+        options: ["valable si le locataire a signé", "valable seulement pour les logements meublés", "limitée à 10 % du loyer", "sans valeur, car la clause est abusive"]
+        answer: 3
+        evidence: "Une telle clause est abusive : on fait comme si elle n'existait pas."
+        explanation_vi: "Điều khoản phạt trả chậm là điều khoản lạm dụng, coi như không tồn tại."
+      - id: re-b1-0055-q2
+        prompt: "Que peut faire le propriétaire si le locataire paie souvent en retard ?"
+        options: ["Ne pas renouveler le bail", "Augmenter le loyer du mois suivant", "Garder le dépôt de garantie", "Couper l'électricité"]
+        answer: 0
+        evidence: "si le locataire paie souvent en retard, le propriétaire peut refuser de renouveler le bail"
+        explanation_vi: "Chủ nhà có thể từ chối gia hạn hợp đồng thuê."
+
+  - id: re-b1-0056
+    level: B1
+    topic: études
+    format: notice
+    title: "Déménager pendant l'année scolaire"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F10720", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous déménagez dans une autre commune et votre enfant va à l'école maternelle ou à l'école élémentaire ? Il peut rester dans la même école jusqu'à la fin du cycle.
+      Exemple 1 : votre fille est en petite section de maternelle et vous déménagez en cours d'année. Elle peut rester dans son école jusqu'à la fin de la grande section. Elle changera d'école pour entrer au CP.
+      Exemple 2 : votre fils est en CP quand vous déménagez. Il peut rester dans la même école jusqu'à la fin du CM2.
+    questions:
+      - id: re-b1-0056-q1
+        prompt: "Un enfant en CP déménage. Jusqu'à quand peut-il garder la même école ?"
+        options: ["Jusqu'à la fin de l'année", "Jusqu'aux vacances d'été", "Jusqu'à la fin du CM2", "Jusqu'à l'entrée en CE1"]
+        answer: 2
+        evidence: "Il peut rester dans la même école jusqu'à la fin du CM2."
+        explanation_vi: "Bé đang học CP có thể ở lại trường cũ đến hết lớp CM2."
+      - id: re-b1-0056-q2
+        prompt: "Dans l'exemple 1, quand la fille doit-elle changer d'école ?"
+        options: ["Pour entrer au CP", "Tout de suite après le déménagement", "Au milieu de la grande section", "Jamais, elle garde la même école"]
+        answer: 0
+        evidence: "Elle changera d'école pour entrer au CP."
+        explanation_vi: "Bé sẽ chuyển trường khi vào lớp CP."
+
+  - id: re-b1-0057
+    level: B1
+    topic: études
+    format: notice
+    title: "Le téléphone portable à l'école"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F21316", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Depuis 2018, l'utilisation du téléphone portable est interdite à l'école maternelle, à l'école élémentaire et au collège : pendant les cours, mais aussi pendant les récréations et les sorties scolaires, par exemple au gymnase.
+      Un élève ne peut donc pas utiliser son téléphone comme calculatrice ou pour regarder l'heure. Le règlement intérieur peut toutefois prévoir des exceptions pour un usage pédagogique.
+      Les enseignants et les surveillants peuvent confisquer le téléphone. Au lycée, le portable est autorisé, mais le règlement peut l'interdire dans certains cas, par exemple en classe.
+      Les élèves en situation de handicap peuvent utiliser leurs appareils si leur santé le nécessite.
+    questions:
+      - id: re-b1-0057-q1
+        prompt: "Où l'usage du portable est-il en principe autorisé ?"
+        options: ["Au collège", "Au lycée", "À l'école élémentaire", "Pendant la récréation au collège"]
+        answer: 1
+        evidence: "Au lycée, le portable est autorisé"
+        explanation_vi: "Ở lycée điện thoại được phép, trừ khi nội quy cấm trong một số trường hợp."
+      - id: re-b1-0057-q2
+        prompt: "Un collégien veut regarder l'heure sur son téléphone pendant la récréation. C'est…"
+        options: ["permis s'il est rapide", "interdit", "permis avec l'accord des parents", "permis seulement le vendredi"]
+        answer: 1
+        evidence: "Un élève ne peut donc pas utiliser son téléphone comme calculatrice ou pour regarder l'heure."
+        explanation_vi: "Không được dùng điện thoại, kể cả để xem giờ, kể cả giờ ra chơi."
+
+  - id: re-b1-0058
+    level: B1
+    topic: environnement
+    format: notice
+    title: "Peut-on nourrir les chats dans la rue ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F38182", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Il est interdit de nourrir régulièrement des animaux, en particulier des chats, quand cela rend un lieu sale ou dangereux pour la santé.
+      Il y a cependant une exception : les « chats libres ». Le maire, seul ou à la demande d'une association, peut faire capturer des chats sans propriétaire qui vivent en groupe dans un lieu public. Ces chats sont stérilisés, identifiés au nom de la commune ou de l'association, puis relâchés là où ils ont été capturés.
+      On a le droit de nourrir ces chats à l'endroit de leur capture. Ils sont protégés comme les chats qui ont un propriétaire, notamment contre la maltraitance.
+    questions:
+      - id: re-b1-0058-q1
+        prompt: "Que devient un chat libre après sa stérilisation ?"
+        options: ["Il est confié à une famille", "Il reste dans un refuge", "Il est relâché là où il a été capturé", "Il est envoyé dans un refuge d'une autre commune"]
+        answer: 2
+        evidence: "puis relâchés là où ils ont été capturés"
+        explanation_vi: "Mèo được thả lại đúng nơi đã bắt."
+      - id: re-b1-0058-q2
+        prompt: "Où a-t-on le droit de nourrir un chat libre ?"
+        options: ["Dans n'importe quel jardin public", "À l'endroit où il a été capturé", "Seulement chez un vétérinaire", "Nulle part, c'est toujours interdit"]
+        answer: 1
+        evidence: "On a le droit de nourrir ces chats à l'endroit de leur capture."
+        explanation_vi: "Được cho mèo ăn ở chỗ chúng bị bắt."
+
+  - id: re-b1-0059
+    level: B1
+    topic: société
+    format: notice
+    title: "Les chiens guides dans les magasins"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F35787", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Les chiens guides d'aveugle et les chiens d'assistance qui accompagnent une personne handicapée peuvent entrer dans les magasins. C'est aussi le cas quand le chien est avec la personne qui l'éduque, pendant sa formation.
+      Plus généralement, ces chiens sont acceptés dans tous les lieux ouverts au public, dans les transports, au travail, dans les lieux de formation et les écoles.
+      La personne handicapée ne doit pas payer plus cher à cause de son chien : par exemple, le chien ne coûte rien de plus dans le train.
+      Refuser l'entrée à un chien guide peut coûter jusqu'à 450 € d'amende à une personne, et 2 250 € à une entreprise.
+    questions:
+      - id: re-b1-0059-q1
+        prompt: "Une personne aveugle prend le train avec son chien guide. Elle paie…"
+        options: ["un billet de plus pour le chien", "la moitié du prix pour le chien", "le même prix que les autres", "une petite taxe de transport"]
+        answer: 2
+        evidence: "le chien ne coûte rien de plus dans le train"
+        explanation_vi: "Chó dẫn đường không tốn thêm tiền khi đi tàu."
+      - id: re-b1-0059-q2
+        prompt: "Quelle amende risque une entreprise qui refuse un chien guide ?"
+        options: ["Jusqu'à 450 €", "Jusqu'à 135 €", "Aucune amende", "Jusqu'à 2 250 €"]
+        answer: 3
+        evidence: "et 2 250 € à une entreprise"
+        explanation_vi: "Doanh nghiệp có thể bị phạt đến 2 250 €; cá nhân đến 450 €."
+
+  - id: re-b1-0060
+    level: B1
+    topic: transports
+    format: notice
+    title: "Fumer en voiture"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33513", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      On peut fumer en voiture si le conducteur et tous les passagers sont majeurs. Mais s'il y a un mineur dans le véhicule, il est interdit de fumer, pour tout le monde.
+      La sanction peut aller jusqu'à 750 € ; en général, c'est une amende forfaitaire de 135 €.
+      Attention aussi au conducteur : il ne doit pas fumer ni vapoter si la cigarette dans sa main l'empêche de conduire en toute sécurité. Il doit toujours pouvoir faire facilement toutes les manœuvres. Sinon, il risque une amende de 150 €, en général 35 €.
+    questions:
+      - id: re-b1-0060-q1
+        prompt: "Dans quel cas est-il interdit de fumer en voiture ?"
+        options: ["Quand un mineur est dans la voiture", "Quand la voiture roule la nuit", "Quand le passager assis à l'avant ne fume pas", "Sur l'autoroute uniquement"]
+        answer: 0
+        evidence: "s'il y a un mineur dans le véhicule, il est interdit de fumer, pour tout le monde"
+        explanation_vi: "Có người dưới 18 tuổi trong xe thì không ai được hút thuốc."
+      - id: re-b1-0060-q2
+        prompt: "Quel est le montant habituel de l'amende quand on fume avec un enfant dans la voiture ?"
+        options: ["35 €", "150 €", "750 €", "135 €"]
+        answer: 3
+        evidence: "en général, c'est une amende forfaitaire de 135 €"
+        explanation_vi: "Thường là phạt cố định 135 € (tối đa 750 €)."
+
+  - id: re-b1-0061
+    level: B1
+    topic: transports
+    format: notice
+    title: "Infraction à vélo et permis de conduire"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F20443", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous avez brûlé un feu rouge à vélo ? Vous ne perdrez pas de points sur votre permis de conduire. En revanche, vous pouvez payer une amende.
+      Et en cas d'infraction grave, par exemple si vous roulez en état d'ivresse ou mettez en danger la vie des autres, le juge peut suspendre votre permis de conduire.
+      Le code de la route s'applique aux cyclistes comme aux automobilistes : ils doivent respecter les règles de circulation et avoir l'équipement obligatoire.
+    questions:
+      - id: re-b1-0061-q1
+        prompt: "Un cycliste qui brûle un feu rouge…"
+        options: ["peut recevoir une amende, sans perdre de points", "perd trois points sur son permis", "ne risque rien, car il est à vélo", "doit repasser l'examen du permis de conduire"]
+        answer: 0
+        evidence: "Vous ne perdrez pas de points sur votre permis de conduire. En revanche, vous pouvez payer une amende."
+        explanation_vi: "Đi xe đạp vi phạm thì không bị trừ điểm bằng lái nhưng có thể bị phạt tiền."
+      - id: re-b1-0061-q2
+        prompt: "Quand le juge peut-il suspendre le permis d'un cycliste ?"
+        options: ["Après chaque infraction à vélo", "En cas d'infraction grave, comme l'ivresse", "S'il n'a pas de casque", "Jamais, car le vélo n'est pas une voiture à moteur"]
+        answer: 1
+        evidence: "en cas d'infraction grave, par exemple si vous roulez en état d'ivresse"
+        explanation_vi: "Vi phạm nghiêm trọng, ví dụ say rượu, thẩm phán có thể treo bằng lái."
+
+  - id: re-b1-0062
+    level: B1
+    topic: administration
+    format: notice
+    title: "Le permis de conduire, une pièce d'identité ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F11860", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le permis de conduire peut servir à prouver son identité, si la photo vous ressemble. Mais ce n'est pas toujours le cas : chaque administration ou entreprise choisit librement la liste des documents qu'elle accepte.
+      Par exemple, pour passer l'examen d'une nouvelle catégorie de permis, un Français ou un Européen peut présenter son permis au format carte bancaire, s'il est encore valable.
+      Et si vous déménagez ? Pas besoin de demander un nouveau permis : l'adresse n'est pas écrite sur le permis au format carte. Vous donnerez votre nouvelle adresse seulement lors d'une prochaine demande, par exemple après une perte ou un vol.
+    questions:
+      - id: re-b1-0062-q1
+        prompt: "Qui décide si le permis est accepté comme pièce d'identité ?"
+        options: ["Chaque administration ou entreprise", "Uniquement la police nationale", "La préfecture de votre région de naissance", "L'auto-école qui l'a délivré"]
+        answer: 0
+        evidence: "chaque administration ou entreprise choisit librement la liste des documents qu'elle accepte"
+        explanation_vi: "Mỗi cơ quan hay doanh nghiệp tự chọn loại giấy tờ họ chấp nhận."
+      - id: re-b1-0062-q2
+        prompt: "Pourquoi n'a-t-on pas besoin d'un nouveau permis après un déménagement ?"
+        options: ["Parce que l'adresse n'est pas écrite dessus", "Parce que la mairie le change seule", "Parce que le permis n'a pas de date", "Parce que l'ancien reste à l'ancienne adresse"]
+        answer: 0
+        evidence: "l'adresse n'est pas écrite sur le permis au format carte"
+        explanation_vi: "Bằng lái dạng thẻ không ghi địa chỉ."
+
+  - id: re-b1-0063
+    level: B1
+    topic: consommation
+    format: notice
+    title: "Carte de retrait ou carte bancaire ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F24415", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Une carte de retrait sert uniquement à retirer de l'argent aux distributeurs automatiques de billets. Certaines cartes ne fonctionnent qu'aux distributeurs de votre banque. Avec cette carte, impossible de payer vos achats, en magasin ou en ligne : elle peut donc vous aider à limiter vos dépenses.
+      Une carte bancaire permet de retirer de l'argent, mais aussi de payer chez les commerçants, par téléphone ou sur internet.
+      Elle peut être à débit immédiat : chaque achat est prélevé tout de suite sur votre compte. Elle peut aussi être à débit différé : le total des achats du mois est prélevé en une seule fois, à une date fixe.
+      Les deux cartes peuvent être payantes, selon votre convention de compte. Et si vous retirez de l'argent dans une autre banque, des frais peuvent s'ajouter.
+    questions:
+      - id: re-b1-0063-q1
+        prompt: "Pourquoi une carte de retrait peut-elle aider à limiter ses dépenses ?"
+        options: ["Parce qu'elle est toujours gratuite", "Parce qu'elle bloque le compte chaque mois", "Parce qu'elle ne marche qu'à l'étranger", "Parce qu'on ne peut pas payer ses achats avec"]
+        answer: 3
+        evidence: "impossible de payer vos achats, en magasin ou en ligne : elle peut donc vous aider à limiter vos dépenses"
+        explanation_vi: "Thẻ rút tiền không dùng để thanh toán mua hàng nên giúp hạn chế chi tiêu."
+      - id: re-b1-0063-q2
+        prompt: "Avec une carte à débit différé, les achats sont prélevés…"
+        options: ["immédiatement après chaque achat", "chaque semaine, le lundi", "seulement le jour où le compte devient vide", "en une seule fois par mois, à date fixe"]
+        answer: 3
+        evidence: "le total des achats du mois est prélevé en une seule fois, à une date fixe"
+        explanation_vi: "Débit différé: tổng tiền mua trong tháng bị trừ một lần vào ngày cố định."
+
+  - id: re-b1-0064
+    level: B1
+    topic: travail
+    format: notice
+    title: "Un jour de congé pour déménager ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F33902", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous déménagez et vous travaillez ? La loi ne prévoit aucun congé spécial pour un déménagement.
+      Cependant, la convention collective de votre secteur, un accord d'entreprise ou une habitude de l'entreprise peut en prévoir un, par exemple 1 ou 2 jours. Dans ce cas, l'employeur doit l'accepter, et ces jours sont payés : vous ne perdez pas de salaire.
+      Si rien n'est prévu dans votre entreprise, l'employeur peut refuser de vous donner des jours pour déménager. Pour savoir quelle convention collective s'applique, un simulateur en ligne permet de la chercher avec le nom de l'entreprise.
+    questions:
+      - id: re-b1-0064-q1
+        prompt: "Que dit la loi sur le congé pour déménagement ?"
+        options: ["Elle ne prévoit aucun congé spécial", "Elle donne deux jours payés à tous", "Elle donne un jour non payé", "Elle laisse le salarié choisir"]
+        answer: 0
+        evidence: "La loi ne prévoit aucun congé spécial pour un déménagement."
+        explanation_vi: "Luật không quy định ngày nghỉ riêng cho việc chuyển nhà."
+      - id: re-b1-0064-q2
+        prompt: "Si la convention collective prévoit un jour de congé, ce jour est…"
+        options: ["retiré du salaire", "payé à moitié", "payé normalement", "rattrapé le samedi"]
+        answer: 2
+        evidence: "ces jours sont payés : vous ne perdez pas de salaire"
+        explanation_vi: "Những ngày đó vẫn được trả lương, không bị mất tiền."
+
+  - id: re-b1-0065
+    level: B1
+    topic: travail
+    format: notice
+    title: "Une absence au travail doit être justifiée"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12734", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      L'employeur peut demander un justificatif pour toute absence, même d'une seule journée. Vous pouvez présenter, par exemple, un arrêt de travail, une attestation de rendez-vous médical, ou un congé déjà accepté par l'employeur.
+      Si vous êtes absent, prévenez votre employeur le plus vite possible, par téléphone, mail ou SMS.
+      Une absence sans justificatif est une faute. Elle peut entraîner un avertissement, et même un licenciement si elle se répète. L'employeur peut aussi retirer du salaire la journée non travaillée.
+      En cas de maladie, prévenez la Sécurité sociale dans les 48 heures : envoyez-lui les deux premiers feuillets de l'arrêt maladie, et le troisième à votre employeur.
+    questions:
+      - id: re-b1-0065-q1
+        prompt: "Dans quel délai faut-il prévenir la Sécurité sociale en cas d'arrêt maladie ?"
+        options: ["Une semaine", "Un mois", "48 heures", "24 heures"]
+        answer: 2
+        evidence: "prévenez la Sécurité sociale dans les 48 heures"
+        explanation_vi: "Phải báo cho Sécurité sociale trong vòng 48 giờ."
+      - id: re-b1-0065-q2
+        prompt: "À qui envoie-t-on le troisième feuillet de l'arrêt maladie ?"
+        options: ["Au médecin", "À la mairie", "À la Sécurité sociale", "À l'employeur"]
+        answer: 3
+        evidence: "et le troisième à votre employeur"
+        explanation_vi: "Tờ thứ ba gửi cho chủ lao động; hai tờ đầu gửi Sécurité sociale."
+      - id: re-b1-0065-q3
+        prompt: "Que peut faire l'employeur après une absence non justifiée ?"
+        options: ["Annuler les congés de l'été", "Doubler les heures de la semaine", "Demander une amende à la police", "Retirer du salaire la journée d'absence"]
+        answer: 3
+        evidence: "L'employeur peut aussi retirer du salaire la journée non travaillée."
+        explanation_vi: "Chủ có thể trừ lương ngày không làm việc."
+
+  - id: re-b1-0066
+    level: B1
+    topic: travail
+    format: notice
+    title: "Partir en vacances juste après un arrêt maladie"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2179", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Votre arrêt maladie se termine juste avant vos vacances ? Vous pouvez partir en congés payés directement, sans revenir travailler une journée.
+      Une seule condition : respecter les dates de départ en congé que votre employeur avait fixées avant votre arrêt de travail.
+      Par exemple, si votre arrêt finit le jour qui précède la date prévue de vos congés, vous partez directement en vacances.
+    questions:
+      - id: re-b1-0066-q1
+        prompt: "Après un arrêt maladie, faut-il retravailler un jour avant les congés ?"
+        options: ["Oui, au moins une journée", "Oui, une semaine entière", "Seulement si le médecin le demande", "Non, on peut partir directement"]
+        answer: 3
+        evidence: "Vous pouvez partir en congés payés directement, sans revenir travailler une journée."
+        explanation_vi: "Có thể nghỉ phép ngay, không cần đi làm lại một ngày."
+      - id: re-b1-0066-q2
+        prompt: "Quelle condition faut-il respecter ?"
+        options: ["Une visite chez le médecin du travail", "Les dates de congé fixées avant l'arrêt", "L'accord écrit des collègues", "Un délai d'au moins deux jours entre les deux"]
+        answer: 1
+        evidence: "respecter les dates de départ en congé que votre employeur avait fixées avant votre arrêt de travail"
+        explanation_vi: "Phải giữ đúng ngày nghỉ phép mà chủ đã định trước khi bạn nghỉ ốm."
+
+  - id: re-b1-0067
+    level: B1
+    topic: consommation
+    format: notice
+    title: "Payer une facture par téléphone"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F36650", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Certaines factures, comme celles d'électricité ou les amendes routières, peuvent être payées par téléphone, en appelant un serveur vocal. On paie alors par carte bancaire.
+      Il faut donner à voix haute le numéro à 16 chiffres de la carte, sa date de validité (4 chiffres) et les 3 chiffres au dos de la carte.
+      Pour sécuriser le paiement, votre banque vous envoie généralement une notification sur son application : vous confirmez avec un code secret ou votre empreinte. Sans smartphone, demandez une solution à votre conseiller bancaire.
+      Attention : si vous avez payé sur un faux serveur, faites opposition sur votre carte le plus vite possible.
+    questions:
+      - id: re-b1-0067-q1
+        prompt: "Que faut-il faire si l'on a payé sur un serveur frauduleux ?"
+        options: ["Rappeler le même numéro le lendemain matin", "Envoyer une lettre au fournisseur", "Attendre la prochaine facture", "Faire opposition sur sa carte au plus vite"]
+        answer: 3
+        evidence: "faites opposition sur votre carte le plus vite possible"
+        explanation_vi: "Phải báo khóa thẻ (faire opposition) càng sớm càng tốt."
+      - id: re-b1-0067-q2
+        prompt: "Une personne sans smartphone doit…"
+        options: ["payer seulement en espèces", "ne jamais payer par téléphone", "envoyer un chèque à la banque", "demander une solution à son conseiller bancaire"]
+        answer: 3
+        evidence: "Sans smartphone, demandez une solution à votre conseiller bancaire."
+        explanation_vi: "Không có smartphone thì hỏi nhân viên tư vấn ngân hàng."
+
+  - id: re-b1-0068
+    level: B1
+    topic: administration
+    format: notice
+    title: "La carte d'identité est-elle obligatoire ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F11601", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Non, aucune loi n'oblige à avoir une carte d'identité.
+      Mais sans pièce d'identité, un contrôle d'identité prendra plus de temps. Et pour beaucoup de démarches, il faut prouver qui l'on est : passer un examen, s'inscrire à France Travail, voter, faire certaines opérations à la banque ou voyager à l'étranger.
+      À noter : la carte d'identité et le passeport prouvent l'identité, mais aussi la nationalité française.
+    questions:
+      - id: re-b1-0068-q1
+        prompt: "Que se passe-t-il lors d'un contrôle si l'on n'a pas de pièce d'identité ?"
+        options: ["On reçoit une amende immédiate", "On doit rentrer chez soi", "Rien, c'est sans importance", "Le contrôle prend plus de temps"]
+        answer: 3
+        evidence: "un contrôle d'identité prendra plus de temps"
+        explanation_vi: "Không có giấy tờ thì việc kiểm tra danh tính sẽ lâu hơn."
+      - id: re-b1-0068-q2
+        prompt: "En plus de l'identité, que prouve le passeport ?"
+        options: ["L'adresse du domicile", "Le niveau d'études", "La situation familiale", "La nationalité française"]
+        answer: 3
+        evidence: "prouvent l'identité, mais aussi la nationalité française"
+        explanation_vi: "Hộ chiếu và CMND chứng minh cả quốc tịch Pháp."
+
+  - id: re-b1-0069
+    level: B1
+    topic: administration
+    format: notice
+    title: "Où en est ma demande de passeport ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34757", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le passeport n'est pas fabriqué à la mairie : on ne peut donc pas le recevoir le jour de la demande.
+      Le délai dépend du lieu et de la période. Avant les vacances d'été, par exemple, il peut être plus long.
+      Si vous avez donné un numéro de portable, vous recevrez un SMS quand votre passeport sera prêt. Vous pouvez aussi suivre votre demande sur le site de l'ANTS.
+    questions:
+      - id: re-b1-0069-q1
+        prompt: "Pourquoi ne reçoit-on pas son passeport tout de suite ?"
+        options: ["Parce qu'il faut payer en deux fois", "Parce qu'il n'est pas fabriqué sur place", "Parce que la photo est vérifiée par la police", "Parce que la mairie est fermée l'été"]
+        answer: 1
+        evidence: "Le passeport n'est pas fabriqué à la mairie"
+        explanation_vi: "Hộ chiếu không được làm tại tòa thị chính nên không nhận ngay."
+      - id: re-b1-0069-q2
+        prompt: "Comment sait-on que le passeport est prêt ?"
+        options: ["La mairie envoie une lettre recommandée à domicile", "On reçoit un SMS, si on a donné son numéro", "Un agent passe à domicile", "On doit appeler chaque semaine"]
+        answer: 1
+        evidence: "vous recevrez un SMS quand votre passeport sera prêt"
+        explanation_vi: "Bạn sẽ nhận SMS nếu đã để lại số di động."
+
+  - id: re-b1-0070
+    level: B1
+    topic: santé
+    format: notice
+    title: "Angine ou cystite : le test à la pharmacie"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F37682", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Certains pharmaciens, après une formation, peuvent faire un test rapide en cas d'angine, pour les patients de 10 ans et plus, ou en cas d'infection urinaire simple (cystite), pour les femmes de 16 à 65 ans.
+      Avant le test, le pharmacien vérifie qu'il n'y a pas de contre-indication : une grossesse, un système immunitaire fragile, ou des informations médicales insuffisantes, par exemple si le patient ne maîtrise pas le français.
+      Si le test est positif, le pharmacien peut prescrire des antibiotiques sans ordonnance du médecin. Le test est remboursé à 70 % par l'Assurance maladie ; le reste est payé par la mutuelle.
+    questions:
+      - id: re-b1-0070-q1
+        prompt: "Qui peut faire un test d'angine à la pharmacie ?"
+        options: ["Seulement un adulte de plus de 18 ans", "Un patient de 10 ans ou plus", "Seulement une femme de 16 à 65 ans", "Un enfant de moins de 10 ans"]
+        answer: 1
+        evidence: "en cas d'angine, pour les patients de 10 ans et plus"
+        explanation_vi: "Xét nghiệm viêm họng cho bệnh nhân từ 10 tuổi trở lên."
+      - id: re-b1-0070-q2
+        prompt: "Quelle part du test rembourse l'Assurance maladie ?"
+        options: ["100 %", "50 %", "70 %", "30 %"]
+        answer: 2
+        evidence: "Le test est remboursé à 70 % par l'Assurance maladie"
+        explanation_vi: "Bảo hiểm y tế hoàn 70 %, phần còn lại do mutuelle trả."
+      - id: re-b1-0070-q3
+        prompt: "Pourquoi le pharmacien peut-il refuser le test à un patient ?"
+        options: ["Parce que le patient n'a pas de rendez-vous", "Parce que la pharmacie est trop petite", "Parce que le patient a moins de 16 ans", "Parce que les informations médicales sont insuffisantes"]
+        answer: 3
+        evidence: "des informations médicales insuffisantes, par exemple si le patient ne maîtrise pas le français"
+        explanation_vi: "Thiếu thông tin y tế (ví dụ không nói được tiếng Pháp) là một lý do loại trừ."

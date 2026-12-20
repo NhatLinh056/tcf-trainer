@@ -1,0 +1,318 @@
+# Texts adapted (shortened and reorganised) from Service-Public.gouv.fr "vos droits" pages
+# (DILA, Licence Ouverte 2.0 / Etalab), archive vosdroits-latest.zip retrieved 2026-12-19.
+# Facts are kept; wording is condensed. Questions and explanations are original.
+kind: reading
+items:
+  - id: re-b2-0029
+    level: B2
+    topic: consommation
+    format: notice
+    title: "Délai de réflexion, délai de rétractation : ne pas confondre"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F37911", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le délai de réflexion intervient avant la signature : c'est le temps laissé au consommateur, après avoir reçu une offre, pour lire le contrat, poser des questions ou comparer avec d'autres propositions. Pour un crédit immobilier, par exemple, on dispose de 10 jours après réception de l'offre ; pour une chirurgie esthétique, d'au moins 15 jours après la remise du devis, et ce délai ne peut pas être raccourci, même à la demande du patient.
+      Le délai de rétractation, lui, intervient après : le contrat est déjà conclu, mais on peut l'annuler sans avoir à se justifier. Il est de 14 jours pour un crédit à la consommation et de 7 jours pour un contrat avec une agence matrimoniale.
+      Pour les contrats conclus à distance, le professionnel doit informer le consommateur de ce droit. S'il ne le fait pas, le délai est prolongé de 12 mois.
+    questions:
+      - id: re-b2-0029-q1
+        prompt: "Quelle est la différence principale entre les deux délais ?"
+        options: ["L'un concerne les biens matériels, l'autre les services", "L'un précède la signature du contrat, l'autre la suit", "L'un est gratuit, l'autre est payant", "L'un dure une semaine, l'autre un mois"]
+        answer: 1
+        evidence: "Le délai de rétractation, lui, intervient après : le contrat est déjà conclu"
+        explanation_vi: "Thời gian suy nghĩ ở trước khi ký, thời gian rút lại ở sau khi hợp đồng đã ký."
+      - id: re-b2-0029-q2
+        prompt: "Un patient pressé peut-il réduire le délai avant une chirurgie esthétique ?"
+        options: ["Oui, s'il le demande par écrit", "Oui, si le chirurgien est d'accord", "Non, mais il peut payer un supplément", "Non, le délai de 15 jours est un minimum"]
+        answer: 3
+        evidence: "ce délai ne peut pas être raccourci, même à la demande du patient"
+        explanation_vi: "Không thể rút ngắn, kể cả khi bệnh nhân yêu cầu."
+      - id: re-b2-0029-q3
+        prompt: "Que se passe-t-il si un vendeur en ligne n'informe pas du droit de rétractation ?"
+        options: ["Le délai est prolongé de 12 mois", "Le contrat est automatiquement annulé", "Le vendeur rembourse le double", "Le consommateur perd ce droit"]
+        answer: 0
+        evidence: "S'il ne le fait pas, le délai est prolongé de 12 mois."
+        explanation_vi: "Không thông báo thì thời hạn rút lại được kéo dài thêm 12 tháng."
+
+  - id: re-b2-0030
+    level: B2
+    topic: transports
+    format: notice
+    title: "Covoiturage et assurance auto"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31403", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le covoiturage est un service rendu sans but lucratif : les passagers ne peuvent participer qu'aux frais du trajet, comme le carburant ou le péage. Le conducteur doit au minimum avoir l'assurance obligatoire de responsabilité civile, qui couvre aussi ses passagers.
+      Certaines situations peuvent toutefois priver le conducteur d'indemnisation, ou la réduire fortement : il a déclaré à son assureur ne pas utiliser sa voiture pour aller au travail, mais fait du covoiturage sur ce trajet ; il laisse le volant à un passager alors que son contrat l'interdit ; il conduit une voiture de fonction sans l'accord de son employeur.
+      Enfin, s'il demande aux passagers plus que leur part des frais, il réalise un bénéfice : il est alors considéré comme un transporteur professionnel, ce qui exige une assurance spécifique. Mieux vaut donc relire son contrat, voire souscrire une garantie covoiturage.
+    questions:
+      - id: re-b2-0030-q1
+        prompt: "Un conducteur fait payer à ses passagers plus que les frais du trajet. Que risque-t-il ?"
+        options: ["De perdre des points sur son permis", "De devoir rembourser le péage", "Rien, s'il a une assurance tous risques", "D'être considéré comme un transporteur professionnel"]
+        answer: 3
+        evidence: "il est alors considéré comme un transporteur professionnel, ce qui exige une assurance spécifique"
+        explanation_vi: "Thu quá phần chi phí là có lãi, bị coi là vận chuyển chuyên nghiệp, cần bảo hiểm riêng."
+      - id: re-b2-0030-q2
+        prompt: "Les passagers d'un covoiturage sont-ils assurés ?"
+        options: ["Non, chacun doit prendre sa propre assurance personnelle", "Seulement s'ils paient une partie du carburant", "Seulement sur l'autoroute", "Oui, par la responsabilité civile du conducteur"]
+        answer: 3
+        evidence: "l'assurance obligatoire de responsabilité civile, qui couvre aussi ses passagers"
+        explanation_vi: "Bảo hiểm trách nhiệm dân sự bắt buộc của tài xế cũng bảo vệ hành khách."
+
+  - id: re-b2-0031
+    level: B2
+    topic: voyage
+    format: notice
+    title: "La taxe de séjour"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2048", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      La taxe de séjour est payée par le vacancier, par personne et par nuit, dans la plupart des hébergements touristiques : hôtels, chambres d'hôtes, locations de vacances entre particuliers, campings, villages de vacances ou ports de plaisance.
+      Son montant varie selon le type d'hébergement et selon qu'il est classé ou non. Il doit être affiché chez le logeur et figurer sur la facture ; on peut aussi le connaître à la mairie ou à l'office de tourisme.
+      Le vacancier règle la taxe au logeur ou à la plateforme de réservation en ligne, qui la reverse ensuite à la commune.
+      Certaines personnes n'ont rien à payer, notamment les mineurs et les travailleurs saisonniers employés dans la commune. De même, une personne qui prouve qu'elle est domiciliée dans la commune en est exonérée, même si elle possède une résidence ailleurs.
+    questions:
+      - id: re-b2-0031-q1
+        prompt: "À qui revient finalement l'argent de la taxe de séjour ?"
+        options: ["Au logeur", "À la commune", "À la plateforme de réservation", "À l'office de tourisme"]
+        answer: 1
+        evidence: "qui la reverse ensuite à la commune"
+        explanation_vi: "Chủ chỗ ở hoặc nền tảng đặt phòng thu rồi nộp lại cho xã/thành phố."
+      - id: re-b2-0031-q2
+        prompt: "Qui ne paie pas la taxe de séjour ?"
+        options: ["Un retraité dans un camping", "Un adolescent de 15 ans en vacances", "Un couple de touristes dans une chambre d'hôtes", "Un touriste étranger à l'hôtel"]
+        answer: 1
+        evidence: "notamment les mineurs et les travailleurs saisonniers employés dans la commune"
+        explanation_vi: "Người dưới 18 tuổi được miễn."
+      - id: re-b2-0031-q3
+        prompt: "Où le montant de la taxe doit-il apparaître ?"
+        options: ["Uniquement sur le site du ministère", "Sur le contrat de location annuel", "Chez le logeur et sur la facture", "Sur l'avis d'impôt du propriétaire"]
+        answer: 2
+        evidence: "Il doit être affiché chez le logeur et figurer sur la facture"
+        explanation_vi: "Phải niêm yết tại chỗ ở và ghi trên hóa đơn."
+
+  - id: re-b2-0032
+    level: B2
+    topic: voyage
+    format: notice
+    title: "Voyager avec une carte d'identité « périmée »"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F32303", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Depuis 2014, la carte d'identité d'une personne majeure est valable 15 ans, et non plus 10. Les cartes encore valides au 1er janvier 2014 et délivrées à une personne majeure ont été prolongées automatiquement de 5 ans, sans que la date imprimée soit modifiée.
+      Pour un voyage à l'étranger, cette situation peut poser problème : il faut vérifier, sur le site Conseils aux voyageurs, quel document le pays de destination exige. Si vous avez un passeport valide, mieux vaut l'utiliser.
+      Sans passeport, et si le pays accepte la carte d'identité, vous pouvez demander à la renouveler en avance, en présentant un justificatif de voyage. Si le pays admet que la date inscrite ne soit pas la vraie date d'expiration, vous pouvez présenter aux autorités une fiche d'information traduite.
+    questions:
+      - id: re-b2-0032-q1
+        prompt: "Pourquoi une carte d'identité peut-elle être valable alors que sa date est dépassée ?"
+        options: ["La date inscrite ne concerne que les voyages", "Elle a été prolongée de 5 ans sans changement de la date imprimée", "Les cartes ne périment jamais en France", "La mairie ajoute un tampon chaque année"]
+        answer: 1
+        evidence: "ont été prolongées automatiquement de 5 ans, sans que la date imprimée soit modifiée"
+        explanation_vi: "Thẻ được tự động gia hạn 5 năm nhưng ngày in trên thẻ không đổi."
+      - id: re-b2-0032-q2
+        prompt: "Quel conseil le texte donne-t-il à une personne qui a un passeport valide ?"
+        options: ["Faire renouveler sa carte d'abord", "Voyager plutôt avec le passeport", "Emporter une fiche traduite", "Demander un visa dans tous les cas"]
+        answer: 1
+        evidence: "Si vous avez un passeport valide, mieux vaut l'utiliser."
+        explanation_vi: "Có hộ chiếu còn hạn thì nên dùng hộ chiếu."
+
+  - id: re-b2-0033
+    level: B2
+    topic: travail
+    format: notice
+    title: "Rappelé au travail pendant ses congés ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12791", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Pendant ses congés payés, le salarié n'est plus à la disposition de son employeur : celui-ci ne peut donc pas, en principe, lui demander de revenir travailler.
+      Une exception existe en cas de circonstances exceptionnelles. L'employeur doit alors justifier ce rappel et respecter les conditions prévues par la convention collective. Des compensations peuvent être accordées, comme le remboursement complet des frais de voyage ou des jours de congé supplémentaires, en plus de ceux qui n'ont pas pu être pris.
+      En cas de désaccord sur les raisons invoquées, seul le juge peut dire si le rappel était justifié.
+    questions:
+      - id: re-b2-0033-q1
+        prompt: "Dans quel cas un employeur peut-il rappeler un salarié en vacances ?"
+        options: ["Quand un collègue tombe malade", "Dès que le salarié est joignable par téléphone", "Pendant la première semaine de congés", "En cas de circonstances exceptionnelles justifiées"]
+        answer: 3
+        evidence: "Une exception existe en cas de circonstances exceptionnelles. L'employeur doit alors justifier ce rappel"
+        explanation_vi: "Chỉ khi có hoàn cảnh đặc biệt và chủ phải nêu lý do."
+      - id: re-b2-0033-q2
+        prompt: "Qui tranche un désaccord sur la légitimité du rappel ?"
+        options: ["Le juge", "Le médecin du travail", "Le comité social et économique", "L'inspecteur des impôts"]
+        answer: 0
+        evidence: "seul le juge peut dire si le rappel était justifié"
+        explanation_vi: "Chỉ thẩm phán mới quyết định việc gọi về có chính đáng không."
+
+  - id: re-b2-0034
+    level: B2
+    topic: travail
+    format: notice
+    title: "Quand l'employeur refuse des dates de congé"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F12803", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      L'employeur peut refuser les dates de congé demandées par un salarié, à condition que ce refus ne soit pas abusif : il peut être justifié par la continuité du service, une forte activité ou des circonstances exceptionnelles. Le congé est alors pris à une autre date.
+      La période de congés doit être annoncée aux salariés au moins deux mois à l'avance, et l'employeur ne peut plus modifier les dates de départ moins d'un mois avant.
+      Si l'employeur connaissait les dates demandées et n'a jamais répondu, le salarié qui part en congé ne commet pas de faute : ce n'est pas un abandon de poste.
+      En revanche, l'employeur ne peut jamais refuser un congé lié à un événement familial, comme un mariage, une naissance ou un décès.
+    questions:
+      - id: re-b2-0034-q1
+        prompt: "Un salarié part en congé sans réponse de son employeur, qui connaissait ses dates. Est-ce une faute ?"
+        options: ["Oui, c'est un abandon de poste", "Non, ce n'est pas un abandon de poste", "Oui, sauf s'il revient plus tôt", "Cela dépend de la durée du congé"]
+        answer: 1
+        evidence: "le salarié qui part en congé ne commet pas de faute : ce n'est pas un abandon de poste"
+        explanation_vi: "Chủ biết ngày nghỉ mà không phản hồi thì nhân viên đi nghỉ không có lỗi."
+      - id: re-b2-0034-q2
+        prompt: "Quel congé l'employeur ne peut-il jamais refuser ?"
+        options: ["Un congé pour la naissance d'un enfant", "Un congé pendant une forte activité", "Un congé demandé seulement trois jours avant le départ", "Un congé de plus de trois semaines"]
+        answer: 0
+        evidence: "l'employeur ne peut jamais refuser un congé lié à un événement familial, comme un mariage, une naissance ou un décès"
+        explanation_vi: "Nghỉ vì sự kiện gia đình (cưới, sinh con, tang) không thể bị từ chối."
+      - id: re-b2-0034-q3
+        prompt: "Jusqu'à quand l'employeur peut-il changer les dates de départ ?"
+        options: ["Jusqu'à la veille du départ", "Jusqu'à deux semaines avant", "À tout moment, sans délai", "Jusqu'à un mois avant le départ"]
+        answer: 3
+        evidence: "l'employeur ne peut plus modifier les dates de départ moins d'un mois avant"
+        explanation_vi: "Không được đổi ngày khi còn chưa đầy một tháng trước ngày đi."
+
+  - id: re-b2-0035
+    level: B2
+    topic: travail
+    format: notice
+    title: "S'habiller au travail : temps de travail ou non ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F18211", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Le temps passé à enfiler et à retirer une tenue de travail compte comme du temps de travail lorsque deux conditions sont réunies : le port de cette tenue est imposé (par la loi, la convention collective, le règlement intérieur ou le contrat), et l'habillage a lieu dans l'entreprise ou sur le lieu de travail, par exemple sur un chantier.
+      Dans ce cas, un accord collectif prévoit soit une contrepartie, en repos ou en argent, soit l'assimilation de ce temps à du travail effectif. À défaut d'accord, c'est le contrat de travail qui tranche.
+      Lorsque la tenue est imposée en raison des risques du métier, par exemple une combinaison spéciale pour un électricien, c'est à l'employeur de la fournir. Et toute tenue imposée doit être entretenue aux frais de l'employeur.
+    questions:
+      - id: re-b2-0035-q1
+        prompt: "Un salarié s'habille chez lui avant de partir au travail. Ce temps est-il payé ?"
+        options: ["Oui, si la tenue est imposée", "Non, l'habillage doit avoir lieu sur le lieu de travail", "Oui, dans tous les cas", "Seulement s'il travaille sur un chantier en plein air"]
+        answer: 1
+        evidence: "l'habillage a lieu dans l'entreprise ou sur le lieu de travail"
+        explanation_vi: "Một điều kiện là phải thay đồ tại nơi làm việc, thay ở nhà thì không tính."
+      - id: re-b2-0035-q2
+        prompt: "Qui paie le nettoyage d'une tenue imposée ?"
+        options: ["Le salarié", "L'employeur", "Les deux à parts égales", "La Sécurité sociale"]
+        answer: 1
+        evidence: "toute tenue imposée doit être entretenue aux frais de l'employeur"
+        explanation_vi: "Đồng phục bắt buộc thì chủ lao động chịu chi phí giặt giũ, bảo quản."
+
+  - id: re-b2-0036
+    level: B2
+    topic: travail
+    format: notice
+    title: "Vol d'affaires personnelles au travail"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F23582", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      L'employeur doit prendre les mesures utiles pour protéger les affaires personnelles de ses salariés : il est notamment tenu de prévoir un vestiaire ou un meuble sécurisé, avec des armoires individuelles fermant à clé ou par cadenas.
+      En cas de vol, sa responsabilité peut être engagée s'il a commis une faute : accès aux locaux non surveillé, absence de casier fermé, ou absence de réaction face à des vols répétés. Il n'est en revanche pas responsable en cas de force majeure, de faute du salarié — par exemple un casier laissé ouvert — ou si une clause de non-responsabilité est affichée dans l'entreprise. Une telle clause est toutefois interdite dans le règlement intérieur.
+      Le salarié voleur s'expose à un licenciement, à une condamnation pénale et à des dommages et intérêts. Faute d'accord, la victime peut saisir le conseil de prud'hommes.
+    questions:
+      - id: re-b2-0036-q1
+        prompt: "Dans quel cas l'employeur n'est-il pas responsable du vol ?"
+        options: ["Si l'entrée des locaux n'est pas surveillée", "S'il n'y a pas de vestiaire", "S'il ignore des vols répétés", "Si le salarié a oublié de fermer son casier"]
+        answer: 3
+        evidence: "faute du salarié — par exemple un casier laissé ouvert"
+        explanation_vi: "Lỗi của nhân viên (để tủ không khóa) thì chủ không chịu trách nhiệm."
+      - id: re-b2-0036-q2
+        prompt: "Où une clause de non-responsabilité est-elle interdite ?"
+        options: ["Sur un panneau d'affichage", "Dans le règlement intérieur", "Dans le hall d'entrée", "Sur le site internet de l'entreprise"]
+        answer: 1
+        evidence: "Une telle clause est toutefois interdite dans le règlement intérieur."
+        explanation_vi: "Không được ghi điều khoản miễn trách nhiệm trong nội quy công ty."
+
+  - id: re-b2-0037
+    level: B2
+    topic: travail
+    format: notice
+    title: "L'alcool sur le lieu de travail"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F32177", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Aucune boisson alcoolisée n'est autorisée sur le lieu de travail, à l'exception du vin, de la bière, du cidre et du poiré pendant les repas. L'employeur peut cependant limiter, voire interdire, ces boissons si elles menacent la santé ou la sécurité des salariés ; il l'inscrit alors dans le règlement intérieur ou dans une note de service.
+      Un contrôle d'alcoolémie est possible s'il a été prévu par ces documents, s'il est justifié par la nature du poste — lorsqu'un état d'ivresse ferait courir un danger aux personnes ou aux biens — et s'il est réalisé en présence d'un tiers. Le salarié peut le contester en demandant un second test.
+      L'employeur qui néglige ces risques s'expose à une amende de 10 000 € par salarié concerné. Le salarié qui ne respecte pas les règles risque une sanction pouvant aller jusqu'au licenciement pour faute grave.
+    questions:
+      - id: re-b2-0037-q1
+        prompt: "Quelles boissons alcoolisées sont en principe tolérées pendant les repas ?"
+        options: ["Vin, bière, cidre et poiré", "Toutes, avec modération", "Aucune, sans exception", "Seulement le champagne lors des fêtes"]
+        answer: 0
+        evidence: "à l'exception du vin, de la bière, du cidre et du poiré pendant les repas"
+        explanation_vi: "Rượu vang, bia, rượu táo, rượu lê được phép trong bữa ăn."
+      - id: re-b2-0037-q2
+        prompt: "Que peut faire un salarié qui conteste un contrôle d'alcoolémie ?"
+        options: ["Demander un second test", "Refuser de signer son contrat", "Exiger la présence d'un avocat", "Rentrer chez lui sans prévenir"]
+        answer: 0
+        evidence: "Le salarié peut le contester en demandant un second test."
+        explanation_vi: "Nhân viên có thể yêu cầu kiểm tra lần hai."
+      - id: re-b2-0037-q3
+        prompt: "Quelle condition rend un contrôle d'alcoolémie justifié ?"
+        options: ["Le salarié est arrivé en retard", "Un état d'ivresse au poste serait dangereux", "Le salarié a plus de cinquante ans", "L'entreprise compte plus de dix salariés"]
+        answer: 1
+        evidence: "lorsqu'un état d'ivresse ferait courir un danger aux personnes ou aux biens"
+        explanation_vi: "Khi say rượu ở vị trí đó gây nguy hiểm cho người hoặc tài sản."
+
+  - id: re-b2-0038
+    level: B2
+    topic: logement
+    format: notice
+    title: "Bruit chez les voisins : imposer une insonorisation"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F15837", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      En copropriété, un propriétaire peut être obligé d'insonoriser son logement si un trouble anormal du voisinage est établi. Ce trouble peut venir d'une isolation non conforme aux normes, de bruits qui dépassent ce que l'on tolère normalement en collectivité, ou d'un sol usé ou remplacé : les juges ont ainsi estimé que remplacer une moquette par du carrelage pouvait nuire aux voisins, en raison de la forte hausse des bruits d'impact.
+      La victime et le propriétaire peuvent s'entendre à l'amiable sur les travaux. À défaut, le juge peut ordonner au propriétaire responsable de les réaliser, au besoin avec une astreinte. Il ne peut pas, en revanche, demander à la victime de payer des travaux chez elle.
+      À noter : un locataire gêné par des voisins bruyants ne peut pas exiger de son propriétaire qu'il insonorise le logement, car l'insonorisation ne fait pas partie des critères de décence.
+    questions:
+      - id: re-b2-0038-q1
+        prompt: "Selon les juges, pourquoi remplacer une moquette par du carrelage peut-il poser problème ?"
+        options: ["Parce que le carrelage est interdit dans toutes les copropriétés", "Parce que cela coûte trop cher aux voisins", "Parce que la moquette isole du froid", "Parce que cela augmente fortement les bruits d'impact"]
+        answer: 3
+        evidence: "en raison de la forte hausse des bruits d'impact"
+        explanation_vi: "Thay thảm bằng gạch làm tiếng động va chạm tăng mạnh."
+      - id: re-b2-0038-q2
+        prompt: "Un locataire peut-il exiger de son propriétaire une insonorisation contre le bruit des voisins ?"
+        options: ["Oui, c'est une obligation du bail", "Oui, après un an de location", "Non, ce n'est pas un critère de décence", "Seulement si le loyer est élevé"]
+        answer: 2
+        evidence: "l'insonorisation ne fait pas partie des critères de décence"
+        explanation_vi: "Cách âm không nằm trong tiêu chuẩn nhà ở tối thiểu nên không thể đòi."
+
+  - id: re-b2-0039
+    level: B2
+    topic: environnement
+    format: notice
+    title: "Domestique, apprivoisé, de compagnie : quelle différence ?"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34904", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Un animal domestique appartient à une espèce que l'homme a modifiée par sélection, génération après génération, au point qu'elle diffère de sa forme sauvage d'origine. La liste de ces espèces est fixée par arrêté ministériel : on y trouve le chien, le chat et le cheval, mais aussi le porc, le dromadaire, la carpe koï ou le ver à soie. Toute espèce absente de cette liste est non domestique.
+      Un animal apprivoisé, lui, est simplement habitué au contact de l'homme : un animal non domestique peut donc être apprivoisé.
+      Quant à l'animal de compagnie, c'est un animal que l'on garde pour son plaisir. Il n'est pas forcément domestique, ni même apprivoisé. La détention des « nouveaux animaux de compagnie » d'espèces non domestiques obéit d'ailleurs à une réglementation particulière.
+    questions:
+      - id: re-b2-0039-q1
+        prompt: "Qu'est-ce qui définit un animal apprivoisé ?"
+        options: ["Il figure sur une liste officielle", "Il a été modifié par sélection", "Il vit obligatoirement dans une maison", "Il est habitué au contact de l'homme"]
+        answer: 3
+        evidence: "Un animal apprivoisé, lui, est simplement habitué au contact de l'homme"
+        explanation_vi: "Thú được thuần hóa (apprivoisé) chỉ là quen tiếp xúc với con người."
+      - id: re-b2-0039-q2
+        prompt: "Laquelle de ces affirmations est vraie selon le texte ?"
+        options: ["Tous les animaux apprivoisés sont domestiques", "Un animal de compagnie peut être non domestique", "Le ver à soie est une espèce sauvage", "Seuls les chiens et les chats sont des animaux domestiques"]
+        answer: 1
+        evidence: "Il n'est pas forcément domestique, ni même apprivoisé."
+        explanation_vi: "Thú cưng không nhất thiết là động vật thuần chủng (domestique)."
+
+  - id: re-b2-0040
+    level: B2
+    topic: transports
+    format: notice
+    title: "Contester une amende dans les transports en commun"
+    source: {name: "Service-Public.gouv.fr / DILA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31852", licence: etalab-2.0, retrieved: 2026-12-19}
+    text: |
+      Vous aviez un titre de transport valable sur votre téléphone, mais celui-ci s'est éteint juste avant le contrôle et vous avez reçu une amende ? Vous pouvez la contester.
+      Vous avez trois mois pour adresser une réclamation au service clients du transporteur, par lettre recommandée avec avis de réception.
+      Si la réponse ne vous satisfait pas, ou si vous n'avez rien reçu au bout d'un mois, vous pouvez saisir le médiateur de la compagnie, par exemple celui de la SNCF ou de la RATP. Pendant la médiation, le recouvrement de l'amende est suspendu.
+    questions:
+      - id: re-b2-0040-q1
+        prompt: "Comment faut-il envoyer la réclamation ?"
+        options: ["Par lettre recommandée avec avis de réception", "Par un simple mail au contrôleur", "Par téléphone au service clients", "En la remettant au guichet de la gare"]
+        answer: 0
+        evidence: "par lettre recommandée avec avis de réception"
+        explanation_vi: "Gửi thư bảo đảm có báo nhận."
+      - id: re-b2-0040-q2
+        prompt: "Que se passe-t-il pour l'amende pendant la médiation ?"
+        options: ["Son montant est doublé", "Elle doit être payée tout de suite", "Son recouvrement est suspendu", "Elle est automatiquement annulée"]
+        answer: 2
+        evidence: "Pendant la médiation, le recouvrement de l'amende est suspendu."
+        explanation_vi: "Trong thời gian hòa giải, việc thu tiền phạt tạm dừng."
