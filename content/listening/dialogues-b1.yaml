@@ -1,0 +1,311 @@
+kind: listening
+items:
+  - id: li-b1-0076
+    level: B1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as vu le message de la compagnie ? Notre car partira à neuf heures et quart au lieu de neuf heures."}
+      - {voice: m2, text: "Tant mieux, je pourrai prendre le bus de huit heures et demie pour aller à la gare."}
+      - {voice: f1, text: "Attends, le départ se fait devant la piscine cette fois. Le bus y arrive à neuf heures vingt."}
+      - {voice: m2, text: "Ah, dans ce cas, je prendrai celui d'avant. Tu me gardes une place ?"}
+    prompt: "Pourquoi l'homme va-t-il prendre un bus plus tôt ?"
+    options: ["Son car part en avance.", "Le point de départ a changé.", "Son amie veut passer à la gare.", "Le bus habituel a été supprimé."]
+    answer: 1
+    evidence: "le départ se fait devant la piscine cette fois. Le bus y arrive à neuf heures vingt."
+    explanation_vi: "Xe khách lùi giờ khởi hành đến 9 giờ 15 nhưng đổi điểm đón sang bể bơi. Xe buýt quen thuộc đến đó lúc 9 giờ 20, muộn mất năm phút."
+
+  - id: li-b1-0077
+    level: B1
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Léa, tu as eu le temps de lire mon compte rendu ? J'aimerais l'envoyer aux autres avant midi."}
+      - {voice: f2, text: "Oui, on comprend bien pourquoi on a choisi ce fournisseur. Par contre, quand tu écris « on appellera les clients », tu parles de qui ?"}
+      - {voice: m1, text: "De Paul et de moi. Je pensais que tout le monde le savait."}
+      - {voice: f2, text: "Les nouveaux, peut-être pas. Mets vos deux noms, et pour moi, c'est bon."}
+    prompt: "Que manque-t-il dans le document selon Léa ?"
+    options: ["La liste des nouveaux clients.", "Les raisons du choix du fournisseur.", "La date des prochains appels.", "Le nom des personnes chargées des appels."]
+    answer: 3
+    evidence: "Les nouveaux, peut-être pas. Mets vos deux noms, et pour moi, c'est bon."
+    explanation_vi: "Léa muốn ghi rõ ai sẽ gọi cho khách hàng để nhân viên mới cũng biết. Lý do chọn nhà cung cấp đã rõ."
+
+  - id: li-b1-0078
+    level: B1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f2, text: "Alors, ton cours de poterie ? Tu as réussi à faire les six bols que tu voulais offrir à tes parents ?"}
+      - {voice: m1, text: "J'en ai fait deux. Enfin, deux qui tiennent debout ! La prof m'a proposé de terminer les autres à ma place."}
+      - {voice: f2, text: "Tu as accepté ? Leur anniversaire de mariage, c'est dimanche, non ?"}
+      - {voice: m1, text: "Justement, je voulais leur offrir quelque chose fait de mes mains. Ils auront chacun un bol, et voilà."}
+    prompt: "Pourquoi l'homme se contente-t-il de deux bols ?"
+    options: ["Il tient à les fabriquer lui-même.", "Ses parents ont peu de place chez eux.", "Son professeur manque de temps.", "Il préfère garder les autres pour lui."]
+    answer: 0
+    evidence: "je voulais leur offrir quelque chose fait de mes mains."
+    explanation_vi: "Anh muốn tự tay làm quà nên chỉ tặng hai chiếc bát mình làm được, dù cô giáo đề nghị làm nốt số còn lại."
+
+  - id: li-b1-0079
+    level: B1
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous cherchez toujours quelqu'un pour votre chambre libre ? Mon stage commence lundi et je n'ai encore rien trouvé."}
+      - {voice: f1, text: "Oui, mais vous avez vu que c'est une location de septembre à décembre seulement ?"}
+      - {voice: m2, text: "Ça m'arrange, mon stage dure trois mois. Par contre, je travaille souvent de nuit. La chambre donne sur la rue ?"}
+      - {voice: f1, text: "Non, sur la cour. On entend juste les enfants de l'école à la récréation."}
+      - {voice: m2, text: "Ah, c'est justement à cette heure-là que je dors."}
+    prompt: "Qu'est-ce qui risque de gêner le stagiaire dans ce logement ?"
+    options: ["La courte durée de la location.", "Le bruit de la circulation le soir.", "Les jeux des élèves dans la journée.", "La distance entre l'école et son travail."]
+    answer: 2
+    evidence: "On entend juste les enfants de l'école à la récréation. Ah, c'est justement à cette heure-là que je dors."
+    explanation_vi: "Anh làm ca đêm nên ngủ ban ngày. Tiếng học sinh giờ ra chơi trùng với giờ anh ngủ, còn thời hạn thuê lại phù hợp."
+
+  - id: li-b1-0080
+    level: B1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "J'ai raté la première séance de l'atelier d'écriture. Tu pourrais me prêter tes notes pour que je rattrape un peu ?"}
+      - {voice: m1, text: "Je n'ai presque rien écrit. On a surtout lu à voix haute des textes qu'on aimait bien."}
+      - {voice: f1, text: "Et pour mardi, il faut déjà inventer une histoire ?"}
+      - {voice: m1, text: "Pas encore. On doit apporter un objet qui nous rappelle un souvenir et raconter ce souvenir aux autres, sans lire."}
+      - {voice: f1, text: "Tiens, je sais déjà quelle photo je vais prendre !"}
+    prompt: "Que devront faire les participants mardi ?"
+    options: ["Lire un extrait de leur livre préféré.", "Rédiger une histoire à partir d'une photo.", "Évoquer un moment de leur vie à l'oral.", "Présenter les notes de la première séance."]
+    answer: 2
+    evidence: "On doit apporter un objet qui nous rappelle un souvenir et raconter ce souvenir aux autres, sans lire."
+    explanation_vi: "Mỗi người mang một đồ vật gợi kỷ niệm rồi kể lại bằng lời. Đọc văn bản yêu thích là hoạt động của buổi trước."
+
+  - id: li-b1-0081
+    level: B1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, j'ai commandé cette veste sur votre site. Elle est un peu grande, je voudrais essayer la taille en dessous."}
+      - {voice: f2, text: "On vient de vendre la dernière ce matin. Je peux vous rembourser ou en faire venir une de notre magasin de Lille."}
+      - {voice: m2, text: "Ça prendrait combien de temps ? C'est pour un mariage samedi."}
+      - {voice: f2, text: "Elle serait ici vendredi, en fin de journée."}
+      - {voice: m2, text: "J'ai mon train à midi. Remboursez-moi, je vais faire un tour dans les autres boutiques."}
+    prompt: "Que décide le client à la fin de la conversation ?"
+    options: ["De récupérer son argent.", "De retirer la veste à Lille.", "De garder la taille reçue.", "De revenir vendredi soir."]
+    answer: 0
+    evidence: "Remboursez-moi, je vais faire un tour dans les autres boutiques."
+    explanation_vi: "Áo đúng cỡ chỉ đến cuối ngày thứ Sáu, khi anh đã đi tàu. Anh xin hoàn tiền để tìm mua ở nơi khác."
+
+  - id: li-b1-0082
+    level: B1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Dis, tu as vu ces grands bacs en bois au bout de la rue ? On va enfin avoir un jardin partagé ?"}
+      - {voice: m2, text: "C'était le projet de départ. Seulement, après les analyses, la mairie a déconseillé de faire pousser des légumes sur ce terrain."}
+      - {voice: f2, text: "Et du coup, on va les laisser vides ?"}
+      - {voice: m2, text: "Au contraire, samedi on y plante des fleurs pour attirer les abeilles. Si tu veux venir, il nous manque encore deux personnes."}
+    prompt: "Pourquoi les habitants ont-ils modifié leur projet ?"
+    options: ["Ils n'ont pas trouvé assez de bénévoles.", "Ils ont reçu trop de graines de fleurs.", "Ils manquent de place pour les légumes.", "Le sol ne convient pas au potager."]
+    answer: 3
+    evidence: "après les analyses, la mairie a déconseillé de faire pousser des légumes sur ce terrain."
+    explanation_vi: "Sau khi phân tích đất, chính quyền khuyên tránh trồng rau ở đó. Việc còn thiếu hai người là chuyện của buổi trồng hoa sắp tới."
+
+  - id: li-b1-0083
+    level: B1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu écoutes toujours cette émission sur les métiers anciens ? Je l'ai cherchée dimanche matin, à la place il y avait du sport."}
+      - {voice: f1, text: "Oui, ils ont changé les horaires en septembre. Maintenant, ça passe le mercredi, quand je suis au bureau."}
+      - {voice: m1, text: "Alors tu l'écoutes en travaillant ?"}
+      - {voice: f1, text: "Impossible, on est six dans la même pièce ! Je télécharge l'épisode le soir et je l'écoute le lendemain dans le métro, en allant au bureau."}
+    prompt: "Quand la femme écoute-t-elle habituellement l'émission depuis septembre ?"
+    options: ["Le mercredi au bureau.", "Le jeudi en allant travailler.", "Le dimanche avant le sport.", "Le mercredi soir chez elle."]
+    answer: 1
+    evidence: "Je télécharge l'épisode le soir et je l'écoute le lendemain dans le métro, en allant au bureau."
+    explanation_vi: "Chương trình phát vào thứ Tư. Cô tải về tối hôm đó và nghe hôm sau, tức thứ Năm, trên tàu điện ngầm."
+
+  - id: li-b1-0084
+    level: B1
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: f1, text: "Je viens pour inscrire ma fille à la cantine. J'ai rempli le formulaire sur Internet, mais je n'ai pas reçu de confirmation."}
+      - {voice: m2, text: "Vous avez bien cliqué sur le bouton vert en bas de la page ?"}
+      - {voice: f1, text: "Oui, et après, il y avait un message qui disait que mon dossier était complet."}
+      - {voice: m2, text: "Dans ce cas, inutile de recommencer. Les confirmations partent toutes ensemble le vendredi. Si lundi vous n'avez toujours rien, rappelez-nous."}
+    prompt: "Que doit faire la mère pour le moment ?"
+    options: ["Attendre le prochain envoi.", "Remplir un nouveau formulaire.", "Rappeler la mairie vendredi.", "Compléter le dossier sur place."]
+    answer: 0
+    evidence: "Dans ce cas, inutile de recommencer. Les confirmations partent toutes ensemble le vendredi."
+    explanation_vi: "Hồ sơ đã đủ nên chị chỉ cần chờ đợt gửi thư xác nhận vào thứ Sáu. Đến thứ Hai vẫn chưa nhận được thì mới gọi lại."
+
+  - id: li-b1-0085
+    level: B1
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu veux que je réserve la visite guidée du château pour demain matin ? Il reste encore des places à dix heures."}
+      - {voice: f1, text: "J'aimerais bien, mais tu te souviens de la visite du musée hier ? À la fin, les petits n'écoutaient plus rien."}
+      - {voice: m2, text: "On peut aussi prendre le livret avec les énigmes. C'est le même parcours, sauf qu'on avance à notre rythme."}
+      - {voice: f1, text: "Bonne idée ! Comme ça, on pourra faire une pause dans le jardin quand ils seront fatigués."}
+    prompt: "Quel avantage les parents voient-ils dans la visite avec le livret ?"
+    options: ["Ils pourront entrer avant dix heures.", "Ils découvriront de nouvelles salles.", "Ils choisiront quand s'arrêter.", "Ils auront un guide pour les enfants."]
+    answer: 2
+    evidence: "on pourra faire une pause dans le jardin quand ils seront fatigués."
+    explanation_vi: "Với cuốn hướng dẫn có câu đố, cả nhà có thể nghỉ khi bọn trẻ mệt. Lộ trình vẫn như cũ."
+
+  - id: li-b1-0086
+    level: B1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "Papa, tu ne m'as pas dit ce que tu pensais de l'album de vacances que j'ai mis en ligne."}
+      - {voice: m1, text: "Les photos sont superbes. J'ai même essayé d'en ajouter deux ou trois de mon téléphone, mais je ne vois pas comment faire."}
+      - {voice: f2, text: "Ah, c'est moi ! J'ai envoyé le même lien à toute la famille pour que vous puissiez regarder les images. Attends, je vais t'autoriser à en mettre aussi."}
+      - {voice: m1, text: "Parfait, tu verras celles du bateau, elles sont très drôles."}
+    prompt: "Pourquoi le père n'a-t-il pas pu ajouter ses photos ?"
+    options: ["Il a oublié de créer un compte.", "Il pouvait seulement les regarder.", "Il a envoyé le lien à la mauvaise personne.", "Il a perdu les images de son téléphone."]
+    answer: 1
+    evidence: "Attends, je vais t'autoriser à en mettre aussi."
+    explanation_vi: "Ban đầu người bố chỉ có quyền xem ảnh. Con gái sẽ cấp thêm quyền đăng ảnh cho ông."
+
+  - id: li-b1-0087
+    level: B1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m1, text: "C'est vrai que vous allez fermer le café de l'association le samedi ? C'est pourtant le jour où il y a le plus de monde."}
+      - {voice: f2, text: "Justement, on passe notre temps à servir des boissons et personne n'a une minute pour discuter avec les gens qui viennent seuls."}
+      - {voice: m1, text: "Et si on proposait aux habitués de donner un coup de main au comptoir ?"}
+      - {voice: f2, text: "C'est ce qu'on va essayer dès samedi prochain. On décidera à la fin du mois si on continue."}
+    prompt: "Qu'espère obtenir l'association grâce à l'aide des habitués ?"
+    options: ["Vendre davantage de boissons le week-end.", "Ouvrir le café un jour de plus par semaine.", "Attirer de nouveaux clients le samedi.", "Pouvoir parler davantage aux visiteurs."]
+    answer: 3
+    evidence: "personne n'a une minute pour discuter avec les gens qui viennent seuls."
+    explanation_vi: "Các thành viên bận phục vụ đến mức không có thời gian trò chuyện với khách đi một mình. Họ sẽ nhờ khách quen phụ quầy để có thể tiếp chuyện khách."
+
+  - id: li-b1-0088
+    level: B1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "On fait toujours la soupe de courge pour la fête de quartier ? J'allais passer au marché acheter de quoi la préparer."}
+      - {voice: m1, text: "Pour les légumes, c'est réglé. La ferme d'à côté nous donne ceux qu'elle n'a pas vendus ce matin."}
+      - {voice: f1, text: "Génial ! Et le pain, j'en prends combien ?"}
+      - {voice: m1, text: "Le boulanger s'en charge. Par contre, je viens de compter les bols, on en a à peine vingt pour cinquante personnes."}
+      - {voice: f1, text: "Je vais demander à la cantine de nous en prêter."}
+    prompt: "Qu'est-ce que la femme va essayer de trouver ?"
+    options: ["Des légumes pour la soupe.", "De la vaisselle en plus.", "Du pain pour cinquante personnes.", "Une salle pour le repas."]
+    answer: 1
+    evidence: "je viens de compter les bols, on en a à peine vingt pour cinquante personnes. Je vais demander à la cantine de nous en prêter."
+    explanation_vi: "Họ chỉ có khoảng 20 chiếc bát cho 50 người nên cô sẽ hỏi mượn thêm ở nhà ăn. Rau và bánh mì đều đã có người lo."
+
+  - id: li-b1-0089
+    level: B1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as trouvé une idée pour le départ de Nadia ? On avait parlé de lui offrir une grande plante pour son balcon."}
+      - {voice: f2, text: "Oui, mais elle déménage à l'autre bout du pays. Je la vois mal monter dans le train avec un arbre sous le bras !"}
+      - {voice: m2, text: "Alors, une carte cadeau ? Chacun met ce qu'il veut."}
+      - {voice: f2, text: "J'aurais préféré quelque chose de plus personnel. Et si chacun lui écrivait un petit mot au dos d'une photo de l'équipe ?"}
+      - {voice: m2, text: "Ça, ça lui plairait !"}
+    prompt: "Quel cadeau les collègues retiennent-ils finalement pour Nadia ?"
+    options: ["Une plante pour son balcon.", "Un billet de train pour son départ.", "Une carte à utiliser en magasin.", "Une photo avec des messages."]
+    answer: 3
+    evidence: "Et si chacun lui écrivait un petit mot au dos d'une photo de l'équipe ? Ça, ça lui plairait !"
+    explanation_vi: "Họ chọn viết lời nhắn sau tấm ảnh tập thể. Chậu cây cồng kềnh khi đi tàu, còn thẻ quà tặng chưa đủ ý nghĩa riêng."
+
+  - id: li-b1-0090
+    level: B1
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f2, text: "Ça fait trois fois que je fais le tour de la place. Tu es sûr qu'il y a un parking sous le marché ?"}
+      - {voice: m2, text: "Oui, mais depuis qu'ils ont élargi le trottoir devant la poste, on ne peut plus y entrer de ce côté-là."}
+      - {voice: f2, text: "Je dois repartir vers le pont, alors ?"}
+      - {voice: m2, text: "Non, reste sur la place. Juste après la pharmacie, tourne à droite. Tu verras la nouvelle entrée en face de la boulangerie."}
+    prompt: "Où se trouve maintenant l'entrée du parking ?"
+    options: ["Devant la poste.", "À côté du pont.", "Face à la boulangerie.", "Sous la pharmacie."]
+    answer: 2
+    evidence: "Tu verras la nouvelle entrée en face de la boulangerie."
+    explanation_vi: "Lối vào mới đối diện tiệm bánh. Hiệu thuốc chỉ là mốc để rẽ phải, còn phía bưu điện là lối cũ."
+
+  - id: li-b1-0091
+    level: B1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour, on m'a laissé un message pour avancer mon rendez-vous chez le dentiste. J'avais rendez-vous jeudi à seize heures."}
+      - {voice: f1, text: "Oui, une place s'est libérée mardi matin. Comme vous nous aviez demandé de vous prévenir, je vous l'ai mise de côté."}
+      - {voice: m1, text: "C'est gentil, mais mardi je dois accompagner mon fils à une sortie scolaire. Vous auriez encore le mercredi soir ?"}
+      - {voice: f1, text: "Cette semaine, non. Sinon, il y a mercredi prochain à dix-huit heures."}
+      - {voice: m1, text: "Ça fait un peu loin. Gardons la date de départ."}
+    prompt: "Quand le patient ira-t-il chez le dentiste ?"
+    options: ["Jeudi après-midi.", "Mardi matin.", "Mercredi prochain à dix-huit heures.", "Ce mercredi soir."]
+    answer: 0
+    evidence: "Ça fait un peu loin. Gardons la date de départ."
+    explanation_vi: "« Gardons la date de départ » có nghĩa là giữ lịch ban đầu, lúc 16 giờ thứ Năm. Anh bận sáng thứ Ba và không muốn chờ đến thứ Tư tuần sau."
+
+  - id: li-b1-0092
+    level: B1
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Dis-moi, Hugo, ça te dérangerait de prendre ma place à l'accueil vendredi matin ? J'ai enfin obtenu un rendez-vous pour visiter un appartement."}
+      - {voice: m2, text: "Vendredi, je dois former la nouvelle stagiaire. À quelle heure tu serais de retour ?"}
+      - {voice: f1, text: "Vers onze heures. Si ça t'arrange, je peux m'occuper d'elle l'après-midi."}
+      - {voice: m2, text: "En fait, elle doit apprendre à recevoir les visiteurs. Autant qu'elle passe la matinée avec moi à l'entrée !"}
+      - {voice: f1, text: "Tu me sauves, merci !"}
+    prompt: "Comment Hugo compte-t-il s'organiser vendredi matin ?"
+    options: ["Il décalera la visite de l'appartement.", "Il laissera la stagiaire seule à l'entrée.", "Il reportera la formation à l'après-midi.", "Il formera la stagiaire à l'accueil."]
+    answer: 3
+    evidence: "elle doit apprendre à recevoir les visiteurs. Autant qu'elle passe la matinée avec moi à l'entrée !"
+    explanation_vi: "Hugo sẽ vừa trực thay đồng nghiệp vừa hướng dẫn thực tập sinh đón khách. Anh không cần dời buổi hướng dẫn sang chiều."
+
+  - id: li-b1-0093
+    level: B1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "J'ai reçu les résultats du test de français. Ils me proposent le groupe du soir, mais j'hésite à m'inscrire."}
+      - {voice: f1, text: "À cause des horaires ? Tu finis pourtant assez tôt cette année."}
+      - {voice: m2, text: "Non, j'ai vu le programme. Il y a surtout des exercices de grammaire. Moi, quand je dois prendre la parole, je cherche mes mots et je finis par me taire."}
+      - {voice: f1, text: "Va voir les ateliers du samedi. On y organise des débats autour d'articles de presse."}
+      - {voice: m2, text: "Ah oui, ça me conviendrait mieux."}
+    prompt: "Que recherche surtout cet étudiant ?"
+    options: ["Des occasions de s'exprimer.", "Un cours après ses heures de travail.", "Une préparation au test de niveau.", "Des explications sur les règles de grammaire."]
+    answer: 0
+    evidence: "quand je dois prendre la parole, je cherche mes mots et je finis par me taire."
+    explanation_vi: "Anh khó tìm từ khi phát biểu nên muốn có dịp luyện nói. Buổi tranh luận thứ Bảy phù hợp với anh hơn lớp chủ yếu học ngữ pháp."
+
+  - id: li-b1-0094
+    level: B1
+    topic: quotidien
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu as pu récupérer le colis de ta sœur en rentrant ? J'ai vu que le point relais fermait à dix-neuf heures."}
+      - {voice: m1, text: "Je suis arrivé largement à temps. Mais la dame m'a demandé le code que ma sœur avait reçu par téléphone."}
+      - {voice: f2, text: "Elle ne te l'avait pas transmis ?"}
+      - {voice: m1, text: "Si, sauf que j'ai deux messages d'elle avec des numéros. J'ai donné celui de la livraison de la semaine dernière."}
+      - {voice: f2, text: "Et tu n'as pas essayé l'autre ?"}
+      - {voice: m1, text: "Si, et cette fois, je suis reparti avec le paquet."}
+    prompt: "Qu'est-ce qui a d'abord empêché l'homme de retirer le colis ?"
+    options: ["Le magasin venait de fermer.", "Sa sœur avait effacé le message.", "Il utilisait un ancien code.", "Le paquet était déjà reparti."]
+    answer: 2
+    evidence: "J'ai donné celui de la livraison de la semaine dernière."
+    explanation_vi: "Lúc đầu anh đưa nhầm mã nhận hàng của tuần trước. Cửa hàng vẫn mở và anh đã lấy được gói hàng khi thử mã còn lại."
+
+  - id: li-b1-0095
+    level: B1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, tu vas renouveler ton abonnement au cinéma ? Avec toutes les séances où je t'ai vue cet hiver, tu as dû faire de belles économies !"}
+      - {voice: f2, text: "C'est ce que je croyais aussi. Mais j'ai fait le calcul sur toute l'année, en comptant les mois d'été où je n'y vais presque jamais."}
+      - {voice: m1, text: "Et ça donne quoi ?"}
+      - {voice: f2, text: "À deux euros près, j'aurais payé la même chose en prenant des billets à l'unité. Alors cette année, je vais faire sans."}
+    prompt: "Pourquoi la femme renonce-t-elle à son abonnement ?"
+    options: ["Elle ne va plus au cinéma l'hiver.", "Elle économise très peu sur l'année.", "Elle trouve les billets moins chers en été.", "Elle juge les séances trop peu nombreuses."]
+    answer: 1
+    evidence: "À deux euros près, j'aurais payé la même chose en prenant des billets à l'unité."
+    explanation_vi: "Tính cả năm, số tiền mua vé lẻ và phí đăng ký chỉ chênh nhau hai euro. Dù đi xem nhiều vào mùa đông, cô gần như không đi vào mùa hè."

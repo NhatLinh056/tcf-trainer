@@ -1,0 +1,182 @@
+# Held-out mock exam, form B. Texts and questions are original.
+kind: structures
+items:
+  - id: ex-b-st-01
+    level: A1
+    split: exam
+    exam_form: B
+    topic: present
+    prompt: "À quelle heure ___-vous le petit déjeuner ?"
+    options: ["prends", "prennent", "prenez", "prenons"]
+    answer: 2
+    explanation_vi: "Với chủ ngữ « vous », động từ « prendre » ở hiện tại là « prenez ». Đảo ngữ khi đặt câu hỏi vẫn giữ cách chia này."
+
+  - id: ex-b-st-02
+    level: A1
+    split: exam
+    exam_form: B
+    topic: possessifs
+    prompt: "Léo range ___ chaussures sous son lit."
+    options: ["ses", "son", "sa", "leur"]
+    answer: 0
+    explanation_vi: "« Chaussures » ở số nhiều và người sở hữu là Léo nên dùng « ses ». « Son » đi với « lit » ở số ít."
+
+  - id: ex-b-st-03
+    level: A2
+    split: exam
+    exam_form: B
+    topic: articles
+    prompt: "Pour cette sauce, il faut un peu ___ crème fraîche."
+    options: ["la", "des", "du", "de"]
+    answer: 3
+    explanation_vi: "Sau cụm chỉ lượng « un peu », dùng « de » trực tiếp trước danh từ. Khi bỏ cụm chỉ lượng, ta mới nói « il faut de la crème »."
+
+  - id: ex-b-st-04
+    level: A2
+    split: exam
+    exam_form: B
+    topic: prepositions
+    prompt: "Nous allons ___ le coiffeur du village tous les deux mois."
+    options: ["dans", "chez", "aux", "en"]
+    answer: 1
+    explanation_vi: "Dùng « chez » khi đến chỗ người làm một nghề nào đó, như « chez le coiffeur ». Với địa điểm, có thể nói « au salon de coiffure »."
+
+  - id: ex-b-st-05
+    level: A2
+    split: exam
+    exam_form: B
+    topic: passe-compose
+    prompt: "Hier, les deux nageuses ___ du bassin en même temps."
+    options: ["ont sorti", "sont sorties", "sont sortis", "ont sorties"]
+    answer: 1
+    explanation_vi: "« Sortir du bassin » diễn tả di chuyển, dùng trợ động từ « être ». « Nageuses » là giống cái số nhiều nên viết « sorties »."
+
+  - id: ex-b-st-06
+    level: A2
+    split: exam
+    exam_form: B
+    topic: pronoms
+    prompt: "Tes voisins ont reçu le colis ? — Oui, je ___ ai remis le paquet en main propre."
+    options: ["les", "lui", "leur", "eux"]
+    answer: 2
+    explanation_vi: "« Remettre quelque chose à quelqu'un » có người nhận là bổ ngữ gián tiếp. « À tes voisins » được thay bằng « leur »."
+
+  - id: ex-b-st-07
+    level: B1
+    split: exam
+    exam_form: B
+    topic: y-en
+    prompt: "Tu songes encore à ce voyage au Pérou ? — Oui, j'___ pense souvent."
+    options: ["y", "en", "le", "lui"]
+    answer: 0
+    explanation_vi: "« Penser à » đi với một sự việc thì thay « à ce voyage » bằng « y ». « En » thường thay cụm bắt đầu bằng « de »."
+
+  - id: ex-b-st-08
+    level: B1
+    split: exam
+    exam_form: B
+    topic: relatifs
+    prompt: "Je me rappelle très bien le jour ___ le port a gelé."
+    options: ["qui", "dont", "que", "où"]
+    answer: 3
+    explanation_vi: "Ngày là mốc thời gian của sự việc « le port a gelé ». Đại từ quan hệ « où » ở đây có nghĩa là vào ngày đó."
+
+  - id: ex-b-st-09
+    level: B1
+    split: exam
+    exam_form: B
+    topic: si-hypothese
+    prompt: "Si tu connaissais le code, tu ___ ouvrir ce casier toi-même dès maintenant."
+    options: ["peux", "pourras", "pourrais", "as pu"]
+    answer: 2
+    explanation_vi: "Giả thiết trái với hiện tại dùng « si » và imparfait (« connaissais »). Kết quả dùng conditionnel présent của « pouvoir », tức « tu pourrais »."
+
+  - id: ex-b-st-10
+    level: B1
+    split: exam
+    exam_form: B
+    topic: subjonctif
+    prompt: "Le guide insiste pour que nous ___ le sentier balisé."
+    options: ["suivions", "suivons", "suivrons", "suivrions"]
+    answer: 0
+    explanation_vi: "Sau « insister pour que » cần subjonctif. Với « nous », động từ « suivre » có dạng « suivions »."
+
+  - id: ex-b-st-11
+    level: B1
+    split: exam
+    exam_form: B
+    topic: imparfait-pc
+    prompt: "Je traversais la place quand, tout à coup, deux pigeons ___ juste devant moi."
+    options: ["se poseront", "se sont posés", "se poseraient", "se sont posé"]
+    answer: 1
+    explanation_vi: "« Je traversais » tả hành động đang diễn ra. « Tout à coup » báo hiệu sự việc bất ngờ xen vào, dùng passé composé « se sont posés »."
+
+  - id: ex-b-st-12
+    level: B2
+    split: exam
+    exam_form: B
+    topic: relatifs
+    prompt: "Les contraintes ___ ce métier nous expose sont rarement évoquées."
+    options: ["desquelles", "lesquelles", "auxquels", "auxquelles"]
+    answer: 3
+    explanation_vi: "« Exposer quelqu'un à quelque chose » cần giới từ « à ». Với « les contraintes » giống cái số nhiều, « à » kết hợp với « lesquelles » thành « auxquelles »."
+
+  - id: ex-b-st-13
+    level: B2
+    split: exam
+    exam_form: B
+    topic: accord-participe
+    prompt: "En dix ans, mes deux tantes se sont ___ des centaines de lettres."
+    options: ["écrites", "écrit", "écrite", "écrits"]
+    answer: 1
+    explanation_vi: "Trong « écrire des lettres à quelqu'un », « se » thay cho người nhận. Bổ ngữ trực tiếp « des centaines de lettres » đứng sau nên « écrit » giữ nguyên."
+
+  - id: ex-b-st-14
+    level: B2
+    split: exam
+    exam_form: B
+    topic: connecteurs
+    prompt: "___ les prévisions alarmistes des organisateurs, le salon a attiré une foule record."
+    options: ["Bien que", "En dépit", "Malgré", "Quoique"]
+    answer: 2
+    explanation_vi: "« Malgré » đứng trước cụm danh từ để diễn tả sự nhượng bộ. « En dépit » cần thêm « de », ở đây sẽ là « en dépit des prévisions »."
+
+  - id: ex-b-st-15
+    level: B2
+    split: exam
+    exam_form: B
+    topic: pronoms
+    prompt: "Ces documents sont destinés à vos associés. Transmettez-___ sans tarder."
+    options: ["les-leur", "leur-les", "les-lui", "eux-leur"]
+    answer: 0
+    explanation_vi: "Ở mệnh lệnh khẳng định, « les » thay « ces documents » đứng trước « leur » thay « à vos associés ». Nối cả hai với động từ bằng dấu gạch ngang."
+
+  - id: ex-b-st-16
+    level: C1
+    split: exam
+    exam_form: B
+    topic: connecteurs
+    prompt: "___ promettre une date que nous ne pourrions tenir, autant reconnaître notre retard dès aujourd'hui."
+    options: ["Au point de", "Faute de", "Sous prétexte de", "Plutôt que de"]
+    answer: 3
+    explanation_vi: "« Plutôt que de… autant… » nêu hai lựa chọn và ưu tiên lựa chọn thứ hai. Người nói muốn thừa nhận chậm trễ thay vì hứa suông."
+
+  - id: ex-b-st-17
+    level: C1
+    split: exam
+    exam_form: B
+    topic: subjonctif
+    prompt: "Si convaincants que ___ ses arguments, ils ne lèvent pas cette objection."
+    options: ["soient", "sont", "seraient", "seront"]
+    answer: 0
+    explanation_vi: "Cấu trúc nhượng bộ « si + tính từ + que » mang nghĩa dù có… đến đâu và cần subjonctif. Chủ ngữ đảo ra sau là « ses arguments » nên dùng « soient »."
+
+  - id: ex-b-st-18
+    level: C1
+    split: exam
+    exam_form: B
+    topic: accord-participe
+    prompt: "Les trois heures que cette négociation a ___ ont paru interminables."
+    options: ["durées", "duré", "durée", "durés"]
+    answer: 1
+    explanation_vi: "Ở đây « durer » là nội động từ. « Trois heures » chỉ thời lượng, không phải bổ ngữ trực tiếp, nên phân từ « duré » không biến đổi."

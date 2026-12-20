@@ -1,0 +1,449 @@
+# Held-out mock exam, form C. Original material.
+kind: listening
+items:
+  - id: ex-c-li-01
+    level: A1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu joues au foot avec nous, Nina ?"}
+      - {voice: f1, text: "Non, merci. Je vais à la piscine avec Lou."}
+    prompt: "Où va Nina ?"
+    options: ["Au stade.", "À la piscine.", "À la plage.", "Au gymnase."]
+    answer: 1
+    evidence: "Je vais à la piscine"
+    explanation_vi: "Nina từ chối lời mời đá bóng để đi bơi cùng Lou."
+
+  - id: ex-c-li-02
+    level: A1
+    split: exam
+    exam_form: C
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "C'est ta sœur, là, avec le chapeau ?"}
+      - {voice: m2, text: "Non, c'est ma tante. Ma sœur est à côté, en bleu."}
+    prompt: "Qui porte un chapeau ?"
+    options: ["Sa grande sœur.", "La mère du garçon.", "Sa petite cousine.", "La tante du garçon."]
+    answer: 3
+    evidence: "Non, c'est ma tante"
+    explanation_vi: "« Ma tante » chỉ người cô, dì hoặc bác gái đội mũ. Chị hoặc em gái cậu mặc đồ xanh."
+
+  - id: ex-c-li-03
+    level: A1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f1, text: "Bienvenue au cinéma des Arts ! Pour le dessin animé, c'est la salle six. Le film français passe en salle deux."}
+    prompt: "Dans quelle salle peut-on voir le dessin animé ?"
+    options: ["La salle 6.", "La salle 2.", "La salle 10.", "La salle 12."]
+    answer: 0
+    evidence: "Pour le dessin animé, c'est la salle six"
+    explanation_vi: "Phòng 6 chiếu phim hoạt hình. Phòng 2 chiếu phim Pháp."
+
+  - id: ex-c-li-04
+    level: A1
+    split: exam
+    exam_form: C
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Un chocolat chaud, comme d'habitude ?"}
+      - {voice: f2, text: "Aujourd'hui, je prends un thé au citron, s'il vous plaît."}
+    prompt: "Quelle boisson commande la cliente ?"
+    options: ["Un café.", "Un chocolat.", "Un thé.", "Un jus de fruits."]
+    answer: 2
+    evidence: "je prends un thé au citron"
+    explanation_vi: "Khách gọi trà chanh hôm nay. Sô cô la nóng là món thường gọi."
+
+  - id: ex-c-li-05
+    level: A2
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as tout pour le cours de danse ?"}
+      - {voice: m2, text: "J'ai mon pantalon et mes chaussures. Mais je ne trouve plus mon tee-shirt blanc."}
+      - {voice: f1, text: "Regarde sur le canapé, je viens de le plier."}
+    prompt: "Que cherche le garçon ?"
+    options: ["Son tee-shirt.", "Son pantalon.", "Ses chaussures.", "Son sac de sport."]
+    answer: 0
+    evidence: "je ne trouve plus mon tee-shirt blanc"
+    explanation_vi: "Cậu ấy chưa tìm thấy áo phông trắng. Quần và giày đã có đủ."
+
+  - id: ex-c-li-06
+    level: A2
+    split: exam
+    exam_form: C
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour Éva, c'est papi. Pour mon anniversaire, on déjeune au restaurant dimanche. Samedi, je fais le gâteau à la maison. Tu viens m'aider ? Rappelle-moi après ton cours."}
+    prompt: "Que propose le grand-père à Éva pour samedi ?"
+    options: ["Déjeuner au restaurant.", "Préparer un gâteau.", "Faire les courses.", "Suivre un cours de cuisine."]
+    answer: 1
+    evidence: "Samedi, je fais le gâteau à la maison. Tu viens m'aider ?"
+    explanation_vi: "Ông rủ Éva làm bánh vào thứ Bảy. Cả nhà ăn ở nhà hàng vào Chủ nhật."
+
+  - id: ex-c-li-07
+    level: A2
+    split: exam
+    exam_form: C
+    topic: ville
+    format: announcement
+    script:
+      - {voice: f2, text: "La visite du jardin commence dans dix minutes. Attendez le guide devant la fontaine. Pour acheter vos billets, le guichet se trouve à gauche de la grande porte."}
+    prompt: "Où le groupe doit-il retrouver le guide ?"
+    options: ["Près du guichet.", "À la grande porte.", "À la sortie du jardin.", "Devant la fontaine."]
+    answer: 3
+    evidence: "Attendez le guide devant la fontaine"
+    explanation_vi: "Hướng dẫn viên sẽ gặp đoàn trước đài phun nước. Quầy vé ở bên trái cổng chính."
+
+  - id: ex-c-li-08
+    level: A2
+    split: exam
+    exam_form: C
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous louez des patins à glace ?"}
+      - {voice: f1, text: "Oui, quatre euros la paire pour les adultes et deux pour les enfants."}
+      - {voice: m2, text: "Et le casque pour mon fils ?"}
+      - {voice: f1, text: "C'est compris dans le prix."}
+    prompt: "Combien coûte la location des patins avec casque pour le fils ?"
+    options: ["4 euros.", "6 euros.", "2 euros.", "8 euros."]
+    answer: 2
+    evidence: "deux pour les enfants. Et le casque pour mon fils ? C'est compris dans le prix."
+    explanation_vi: "Giá thuê giày cho trẻ em là 2 euro. « Compris dans le prix » nghĩa là đã bao gồm cả mũ."
+
+  - id: ex-c-li-09
+    level: A2
+    split: exam
+    exam_form: C
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "On doit rendre notre dessin jeudi ?"}
+      - {voice: m1, text: "Jeudi, c'est pour la poésie. Le dessin, c'est pour vendredi."}
+      - {voice: f2, text: "Ah, tant mieux ! Je pourrai le finir mercredi chez mon père."}
+    prompt: "Quel jour faut-il donner le dessin au professeur ?"
+    options: ["Mercredi.", "Jeudi.", "Samedi.", "Vendredi."]
+    answer: 3
+    evidence: "Le dessin, c'est pour vendredi"
+    explanation_vi: "Hạn nộp tranh là thứ Sáu. Thứ Năm là hạn nộp bài thơ."
+
+  - id: ex-c-li-10
+    level: A2
+    split: exam
+    exam_form: C
+    topic: transports
+    format: voicemail
+    script:
+      - {voice: f1, text: "Salut Malik, c'est Anna. Le bus est encore en retard. Ne m'attends pas à l'arrêt, va directement au stade. J'ai les billets sur mon téléphone. On se retrouve à l'entrée, près de la boutique."}
+    prompt: "Que demande Anna à Malik ?"
+    options: ["De la rejoindre au stade.", "De l'attendre à l'arrêt.", "De passer prendre les billets.", "De lui envoyer un message."]
+    answer: 0
+    evidence: "Ne m'attends pas à l'arrêt, va directement au stade"
+    explanation_vi: "Anna bảo Malik đến thẳng sân vận động. Cô đã có vé trong điện thoại."
+
+  - id: ex-c-li-11
+    level: A2
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je peux essayer la guitare avant de m'inscrire pour l'année ?"}
+      - {voice: f2, text: "Bien sûr. Il y a un cours gratuit mardi à midi. Vous avez une guitare ?"}
+      - {voice: m1, text: "Non, justement."}
+      - {voice: f2, text: "On vous en prête une pour le cours. Donnez-moi juste votre nom."}
+    prompt: "Que peut faire le jeune homme mardi ?"
+    options: ["Acheter une guitare d'occasion.", "Rencontrer les autres professeurs.", "Suivre gratuitement un premier cours.", "Emprunter un instrument pour un an."]
+    answer: 2
+    evidence: "Il y a un cours gratuit mardi à midi"
+    explanation_vi: "Buổi học thử trưa thứ Ba miễn phí. Trung tâm cho mượn đàn trong buổi học đó."
+
+  - id: ex-c-li-12
+    level: B1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu t'es inscrit au dix kilomètres, alors ?"}
+      - {voice: m1, text: "J'ai laissé passer la date. Mais ils cherchent encore des gens pour distribuer de l'eau à mi-parcours."}
+      - {voice: f1, text: "Tu vas te lever à six heures juste pour ça ?"}
+      - {voice: m1, text: "Oui, j'aime bien l'ambiance. Et je verrai passer mon frère."}
+    prompt: "Quel sera le rôle du jeune homme pendant la course ?"
+    options: ["Courir aux côtés de son frère.", "Ravitailler les coureurs à mi-parcours.", "Enregistrer les inscriptions.", "Photographier les participants."]
+    answer: 1
+    evidence: "ils cherchent encore des gens pour distribuer de l'eau à mi-parcours"
+    explanation_vi: "Anh đã lỡ hạn đăng ký chạy nên sẽ phát nước giữa chặng. « Ravitailler » ở đây là tiếp nước."
+
+  - id: ex-c-li-13
+    level: B1
+    split: exam
+    exam_form: C
+    topic: société
+    format: announcement
+    script:
+      - {voice: m2, text: "Un mot pour les exposants du marché aux livres. La cour est encore pleine d'eau après l'orage de cette nuit. Comme la salle des fêtes est occupée jusqu'à midi, installez vos tables sous les arcades, en face de la mairie. L'ouverture au public est maintenue à neuf heures."}
+    prompt: "Qu'est-ce qui change pour le marché aux livres ?"
+    options: ["L'heure d'ouverture.", "La durée du marché.", "Le prix des stands.", "L'emplacement des stands."]
+    answer: 3
+    evidence: "installez vos tables sous les arcades"
+    explanation_vi: "Các quầy chuyển từ sân ngập nước sang dãy mái vòm. Chợ vẫn mở lúc 9 giờ."
+
+  - id: ex-c-li-14
+    level: B1
+    split: exam
+    exam_form: C
+    topic: sciences
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as vu les photos de la Lune qu'a prises Nora ? J'aimerais bien faire pareil. Tu me conseilles quel appareil ?"}
+      - {voice: f2, text: "Avant d'acheter quoi que ce soit, viens samedi au club avec ton téléphone. On a un petit support pour le fixer sur le télescope."}
+      - {voice: m1, text: "Et ça marche ?"}
+      - {voice: f2, text: "Demande à Nora, c'est comme ça qu'elle a fait !"}
+    prompt: "Que conseille la femme ?"
+    options: ["De s'offrir un appareil plus précis.", "De faire développer les photos.", "De tester le matériel du club.", "De louer le télescope de Nora."]
+    answer: 2
+    evidence: "viens samedi au club avec ton téléphone. On a un petit support pour le fixer sur le télescope"
+    explanation_vi: "Cô khuyên thử dùng giá đỡ của câu lạc bộ để gắn điện thoại vào kính thiên văn trước khi mua máy."
+
+  - id: ex-c-li-15
+    level: B1
+    split: exam
+    exam_form: C
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour Hugo, c'est Leïla, du festival. On a bien reçu ta candidature pour l'accueil des artistes. Les deux postes sont pris, malheureusement. Par contre, ton expérience de la vente nous intéresse pour la billetterie. Si ça te tente, dis-le-moi avant ce soir. Je dois envoyer les horaires demain."}
+    prompt: "Pourquoi Leïla appelle-t-elle Hugo ?"
+    options: ["Pour lui confirmer ses horaires.", "Pour lui proposer une autre mission.", "Pour lui demander de compléter son dossier.", "Pour lui présenter les artistes."]
+    answer: 1
+    evidence: "ton expérience de la vente nous intéresse pour la billetterie"
+    explanation_vi: "Vị trí đón nghệ sĩ đã đủ người. Leïla muốn mời Hugo bán vé vì anh từng làm công việc bán hàng."
+
+  - id: ex-c-li-16
+    level: B1
+    split: exam
+    exam_form: C
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu ne chantes plus dans la chorale du quartier ?"}
+      - {voice: m2, text: "Si, mais j'ai changé de groupe. Au début, j'avais peur de m'ennuyer avec les débutants."}
+      - {voice: f2, text: "Et alors ?"}
+      - {voice: m2, text: "Eh bien, on reprend chaque passage doucement et j'ose enfin poser des questions. Avant, dès que je perdais le fil, je faisais semblant de chanter."}
+    prompt: "Qu'apprécie cet homme dans son nouveau groupe ?"
+    options: ["Le rythme plus lent du travail.", "La variété des chansons choisies.", "Les occasions de chanter en solo.", "La proximité de la salle."]
+    answer: 0
+    evidence: "on reprend chaque passage doucement et j'ose enfin poser des questions"
+    explanation_vi: "Nhóm tập chậm từng đoạn nên anh dám hỏi khi không theo kịp. « Si » bác bỏ ý anh đã nghỉ hát."
+
+  - id: ex-c-li-17
+    level: B1
+    split: exam
+    exam_form: C
+    topic: environnement
+    format: news
+    script:
+      - {voice: m1, text: "À Valmont, les habitants peuvent désormais emprunter un sac à dos un peu particulier à la bibliothèque. On y trouve des jumelles, un guide des oiseaux et un carnet. Pendant une semaine, les familles y notent les espèces rencontrées. Au retour du sac, un bénévole reporte ces observations sur une carte de la commune."}
+    prompt: "À quoi sert le carnet ?"
+    options: ["À noter les espèces d'oiseaux vues.", "À dessiner le plan du village.", "À donner son avis sur les livres.", "À réserver les prochaines sorties."]
+    answer: 0
+    evidence: "les familles y notent les espèces rencontrées"
+    explanation_vi: "« Y » chỉ cuốn sổ. Các gia đình ghi lại những loài chim đã thấy để tình nguyện viên cập nhật bản đồ."
+
+  - id: ex-c-li-18
+    level: B1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Si on allait voir la pièce en plein air ce soir ? Il reste des places au dernier rang."}
+      - {voice: f1, text: "J'y suis allée hier. Du fond, on voyait très bien, mais les motos qui passaient derrière les gradins couvraient la voix des acteurs."}
+      - {voice: m2, text: "Alors, j'attends la reprise en salle ?"}
+      - {voice: f1, text: "À ta place, oui."}
+    prompt: "Qu'est-ce qui a gêné la spectatrice ?"
+    options: ["La distance entre les sièges.", "Le manque de lumière sur scène.", "La longueur des dialogues.", "Le bruit de la circulation."]
+    answer: 3
+    evidence: "les motos qui passaient derrière les gradins couvraient la voix des acteurs"
+    explanation_vi: "Tiếng xe máy át lời diễn viên. Ngồi cuối khán đài vẫn nhìn rõ sân khấu."
+
+  - id: ex-c-li-19
+    level: B1
+    split: exam
+    exam_form: C
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Pour notre exposé sur les jeux anciens, je pensais montrer les photos du musée."}
+      - {voice: m2, text: "On a déjà fait ça la dernière fois. Et si on apprenait les règles d'un jeu à la classe ?"}
+      - {voice: f1, text: "Il nous faudrait un plateau par table. On n'en a qu'un."}
+      - {voice: m2, text: "Je peux en dessiner un et le photocopier."}
+      - {voice: f1, text: "D'accord, je m'occupe des pions."}
+    prompt: "Comment les élèves vont-ils faire participer la classe ?"
+    options: ["En organisant une visite au musée.", "En proposant une partie à la classe.", "En lui faisant classer des photos.", "En proposant un concours de dessin."]
+    answer: 1
+    evidence: "Et si on apprenait les règles d'un jeu à la classe ?"
+    explanation_vi: "Một bạn sẽ sao bàn chơi, bạn kia chuẩn bị quân cờ. Họ muốn cả lớp thử chơi theo luật."
+
+  - id: ex-c-li-20
+    level: B2
+    split: exam
+    exam_form: C
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Votre troupe donne maintenant deux représentations le dimanche, toutes deux à guichets fermés. Pourquoi maintenir celle du mardi matin, à moitié vide ?"}
+      - {voice: f2, text: "Parce qu'on y croise des gens qu'on ne retrouve à aucune autre séance. Je pense aux serveurs, par exemple, qui travaillent le soir et le week-end. En supprimant cette matinée, on améliorerait nos chiffres de fréquentation en pourcentage. On perdrait aussi tout un public."}
+    prompt: "Que défend la responsable de la troupe ?"
+    options: ["La création de tarifs réduits pour les groupes professionnels.", "Le transfert des séances du soir au dimanche matin.", "L'accès au spectacle pour des salariés aux horaires décalés.", "Le regroupement du public sur les créneaux les plus demandés."]
+    answer: 2
+    evidence: "on y croise des gens qu'on ne retrouve à aucune autre séance"
+    explanation_vi: "Suất sáng trong tuần giúp người làm ca tối hoặc cuối tuần đi xem. Bỏ suất này có thể tăng tỷ lệ lấp đầy nhưng khiến họ mất cơ hội."
+
+  - id: ex-c-li-21
+    level: B2
+    split: exam
+    exam_form: C
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Pourquoi tu as coupé la fin de l'entretien ? C'est là qu'elle raconte son premier échec en compétition. C'était émouvant."}
+      - {voice: m1, text: "Justement. Elle en a parlé une fois les micros rangés, ou du moins c'est ce qu'elle croyait. L'enregistreur de secours tournait encore."}
+      - {voice: f2, text: "Tu pourrais lui demander son accord."}
+      - {voice: m1, text: "Je lui ai laissé deux messages. En attendant, ce passage reste dans mes tiroirs."}
+    prompt: "Pourquoi le journaliste écarte-t-il ce témoignage ?"
+    options: ["Il a perdu la dernière partie de l'enregistrement.", "Il juge le récit sans intérêt pour le public.", "Il ignore si la sportive accepte la diffusion du récit.", "Il attend une confirmation du résultat sportif."]
+    answer: 2
+    evidence: "Elle en a parlé une fois les micros rangés, ou du moins c'est ce qu'elle croyait"
+    explanation_vi: "Vận động viên tưởng máy đã tắt. Nhà báo chưa liên lạc được để xin phép nên tạm giữ lại đoạn thu."
+
+  - id: ex-c-li-22
+    level: B2
+    split: exam
+    exam_form: C
+    topic: sciences
+    format: news
+    script:
+      - {voice: f1, text: "Les organisateurs du concours de robotique ont revu leur barème. Jusqu'ici, le premier engin à franchir la ligne remportait l'épreuve. Désormais, une panne pourra rapporter des points, à condition que l'équipe en identifie l'origine sur place et justifie la réparation proposée. La vitesse départagera uniquement les candidats à égalité."}
+    prompt: "Quelle compétence le nouveau règlement met-il en valeur ?"
+    options: ["La rapidité de fabrication des pièces.", "La capacité à diagnostiquer une panne.", "La maîtrise du budget de construction.", "La coordination de plusieurs robots."]
+    answer: 1
+    evidence: "l'équipe en identifie l'origine sur place et justifie la réparation proposée"
+    explanation_vi: "Đội thi được điểm khi tìm ra nguyên nhân sự cố và giải thích cách sửa. Tốc độ chỉ dùng để phân hạng khi bằng điểm."
+
+  - id: ex-c-li-23
+    level: B2
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Ça y est, le club diffuse les matchs des juniors en direct. Mes parents vont pouvoir suivre leur petite-fille depuis le Canada."}
+      - {voice: f1, text: "C'est pratique, je te l'accorde. Enfin, dimanche, au premier service raté, j'ai entendu une gamine demander si on pouvait effacer l'image. Tu crois qu'à douze ans on a besoin de se demander ce qui va rester de chaque faute ?"}
+    prompt: "Quelle réserve la femme exprime-t-elle ?"
+    options: ["La diffusion risque de peser sur les jeunes joueuses.", "Les proches pourraient déserter les gradins du club.", "Les images donnent une idée fausse du niveau de jeu.", "Le décalage horaire limite l'intérêt du direct."]
+    answer: 0
+    evidence: "à douze ans on a besoin de se demander ce qui va rester de chaque faute"
+    explanation_vi: "Câu hỏi tu từ cho thấy cô lo trẻ bị áp lực vì mỗi lỗi thi đấu có thể bị lưu lại trên video."
+
+  - id: ex-c-li-24
+    level: B2
+    split: exam
+    exam_form: C
+    topic: ville
+    format: interview
+    script:
+      - {voice: f1, text: "Vous avez rouvert la salle de bal du quartier. Comment avez-vous choisi les danses au programme ?"}
+      - {voice: m2, text: "On avait fait circuler un questionnaire. La valse arrivait largement en tête. Sauf qu'en regardant les réponses de près, on a vu qu'elles venaient presque toutes des adhérents du même club. On a donc proposé quatre soirées d'essai et observé qui revenait d'une semaine à l'autre."}
+    prompt: "Qu'est-ce qui a conduit les organisateurs à revoir leur méthode ?"
+    options: ["Le faible succès des soirées d'essai.", "Le départ de plusieurs professeurs de danse.", "Le désaccord entre les clubs locaux.", "Le profil trop uniforme des répondants."]
+    answer: 3
+    evidence: "elles venaient presque toutes des adhérents du même club"
+    explanation_vi: "Gần như mọi phản hồi đều từ cùng một câu lạc bộ. Nhóm tổ chức cần biết cả sở thích của những người khác."
+
+  - id: ex-c-li-25
+    level: B2
+    split: exam
+    exam_form: C
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Ton grand-père accepte enfin qu'on expose ses photos de rue ?"}
+      - {voice: f2, text: "Oui, du moment qu'on laisse les légendes telles qu'il les a écrites."}
+      - {voice: m1, text: "Même quand il se trompe sur l'année ?"}
+      - {voice: f2, text: "On mettra la date exacte sur une fiche à côté. Ce qui lui tient à cœur, c'est qu'on puisse encore lire ses petits commentaires au dos des tirages, avec ses mots à lui."}
+    prompt: "À quelle condition le grand-père a-t-il donné son accord ?"
+    options: ["Que les dates soient retirées des fiches.", "Que ses annotations soient conservées.", "Que les photos soient tirées à nouveau.", "Que son nom figure sur chaque cliché."]
+    answer: 1
+    evidence: "du moment qu'on laisse les légendes telles qu'il les a écrites"
+    explanation_vi: "« Du moment que » nêu điều kiện. Ông muốn giữ nguyên lời ghi chú của mình. Ngày chính xác có thể ghi riêng."
+
+  - id: ex-c-li-26
+    level: C1
+    split: exam
+    exam_form: C
+    topic: sciences
+    format: interview
+    script:
+      - {voice: f2, text: "Vous publiez le détail de toutes vos tentatives infructueuses. N'est-ce pas donner à vos concurrents une longueur d'avance ?"}
+      - {voice: m1, text: "Sans doute. Mais à lire les revues de ma discipline, on croirait que chaque hypothèse trouve sa confirmation. Or, trois laboratoires viennent de nous écrire. À quelques nuances près, ils s'apprêtaient à emprunter la même impasse que nous. Qu'on m'épargne à mon tour six mois de tâtonnements et je m'estimerai largement payé de ce geste."}
+    prompt: "Quel bénéfice le chercheur attend-il de cette démarche ?"
+    options: ["Une reconnaissance accrue de la priorité de ses travaux.", "Un renforcement de la concurrence entre les équipes.", "Une validation plus rapide de ses hypothèses par ses pairs.", "Une économie d'efforts par le partage des échecs."]
+    answer: 3
+    evidence: "Qu'on m'épargne à mon tour six mois de tâtonnements et je m'estimerai largement payé de ce geste"
+    explanation_vi: "« À mon tour » cho thấy ông mong các nhóm khác cũng công bố thử nghiệm thất bại, giúp ông tránh mất thời gian đi vào ngõ cụt."
+
+  - id: ex-c-li-27
+    level: C1
+    split: exam
+    exam_form: C
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as lu le bilan des ateliers d'écriture en prison ? Les auteurs du rapport ont même relevé le nombre de livres que les participants ont empruntés par la suite."}
+      - {voice: f1, text: "Oui, quel sens du détail ! Pour savoir si l'un d'eux a enfin trouvé les mots pour écrire à sa fille, en revanche, tu peux chercher. Je sais bien qu'une lettre n'a rien à faire dans un rapport public. De là à laisser entendre que ce qui échappe à leurs tableaux compte pour du beurre…"}
+    prompt: "Que laisse entendre la femme au sujet du bilan ?"
+    options: ["Il minimise les effets qui se prêtent mal au calcul.", "Il porte atteinte au secret des échanges familiaux.", "Il exagère la hausse des emprunts à la bibliothèque.", "Il accorde une place excessive aux récits personnels."]
+    answer: 0
+    evidence: "laisser entendre que ce qui échappe à leurs tableaux compte pour du beurre"
+    explanation_vi: "« Compter pour du beurre » nghĩa là bị xem như không đáng kể. Cô mỉa mai việc báo cáo bỏ qua những thay đổi khó đo đếm."
+
+  - id: ex-c-li-28
+    level: C1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: m1, text: "Vous avez refusé de sous-titrer certaines répliques dans votre film. Vous craigniez qu'en les traduisant on en perde la saveur ?"}
+      - {voice: f2, text: "Le traducteur avait fait des merveilles. Seulement, pendant le repas, on est assis, si j'ose dire, à la place de la belle-fille. Elle vient de débarquer dans ce pays. Elle saisit un prénom, un éclat de rire. Donnez au public le fin mot de la plaisanterie et vous le faites passer de l'autre côté de la table."}
+    prompt: "Quel effet la cinéaste recherchait-elle dans cette scène ?"
+    options: ["Rendre au jeu des comédiens sa dimension comique initiale.", "Signaler au spectateur les limites inhérentes à toute traduction.", "Faire partager au public le désarroi linguistique du personnage.", "Préserver le double sens d'une plaisanterie entre les convives."]
+    answer: 2
+    evidence: "on est assis, si j'ose dire, à la place de la belle-fille. Elle vient de débarquer dans ce pays. Elle saisit un prénom, un éclat de rire"
+    explanation_vi: "Khán giả chỉ hiểu loáng thoáng như cô con dâu mới đến. Nếu có phụ đề, họ sẽ hiểu câu đùa như những người còn lại."
+
+  - id: ex-c-li-29
+    level: C1
+    split: exam
+    exam_form: C
+    topic: médias
+    format: news
+    script:
+      - {voice: f1, text: "À l'annonce du prix littéraire des lycéens, les éditeurs se sont félicités du retour en grâce du roman historique auprès des adolescents. Un détail aura échappé aux plus enthousiastes. Sur les six titres entre lesquels les élèves étaient appelés à trancher, cinq relevaient précisément de ce genre. Encore le sixième, épuisé, n'avait-il pu être distribué qu'à une poignée d'établissements. Voilà qui réduit singulièrement la portée du plébiscite."}
+    prompt: "Quelle est la cible de l'ironie de la chroniqueuse ?"
+    options: ["La généralisation abusive tirée d'un choix restreint.", "La faible implication des élèves dans les délibérations.", "La rivalité des éditeurs pour obtenir le prix des lycéens.", "La difficulté à faire réimprimer les ouvrages primés."]
+    answer: 0
+    evidence: "Sur les six titres entre lesquels les élèves étaient appelés à trancher, cinq relevaient précisément de ce genre. Encore le sixième, épuisé, n'avait-il pu être distribué qu'à une poignée d'établissements."
+    explanation_vi: "Năm trong sáu cuốn là tiểu thuyết lịch sử. Cuốn còn lại ít trường nhận được. Kết quả khó phản ánh thị hiếu chung của giới trẻ."

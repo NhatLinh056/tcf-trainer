@@ -1,0 +1,373 @@
+# Held-out mock exam, form B. Texts and questions are original.
+kind: reading
+items:
+  - id: ex-b-re-01
+    level: A1
+    split: exam
+    exam_form: B
+    topic: sport
+    format: notice
+    title: "Piscine des Pins"
+    text: |
+      Entrée des adultes au rez-de-chaussée.
+      Pour les cours des enfants, rendez-vous au premier étage.
+    questions:
+      - id: ex-b-re-01-q1
+        prompt: "Où vont les enfants pour leur cours ?"
+        options: ["Au sous-sol.", "Au rez-de-chaussée.", "Au premier étage.", "Au deuxième étage."]
+        answer: 2
+        evidence: "Pour les cours des enfants, rendez-vous au premier étage."
+        explanation_vi: "Trẻ đi học bơi tập trung ở tầng một phía trên tầng trệt. Người lớn vào ở tầng trệt."
+
+  - id: ex-b-re-02
+    level: A1
+    split: exam
+    exam_form: B
+    topic: relations
+    format: letter
+    title: "Un mot sur le frigo"
+    text: |
+      Samir,
+      Il reste de la soupe pour ce soir. Tu peux acheter du pain en rentrant ?
+      Merci ! Lucie
+    questions:
+      - id: ex-b-re-02-q1
+        prompt: "Que demande Lucie à Samir ?"
+        options: ["D'acheter du pain.", "De faire une soupe.", "De ranger la cuisine.", "De rentrer plus tôt."]
+        answer: 0
+        evidence: "Tu peux acheter du pain en rentrant ?"
+        explanation_vi: "Lucie nhờ Samir mua bánh mì trên đường về. Trong nhà đã có súp."
+
+  - id: ex-b-re-03
+    level: A1
+    split: exam
+    exam_form: B
+    topic: consommation
+    format: ad
+    title: "Petite annonce"
+    text: |
+      Je vends une table ronde avec quatre chaises. Table seule, 40 euros. Les quatre chaises, 20 euros. Le tout, 50 euros.
+    questions:
+      - id: ex-b-re-03-q1
+        prompt: "Combien coûtent la table et les quatre chaises ensemble ?"
+        options: ["20 euros.", "40 euros.", "60 euros.", "50 euros."]
+        answer: 3
+        evidence: "Le tout, 50 euros."
+        explanation_vi: "« Le tout » là trọn bộ. Mua chung bàn và ghế có giá 50 euro."
+
+  - id: ex-b-re-04
+    level: A1
+    split: exam
+    exam_form: B
+    topic: ville
+    format: notice
+    title: "Marché aux fleurs"
+    text: |
+      En avril, retrouvez vos fleuristes le samedi matin place du Pont et le dimanche matin devant la gare.
+    questions:
+      - id: ex-b-re-04-q1
+        prompt: "Quand peut-on acheter des fleurs devant la gare ?"
+        options: ["Le samedi matin.", "Le dimanche matin.", "Le samedi après-midi.", "Le dimanche soir."]
+        answer: 1
+        evidence: "le dimanche matin devant la gare"
+        explanation_vi: "Các quầy ở trước nhà ga vào sáng Chủ nhật. Sáng thứ Bảy họ bán ở quảng trường."
+
+  - id: ex-b-re-05
+    level: A2
+    split: exam
+    exam_form: B
+    topic: voyage
+    format: email
+    title: "Votre séjour à la ferme"
+    text: |
+      Bonjour,
+      Votre chambre sera prête à partir de 16 h. Si vous arrivez avant, vous pouvez déposer vos valises à l'accueil et visiter le jardin. Le soir, nous servons une soupe et un plat chaud à 19 h. Merci de réserver votre dîner la veille par téléphone.
+      À bientôt, Nadia
+    questions:
+      - id: ex-b-re-05-q1
+        prompt: "Que peut faire un client à 14 h le jour de son arrivée ?"
+        options: ["S'installer dans sa chambre.", "Laisser ses bagages à l'accueil.", "Dîner dans le jardin.", "Choisir sa chambre sur place."]
+        answer: 1
+        evidence: "Si vous arrivez avant, vous pouvez déposer vos valises à l'accueil"
+        explanation_vi: "Trước 16 giờ phòng chưa sẵn sàng nhưng khách có thể gửi hành lý ở quầy đón tiếp."
+      - id: ex-b-re-05-q2
+        prompt: "Comment réserver le repas du soir ?"
+        options: ["En écrivant le matin même.", "En passant à table à 19 h.", "En prévenant Nadia à l'arrivée.", "En appelant la veille."]
+        answer: 3
+        evidence: "Merci de réserver votre dîner la veille par téléphone."
+        explanation_vi: "« La veille » là ngày hôm trước. Khách phải gọi điện trước một ngày để đặt bữa tối."
+
+  - id: ex-b-re-06
+    level: A2
+    split: exam
+    exam_form: B
+    topic: loisirs
+    format: ad
+    title: "Atelier couture du samedi"
+    text: |
+      Votre pantalon est trop long ? Apprenez à le raccourcir en deux heures. Apportez le vêtement à modifier. Nous prêtons les machines et fournissons le fil. Six places par séance. L'atelier est ouvert aux débutants à partir de 15 ans. Les moins de 18 ans doivent venir avec un adulte.
+    questions:
+      - id: ex-b-re-06-q1
+        prompt: "Que faut-il apporter à l'atelier ?"
+        options: ["Un pantalon.", "Du fil.", "Une machine à coudre.", "Des ciseaux."]
+        answer: 0
+        evidence: "Apportez le vêtement à modifier."
+        explanation_vi: "Người học mang chiếc quần cần lên gấu. Lớp cho mượn máy và cung cấp chỉ."
+      - id: ex-b-re-06-q2
+        prompt: "À quelle condition une jeune fille de 16 ans peut-elle participer ?"
+        options: ["Si elle sait déjà coudre.", "Si elle vient avec cinq amis.", "Si un adulte l'accompagne.", "Si elle apporte sa machine."]
+        answer: 2
+        evidence: "Les moins de 18 ans doivent venir avec un adulte."
+        explanation_vi: "Bạn 16 tuổi đã đủ tuổi tối thiểu là 15 nhưng vẫn dưới 18 nên cần người lớn đi cùng."
+
+  - id: ex-b-re-07
+    level: A2
+    split: exam
+    exam_form: B
+    topic: logement
+    format: notice
+    title: "Résidence du Moulin"
+    text: |
+      Mardi, les peintres commenceront leur travail dans l'escalier à 9 h. Avant de partir le matin, retirez vos plantes des marches. Vous pourrez les remettre mercredi soir. Pendant les travaux, utilisez l'ascenseur ou l'escalier de service, au fond du couloir.
+    questions:
+      - id: ex-b-re-07-q1
+        prompt: "Que doivent faire les habitants mardi matin ?"
+        options: ["Repeindre les marches.", "Fermer les fenêtres.", "Nettoyer le couloir.", "Déplacer leurs plantes."]
+        answer: 3
+        evidence: "retirez vos plantes des marches"
+        explanation_vi: "Cư dân cần dời cây khỏi bậc cầu thang để thợ sơn làm việc."
+      - id: ex-b-re-07-q2
+        prompt: "Quand les plantes pourront-elles retrouver leur place ?"
+        options: ["Mercredi soir.", "Mardi à 9 h.", "Mercredi matin.", "Mardi en soirée."]
+        answer: 0
+        evidence: "Vous pourrez les remettre mercredi soir."
+        explanation_vi: "« Les remettre » nghĩa là đặt các cây lại chỗ cũ. Thời điểm cho phép là tối thứ Tư."
+
+  - id: ex-b-re-08
+    level: B1
+    split: exam
+    exam_form: B
+    topic: alimentation
+    format: article
+    title: "Le pain du mercredi"
+    text: |
+      À Saint-Roch, le four communal a repris du service. Chaque mercredi, les habitants apportent la pâte qu'ils ont préparée chez eux. Un ancien boulanger s'occupe de la cuisson et donne des conseils. En échange, chacun apporte une bûche pour chauffer le four.
+      Au début, tout le monde venait à midi reprendre son pain. Difficile alors de retrouver le sien parmi trente pains de campagne ! Désormais, à son arrivée, chaque participant reçoit un petit numéro en métal que le boulanger enfonce dans la pâte avant la cuisson.
+    questions:
+      - id: ex-b-re-08-q1
+        prompt: "Comment les habitants participent-ils aux frais de cuisson ?"
+        options: ["Ils paient selon le poids du pain.", "Ils versent une cotisation annuelle.", "Ils fournissent du bois.", "Ils achètent la farine en commun."]
+        answer: 2
+        evidence: "chacun apporte une bûche pour chauffer le four"
+        explanation_vi: "« Une bûche » là một khúc củi. Mỗi người góp củi để đốt lò chung."
+      - id: ex-b-re-08-q2
+        prompt: "À quoi servent les numéros en métal ?"
+        options: ["À organiser la file d'attente.", "À reconnaître son pain.", "À mesurer le temps de cuisson.", "À compter les nouveaux inscrits."]
+        answer: 1
+        evidence: "Difficile alors de retrouver le sien parmi trente pains de campagne !"
+        explanation_vi: "Các ổ bánh giống nhau nên khó tìm đúng ổ của mình. Số gắn vào bột giúp phân biệt khi nhận bánh."
+
+  - id: ex-b-re-09
+    level: B1
+    split: exam
+    exam_form: B
+    topic: travail
+    format: email
+    title: "Accueil des stagiaires"
+    text: |
+      Bonjour à tous,
+      Lundi prochain, six stagiaires découvriront notre atelier. La visite des machines a été avancée au matin pour éviter le bruit des essais de l'après-midi. Les stagiaires déjeuneront ensuite avec leurs tuteurs.
+      Deux tuteurs seront en déplacement lundi. Si vous pouvez accueillir un stagiaire à votre table à leur place, signalez-le-moi avant vendredi. Les bons pour la cantine sont déjà prêts. Vous n'aurez rien à avancer.
+      Merci, Émilie
+    questions:
+      - id: ex-b-re-09-q1
+        prompt: "Pourquoi la visite des machines a-t-elle changé d'horaire ?"
+        options: ["Pour profiter d'un moment plus calme.", "Pour attendre le retour des tuteurs.", "Pour assister aux premiers essais.", "Pour déjeuner avant les autres équipes."]
+        answer: 0
+        evidence: "pour éviter le bruit des essais de l'après-midi"
+        explanation_vi: "Buổi tham quan được đẩy lên buổi sáng để tránh tiếng ồn khi chạy thử máy vào buổi chiều."
+      - id: ex-b-re-09-q2
+        prompt: "Que demande Émilie à ses collègues volontaires ?"
+        options: ["De payer le déjeuner des visiteurs.", "De guider un groupe dans l'atelier.", "De remplacer un tuteur toute la semaine.", "De partager un repas avec un stagiaire."]
+        answer: 3
+        evidence: "Si vous pouvez accueillir un stagiaire à votre table à leur place, signalez-le-moi"
+        explanation_vi: "Hai người hướng dẫn đi công tác nên Émilie cần người ăn trưa cùng thực tập sinh. Phiếu ăn đã có sẵn."
+
+  - id: ex-b-re-10
+    level: B1
+    split: exam
+    exam_form: B
+    topic: environnement
+    format: article
+    title: "Des moutons au pied des immeubles"
+    text: |
+      Depuis mars, une bergère amène son troupeau sur les terrains en pente de la résidence des Cèdres. Le syndic avait d'abord envisagé de louer une machine spéciale, trop chère pour les quelques jours d'entretien nécessaires chaque année.
+      Les premiers jours, des habitants ont apporté du pain aux animaux. La bergère a donc installé une pancarte expliquant pourquoi il fallait les laisser se nourrir uniquement d'herbe. Elle répond aussi aux questions des enfants le mercredi. L'an prochain, elle aimerait prolonger le parcours jusqu'à l'école, si la commune accepte de clôturer le terrain.
+    questions:
+      - id: ex-b-re-10-q1
+        prompt: "Pourquoi la résidence a-t-elle écarté la location d'une machine ?"
+        options: ["La pente empêchait son utilisation.", "Le matériel demandé était indisponible.", "Le coût semblait élevé pour un usage limité.", "Les locataires se plaignaient déjà du bruit."]
+        answer: 2
+        evidence: "trop chère pour les quelques jours d'entretien nécessaires chaque année"
+        explanation_vi: "Mỗi năm chỉ cần vài ngày chăm sóc khu đất nên chi phí thuê máy chuyên dụng bị xem là quá cao."
+      - id: ex-b-re-10-q2
+        prompt: "Qu'attend la bergère de la commune ?"
+        options: ["Qu'elle interdise l'accès aux enfants.", "Qu'elle pose une clôture.", "Qu'elle fournisse du pain au troupeau.", "Qu'elle imprime une affiche."]
+        answer: 1
+        evidence: "si la commune accepte de clôturer le terrain"
+        explanation_vi: "« Clôturer » nghĩa là rào khu đất. Đây là điều kiện để mở rộng lộ trình đến trường học."
+
+  - id: ex-b-re-11
+    level: B1
+    split: exam
+    exam_form: B
+    topic: culture
+    format: letter
+    title: "Courrier des lecteurs"
+    text: |
+      J'ai lu avec plaisir votre article sur les concerts du dimanche au parc. Vous dites que les jeunes du quartier ne s'intéressent guère à la musique classique. Avez-vous remarqué que les répétitions de l'orchestre des jeunes ont justement lieu le dimanche à la même heure ? Ma fille en fait partie et regrette de manquer ces concerts.
+      Pourquoi ne pas essayer, ne serait-ce qu'une fois, de programmer le concert en fin de journée ? On pourrait alors se faire une idée plus juste du public potentiel.
+      Aline Marty
+    questions:
+      - id: ex-b-re-11-q1
+        prompt: "Quelle conclusion du journal la lectrice conteste-t-elle ?"
+        options: ["Les concerts manqueraient de publicité.", "La programmation serait peu variée.", "Les répétitions seraient trop longues.", "Les jeunes aimeraient peu le classique."]
+        answer: 3
+        evidence: "Vous dites que les jeunes du quartier ne s'intéressent guère à la musique classique."
+        explanation_vi: "« Ne… guère » nghĩa là hầu như không. Aline phản bác nhận định này bằng trường hợp con gái mình."
+      - id: ex-b-re-11-q2
+        prompt: "Quel serait le but de l'essai proposé ?"
+        options: ["Vérifier l'effet de l'horaire sur la fréquentation.", "Faire jouer l'orchestre des jeunes devant les parents.", "Comparer les goûts des habitants de deux quartiers.", "Libérer le parc pour les répétitions du dimanche."]
+        answer: 0
+        evidence: "On pourrait alors se faire une idée plus juste du public potentiel."
+        explanation_vi: "Thử tổ chức muộn hơn sẽ cho biết liệu giờ trùng với buổi tập có khiến người trẻ vắng mặt hay không."
+
+  - id: ex-b-re-12
+    level: B2
+    split: exam
+    exam_form: B
+    topic: transports
+    format: article
+    title: "Un billet pour toute la vallée"
+    text: |
+      Le billet unique lancé au printemps devait simplifier les déplacements entre les villages de la vallée. Jusque-là, changer de compagnie en cours de route obligeait à acheter un second titre de transport. Les trois réseaux ont fini par s'entendre sur un tarif commun. La question de la répartition des recettes, elle, a occupé les négociateurs tout l'hiver.
+      La première formule retenue attribuait la totalité du prix du billet à la compagnie qui le vendait. Or les petits autocars de montagne assurent surtout la dernière partie du trajet des voyageurs descendus du train. Leurs exploitants ont fait valoir qu'ils pouvaient ainsi transporter des cars entiers sans toucher un centime. Désormais, le voyageur valide son billet à chaque montée. C'est sur la base de ces validations que les compagnies se partagent les recettes.
+    questions:
+      - id: ex-b-re-12-q1
+        prompt: "Quel point a été particulièrement difficile à régler ?"
+        options: ["Le tracé des lignes de montagne.", "Le choix des guichets de vente.", "Le partage du produit des ventes.", "Le financement de nouveaux véhicules."]
+        answer: 2
+        evidence: "La question de la répartition des recettes, elle, a occupé les négociateurs tout l'hiver."
+        explanation_vi: "« Répartition des recettes » là chia tiền bán vé cho các hãng. Riêng việc này đã tốn cả mùa đông đàm phán."
+      - id: ex-b-re-12-q2
+        prompt: "Pourquoi la première formule désavantageait-elle les compagnies de montagne ?"
+        options: ["Leurs cars circulaient surtout en basse saison.", "Leur clientèle bénéficiait de tarifs réduits.", "Leurs conducteurs devaient contrôler les billets.", "Leurs passagers avaient souvent payé ailleurs."]
+        answer: 3
+        evidence: "les petits autocars de montagne assurent surtout la dernière partie du trajet des voyageurs descendus du train"
+        explanation_vi: "Hành khách thường mua vé từ chặng đầu. Nếu hãng bán vé hưởng trọn tiền thì hãng chở họ ở chặng cuối dễ mất phần."
+      - id: ex-b-re-12-q3
+        prompt: "À quoi sert la validation répétée du même billet ?"
+        options: ["À rémunérer les réseaux effectivement utilisés.", "À calculer la durée moyenne des correspondances.", "À faire payer un supplément au-delà de deux trajets.", "À déterminer le lieu d'achat des titres de transport."]
+        answer: 0
+        evidence: "C'est sur la base de ces validations que les compagnies se partagent les recettes."
+        explanation_vi: "Mỗi lượt xác nhận ghi nhận hãng thực sự chở khách. Các hãng dùng dữ liệu đó để chia doanh thu."
+
+  - id: ex-b-re-13
+    level: B2
+    split: exam
+    exam_form: B
+    topic: education
+    format: article
+    title: "Les brouillons sortent des tiroirs"
+    text: |
+      Au collège des Sources, les élèves rendent désormais, avec leur rédaction, les différentes versions qui l'ont précédée. Les enseignants espéraient y repérer les difficultés auxquelles se heurtait chacun. Dès le deuxième devoir, pourtant, les ratures avaient presque disparu. Les élèves recopiaient leurs brouillons au propre avant de les joindre à la copie finale.
+      « Nous avions beau répéter que seule la dernière version serait notée, ils tenaient à nous montrer des étapes bien ordonnées », raconte une enseignante. Elle a depuis renoncé à recueillir les feuilles. À la place, elle invite chaque élève à choisir une phrase dont il a changé la formulation et à raconter à un camarade ce qui l'a fait hésiter. Les discussions portent parfois sur une simple virgule, avec une précision qui la surprend encore.
+    questions:
+      - id: ex-b-re-13-q1
+        prompt: "Pourquoi les premières feuilles recueillies ont-elles perdu de leur intérêt pédagogique ?"
+        options: ["Elles reproduisaient les remarques des professeurs.", "Elles contenaient trop de corrections pour être lisibles.", "Elles masquaient les tâtonnements de l'écriture.", "Elles avaient été rédigées à plusieurs mains."]
+        answer: 2
+        evidence: "Les élèves recopiaient leurs brouillons au propre avant de les joindre à la copie finale."
+        explanation_vi: "Chép sạch bản nháp làm mất dấu vết sửa đi sửa lại. Giáo viên vì thế khó nhận ra chỗ học sinh gặp vướng mắc."
+      - id: ex-b-re-13-q2
+        prompt: "Que privilégie désormais l'enseignante ?"
+        options: ["La correction collective des textes anonymes.", "L'explication orale d'un choix d'écriture.", "La notation séparée des étapes de rédaction.", "La mémorisation des règles de ponctuation."]
+        answer: 1
+        evidence: "à raconter à un camarade ce qui l'a fait hésiter"
+        explanation_vi: "Mỗi em giải thích với bạn vì sao mình từng phân vân khi sửa một câu. Dấu phẩy chỉ là ví dụ về điều các em bàn luận."
+
+  - id: ex-b-re-14
+    level: B2
+    split: exam
+    exam_form: B
+    topic: consommation
+    format: email
+    title: "Réponse à votre proposition de location"
+    text: |
+      Madame,
+      Votre offre de location de vaisselle pour notre festival a retenu notre attention. La reprise des assiettes sans lavage préalable nous dispenserait en particulier de louer le local voisin, seul à disposer d'un point d'eau adapté.
+      Une clause nous laisse toutefois perplexes. Vous prévoyez de facturer au prix du neuf toute pièce manquante lors du premier enlèvement, fixé à minuit. Or les stands de restauration restent ouverts une heure de plus. À moins que vous ne puissiez décaler le ramassage, nous souhaiterions que seul le comptage effectué le lendemain matin, au retour des dernières caisses, fasse foi. Sous cette réserve, nous sommes prêts à signer.
+      Le comité d'organisation
+    questions:
+      - id: ex-b-re-14-q1
+        prompt: "Quel avantage financier le comité voit-il dans cette offre ?"
+        options: ["Une réduction du prix de la vaisselle neuve.", "Une remise sur la prochaine édition du festival.", "La suppression des frais de livraison nocturne.", "Une économie sur la location d'un local."]
+        answer: 3
+        evidence: "nous dispenserait en particulier de louer le local voisin"
+        explanation_vi: "Nhà cung cấp nhận lại đĩa chưa rửa nên ban tổ chức tiết kiệm được khoản thuê nơi rửa đĩa."
+      - id: ex-b-re-14-q2
+        prompt: "Que cherche surtout à éviter le comité en négociant cette clause ?"
+        options: ["Un report de la fermeture des stands.", "La facturation d'assiettes encore en service.", "Un contrôle des caisses par le personnel du festival.", "La restitution de la vaisselle en plusieurs fois."]
+        answer: 1
+        evidence: "toute pièce manquante lors du premier enlèvement, fixé à minuit. Or les stands de restauration restent ouverts une heure de plus."
+        explanation_vi: "Kiểm đếm lúc nửa đêm dễ khiến đĩa còn đang dùng bị tính là thất lạc. Các quầy bán đồ ăn mở tới một giờ sáng."
+
+  - id: ex-b-re-15
+    level: C1
+    split: exam
+    exam_form: B
+    topic: culture
+    format: article
+    title: "Une restauration exemplaire ?"
+    text: |
+      Le théâtre municipal vient de retrouver, nous assure-t-on, ses couleurs d'origine. L'expression a le mérite de rassurer le contribuable, à qui l'on épargne ainsi le soupçon d'avoir financé les préférences chromatiques d'un architecte. Elle résiste moins bien à la lecture du passionnant carnet de chantier mis en ligne par les restaurateurs.
+      Sous le velours vert du balcon, ceux-ci ont en effet découvert deux bleus successifs, dont le premier, posé pour l'inauguration, avait été recouvert à peine huit jours plus tard à la demande du décorateur lui-même. Lequel méritait de passer à la postérité ? Celui qu'avaient contemplé les premiers spectateurs ou celui que son auteur, instruit par l'effet désastreux de l'éclairage au gaz, lui avait aussitôt substitué ?
+      On a retenu le second. Je serais bien en peine de contester ce choix. Je regrette seulement que la plaque apposée à l'entrée, si prodigue en noms de donateurs, ne trouve pas trois lignes à consacrer à cette hésitation.
+    questions:
+      - id: ex-b-re-15-q1
+        prompt: "Quelle fonction remplit l'anecdote des deux bleus ?"
+        options: ["Elle révèle la part d'interprétation inhérente à la restauration.", "Elle dénonce une erreur dans la datation des décors du théâtre.", "Elle justifie le remplacement de l'éclairage choisi pour l'inauguration.", "Elle établit la supériorité technique des pigments employés autrefois."]
+        answer: 0
+        evidence: "Lequel méritait de passer à la postérité ?"
+        explanation_vi: "Cả hai sắc xanh đều có lý do để được xem là nguyên gốc. Câu hỏi buộc người đọc nhận ra phục chế cũng đòi hỏi diễn giải và lựa chọn."
+      - id: ex-b-re-15-q2
+        prompt: "Sur quoi porte la critique finale de l'auteur ?"
+        options: ["Sur le pouvoir des mécènes dans la conduite des travaux.", "Sur le peu de soin apporté aux recherches préalables.", "Sur la préférence accordée à l'intention du décorateur.", "Sur l'effacement du débat dans le récit offert au public."]
+        answer: 3
+        evidence: "la plaque apposée à l'entrée, si prodigue en noms de donateurs, ne trouve pas trois lignes à consacrer à cette hésitation"
+        explanation_vi: "Tác giả đồng tình với màu được chọn nhưng tiếc rằng tấm biển kể tên nhiều nhà tài trợ lại bỏ qua sự cân nhắc giữa hai phương án."
+
+  - id: ex-b-re-16
+    level: C1
+    split: exam
+    exam_form: B
+    topic: sciences
+    format: article
+    title: "La carte et ses blancs"
+    text: |
+      Le nouvel atlas des oiseaux nicheurs attribue à chaque commune une teinte d'autant plus soutenue que le nombre d'espèces recensées y est élevé. À suivre le dégradé des verts, on serait tenté de prêter au canton de Vals une vertu écologique singulière. La carte des domiciles des membres de la société ornithologique locale, si l'on s'avisait de la dresser, offrirait, je le crains, une ressemblance troublante avec celle de nos richesses naturelles.
+      Qu'on se garde pour autant de tenir pour suspecte la moindre des observations consignées à Vals. C'est ailleurs que le bât blesse. Pour qu'une commune demeure presque blanche, il suffit que personne ne s'y soit levé à l'aube, carnet en main. Encore faudrait-il, pour qu'un tel blanc devienne instructif, pouvoir établir que quelqu'un s'est donné la peine d'y chercher, en vain, les oiseaux en question.
+      Les auteurs promettent, pour la prochaine édition, de faire figurer à côté de chaque relevé le nombre d'heures passées sur le terrain. Voilà une donnée sur les ornithologues dont l'ornithologie aurait eu tort de se priver.
+    questions:
+      - id: ex-b-re-16-q1
+        prompt: "Que suggère le rapprochement entre les deux cartes ?"
+        options: ["Les naturalistes choisiraient de vivre près des réserves protégées.", "Les sites les plus riches subiraient une pression immobilière accrue.", "La répartition des observateurs pourrait infléchir les résultats.", "Les oiseaux se concentreraient à proximité des habitations humaines."]
+        answer: 2
+        evidence: "La carte des domiciles des membres de la société ornithologique locale, si l'on s'avisait de la dresser, offrirait, je le crains, une ressemblance troublante avec celle de nos richesses naturelles."
+        explanation_vi: "Nơi nhiều người quan sát có thể ghi nhận nhiều loài hơn. Tác giả hình dung bản đồ nơi ở của người quan sát để chỉ ra sai lệch do mức độ khảo sát."
+      - id: ex-b-re-16-q2
+        prompt: "Quelle distinction motive l'accueil favorable réservé à la prochaine édition ?"
+        options: ["Celle entre la rareté d'une espèce et son déclin récent.", "Celle entre une recherche infructueuse et une absence de recherche.", "Celle entre les données des bénévoles et celles des spécialistes.", "Celle entre la durée d'une visite et la précision du témoignage."]
+        answer: 1
+        evidence: "pouvoir établir que quelqu'un s'est donné la peine d'y chercher, en vain, les oiseaux en question"
+        explanation_vi: "Số giờ thực địa giúp phân biệt nơi đã tìm mà không thấy chim với nơi chưa ai đi tìm. Hai trường hợp đều có thể để lại khoảng trắng trên bản đồ."

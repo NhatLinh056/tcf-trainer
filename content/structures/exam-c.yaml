@@ -1,0 +1,182 @@
+# Held-out mock exam, form C. Original material.
+kind: structures
+items:
+  - id: ex-c-st-01
+    level: A1
+    split: exam
+    exam_form: C
+    topic: possessifs
+    prompt: "Lina range ___ lunettes dans son sac."
+    options: ["sa", "son", "leur", "ses"]
+    answer: 3
+    explanation_vi: "« Lunettes » ở số nhiều. Lina là một người sở hữu nên dùng « ses »."
+
+  - id: ex-c-st-02
+    level: A1
+    split: exam
+    exam_form: C
+    topic: present
+    prompt: "Mes cousins et moi, nous ___ du judo le samedi."
+    options: ["faisons", "faites", "font", "fais"]
+    answer: 0
+    explanation_vi: "« Mes cousins et moi » tương ứng với « nous ». Động từ « faire » chia thành « faisons »."
+
+  - id: ex-c-st-03
+    level: A2
+    split: exam
+    exam_form: C
+    topic: articles
+    prompt: "Pour entrer dans la salle, il faut passer près ___ vestiaires."
+    options: ["les", "aux", "des", "du"]
+    answer: 2
+    explanation_vi: "« Près de » đứng trước « les vestiaires ». « De » kết hợp với « les » thành « des »."
+
+  - id: ex-c-st-04
+    level: A2
+    split: exam
+    exam_form: C
+    topic: adjectifs
+    prompt: "Les deux portes de la galerie sont ___."
+    options: ["verts", "vertes", "verte", "vert"]
+    answer: 1
+    explanation_vi: "Tính từ chỉ màu « vert » hòa hợp với « portes », giống cái số nhiều, thành « vertes »."
+
+  - id: ex-c-st-05
+    level: A2
+    split: exam
+    exam_form: C
+    topic: imperatif
+    prompt: "Les enfants, ___-vous les mains avant de toucher la pâte !"
+    options: ["laves", "lavez", "lavent", "lavons"]
+    answer: 1
+    explanation_vi: "Người nói ra lệnh cho nhiều em nhỏ. Dùng impératif ngôi « vous » của « se laver ». Đại từ đứng sau động từ trong câu mệnh lệnh khẳng định."
+
+  - id: ex-c-st-06
+    level: A2
+    split: exam
+    exam_form: C
+    topic: negation
+    prompt: "Tu joues toujours du violon ? — Non, je n'en joue ___ depuis mon déménagement."
+    options: ["rien", "personne", "plus", "aucun"]
+    answer: 2
+    explanation_vi: "« Ne… plus » diễn tả việc từng chơi đàn nhưng đã dừng lại từ khi chuyển nhà."
+
+  - id: ex-c-st-07
+    level: B1
+    split: exam
+    exam_form: C
+    topic: pronoms
+    prompt: "Les musiciens attendent les partitions. Peux-tu ___ donner avant la répétition ?"
+    options: ["les leur", "leur les", "les lui", "lui les"]
+    answer: 0
+    explanation_vi: "« Les » thay cho các bản nhạc, « leur » thay cho các nhạc công. Trước động từ nguyên mẫu, « les » đứng trước « leur »."
+
+  - id: ex-c-st-08
+    level: B1
+    split: exam
+    exam_form: C
+    topic: relatifs
+    prompt: "Le gymnase ___ se déroule la finale vient de rouvrir."
+    options: ["dont", "que", "qui", "où"]
+    answer: 3
+    explanation_vi: "Chung kết diễn ra tại nhà thi đấu. « Où » thay cho cụm chỉ nơi chốn « dans le gymnase »."
+
+  - id: ex-c-st-09
+    level: B1
+    split: exam
+    exam_form: C
+    topic: subjonctif
+    prompt: "J'aimerais que tu ___ la première scène à voix haute."
+    options: ["lises", "lis", "liras", "lirais"]
+    answer: 0
+    explanation_vi: "« Aimerais que » diễn tả mong muốn và cần subjonctif. Với « tu », động từ « lire » thành « lises »."
+
+  - id: ex-c-st-10
+    level: B1
+    split: exam
+    exam_form: C
+    topic: gerondif
+    prompt: "C'est en ___ les deux enregistrements que nous avons remarqué la différence."
+    options: ["comparé", "comparer", "comparons", "comparant"]
+    answer: 3
+    explanation_vi: "Gérondif gồm « en » và participe présent. « En comparant » nói rõ cách phát hiện sự khác biệt."
+
+  - id: ex-c-st-11
+    level: B1
+    split: exam
+    exam_form: C
+    topic: verbes-prepositions
+    prompt: "Après trois essais, Inès a réussi ___ franchir la barre."
+    options: ["de", "pour", "à", "par"]
+    answer: 2
+    explanation_vi: "« Réussir à » đi với động từ nguyên mẫu, nghĩa là làm được việc gì."
+
+  - id: ex-c-st-12
+    level: B2
+    split: exam
+    exam_form: C
+    topic: discours-indirect
+    prompt: "Le jury voudrait savoir ___ a motivé votre choix de sujet."
+    options: ["ce que", "ce qui", "qu'est-ce qui", "qu'est-ce que"]
+    answer: 1
+    explanation_vi: "Trong câu hỏi gián tiếp, « ce qui » làm chủ ngữ của « a motivé ». Câu hỏi trực tiếp sẽ bắt đầu bằng « qu'est-ce qui »."
+
+  - id: ex-c-st-13
+    level: B2
+    split: exam
+    exam_form: C
+    topic: futur
+    prompt: "Dès que vous ___ les trois épreuves, nous pourrons calculer votre classement."
+    options: ["aurez terminé", "auriez terminé", "aviez terminé", "ayez terminé"]
+    answer: 0
+    explanation_vi: "Việc hoàn thành cả ba phần xảy ra trước lúc tính thứ hạng trong tương lai. Dùng futur antérieur sau « dès que » ở đây."
+
+  - id: ex-c-st-14
+    level: B2
+    split: exam
+    exam_form: C
+    topic: accord-participe
+    prompt: "Les deux chercheuses se sont ___ pendant une heure au téléphone."
+    options: ["parlées", "parlés", "parlée", "parlé"]
+    answer: 3
+    explanation_vi: "« Parler à quelqu'un » đi với bổ ngữ gián tiếp. « Se » là COI nên « parlé » giữ nguyên."
+
+  - id: ex-c-st-15
+    level: B2
+    split: exam
+    exam_form: C
+    topic: relatifs
+    prompt: "La fondation grâce ___ le manuscrit a été restauré souhaite rester anonyme."
+    options: ["auxquels", "à laquelle", "auquel", "auxquelles"]
+    answer: 1
+    explanation_vi: "« Grâce à » giữ giới từ « à ». « Fondation » giống cái số ít nên chọn « à laquelle »."
+
+  - id: ex-c-st-16
+    level: C1
+    split: exam
+    exam_form: C
+    topic: connecteurs
+    prompt: "Le rapport est précieux ___il permet d'accéder à des témoignages jusqu'ici inédits."
+    options: ["à moins qu'", "pour peu qu'", "bien qu'", "en ce qu'"]
+    answer: 3
+    explanation_vi: "« En ce que » nêu phương diện làm nên giá trị của báo cáo. « Permet » ở indicatif. Các lựa chọn khác cần subjonctif « permette »."
+
+  - id: ex-c-st-17
+    level: C1
+    split: exam
+    exam_form: C
+    topic: subjonctif
+    prompt: "Si modestes que ___ les moyens dont elle dispose, la troupe assure une tournée nationale."
+    options: ["seraient", "seront", "soient", "sont"]
+    answer: 2
+    explanation_vi: "« Si + tính từ + que » mang nghĩa nhượng bộ “dù… đến đâu” và dùng subjonctif. Chủ ngữ đảo « les moyens » ở số nhiều."
+
+  - id: ex-c-st-18
+    level: C1
+    split: exam
+    exam_form: C
+    topic: accord-participe
+    prompt: "En écoutant cette bande, la soliste s'est ___ chanter avec ses deux sœurs pour la première fois."
+    options: ["entendue", "entendus", "entendu", "entendues"]
+    answer: 0
+    explanation_vi: "Chủ thể thực hiện hành động hát là chính nữ nghệ sĩ. « Se » là COD của « entendre », chỉ nữ nghệ sĩ, nên dùng « entendue »."

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from tcf.content.importer import Pack
-from tcf.content.schemas import ListeningItem, ReadingItem, StructuresItem
+from tcf.content.schemas import GrammarNoteItem, ListeningItem, ReadingItem, StructuresItem
 from tcf.text import normalize_word
 
 LONGEST_SHARE = 0.40
@@ -58,9 +58,21 @@ def check_packs(packs: list[Pack]) -> CheckReport:
     report = CheckReport()
     texts: dict[str, tuple[str, str]] = {}  # text hash -> (item id, split)
 
+    prompts: dict[str, tuple[str, str]] = {}
+
+    def grammar(qid: str, prompt: str, split: str) -> None:
+        first, kind = prompts.setdefault(_norm(prompt), (qid, split))
+        if first != qid and "exam" in (kind, split):
+            report.errors.append(f"{qid}: same grammar prompt as {first}")
+
     for pack in packs:
         longest = total = 0
         for item in pack.items:
+            if isinstance(item, GrammarNoteItem):
+                for check in item.quick_check:
+                    grammar(check.id, check.prompt, "practice")
+            if isinstance(item, StructuresItem):
+                grammar(item.id, item.prompt, item.split)
             if not isinstance(item, ListeningItem | ReadingItem | StructuresItem):
                 continue
             if isinstance(item, ListeningItem | ReadingItem):

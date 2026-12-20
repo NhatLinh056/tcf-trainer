@@ -51,13 +51,14 @@ def test_every_grammar_note_has_eight_questions(packs: list[Pack]) -> None:
     assert not short, short
 
 
-def test_exam_form_a(packs: list[Pack]) -> None:
-    """Form A mirrors the TCF: 29 listening, 18 structures, 29 reading questions."""
+@pytest.mark.parametrize("form", ["A", "B", "C"])
+def test_exam_form(packs: list[Pack], form: str) -> None:
+    """Each form mirrors the TCF: 29 listening, 18 structures, 29 reading questions."""
     counts: Counter[str] = Counter()
     levels: set[str] = set()
     for p in packs:
         for item in p.items:
-            if getattr(item, "exam_form", None) != "A":
+            if getattr(item, "exam_form", None) != form:
                 continue
             levels.add(item.level)
             counts[p.kind] += len(item.questions) if p.kind == "reading" else 1
@@ -71,6 +72,9 @@ def test_vocab(packs: list[Pack]) -> None:
 
 def test_listening(packs: list[Pack]) -> None:
     _at_least(_by_level(packs, "listening"), {"A2": 45, "B1": 75, "B2": 40})
+    practice = [i for p in packs if p.kind == "listening" for i in p.items
+                if i.split == "practice" and i.level == "B1"]
+    assert len(practice) >= 95
     formats = Counter(i.format for p in packs if p.kind == "listening" for i in p.items)
     assert formats["dialogue"] >= 0.4 * sum(formats.values())
 

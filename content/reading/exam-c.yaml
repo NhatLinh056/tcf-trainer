@@ -1,0 +1,373 @@
+# Held-out mock exam, form C. Original material.
+kind: reading
+items:
+  - id: ex-c-re-01
+    level: A1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: notice
+    title: "Piscine des Pins"
+    text: |
+      Petit bassin réservé aux enfants de 9 h à 11 h.
+      Cours pour adultes à 14 h dans le grand bassin.
+    questions:
+      - id: ex-c-re-01-q1
+        prompt: "À quelle heure commence le cours pour adultes ?"
+        options: ["À 9 h.", "À 11 h.", "À 14 h.", "À 19 h."]
+        answer: 2
+        evidence: "Cours pour adultes à 14 h"
+        explanation_vi: "Lớp người lớn bắt đầu lúc 14 giờ. Khung 9 đến 11 giờ dành cho trẻ em ở bể nhỏ."
+
+  - id: ex-c-re-02
+    level: A1
+    split: exam
+    exam_form: C
+    topic: relations
+    format: letter
+    title: "Petit mot sur le frigo"
+    text: |
+      Papa, je suis au piano jusqu'à cinq heures. Mon sac de sport est dans l'entrée. Tu peux l'apporter au stade ? Merci !
+      Lise
+    questions:
+      - id: ex-c-re-02-q1
+        prompt: "Que demande Lise à son père ?"
+        options: ["De venir la chercher.", "D'apporter son sac.", "De ranger l'entrée.", "D'acheter un piano."]
+        answer: 1
+        evidence: "Mon sac de sport est dans l'entrée. Tu peux l'apporter au stade ?"
+        explanation_vi: "Đại từ « l' » trong « l'apporter » thay cho túi thể thao. Lise nhờ bố mang túi đến sân."
+
+  - id: ex-c-re-03
+    level: A1
+    split: exam
+    exam_form: C
+    topic: consommation
+    format: ad
+    title: "À vendre"
+    text: |
+      Deux places pour le concert de vendredi au parc des Roses. 15 € la place, 25 € les deux. Appelez Luc le soir.
+    questions:
+      - id: ex-c-re-03-q1
+        prompt: "Quel est le prix pour une personne ?"
+        options: ["15 €.", "25 €.", "30 €.", "10 €."]
+        answer: 0
+        evidence: "15 € la place"
+        explanation_vi: "Một vé giá 15 euro. Giá 25 euro áp dụng khi mua cả hai vé."
+
+  - id: ex-c-re-04
+    level: A1
+    split: exam
+    exam_form: C
+    topic: ville
+    format: notice
+    title: "Musée du jouet"
+    text: |
+      Les toilettes sont au fond du couloir. Pour la boutique, prenez l'escalier à droite. Elle est au premier étage.
+    questions:
+      - id: ex-c-re-04-q1
+        prompt: "Où se trouve la boutique ?"
+        options: ["Au fond du couloir.", "Au sous-sol.", "Au rez-de-chaussée.", "Au premier étage."]
+        answer: 3
+        evidence: "Elle est au premier étage"
+        explanation_vi: "« Elle » chỉ cửa hàng ở tầng ngay trên tầng trệt. Cuối hành lang là nhà vệ sinh."
+
+  - id: ex-c-re-05
+    level: A2
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: ad
+    title: "Vos premiers pas sur la piste"
+    text: |
+      Cours de danse le jeudi soir à partir de 16 ans. Pas besoin de venir à deux, on change de partenaire à chaque danse. Présentez-vous dix minutes avant le cours avec une paire de chaussures propres. Tarif étudiant sur présentation de la carte.
+    questions:
+      - id: ex-c-re-05-q1
+        prompt: "Qui peut participer ?"
+        options: ["Un enfant de 10 ans avec ses deux parents.", "Une personne de 17 ans qui vient seule.", "Deux amis de 14 ans inscrits ensemble.", "Une élève de 15 ans avec sa sœur de 12 ans."]
+        answer: 1
+        evidence: "à partir de 16 ans. Pas besoin de venir à deux"
+        explanation_vi: "Lớp nhận người từ 16 tuổi và không bắt buộc đi theo cặp. Người 17 tuổi có thể đi một mình."
+      - id: ex-c-re-05-q2
+        prompt: "Comment obtenir une réduction ?"
+        options: ["En montrant sa carte d'étudiant.", "En arrivant dix minutes en avance.", "En prenant deux cours par semaine.", "En apportant ses propres chaussures."]
+        answer: 0
+        evidence: "Tarif étudiant sur présentation de la carte"
+        explanation_vi: "Muốn hưởng giá sinh viên phải xuất trình thẻ. Đến sớm và mang giày sạch là yêu cầu chung."
+
+  - id: ex-c-re-06
+    level: A2
+    split: exam
+    exam_form: C
+    topic: études
+    format: email
+    title: "Sortie au planétarium"
+    text: |
+      Bonjour à tous,
+      Le car partira à 8 h 30 de la cour du collège. Votre billet comprend le voyage et la séance sur les étoiles. Chacun doit apporter son déjeuner. Après le repas, un guide nous montrera les maquettes des planètes. Retour vers 16 h.
+      Mme Colin
+    questions:
+      - id: ex-c-re-06-q1
+        prompt: "Que faut-il préparer pour la sortie ?"
+        options: ["Un repas pour midi.", "Un billet de car.", "Une maquette.", "Une carte du ciel."]
+        answer: 0
+        evidence: "Chacun doit apporter son déjeuner"
+        explanation_vi: "Mỗi học sinh phải tự mang bữa trưa. Giá vé đã gồm chuyến xe và buổi chiếu."
+      - id: ex-c-re-06-q2
+        prompt: "Que feront les élèves après le déjeuner ?"
+        options: ["Ils assisteront à une séance sur les étoiles.", "Ils partiront de la cour du collège.", "Ils prépareront le repas avec le guide.", "Ils découvriront des modèles de planètes."]
+        answer: 3
+        evidence: "Après le repas, un guide nous montrera les maquettes des planètes"
+        explanation_vi: "Sau bữa trưa, hướng dẫn viên sẽ giới thiệu các mô hình hành tinh. « Maquettes » nghĩa là các mô hình thu nhỏ."
+
+  - id: ex-c-re-07
+    level: A2
+    split: exam
+    exam_form: C
+    topic: société
+    format: notice
+    title: "Échange de vêtements du quartier"
+    text: |
+      Vendredi, apportez vos vêtements propres et en bon état à la maison de quartier. Pour chaque article accepté, vous recevez un ticket. Samedi, un ticket vous permet de choisir un vêtement, quelle que soit sa taille. Nous ne prenons ni sacs ni chaussures.
+    questions:
+      - id: ex-c-re-07-q1
+        prompt: "Quand peut-on déposer ses affaires ?"
+        options: ["Le samedi.", "Le dimanche.", "Le vendredi.", "Le jeudi."]
+        answer: 2
+        evidence: "Vendredi, apportez vos vêtements propres et en bon état"
+        explanation_vi: "Thứ Sáu là ngày mang quần áo đến. Thứ Bảy mới là ngày chọn đồ."
+      - id: ex-c-re-07-q2
+        prompt: "Que peut-on prendre avec deux tickets ?"
+        options: ["Une robe et un sac à main.", "Deux paires de chaussures.", "Un sac et une veste.", "Un pull et un pantalon."]
+        answer: 3
+        evidence: "un ticket vous permet de choisir un vêtement, quelle que soit sa taille. Nous ne prenons ni sacs ni chaussures."
+        explanation_vi: "Mỗi phiếu đổi một món quần áo. Hai phiếu đổi được áo len và quần dài vì chương trình không nhận túi hay giày."
+
+  - id: ex-c-re-08
+    level: B1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: article
+    title: "Des tribunes au sifflet"
+    text: |
+      Longtemps, Karim s'est contenté d'encourager sa fille depuis les tribunes. Un samedi, l'équipe adverse s'est déplacée pour rien. Faute d'arbitre, la rencontre n'a pas eu lieu. La semaine suivante, il s'est inscrit à une formation proposée par le club. « Je croyais connaître les règles par cœur. Sur le terrain, il faut aussi décider en une seconde et expliquer son choix sans élever la voix. » Il arbitre maintenant deux fois par mois, mais jamais un match de sa fille.
+    questions:
+      - id: ex-c-re-08-q1
+        prompt: "Qu'est-ce qui a décidé Karim à suivre une formation ?"
+        options: ["Une dispute entre sa fille et son entraîneur.", "Un match annulé faute d'arbitre.", "L'arrivée d'une équipe dans son quartier.", "Une erreur de jugement dans les tribunes."]
+        answer: 1
+        evidence: "Faute d'arbitre, la rencontre n'a pas eu lieu. La semaine suivante, il s'est inscrit à une formation"
+        explanation_vi: "« Faute de » nghĩa là vì thiếu. Một trận đấu bị hủy do thiếu trọng tài khiến Karim quyết định đi học."
+      - id: ex-c-re-08-q2
+        prompt: "Qu'a découvert Karim en passant sur le terrain ?"
+        options: ["Il faut modifier les règles selon l'âge des joueurs.", "Il est difficile de rester neutre face à sa fille.", "Il faut savoir justifier ses décisions calmement.", "Il est préférable de laisser les joueurs décider."]
+        answer: 2
+        evidence: "il faut aussi décider en une seconde et expliquer son choix sans élever la voix"
+        explanation_vi: "Ngoài việc nắm luật, trọng tài phải quyết định nhanh và giải thích mà không cao giọng."
+
+  - id: ex-c-re-09
+    level: B1
+    split: exam
+    exam_form: C
+    topic: sciences
+    format: notice
+    title: "Combien d'étoiles depuis votre fenêtre ?"
+    text: |
+      Pour notre enquête sur l'éclairage de nuit, choisissez un endroit accessible depuis chez vous. Observez le ciel pendant cinq minutes à 22 h et notez le nombre d'étoiles visibles dans le carré indiqué sur notre carte. Refaites l'exercice une semaine plus tard, à la même heure et du même endroit. Si les nuages cachent le carré, reportez la séance au lendemain. En revanche, par ciel dégagé, même un résultat de zéro nous intéresse.
+    questions:
+      - id: ex-c-re-09-q1
+        prompt: "Que doit-on garder d'une observation à l'autre ?"
+        options: ["L'heure et le lieu d'observation.", "Le nombre exact d'étoiles repérées.", "La présence d'une deuxième personne.", "La même intensité de lumière dans la rue."]
+        answer: 0
+        evidence: "à la même heure et du même endroit"
+        explanation_vi: "Phải quan sát lại vào cùng giờ và tại cùng vị trí. Số sao thấy được là kết quả cần đo nên có thể thay đổi."
+      - id: ex-c-re-09-q2
+        prompt: "Que faire si le ciel est clair et qu'on ne voit aucune étoile dans le carré ?"
+        options: ["Recommencer dès le lendemain.", "Noter qu'on n'en voit aucune.", "Chercher un endroit plus sombre.", "Prolonger la séance de cinq minutes."]
+        answer: 1
+        evidence: "par ciel dégagé, même un résultat de zéro nous intéresse"
+        explanation_vi: "Nếu trời quang, số không vẫn là dữ liệu có ích. Chỉ hoãn khi mây che vùng quan sát."
+
+  - id: ex-c-re-10
+    level: B1
+    split: exam
+    exam_form: C
+    topic: relations
+    format: email
+    title: "Pour la fête de Mamie"
+    text: |
+      Salut les cousins,
+      Vous aviez proposé de faire un album avec les photos de nos vacances. En cherchant dans les cartons, j'ai retrouvé des cassettes où Mamie nous racontait des histoires. J'aimerais lui faire écouter un petit montage le jour de la fête. Gardons l'album pour Noël ! J'ai déjà de quoi transférer le son sur mon ordinateur. Ce qui me manque, c'est le nom de certains enfants qu'on entend rire. Je vous envoie trois extraits. Dites-moi si vous reconnaissez des voix.
+      Rémi
+    questions:
+      - id: ex-c-re-10-q1
+        prompt: "Quelle surprise Rémi prépare-t-il pour la fête ?"
+        options: ["Un album de photos de vacances.", "Une histoire lue par tous les cousins.", "Un film tourné pendant les vacances.", "Une sélection de souvenirs sonores."]
+        answer: 3
+        evidence: "J'aimerais lui faire écouter un petit montage le jour de la fête"
+        explanation_vi: "Rémi sẽ ghép các đoạn ghi âm cũ để bà nghe trong buổi tiệc. Album ảnh được dành cho Giáng sinh."
+      - id: ex-c-re-10-q2
+        prompt: "Qu'attend-il de ses cousins ?"
+        options: ["Qu'ils trouvent un lecteur de cassettes.", "Qu'ils choisissent les photos à conserver.", "Qu'ils identifient les enfants sur les bandes.", "Qu'ils enregistrent les histoires de leur enfance."]
+        answer: 2
+        evidence: "Dites-moi si vous reconnaissez des voix"
+        explanation_vi: "Rémi muốn biết tên những đứa trẻ có tiếng cười trong băng nên nhờ các anh chị em họ nhận diện giọng nói."
+
+  - id: ex-c-re-11
+    level: B1
+    split: exam
+    exam_form: C
+    topic: ville
+    format: article
+    title: "Un banc pour deux usages"
+    text: |
+      À la sortie du marché du quartier, des bénévoles ont installé un banc dont la moitié est peinte en jaune. S'asseoir du côté jaune signifie qu'on a envie de discuter. L'autre moitié permet de se reposer tranquillement. Au début, beaucoup de passants pensaient que la peinture était encore fraîche et évitaient la partie colorée. Depuis qu'un panneau présente le principe avec deux dessins, les conversations se multiplient. Un second banc est prévu près de la gare.
+    questions:
+      - id: ex-c-re-11-q1
+        prompt: "Que signale une personne assise sur la partie jaune ?"
+        options: ["Elle souhaite se reposer en silence.", "Elle attend le prochain train.", "Elle aimerait engager la conversation.", "Elle propose son aide aux bénévoles."]
+        answer: 2
+        evidence: "S'asseoir du côté jaune signifie qu'on a envie de discuter"
+        explanation_vi: "Ngồi phía màu vàng là cách báo cho người khác biết mình muốn trò chuyện."
+      - id: ex-c-re-11-q2
+        prompt: "Pourquoi a-t-on ajouté un panneau ?"
+        options: ["Pour corriger un malentendu sur la couleur.", "Pour avertir les passants de travaux en cours.", "Pour indiquer le chemin du prochain banc.", "Pour annoncer le recrutement de bénévoles."]
+        answer: 0
+        evidence: "beaucoup de passants pensaient que la peinture était encore fraîche et évitaient la partie colorée"
+        explanation_vi: "Nhiều người tưởng sơn còn ướt nên tránh ngồi. Tấm biển minh họa giúp họ hiểu ý nghĩa của màu vàng."
+
+  - id: ex-c-re-12
+    level: B2
+    split: exam
+    exam_form: C
+    topic: médias
+    format: article
+    title: "À qui appartient le bruit de la ville ?"
+    text: |
+      Le générique de la série Les Passants doit son rythme à un volet qui claque. Une habitante avait déposé cet enregistrement sur le site de la radio locale, qui invitait les auditeurs à constituer une carte sonore du quartier. Elle s'est réjouie de reconnaître son volet à la télévision. D'autres contributeurs ont été moins enthousiastes. S'ils avaient accepté que chacun puisse écouter leurs trouvailles, ils ne s'attendaient guère à les voir intégrées à des productions commerciales. La radio a suspendu les téléchargements, le temps que chaque participant précise les usages qu'il autorise. On peut toujours parcourir la carte, casque sur les oreilles.
+    questions:
+      - id: ex-c-re-12-q1
+        prompt: "Quelle distinction certains contributeurs établissent-ils ?"
+        options: ["Entre les productions locales et les séries étrangères.", "Entre les sons de la rue et ceux des logements privés.", "Entre les bruits involontaires et les morceaux composés.", "Entre l'écoute libre et la réutilisation commerciale."]
+        answer: 3
+        evidence: "S'ils avaient accepté que chacun puisse écouter leurs trouvailles, ils ne s'attendaient guère à les voir intégrées à des productions commerciales"
+        explanation_vi: "Họ đồng ý cho mọi người nghe nhưng bất ngờ khi âm thanh được dùng trong sản phẩm thương mại. « Guère » nhấn mạnh điều họ không lường trước."
+      - id: ex-c-re-12-q2
+        prompt: "Qu'a décidé la radio dans l'immédiat ?"
+        options: ["De retirer de la carte tout son utilisé à la télévision.", "De maintenir l'écoute en bloquant les téléchargements.", "De négocier elle-même le prix de chaque enregistrement.", "De fermer le site jusqu'à l'accord de tous les participants."]
+        answer: 1
+        evidence: "La radio a suspendu les téléchargements, le temps que chaque participant précise les usages qu'il autorise. On peut toujours parcourir la carte, casque sur les oreilles."
+        explanation_vi: "Đài tạm dừng tải tệp để từng người xác định phạm vi sử dụng cho phép. Người nghe vẫn có thể khám phá bản đồ âm thanh."
+
+  - id: ex-c-re-13
+    level: B2
+    split: exam
+    exam_form: C
+    topic: sciences
+    format: article
+    title: "Le retour des papillons ?"
+    text: |
+      Le carnet des naturalistes du canton compte cette année deux fois plus de signalements de papillons bleus que l'an dernier. Le bulletin municipal y voit les premiers fruits des prairies fleuries aménagées au printemps. L'association qui tient le carnet rappelle toutefois qu'elle a lancé, au même moment, une application permettant d'envoyer une photo en quelques secondes. Jamais autant de promeneurs n'avaient contribué à l'inventaire. Sur les cinq sentiers parcourus depuis dix ans par les mêmes bénévoles à intervalles réguliers, les effectifs relevés restent stables. Cela ne suffit pas à exclure un effet des prairies ailleurs dans le canton.
+    questions:
+      - id: ex-c-re-13-q1
+        prompt: "Pourquoi l'association nuance-t-elle le constat de la mairie ?"
+        options: ["La collecte mobilise désormais davantage d'observateurs.", "Les prairies ont été aménagées après la période étudiée.", "Les photos envoyées ne permettent plus d'identifier les espèces.", "Le parcours des bénévoles change à chaque inventaire."]
+        answer: 0
+        evidence: "Jamais autant de promeneurs n'avaient contribué à l'inventaire"
+        explanation_vi: "Số người báo tin tăng kỷ lục sau khi có ứng dụng. Số lượt báo tăng chưa đủ chứng minh số bướm tăng nhờ đồng hoa."
+      - id: ex-c-re-13-q2
+        prompt: "Que peut-on conclure des relevés effectués sur les cinq sentiers ?"
+        options: ["L'aménagement des prairies a échoué dans tout le canton.", "Les bénévoles voient moins de papillons qu'autrefois.", "La hausse annoncée se concentre le long de ces sentiers.", "La stabilité observée concerne ces parcours précis."]
+        answer: 3
+        evidence: "Sur les cinq sentiers parcourus depuis dix ans par les mêmes bénévoles à intervalles réguliers, les effectifs relevés restent stables."
+        explanation_vi: "Số bướm ổn định trên năm tuyến được khảo sát đều đặn. Kết quả này không loại trừ thay đổi ở những nơi khác."
+
+  - id: ex-c-re-14
+    level: B2
+    split: exam
+    exam_form: C
+    topic: société
+    format: letter
+    title: "Courrier des lecteurs"
+    text: |
+      Madame,
+      Votre article sur la gratuité du conservatoire salue la disparition du dernier obstacle à l'apprentissage de la musique. Permettez à une mère de trois élèves de tempérer cet enthousiasme. Nous n'avons certes plus à régler les frais d'inscription. Reste à conduire un enfant au solfège le lundi à seize heures, l'autre à la flûte le mercredi matin et le troisième à l'orchestre le jeudi après-midi. Il m'a fallu réduire mes heures de travail. Je me réjouis de l'économie réalisée sur les inscriptions. J'aurais aimé en faire autant en ouvrant ma feuille de paie.
+      Anne Le Gall
+    questions:
+      - id: ex-c-re-14-q1
+        prompt: "Quel point l'autrice souhaite-t-elle faire ressortir ?"
+        options: ["La gratuité encourage les élèves à multiplier les activités.", "Le conservatoire impose des instruments coûteux aux familles.", "Les horaires peuvent entraîner un manque à gagner familial.", "La durée des cours devrait varier selon l'âge des enfants."]
+        answer: 2
+        evidence: "Il m'a fallu réduire mes heures de travail. Je me réjouis de l'économie réalisée sur les inscriptions. J'aurais aimé en faire autant en ouvrant ma feuille de paie."
+        explanation_vi: "Người mẹ phải giảm giờ làm để đưa con đi học. Lời mỉa mai về phiếu lương cho thấy gia đình bị giảm thu nhập dù đã được miễn phí đăng ký."
+
+  - id: ex-c-re-15
+    level: B2
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: article
+    title: "Quand la salle joue aussi"
+    text: |
+      Au théâtre du Canal, les spectateurs reçoivent un carton rouge et un carton blanc. À trois reprises, le comédien principal leur soumet un dilemme. Le vote décide, par exemple, si son personnage doit ouvrir une lettre qui ne lui est pas destinée. On pourrait croire les acteurs condamnés à improviser. Ils ont au contraire répété chaque enchaînement possible. « Ce qui nous prend de court, confie la metteuse en scène, c'est le temps que la salle met à se décider. Un soir, personne n'a levé son carton. Ce silence en disait tant sur le choix proposé qu'on l'a laissé durer. » Depuis, la régie attend un signe du comédien pour relancer la musique.
+    questions:
+      - id: ex-c-re-15-q1
+        prompt: "Sur quel aspect du spectacle le public intervient-il directement ?"
+        options: ["L'attribution des rôles aux comédiens.", "La suite donnée à certains épisodes.", "Le choix des morceaux de musique.", "La rédaction du contenu de la lettre."]
+        answer: 1
+        evidence: "Le vote décide, par exemple, si son personnage doit ouvrir une lettre qui ne lui est pas destinée"
+        explanation_vi: "Khán giả bỏ phiếu quyết định hành động tiếp theo của nhân vật. Các diễn viên đã tập sẵn từng khả năng."
+      - id: ex-c-re-15-q2
+        prompt: "Pourquoi la régie a-t-elle modifié sa manière de procéder ?"
+        options: ["Pour adapter le rythme de la scène à la réaction du public.", "Pour imposer un temps de réflexion identique à chaque séance.", "Pour que le vote soit terminé avant le retour des acteurs.", "Pour faciliter l'improvisation de nouveaux dialogues sur scène."]
+        answer: 0
+        evidence: "Ce silence en disait tant sur le choix proposé qu'on l'a laissé durer. » Depuis, la régie attend un signe du comédien pour relancer la musique."
+        explanation_vi: "Sự im lặng của khán giả cũng có ý nghĩa. Bộ phận kỹ thuật chờ diễn viên ra hiệu để nhịp diễn theo sát phản ứng trong phòng."
+
+  - id: ex-c-re-16
+    level: C1
+    split: exam
+    exam_form: C
+    topic: société
+    format: article
+    title: "Le palmarès des absents"
+    text: |
+      Un prix couronne chaque année la commune où le prêt de livres par habitant a le plus progressé. On aurait tort de bouder le plaisir des bibliothécaires lauréats. Encore faudrait-il que l'ingéniosité déployée pour gagner quelques places au classement fût toujours celle que l'on entend récompenser. Dans une commune voisine de la mienne, on envisage de fermer la salle de lecture deux après-midi par semaine pour affecter le personnel au service de réservation, fort prisé des gros lecteurs.
+      Or les adolescents qui viennent faire leurs devoirs à la bibliothèque, les retraités qui y déchiffrent ensemble un courrier administratif, tous ceux enfin qui repartent les mains vides ont ceci en commun qu'ils ne pèsent rien dans le calcul. Il suffirait, me dira-t-on, de compter aussi les entrées. Je vois déjà le sort réservé aux fauteuils dans lesquels on s'attarde tout un après-midi.
+    questions:
+      - id: ex-c-re-16-q1
+        prompt: "Quel risque le projet de la commune voisine illustre-t-il ?"
+        options: ["Décourager les emprunteurs réguliers en diversifiant les services.", "Réduire l'offre de lecture pour financer un prix municipal.", "Privilégier les adolescents au détriment des usagers plus âgés.", "Sacrifier des usages peu visibles pour améliorer un indicateur."]
+        answer: 3
+        evidence: "on envisage de fermer la salle de lecture deux après-midi par semaine pour affecter le personnel au service de réservation, fort prisé des gros lecteurs"
+        explanation_vi: "Điều nhân viên từ phòng đọc sang quầy đặt sách để phục vụ người mượn nhiều sách có thể giúp tăng thứ hạng. Người chỉ đến học hay đọc tại chỗ sẽ chịu thiệt."
+      - id: ex-c-re-16-q2
+        prompt: "Que suggère l'allusion finale aux fauteuils ?"
+        options: ["Les lecteurs de passage privilégient désormais le confort.", "Un nouveau critère pourrait à son tour fausser les priorités.", "Il faudrait accroître la capacité d'accueil des salles de lecture.", "Le comptage des entrées garantirait le maintien des équipements."]
+        answer: 1
+        evidence: "Il suffirait, me dira-t-on, de compter aussi les entrées. Je vois déjà le sort réservé aux fauteuils dans lesquels on s'attarde tout un après-midi."
+        explanation_vi: "Nếu tính lượt vào, thư viện có thể muốn khách rời đi sớm để đón lượt khác. Hình ảnh ghế bành ngầm cảnh báo việc đổi chỉ số vẫn có thể làm lệch mục tiêu."
+
+  - id: ex-c-re-17
+    level: C1
+    split: exam
+    exam_form: C
+    topic: loisirs
+    format: article
+    title: "La tentation du neuf"
+    text: |
+      Lors de la réouverture de la salle des fêtes de Belrive, on a beaucoup admiré le bleu du plafond, retrouvé, nous dit-on, sous six couches de peinture. Je ne contesterai ni l'exactitude de la teinte ni le savoir-faire de ceux qui l'ont restituée. Ce qui me laisse songeuse, c'est le singulier privilège que l'on accorde au premier jour d'un édifice, comme si, dès le lendemain de son inauguration, il avait commencé à se trahir.
+      La frise de papier découpé dont les ouvrières de la filature avaient orné la salle à l'occasion de leur première fête, trente ans après son ouverture, n'a pas survécu au chantier. On l'avait pourtant photographiée sous tous les angles. Il y aura donc, pour qui saura où s'adresser, de quoi reconstituer dans ses moindres détails ce que chacun pouvait voir en levant les yeux. Voilà une manière bien savante de faire disparaître les choses.
+    questions:
+      - id: ex-c-re-17-q1
+        prompt: "Quelle conception de la restauration l'autrice met-elle en cause ?"
+        options: ["Celle qui réserve à l'état initial toute valeur d'authenticité.", "Celle qui privilégie les matériaux modernes pour réduire les coûts.", "Celle qui renonce à établir avec précision les couleurs d'époque.", "Celle qui soumet le choix des décors à la consultation des habitants."]
+        answer: 0
+        evidence: "le singulier privilège que l'on accorde au premier jour d'un édifice, comme si, dès le lendemain de son inauguration, il avait commencé à se trahir"
+        explanation_vi: "Tác giả chất vấn quan điểm coi trạng thái ban đầu là duy nhất đích thực. Chi tiết trang trí được thêm về sau cũng lưu giữ lịch sử của tòa nhà."
+      - id: ex-c-re-17-q2
+        prompt: "Quelle contradiction la dernière phrase souligne-t-elle ?"
+        options: ["La publicité faite au chantier contraste avec l'anonymat de ses artisans.", "Les ouvrières ont célébré leur métier dans un lieu voué aux loisirs.", "La précision des archives va de pair avec la perte d'un bien visible de tous.", "Le souci de fidélité historique a conduit à reproduire une teinte erronée."]
+        answer: 2
+        evidence: "Il y aura donc, pour qui saura où s'adresser, de quoi reconstituer dans ses moindres détails ce que chacun pouvait voir en levant les yeux."
+        explanation_vi: "Dải trang trí từng ở ngay trước mắt mọi người nay chỉ còn trong hồ sơ chi tiết mà người biết chỗ mới tìm được. « Bien savante » mang sắc thái mỉa mai."

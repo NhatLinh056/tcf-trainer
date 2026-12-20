@@ -61,6 +61,15 @@ def test_exam_text_equal_to_practice_text(tmp_path: Path) -> None:
     assert "re-b1-9002: exam item reuses the text of practice item re-b1-9001" in errors
 
 
+def test_exam_grammar_cannot_reuse_practice_prompt(tmp_path: Path) -> None:
+    item = {"id": "ex-a-st-01", "level": "A2", "topic": "test", "prompt": "Il ___ ici.",
+            "options": ["est", "es", "sont", "êtes"], "answer": 0, "explanation_vi": "abc"}
+    _pack(tmp_path, "structures", [{**item, "split": "exam", "exam_form": "A"},
+                                   {**item, "id": "st-a2-1234", "prompt": "IL  ___ ici."}])
+    errors, _ = _report(tmp_path)
+    assert "st-a2-1234" in errors and "ex-a-st-01" in errors
+
+
 def test_longest_option_bias_warning(tmp_path: Path) -> None:
     biased = [_listening(i, options=["À midi exactement, comme prévu", "Le soir", "Demain",
                                      "Jamais"]) for i in range(10)]
