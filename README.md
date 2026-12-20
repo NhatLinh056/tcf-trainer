@@ -33,12 +33,15 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
   word book.
 - **Adaptive selection** — an Elo-style rating on the TCF scale (100–699) for you (per part
   and per topic) and for every question picks exercises just above your level.
-- **Mock exams** — held-out forms that never appear in practice: timed sections (listening
+- **Mock exams** — each form stays out of practice until submitted. Timed sections (listening
   25 min, structures 15 min, reading 45 min), one listen, no going back. Each part gets a
   score estimate on the TCF scale (Rasch model) with its margin of error and CEFR level.
 - **Question reports** — report a wrong question from practice (it is hidden until fixed);
   `tcf items report` lists questions whose distractors are chosen more than the key.
-- **Backup** — export and restore all progress as one JSON file.
+- **Progress** — four weeks of practice accuracy, the five topics with most errors and
+  completed mock scores compared with the current target level.
+- **Backup** — export and restore progress, learned question difficulties and reports
+  as one JSON file. Completed results are retained. Live sessions are not resumed.
 
 ## Architecture
 
@@ -98,15 +101,31 @@ The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
 |---|---|
 | Grammar lessons | 30, each with 3 spoken examples, common mistakes and 3 quick checks, plus 7 TCF tips |
 | Structures questions | about 250, at least 8 per grammar lesson |
-| Listening questions | 160 (A2 45, B1 75, B2 40), read by four Piper voices |
+| Listening questions | 180 (A2 45, B1 95, B2 40), including 20 extended B1 dialogues using Piper |
 | Reading texts | 100 (A2 14, B1 40, B2 37, C1 9): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
 | Dictations | 36, of which 6 recorded by a real speaker (Tatoeba) |
 | Vocabulary | about 600 words by theme; 563 also recorded by real speakers (Lingua Libre) |
-| Mock exam | form A: 29 listening, 18 structures, 29 reading questions (A1–C1), held out from practice |
+| Mock exams | Forms A, B and C, each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
 
 `content-local/` (not committed) can hold packs whose licence forbids redistribution, such as
 Tatoeba dictations recorded under CC BY-NC; `scripts/place_answers.py` moves the right answer
 of newly written questions (written first) to a slot fixed by the item id.
+
+## Upgrade an existing installation
+
+Finish any open exam or checkpoint and save a backup from Settings. Run these commands
+from the repository root. Compose keeps the existing database volume and applies the
+migration on API startup. All three published ports are bound to 127.0.0.1.
+
+```powershell
+docker compose up -d --build
+docker compose exec -T api alembic current   # wait for 0004 (head)
+.\scripts\import.ps1
+```
+
+Refresh the browser after upgrading. Older attempts keep their history but cannot be
+assigned to a particular sitting. Restart unfinished tests. Older version 1 backups
+without question state or reports leave those fields unchanged on restore.
 
 ## Add content
 
@@ -156,6 +175,9 @@ cd ..\frontend
 npm install
 npm run dev              # http://localhost:5173, proxies /api to :8000
 npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e         # uses Docker, uv and a disposable PostgreSQL database
 npm run gen:api          # regenerate TypeScript types after changing the API
 ```
 
