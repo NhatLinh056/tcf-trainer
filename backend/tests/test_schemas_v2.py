@@ -8,7 +8,7 @@ import yaml
 from sqlalchemy.orm import Session
 
 from tcf.content.importer import ContentError, import_packs, load_packs
-from tcf.content.models import Dictation, GrammarNote, Passage, Question, Unit
+from tcf.content.models import Dictation, GrammarNote, Passage, Question, Unit, VocabEntry
 
 NOTE = {"id": "gn-x", "level": "B1", "title": "Note", "body_md": "Corps."}
 SOURCE_NC = {"name": "Tatoeba", "url": "https://tatoeba.org/fr/sentences/show/1",
@@ -136,3 +136,31 @@ def test_new_columns_round_trip(tmp_path: Path, session: Session) -> None:
     assert (p.split, p.exam_form, p.source_info["licence"]) == ("exam", "A", "CC-BY-SA-4.0")
     assert d.audio_refs is not None and d.audio_refs[1]["author"] == "x"
     assert d.split == "practice"
+
+
+LL_REF = {"url": "https://upload.wikimedia.org/x/LL-Q150_(fra)-A-pain.wav.mp3",
+          "licence": "CC-BY-SA-4.0", "author": "Speaker A"}
+
+
+def _vocab(**extra: Any) -> dict[str, Any]:
+    return {"id": "vo-a2-x-9001", "fr": "le pain", "vi": "bánh mì", "pos": "noun",
+            "gender": "m", "level": "A2", "theme": "alimentation", **extra}
+
+
+def test_vocab_audio_round_trip(tmp_path: Path, session: Session) -> None:
+    _pack(tmp_path, "vocab", [_vocab(audio=LL_REF)])
+    import_packs(session, load_packs(tmp_path))
+    entry = session.get(VocabEntry, "vo-a2-x-9001")
+    assert entry is not None and entry.audio_ref == LL_REF
+
+
+def test_audio_licence_nc_rejected_in_public_dir(tmp_path: Path) -> None:
+    """A recording's own licence must be public too, for words and for dictations."""
+    nc = {**LL_REF, "licence": "CC-BY-NC-4.0"}
+    _pack(tmp_path, "vocab", [_vocab(audio=nc)])
+    _pack(tmp_path, "dictation", [_dictation(audio=[LL_REF, nc])])
+    with pytest.raises(ContentError) as exc:
+        load_packs(tmp_path)
+    errors = _errors(exc)
+    assert "vo-a2-x-9001" in errors and "di-b1-9001" in errors
+    assert "CC-BY-NC-4.0" in errors

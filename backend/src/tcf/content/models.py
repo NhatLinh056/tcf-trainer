@@ -26,6 +26,7 @@ class VocabEntry(Base):
     example_fr: Mapped[str | None] = mapped_column(Text)
     example_vi: Mapped[str | None] = mapped_column(Text)
     audio_key: Mapped[str | None] = mapped_column(String(32))
+    audio_ref: Mapped[dict[str, Any] | None] = mapped_column(JSON)  # real recording, if any
     source: Mapped[str] = mapped_column(String(16), default="content")
     active: Mapped[bool] = mapped_column(Boolean, default=True)
 

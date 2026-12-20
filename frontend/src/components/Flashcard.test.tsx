@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import Flashcard from './Flashcard'
 
 const entry = {
@@ -17,4 +17,24 @@ it('hides the meaning until the card is flipped, then offers ratings', async () 
   expect(screen.getByText('kỳ nghỉ phép')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: /Nhớ/ }))
   expect(ratings).toEqual([3])
+})
+
+it('offers a real speaker beside the generated voice, with the credit the licence asks for', async () => {
+  const play = vi.fn(() => Promise.resolve())
+  const played: string[] = []
+  vi.stubGlobal('Audio', class { constructor(src: string) { played.push(src) } play = play })
+  const human = { url: '/audio/h-pain.mp3', author: 'Sartus85', licence: 'CC-BY-SA-4.0' }
+  render(<Flashcard entry={{ ...entry, audio_url: '/audio/tts.wav', human_audio: human }} onRate={() => {}} />)
+  await userEvent.click(screen.getByRole('button', { name: 'Giọng người thật' }))
+  expect(played).toEqual(['/audio/h-pain.mp3'])
+  expect(screen.getByRole('button', { name: 'Nghe phát âm' })).toBeInTheDocument()
+  expect(screen.getByText(/Sartus85/)).toHaveTextContent('Giọng đọc: Sartus85, Lingua Libre')
+  expect(screen.getByRole('link', { name: 'CC BY-SA 4.0' }))
+    .toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr')
+  vi.unstubAllGlobals()
+})
+
+it('shows no real-speaker button when the word has no recording', () => {
+  render(<Flashcard entry={entry} onRate={() => {}} />)
+  expect(screen.queryByRole('button', { name: 'Giọng người thật' })).not.toBeInTheDocument()
 })

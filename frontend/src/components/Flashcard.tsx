@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { VocabEntry } from '../api/types'
 import { speak } from '../lib/french'
+import { licenceInfo } from '../lib/licence'
 
 const RATINGS = [
   { value: 1, label: 'Quên', hint: 'ôn lại ngay' },
@@ -22,7 +23,15 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
     <article className="card">
       <div className="card-front">
         <p className="card-word fr">{entry.fr}</p>
-        <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.audio_url)}>Nghe phát âm</button>
+        <div className="card-listen">
+          <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.audio_url)}>Nghe phát âm</button>
+          {entry.human_audio && (
+            <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.human_audio?.url)}>
+              Giọng người thật
+            </button>
+          )}
+        </div>
+        {entry.human_audio && <SpeakerCredit {...entry.human_audio} />}
       </div>
       {!flipped ? (
         <div className="actions">
@@ -47,5 +56,14 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
         </>
       )}
     </article>
+  )
+}
+
+function SpeakerCredit({ author, licence }: { author: string; licence: string }) {
+  const { name, url } = licenceInfo(licence)
+  return (
+    <p className="hint credit">
+      Giọng đọc: {author}, Lingua Libre ({url ? <a href={url} target="_blank" rel="noreferrer">{name}</a> : name})
+    </p>
   )
 }

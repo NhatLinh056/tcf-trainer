@@ -99,6 +99,12 @@ def load_packs(content_dir: Path, local_dirs: Sequence[Path] = ()) -> list[Pack]
                 if public and source is not None and source.licence not in PUBLIC_LICENCES:
                     errors.append(f"{rel}: {item.id}: licence {source.licence} is not allowed "
                                   "in the public content directory (use content-local/)")
+                audio = getattr(item, "audio", None)
+                for ref in audio if isinstance(audio, list) else [audio] if audio else []:
+                    if public and ref.licence not in PUBLIC_LICENCES:
+                        errors.append(f"{rel}: {item.id}: recording licence {ref.licence} is not "
+                                      "allowed in the public content directory "
+                                      "(use content-local/)")
             packs.append(pack)
 
     note_ids = {i.id for p in packs if p.kind == "grammar_notes" for i in p.items}
@@ -172,6 +178,7 @@ def _rows(packs: list[Pack]) -> list[tuple[Any, str, dict[str, Any]]]:
                     "fr": item.fr, "vi": item.vi, "pos": item.pos, "gender": item.gender,
                     "level": item.level, "theme": item.theme, "example_fr": item.example_fr,
                     "example_vi": item.example_vi, "source": "content",
+                    "audio_ref": item.audio.model_dump() if item.audio else None,
                 }))
             elif isinstance(item, GrammarNoteItem):
                 rows.append((GrammarNote, item.id, {

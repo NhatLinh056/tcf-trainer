@@ -890,6 +890,7 @@ export interface components {
             source: string;
             /** Audio Url */
             audio_url: string | null;
+            human_audio?: components["schemas"]["HumanAudio"] | null;
         };
         /** EntryPage */
         EntryPage: {
@@ -1054,6 +1055,18 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /**
+         * HumanAudio
+         * @description A recording of the word by a real person, with the credit its licence asks for.
+         */
+        HumanAudio: {
+            /** Url */
+            url: string;
+            /** Author */
+            author: string;
+            /** Licence */
+            licence: string;
         };
         /** LearnIn */
         LearnIn: {

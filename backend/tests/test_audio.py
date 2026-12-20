@@ -211,3 +211,49 @@ def test_note_examples_get_audio(session: Session, tmp_path: Path) -> None:
     key = note.examples[0]["audio_key"]
     assert key == audio_key("f1", "Il faut que tu viennes.")
     assert (tmp_path / f"{key}.wav").is_file()
+
+
+def test_vocab_human_audio_downloaded_beside_tts(session: Session, tmp_path: Path) -> None:
+    """A word with a real recording keeps its generated audio and gets the recording too."""
+    from tcf.audio.builder import human_key
+
+    ref = {"url": "https://upload.wikimedia.org/x/pain.wav.mp3", "licence": "CC0-1.0",
+           "author": "Speaker A"}
+    session.add(VocabEntry(id="vo-a2-x-9001", fr="le pain", vi="bánh mì", audio_ref=ref,
+                           source="content", active=True))
+    session.flush()
+    fetched: list[str] = []
+
+    def fake_fetch(url: str) -> bytes:
+        fetched.append(url)
+        return b"ID3pain"
+
+    build_audio(session, FakeSynth(), tmp_path, fetch_audio=fake_fetch, delay=0)
+    report = build_audio(session, FakeSynth(), tmp_path, fetch_audio=fake_fetch, delay=0)
+    assert fetched == [ref["url"]]
+    assert report.downloaded == 0
+    assert (tmp_path / f"{human_key(ref['url'])}.mp3").read_bytes() == b"ID3pain"
+    entry = session.get(VocabEntry, "vo-a2-x-9001")
+    assert entry is not None and (tmp_path / f"{entry.audio_key}.wav").is_file()
+
+
+def test_vocab_entry_offers_the_recording_with_its_credit(
+    audio_client: TestClient, session: Session, tmp_path: Path
+) -> None:
+    from tcf.audio.builder import human_key
+
+    ref = {"url": "https://upload.wikimedia.org/x/pain.wav.mp3", "licence": "CC-BY-SA-4.0",
+           "author": "Speaker A"}
+    session.add(VocabEntry(id="vo-a2-x-9001", fr="le pain", vi="bánh mì", audio_ref=ref,
+                           source="content", active=True))
+    missing = {**ref, "url": "https://upload.wikimedia.org/x/not-downloaded.mp3"}
+    session.add(VocabEntry(id="vo-a2-x-9002", fr="le pain de mie", vi="bánh mì gối",
+                           audio_ref=missing, source="content", active=True))
+    session.flush()
+    (tmp_path / f"{human_key(ref['url'])}.mp3").write_bytes(b"ID3")
+    items = {e["id"]: e for e in
+             audio_client.get("/api/vocab/entries", params={"q": "pain"}).json()["items"]}
+    assert items["vo-a2-x-9001"]["human_audio"] == {
+        "url": f"/audio/{human_key(ref['url'])}.mp3", "author": "Speaker A",
+        "licence": "CC-BY-SA-4.0"}
+    assert items["vo-a2-x-9002"]["human_audio"] is None

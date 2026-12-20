@@ -94,6 +94,7 @@ class VocabItem(_Item):
     theme: str = Field(min_length=1)
     example_fr: str | None = None
     example_vi: str | None = None
+    audio: AudioRef | None = None  # a real person saying the word (Lingua Libre)
 
 
 class Example(_Strict):

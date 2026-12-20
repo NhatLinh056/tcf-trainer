@@ -2,6 +2,8 @@
 
 Dictations that come with recordings by real people (``audio_refs``, e.g. from
 Tatoeba) are downloaded once instead, at most one file per ``delay`` seconds.
+Words with a recording (``audio_ref``, from Lingua Libre) get it downloaded as
+well as their generated audio, so the learner can play either.
 """
 
 import hashlib
@@ -141,17 +143,18 @@ def build_audio(
             q.audio_key = plan(script_key(q.script),
                                [(t["voice"], t["text"]) for t in q.script])
     downloads: dict[str, str] = {}  # key -> url
+
+    def download(url: str) -> str:
+        key = human_key(url)
+        if (audio_dir / f"{key}.mp3").is_file():
+            report.skipped += 1
+        else:
+            downloads[key] = url
+        return key
+
     for d in session.scalars(select(Dictation).where(Dictation.active.is_(True))):
         if d.audio_refs:
-            keys: list[str | None] = []
-            for ref in d.audio_refs:
-                key = human_key(ref["url"])
-                if (audio_dir / f"{key}.mp3").is_file():
-                    report.skipped += 1
-                else:
-                    downloads[key] = ref["url"]
-                keys.append(key)
-            d.audio_keys = keys
+            d.audio_keys = [download(ref["url"]) for ref in d.audio_refs]
         else:
             d.audio_keys = [plan(audio_key(d.voice, s), [(d.voice, s)]) for s in d.sentences]
     for note in session.scalars(select(GrammarNote).where(GrammarNote.active.is_(True))):
@@ -164,6 +167,8 @@ def build_audio(
     for e in session.scalars(select(VocabEntry).where(VocabEntry.active.is_(True),
                                                       VocabEntry.source == "content")):
         e.audio_key = plan(audio_key(VOCAB_VOICE, e.fr), [(VOCAB_VOICE, e.fr)])
+        if e.audio_ref:
+            download(e.audio_ref["url"])
 
     audio = _synthesize_all(synth, {clip for clips in needed.values() for clip in clips})
     for key, clips in needed.items():

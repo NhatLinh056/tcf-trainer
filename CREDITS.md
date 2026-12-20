@@ -40,6 +40,7 @@ built from them records its source, licence and author on each item.
 | Tatoeba recordings | dictation audio by real speakers | per recording: CC BY-SA 4.0 or CC BY 4.0 in `content/`; CC BY-NC 4.0 only in `content-local/`; recordings without a licence are never used |
 | [Lexique 4](http://www.lexique.org/) — New, Pallier, Schalchli, Bourgin & Gimenes (2026), *Behavior Research Methods* 58(5) | word frequencies for the level tagger | CC BY-SA 4.0 |
 | [FLELex](https://cental.uclouvain.be/cefrlex/flelex/) — François, Gala, Watrin & Fairon (2014), LREC | CEFR levels of words for the level tagger | CC BY-NC-SA 4.0 — used locally only, never redistributed |
+| [Lingua Libre](https://lingualibre.org/) recordings on Wikimedia Commons | real-voice pronunciation of vocabulary words | per recording: CC BY-SA 4.0, CC BY 4.0 or CC0; the speaker is named on each item and on the word card; CC BY-SA 3.0 recordings are not used |
 | [Wikinews en français](https://fr.wikinews.org/) | B2–C1 news reading texts | CC BY-SA 4.0 — "Wikinews contributors" with a link to the revision |
 | [Service-Public.gouv.fr](https://www.service-public.gouv.fr/) "vos droits" (DILA) | reading texts about everyday administration | Licence Ouverte 2.0 (Etalab) — "Service-Public.gouv.fr / DILA" with the page URL and date |
 

@@ -116,8 +116,8 @@ def audio_build() -> None:
     typer.echo(f"Audio: {report.generated} generated, {report.downloaded} downloaded, "
                f"{report.skipped} already present.")
     if report.failed:
-        typer.echo(f"{len(report.failed)} recording(s) could not be downloaded; those sentences "
-                   "have no audio until the next 'tcf audio build':", err=True)
+        typer.echo(f"{len(report.failed)} recording(s) could not be downloaded; they stay "
+                   "missing until the next 'tcf audio build':", err=True)
         for url in report.failed:
             typer.echo(f"  {url}", err=True)
 

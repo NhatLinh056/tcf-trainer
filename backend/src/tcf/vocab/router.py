@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from tcf.audio.builder import human_key
 from tcf.audio.urls import audio_url_for
 from tcf.config import Settings, get_settings
 from tcf.content.models import VocabEntry
@@ -25,6 +26,14 @@ SettingsDep = Annotated[Settings, Depends(get_settings)]
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 
 
+class HumanAudio(BaseModel):
+    """A recording of the word by a real person, with the credit its licence asks for."""
+
+    url: str
+    author: str
+    licence: str
+
+
 class EntryOut(BaseModel):
     id: str
     fr: str
@@ -37,6 +46,7 @@ class EntryOut(BaseModel):
     example_vi: str | None
     source: str
     audio_url: str | None
+    human_audio: HumanAudio | None = None
 
 
 class CardOut(BaseModel):
@@ -79,7 +89,17 @@ def entry_out(entry: VocabEntry, settings: Settings) -> EntryOut:
         level=entry.level, theme=entry.theme, example_fr=entry.example_fr,
         example_vi=entry.example_vi, source=entry.source,
         audio_url=audio_url_for(entry.audio_key, settings.audio_dir),
+        human_audio=_human_audio(entry, settings),
     )
+
+
+def _human_audio(entry: VocabEntry, settings: Settings) -> HumanAudio | None:
+    """The word's real recording once ``tcf audio build`` has downloaded it."""
+    ref = entry.audio_ref
+    url = audio_url_for(human_key(ref["url"]), settings.audio_dir) if ref else None
+    if ref is None or url is None:
+        return None
+    return HumanAudio(url=url, author=ref["author"], licence=ref["licence"])
 
 
 def learner_level(session: Session) -> str:
