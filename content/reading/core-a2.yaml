@@ -15,16 +15,19 @@ items:
         prompt: "À quelle heure la piscine ouvre-t-elle le mardi ?"
         options: ["À 10 h", "À 20 h", "À 14 h", "À 12 h"]
         answer: 2
+        evidence: "Le mardi, ouverture à 14 h"
         explanation_vi: "« Le mardi, ouverture à 14 h »: thứ Ba mở cửa lúc 14 giờ vì buổi sáng vệ sinh bể."
       - id: re-a2-0001-q2
         prompt: "Combien paie un enfant de 8 ans ?"
         options: ["4 €", "Rien", "6 €", "2 €"]
         answer: 3
+        evidence: "2 € pour les enfants de moins de 12 ans."
         explanation_vi: "Trẻ dưới 12 tuổi trả 2 €; trẻ 8 tuổi thuộc nhóm này."
       - id: re-a2-0001-q3
         prompt: "Qu'est-ce qui est obligatoire ?"
         options: ["La réservation", "Le bonnet de bain", "Une carte d'abonnement", "Une serviette"]
         answer: 1
+        evidence: "Le bonnet de bain est obligatoire."
         explanation_vi: "« Le bonnet de bain est obligatoire » = bắt buộc đội mũ bơi."
 
   - id: re-a2-0002
@@ -46,16 +49,19 @@ items:
         prompt: "Pourquoi Camille organise-t-elle un dîner ?"
         options: ["Elle a un nouveau travail.", "C'est son anniversaire.", "Elle part en vacances.", "Sa sœur arrive."]
         answer: 0
+        evidence: "Pour fêter mon nouveau travail, j'organise un dîner chez moi samedi à 20 h."
         explanation_vi: "« Pour fêter mon nouveau travail » = để mừng công việc mới."
       - id: re-a2-0002-q2
         prompt: "Que doit apporter Hugo ?"
         options: ["Un dessert", "Du vin", "Le repas", "Du jus de fruits"]
         answer: 3
+        evidence: "Est-ce que tu peux apporter une bouteille de jus de fruits ?"
         explanation_vi: "Camille nhờ « apporter une bouteille de jus de fruits »; cô ấy tự nấu bữa ăn."
       - id: re-a2-0002-q3
         prompt: "Avant quand Hugo doit-il répondre ?"
         options: ["Avant jeudi", "Avant samedi", "Avant vendredi", "Avant mardi"]
         answer: 0
+        evidence: "Réponds-moi avant jeudi."
         explanation_vi: "« Réponds-moi avant jeudi » = trả lời trước thứ Năm."
 
   - id: re-a2-0003
@@ -75,16 +81,19 @@ items:
         prompt: "Combien coûte le studio par mois, charges comprises ?"
         options: ["25 €", "500 €", "520 €", "620 €"]
         answer: 2
+        evidence: "Loyer : 520 € par mois, charges comprises."
         explanation_vi: "« Loyer : 520 € par mois, charges comprises » = 520 € đã gồm phí dịch vụ. 25 là diện tích (m²)."
       - id: re-a2-0003-q2
         prompt: "À partir de quand peut-on habiter dans le studio ?"
         options: ["Tout de suite", "Le 1er septembre", "Dans cinq mois", "Le 1er octobre"]
         answer: 3
+        evidence: "Libre à partir du 1er octobre."
         explanation_vi: "« Libre à partir du 1er octobre » = trống từ ngày 1 tháng Mười."
       - id: re-a2-0003-q3
         prompt: "Qu'est-ce qui est interdit ?"
         options: ["Fumer sur le balcon", "Avoir un animal", "Faire la cuisine", "Recevoir des amis"]
         answer: 1
+        evidence: "Animaux non acceptés."
         explanation_vi: "« Animaux non acceptés » = không nhận vật nuôi."
 
   - id: re-a2-0004
@@ -102,16 +111,19 @@ items:
         prompt: "Quel est le nouveau service ?"
         options: ["Lire des livres sur internet", "Recevoir des livres à la maison", "Réserver des livres en ligne", "Acheter des livres"]
         answer: 2
+        evidence: "vous pouvez réserver vos livres sur notre site internet."
         explanation_vi: "« Réserver vos livres sur notre site internet » = đặt trước sách trên trang web."
       - id: re-a2-0004-q2
         prompt: "Combien de temps a-t-on pour venir chercher un livre réservé ?"
         options: ["Trois jours", "Une semaine", "Quinze jours", "Un mois"]
         answer: 1
+        evidence: "Vous avez ensuite 7 jours pour venir le chercher."
         explanation_vi: "« 7 jours pour venir le chercher » = 7 ngày, tức một tuần. Số 3 là số sách tối đa."
       - id: re-a2-0004-q3
         prompt: "Combien coûte ce service pour les inscrits ?"
         options: ["Rien", "3 €", "7 €", "15 €"]
         answer: 0
+        evidence: "Le service est gratuit pour tous les inscrits."
         explanation_vi: "« Le service est gratuit pour tous les inscrits » = miễn phí."
 
   - id: re-a2-0005
@@ -130,14 +142,17 @@ items:
         prompt: "Que font-ils le matin ?"
         options: ["Ils vont à la plage.", "Ils visitent la ville.", "Ils dorment.", "Ils font du vélo."]
         answer: 0
+        evidence: "Le matin, nous allons à la plage"
         explanation_vi: "« Le matin, nous allons à la plage »; buổi chiều mới tham quan thành phố."
       - id: re-a2-0005-q2
         prompt: "Qu'est-ce que Léo a appris ?"
         options: ["À faire du vélo", "À cuisiner", "À nager", "À parler anglais"]
         answer: 2
+        evidence: "Léo a appris à nager, il est très fier !"
         explanation_vi: "« Léo a appris à nager » = Léo đã học bơi."
       - id: re-a2-0005-q3
         prompt: "Comment rentrent-ils ?"
         options: ["En avion", "En voiture", "En train", "En bus"]
         answer: 2
+        evidence: "Nous rentrons samedi en train."
         explanation_vi: "« Nous rentrons samedi en train » = về bằng tàu hỏa."

@@ -58,3 +58,21 @@ def test_check_exits_one_on_errors(tmp_path: Path) -> None:
     result = runner.invoke(app, ["check", str(tmp_path)])
     assert result.exit_code == 1
     assert "evidence is required" in result.output
+
+
+def test_gaps_cli_reports_missing_audio_and_units(tmp_path: Path) -> None:
+    _pack(tmp_path, "grammar_notes", [
+        {"id": "gn-1", "level": "A2", "title": "A", "body_md": "B"},
+    ])
+    _pack(tmp_path, "path", [{
+        "id": "u-a2-1", "level": "A2", "order": 1, "title_vi": "Đi lại",
+        "grammar_note_ids": ["gn-1"], "theme": "transports",
+    }])
+    _pack(tmp_path, "vocab", [{
+        "id": "vo-a2-1", "fr": "le train", "vi": "tàu", "pos": "noun", "gender": "m",
+        "level": "A2", "theme": "transports",
+    }])
+    result = runner.invoke(app, ["gaps", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    assert "u-a2-1" in result.output
+    assert "0/1 words have Lingua Libre audio (1 missing)" in result.output

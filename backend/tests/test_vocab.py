@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -76,6 +77,11 @@ def test_lookup_ignores_article_and_case(client: TestClient) -> None:
     assert client.get("/api/vocab/lookup", params={"word": "inconnu"}).json() == []
 
 
+def test_lookup_handles_leading_elision(client: TestClient) -> None:
+    found = client.get("/api/vocab/lookup", params={"word": "d'congé"}).json()
+    assert [e["id"] for e in found] == ["vo-b1-travail-0001"]
+
+
 def test_entries_filter(client: TestClient) -> None:
     body = client.get("/api/vocab/entries", params={"level": "B1"}).json()
     assert body["total"] == 2
@@ -119,3 +125,43 @@ def test_personal_word_crud(client: TestClient, session: Session) -> None:
 def test_cannot_patch_content_entry_404(client: TestClient) -> None:
     response = client.patch("/api/vocab/personal/vo-b1-travail-0001", json={"vi": "x"})
     assert response.status_code == 404
+
+
+def test_lookup_lemmatized_and_ipa_on_entry(session: Session, tmp_path: Path) -> None:
+    from collections.abc import Iterator
+
+    from tcf.config import Settings
+    from tcf.db import get_session
+    from tcf.main import create_app
+
+    (tmp_path / "lexicon.tsv").write_text(
+        "form\tlemma\tlevel\tfreq\tipa\tpos\tgender\tverb_info\n"
+        "congés\tcongé\tB1\t20\tkɔ̃ʒe\tNOM\tm\t\n"
+        "congé\tcongé\tB1\t20\tkɔ̃ʒe\tNOM\tm\t\n",
+        encoding="utf-8",
+    )
+    app = create_app(
+        Settings(data_dir=tmp_path, voices_dir=tmp_path / "voices", audio_dir=tmp_path / "audio")
+    )
+
+    def override() -> Iterator[Session]:
+        yield session
+
+    app.dependency_overrides[get_session] = override
+    with TestClient(app) as c:
+        found = c.get("/api/vocab/lookup", params={"word": "congés"}).json()
+        assert [e["id"] for e in found] == ["vo-b1-travail-0001"]
+        assert found[0]["ipa"] == "kɔ̃ʒe"
+
+        created = c.post("/api/vocab/personal", json={"fr": "le congé", "vi": "nghỉ"}).json()
+        res = c.post(f"/api/vocab/personal/{created['id']}/audio")
+        assert res.status_code == 503
+
+        from tcf.audio.builder import VOCAB_VOICE, audio_key
+
+        audio_dir = tmp_path / "audio"
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        (audio_dir / f"{audio_key(VOCAB_VOICE, 'le congé')}.wav").write_bytes(b"RIFF")
+        cached = c.post(f"/api/vocab/personal/{created['id']}/audio")
+        assert cached.status_code == 200
+        assert cached.json()["audio_url"] is not None

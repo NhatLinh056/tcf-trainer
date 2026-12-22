@@ -1,0 +1,117 @@
+kind: reading
+items:
+  - id: re-c1-0010
+    level: C1
+    topic: société
+    format: article
+    title: "La semaine de quatre jours : avancée sociale ou mirage productiviste ?"
+    text: |
+      Présentée par ses partisans comme un levier décisif contre l'épuisement professionnel, la semaine de quatre jours gagne progressivement du terrain en Europe. Plusieurs expérimentations menées au Royaume-Uni et en Islande mettent en avant une baisse sensible de l'absentéisme, accompagnée d'une fidélisation accrue des salariés.
+      Toutefois, les économistes invitent à nuancer cet enthousiasme. Compresser trente-cinq ou quarante heures sur quatre journées prolongées risque d'exacerber la fatigue en fin de journée, particulièrement pour les parents soumis aux contraintes scolaires. Quant aux secteurs à présence obligatoire — santé, hôtellerie, commerce de proximité — ils ne sauraient absorber cette réduction sans embauches supplémentaires coûteuses.
+      Force est dès lors de constater que la formule ne constitue pas une solution universelle : son efficacité dépend étroitement de l'organisation interne, de la nature des métiers et d'une négociation collective équilibrée.
+    questions:
+      - id: re-c1-0010-q1
+        prompt: "Quel bénéfice concret ont révélé les expérimentations européennes ?"
+        options: ["Une diminution de l'absentéisme et une meilleure fidélisation.", "Une hausse immédiate des salaires dans tous les secteurs.", "La suppression totale des horaires tardifs pour les parents.", "Une baisse drastique du nombre de contrats à durée limitée."]
+        answer: 0
+        evidence: "mettent en avant une baisse sensible de l'absentéisme, accompagnée d'une fidélisation accrue des salariés."
+        explanation_vi: "Các thử nghiệm cho thấy tỷ lệ nghỉ làm giảm và nhân viên gắn bó hơn."
+      - id: re-c1-0010-q2
+        prompt: "Pourquoi certains secteurs peinent-ils à adopter ce modèle ?"
+        options: ["Les salariés de ces branches refusent toute pause supplémentaire.", "Ils nécessitent une présence continue et donc des embauches coûteuses.", "La loi européenne interdit formellement les semaines de quatre jours.", "Les clients préfèrent que ces services ferment trois jours par semaine."]
+        answer: 1
+        evidence: "ils ne sauraient absorber cette réduction sans embauches supplémentaires coûteuses."
+        explanation_vi: "Các ngành bắt buộc trực liên tục không thể giảm ngày làm nếu không tuyển thêm nhân sự tốn kém."
+      - id: re-c1-0010-q3
+        prompt: "Quelle conclusion générale tire l'auteur ?"
+        options: ["Cette réforme devrait être imposée immédiatement à toute entreprise.", "Le modèle a définitivement échoué en Europe du Nord.", "Sa réussite dépend du métier et d'une négociation adaptée.", "Seules les grandes banques internationales peuvent y recourir."]
+        answer: 2
+        evidence: "son efficacité dépend étroitement de l'organisation interne, de la nature des métiers et d'une négociation collective équilibrée."
+        explanation_vi: "Hiệu quả phụ thuộc vào cách tổ chức, đặc thù ngành nghề và thương lượng tập thể."
+
+  - id: re-c1-0011
+    level: C1
+    topic: société
+    format: article
+    title: "Réinventer la ville face au vieillissement démographique"
+    text: |
+      D'ici vingt ans, près d'un habitant sur trois aura plus de soixante ans dans de nombreuses régions françaises. Cette transition démographique, désormais inéluctable, interroge en profondeur la conception même de nos espaces urbains. Longtemps pensées autour de la voiture et des actifs pressés, les métropoles doivent aujourd'hui intégrer des exigences de proximité, de sécurité et de convivialité.
+      Multiplier les bancs, abaisser les trottoirs ou améliorer l'éclairage public ne relève pas du simple confort esthétique : ces aménagements préviennent les chutes et préservent l'autonomie des aînés. Qui plus est, ils profitent simultanément aux familles avec poussettes et aux personnes en situation de handicap.
+      Reste la question financière. À l'heure où les budgets locaux se resserrent, il importe de hiérarchiser les investissements plutôt que de céder à l'immobilisme.
+    questions:
+      - id: re-c1-0011-q1
+        prompt: "Sur quel constat démographique s'ouvre le texte ?"
+        options: ["La population active dépassera bientôt le record historique.", "Le vieillissement urbain est devenu une évolution incontournable.", "Les jeunes ménages quittent massivement les régions rurales.", "La natalité progresse fortement dans toutes les métropoles."]
+        answer: 1
+        evidence: "Cette transition démographique, désormais inéluctable, interroge en profondeur la conception même de nos espaces urbains."
+        explanation_vi: "Chuyển dịch già hóa dân số là xu thế không thể tránh khỏi, đặt lại câu hỏi về quy hoạch đô thị."
+      - id: re-c1-0011-q2
+        prompt: "Pourquoi ces aménagements profitent-ils au-delà des seuls seniors ?"
+        options: ["Ils réduisent automatiquement le coût des loyers au centre.", "Ils suppriment le besoin de transports en commun urbains.", "Ils facilitent aussi les déplacements des familles et des handicapés.", "Ils permettent de supprimer entièrement les pistes cyclables."]
+        answer: 2
+        evidence: "ils profitent simultanément aux familles avec poussettes et aux personnes en situation de handicap."
+        explanation_vi: "Các tiện ích như ghế nghỉ, hạ vỉa hè cũng giúp gia đình đẩy xe nôi và người khuyết tật."
+      - id: re-c1-0011-q3
+        prompt: "Que préconise l'auteur face aux contraintes budgétaires ?"
+        options: ["Attendre une reprise économique avant toute dépense locale.", "Confier l'ensemble des trottoirs à des fonds privés étrangers.", "Abandonner définitivement les travaux d'éclairage nocturne.", "Prioriser les investissements plutôt que rester passif."]
+        answer: 3
+        evidence: "il importe de hiérarchiser les investissements plutôt que de céder à l'immobilisme."
+        explanation_vi: "Tác giả khuyên nên sắp xếp thứ tự ưu tiên đầu tư thay vì đứng yên."
+
+  - id: re-c1-0012
+    level: C1
+    topic: médias
+    format: article
+    title: "À l'ère des algorithmes, le journalisme d'investigation cherche un modèle"
+    text: |
+      Enquêter pendant plusieurs mois, vérifier chaque document et confronter les témoignages suppose des moyens financiers que la publicité numérique peine désormais à assurer. Captée en grande partie par les plateformes technologiques, cette ressource ne rémunère que faiblement les rédactions indépendantes.
+      En réaction, plusieurs titres ont parié sur l'abonnement numérique. Le pari s'avère payant lorsque le lectorat perçoit une véritable valeur ajoutée : exclusivité éditoriale, rigueur déontologique et transparence sur les méthodes. Néanmoins, cette stratégie comporte un risque démocratique réel : celui d'un accès à l'information fiable réservé aux publics les plus aisés, tandis que les contenus gratuits mais tendancieux prospèrent sans frein.
+      Ainsi émerge l'idée de fonds publics indépendants destinés à soutenir la pluralité sans porter atteinte à la liberté éditoriale.
+    questions:
+      - id: re-c1-0012-q1
+        prompt: "Quel obstacle affaiblit aujourd'hui le journalisme d'investigation ?"
+        options: ["La captation de la publicité numérique par les plateformes.", "Le manque d'intérêt total des journalistes pour l'enquête.", "L'interdiction légale de publier des documents officiels.", "La disparition rapide des abonnements dans les bibliothèques."]
+        answer: 0
+        evidence: "Captée en grande partie par les plateformes technologiques, cette ressource ne rémunère que faiblement les rédactions indépendantes."
+        explanation_vi: "Doanh thu quảng cáo số bị các nền tảng công nghệ thâu tóm phần lớn."
+      - id: re-c1-0012-q2
+        prompt: "Quel effet pervers peut entraîner la généralisation de l'abonnement payant ?"
+        options: ["Une baisse immédiate de la qualité déontologique des textes.", "L'inégalité d'accès à une information vérifiée et fiable.", "La fermeture obligatoire de toutes les plateformes gratuites.", "La suppression des rubriques culturelles et scientifiques."]
+        answer: 1
+        evidence: "celui d'un accès à l'information fiable réservé aux publics les plus aisés"
+        explanation_vi: "Thông tin đáng tin cậy có nguy cơ chỉ dành cho người có điều kiện chi trả."
+      - id: re-c1-0012-q3
+        prompt: "Quelle piste est évoquée pour concilier financement et indépendance ?"
+        options: ["Conduire toutes les rédactions à fusionner en un seul groupe.", "Remplacer les enquêtes longues par des dépêches automatisées.", "Créer des fonds publics indépendants préservant la pluralité.", "Revenir intégralement aux éditions papier sans site internet."]
+        answer: 2
+        evidence: "l'idée de fonds publics indépendants destinés à soutenir la pluralité sans porter atteinte à la liberté éditoriale."
+        explanation_vi: "Đề xuất lập quỹ công độc lập để hỗ trợ đa nguyên báo chí mà không can thiệp biên tập."
+
+  - id: re-c1-0013
+    level: C1
+    topic: environnement
+    format: article
+    title: "Hydrogène vert : promesse industrielle ou illusion énergétique ?"
+    text: |
+      Souvent qualifié de carburant du futur, l'hydrogène produit par électrolyse à partir d'énergies renouvelables suscite des investissements considérables. Il offre un atout majeur pour décarboner l'industrie lourde — sidérurgie, ciment, transport maritime — là où l'électrification directe atteint rapidement ses limites techniques.
+      Pour autant, son rendement énergétique demeure médiocre : entre la production d'électricité, la conversion en hydrogène, le stockage sous haute pression puis l'utilisation finale, près des deux tiers de l'énergie initiale sont perdus. Les experts rappellent en outre que l'approvisionnement en eau douce et en électricité bas-carbone reste contraint.
+      Aussi convient-il de réserver cet outil précieux aux usages véritablement irremplaçables plutôt que d'en faire le remède universel de la transition climatique.
+    questions:
+      - id: re-c1-0013-q1
+        prompt: "Dans quel domaine l'hydrogène vert apparaît-il le plus pertinent ?"
+        options: ["Le chauffage quotidien des petits appartements urbains.", "Les secteurs industriels lourds difficiles à électrifier.", "Le remplacement immédiat de tous les vélos électriques.", "La production agricole à petite échelle en zone sèche."]
+        answer: 1
+        evidence: "pour décarboner l'industrie lourde — sidérurgie, ciment, transport maritime — là où l'électrification directe atteint rapidement ses limites"
+        explanation_vi: "Hydro xanh phù hợp nhất với công nghiệp nặng khó điện hóa trực tiếp."
+      - id: re-c1-0013-q2
+        prompt: "Quelle limite technique majeure soulignent les experts ?"
+        options: ["L'impossibilité totale de stocker ce gaz sous pression.", "Le rejet massif de dioxyde de carbone lors de la combustion.", "Des pertes énergétiques très élevées sur toute la chaîne.", "L'absence complète d'investissements publics dans ce secteur."]
+        answer: 2
+        evidence: "près des deux tiers de l'énergie initiale sont perdus."
+        explanation_vi: "Gần hai phần ba năng lượng ban đầu bị thất thoát qua các khâu chuyển đổi và lưu trữ."
+      - id: re-c1-0013-q3
+        prompt: "Quelle approche recommande l'auteur en conclusion ?"
+        options: ["Abandonner aussitôt toutes les recherches sur l'électrolyse.", "Utiliser l'hydrogène pour chaque déplacement individuel.", "Augmenter le recours au charbon pour produire plus vite.", "Cibler son usage sur les besoins sans alternative viable."]
+        answer: 3
+        evidence: "réserver cet outil précieux aux usages véritablement irremplaçables"
+        explanation_vi: "Chỉ nên dành hydro xanh cho các ứng dụng thực sự không thể thay thế."

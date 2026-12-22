@@ -65,3 +65,25 @@ it('shows the current unit, links the lesson task and logs outside listening', a
   expect(calls.find((c) => c.path === '/api/external-listening')?.body)
     .toMatchObject({ minutes: 20, source: 'RFI' })
 })
+
+it('regenerates today plan when clicking Đổi bài mới', async () => {
+  const { default: userEvent } = await import('@testing-library/user-event')
+  const calls = mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', days_left: 50, streak: 1, thin_sections: [],
+      tasks: [{ kind: 'structures', title_vi: 'Ngữ pháp', planned: 5, done: 1, item_ids: ['q1'] }],
+    }),
+    'POST /api/today/regenerate': () => ({
+      day: '2027-01-10', days_left: 50, streak: 1, thin_sections: [],
+      tasks: [{ kind: 'structures', title_vi: 'Ngữ pháp', planned: 5, done: 1, item_ids: ['q2'] }],
+    }),
+    'GET /api/stats/summary': () => ({
+      listening: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
+      structures: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
+      reading: { rating: 260, level: 'A2', attempts_14d: 0, accuracy_14d: null },
+    }),
+  })
+  renderWithProviders(<Today />)
+  await userEvent.click(await screen.findByRole('button', { name: 'Đổi bài mới' }))
+  expect(calls.some((c) => c.method === 'POST' && c.path === '/api/today/regenerate')).toBe(true)
+})

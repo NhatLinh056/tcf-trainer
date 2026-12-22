@@ -1,0 +1,569 @@
+kind: reading
+items:
+  - id: re-b1-0075
+    level: B1
+    topic: loisirs
+    format: email
+    title: "Objet : Modification de l'atelier photo de samedi"
+    text: |
+      Bonjour à tous,
+      En raison d'une exposition installée dans notre salle habituelle, l'atelier de photographie prévu ce samedi 14 mars est déplacé au dimanche 15 mars, de 10 heures à 12 heures 30, au centre culturel des Lilas.
+      Nous commencerons par une petite promenade dans le parc voisin pour pratiquer les portraits en lumière naturelle. Pensez donc à apporter votre appareil chargé et une veste imperméable en cas de pluie légère.
+      Si vous ne pouvez pas venir dimanche, merci de nous écrire avant vendredi midi afin de libérer votre place pour une personne sur la liste d'attente. Un remboursement partiel ou un report au mois prochain vous sera proposé.
+      À très bientôt,
+      Camille Durand, animatrice
+    questions:
+      - id: re-b1-0075-q1
+        prompt: "Pourquoi la séance de samedi est-elle déplacée ?"
+        options: ["La salle habituelle accueille une exposition.", "L'animatrice est absente ce samedi matin.", "Il va pleuvoir très fort tout le week-end.", "Le centre culturel est fermé pour travaux."]
+        answer: 0
+        evidence: "En raison d'une exposition installée dans notre salle habituelle, l'atelier de photographie prévu ce samedi 14 mars est déplacé"
+        explanation_vi: "Buổi học được dời lịch vì phòng học quen thuộc có tổ chức triển lãm (« En raison d'une exposition »), không phải do mưa hay sửa chữa."
+      - id: re-b1-0075-q2
+        prompt: "Que doivent apporter les participants ?"
+        options: ["Un ordinateur portable et un trépied solide", "Un appareil photo chargé et un vêtement de pluie", "Des photos déjà imprimées de la semaine passée", "Un billet d'entrée acheté sur le site Internet"]
+        answer: 1
+        evidence: "Pensez donc à apporter votre appareil chargé et une veste imperméable en cas de pluie légère."
+        explanation_vi: "« appareil chargé » và « veste imperméable » = máy ảnh đã sạc pin và áo chống thấm."
+      - id: re-b1-0075-q3
+        prompt: "Que faut-il faire en cas d'empêchement dimanche ?"
+        options: ["Appeler directement le directeur du parc municipal", "Chercher soi-même un remplaçant dans son quartier", "Prévenir par écrit avant vendredi à midi", "Attendre la prochaine séance sans rien signaler"]
+        answer: 2
+        evidence: "merci de nous écrire avant vendredi midi afin de libérer votre place"
+        explanation_vi: "Nếu không đi được Chủ nhật, cần viết thư báo trước trưa thứ Sáu (« nous écrire avant vendredi midi »)."
+
+  - id: re-b1-0076
+    level: B1
+    topic: travail
+    format: email
+    title: "Objet : Demande de télétravail pour le mois d'avril"
+    text: |
+      Bonjour Marc,
+      Comme nous en avons brièvement parlé lundi, j'aimerais savoir s'il est possible de travailler à distance deux jours par semaine, le mardi et le jeudi, pendant le mois d'avril.
+      En effet, mon fils doit suivre des séances de rééducation le matin près de notre domicile, et ces déplacements me font perdre plus d'une heure de trajet. Je resterai bien entendu joignable par téléphone et sur la messagerie interne aux horaires habituels, de 9 heures à 17 heures 30.
+      Pour éviter tout retard sur le dossier client, je viendrai au bureau le lundi, le mercredi et le vendredi, ce qui me permettra d'assister à toutes les réunions d'équipe.
+      Je vous remercie par avance de votre compréhension et reste disponible pour en discuter dès demain.
+      Cordialement,
+      Sofia Benali
+    questions:
+      - id: re-b1-0076-q1
+        prompt: "Que demande Sofia dans ce courriel ?"
+        options: ["Prendre deux semaines de congé sans solde", "Changer définitivement d'horaires de travail", "Quitter son poste dans l'équipe client actuelle", "Télétravailler deux jours par semaine en avril"]
+        answer: 3
+        evidence: "travailler à distance deux jours par semaine, le mardi et le jeudi, pendant le mois d'avril"
+        explanation_vi: "« travailler à distance » = làm việc từ xa (télétravailler) vào thứ Ba và thứ Năm trong tháng Tư."
+      - id: re-b1-0076-q2
+        prompt: "Pourquoi formule-t-elle cette demande ?"
+        options: ["Elle doit accompagner son fils à des soins matinaux.", "Les transports en commun sont en grève en avril.", "Son bureau est actuellement trop bruyant pour travailler.", "Elle souhaite déménager dans une autre ville voisine."]
+        answer: 0
+        evidence: "mon fils doit suivre des séances de rééducation le matin près de notre domicile"
+        explanation_vi: "Con trai cô ấy phải tập phục hồi chức năng buổi sáng gần nhà (« séances de rééducation »)."
+      - id: re-b1-0076-q3
+        prompt: "Quel engagement prend Sofia ?"
+        options: ["Faire des heures supplémentaires chaque soir en semaine", "Assister aux réunions d'équipe les autres jours au bureau", "Terminer le dossier client dès la fin du mois de mars", "Remplacer ses collègues pendant leurs congés d'avril"]
+        answer: 1
+        evidence: "je viendrai au bureau le lundi, le mercredi et le vendredi, ce qui me permettra d'assister à toutes les réunions d'équipe."
+        explanation_vi: "Cô cam kết vẫn lên văn phòng 3 ngày còn lại để dự đầy đủ các cuộc họp nhóm."
+
+  - id: re-b1-0077
+    level: B1
+    topic: logement
+    format: email
+    title: "Objet : Panne de chauffage dans l'appartement 4B"
+    text: |
+      Madame, Monsieur,
+      Je vous écris au sujet du chauffage de l'appartement 4B, rue Pasteur, que je loue auprès de votre agence depuis deux ans. Depuis hier soir, les radiateurs du salon et de la chambre restent complètement froids, alors que la chaudière fait un bruit inhabituel.
+      J'ai vérifié la pression sur le tableau de bord : elle est à zéro. Comme je ne préfère pas manipuler l'installation seul, je vous serais reconnaissant de bien vouloir faire intervenir un technicien rapidement.
+      Je suis présent chez moi toute la journée de jeudi, ainsi que vendredi matin avant 11 heures 30. Vous pouvez me joindre au 06 42 18 09 73 pour confirmer le créneau.
+      Merci d'avance pour votre aide.
+      Lucas Perrin
+    questions:
+      - id: re-b1-0077-q1
+        prompt: "Quel problème signale Lucas ?"
+        options: ["Une fuite d'eau importante dans la salle de bains", "La porte d'entrée de l'immeuble ne ferme plus", "Le chauffage ne fonctionne plus depuis hier soir", "La facture d'électricité a doublé ce mois-ci"]
+        answer: 2
+        evidence: "Depuis hier soir, les radiateurs du salon et de la chambre restent complètement froids"
+        explanation_vi: "Các lò sưởi lạnh ngắt từ tối qua và nồi hơi phát ra tiếng lạ → hỏng hệ thống sưởi."
+      - id: re-b1-0077-q2
+        prompt: "Pourquoi Lucas n'a-t-il pas réparé la chaudière lui-même ?"
+        options: ["Il lui manque une clé spéciale prêtée par le voisin.", "L'agence lui a interdit de rentrer dans la cuisine.", "Il est en déplacement professionnel jusqu'à vendredi.", "Il ne souhaite pas toucher à l'installation seul."]
+        answer: 3
+        evidence: "Comme je ne préfère pas manipuler l'installation seul"
+        explanation_vi: "« ne préfère pas manipuler l'installation seul » = không muốn tự mình động vào thiết bị."
+      - id: re-b1-0077-q3
+        prompt: "Quand le technicien peut-il passer chez lui ?"
+        options: ["Jeudi toute la journée ou vendredi matin", "Uniquement mercredi soir après dix-neuf heures", "Le week-end prochain entre dix et douze heures", "N'importe quel jour de la semaine prochaine"]
+        answer: 0
+        evidence: "Je suis présent chez moi toute la journée de jeudi, ainsi que vendredi matin avant 11 heures 30."
+        explanation_vi: "Lucas ở nhà cả ngày thứ Năm và sáng thứ Sáu trước 11h30."
+
+  - id: re-b1-0078
+    level: B1
+    topic: loisirs
+    format: ad
+    title: "Atelier de théâtre amateur — Inscriptions ouvertes"
+    text: |
+      Vous avez envie de prendre confiance à l'oral et de rire en groupe ? La compagnie Scène Ouverte lance ses nouveaux ateliers de théâtre à Lyon dès le 2 octobre.
+      Deux groupes sont proposés chaque mercredi : débutants de 18 h 30 à 20 h, et confirmés de 20 h 15 à 22 h. Aucune expérience n'est nécessaire pour le premier groupe : nous travaillons la voix, l'improvisation et le jeu collectif dans une ambiance détendue.
+      Tarif trimestriel : 140 euros (95 euros pour les étudiants et les demandeurs d'emploi sur justificatif). La première séance d'essai est gratuite, sans obligation d'inscription.
+      Attention, les groupes sont limités à 12 participants. Réservez vite sur scene-ouverte-lyon.fr !
+    questions:
+      - id: re-b1-0078-q1
+        prompt: "À qui s'adresse le groupe de 18 h 30 ?"
+        options: ["Aux comédiens professionnels déjà confirmés", "Aux personnes sans expérience en théâtre", "Uniquement aux enfants de moins de douze ans", "Aux étudiants inscrits en école de cinéma"]
+        answer: 1
+        evidence: "débutants de 18 h 30 à 20 h"
+        explanation_vi: "Khung 18h30–20h dành cho người mới bắt đầu (« débutants »), không cần kinh nghiệm."
+      - id: re-b1-0078-q2
+        prompt: "Quel avantage offre la compagnie aux nouveaux curieux ?"
+        options: ["Un manuel de théâtre offert à chaque inscription", "Une réduction de moitié pour les retraités lyonnais", "Un premier cours gratuit sans engagement", "Des cours particuliers le dimanche après-midi"]
+        answer: 2
+        evidence: "La première séance d'essai est gratuite, sans obligation d'inscription."
+        explanation_vi: "« première séance d'essai est gratuite, sans obligation d'inscription » = buổi học thử đầu tiên miễn phí, không ràng buộc."
+      - id: re-b1-0078-q3
+        prompt: "Que faut-il faire pour profiter du tarif réduit ?"
+        options: ["S'inscrire avec deux amis avant la fin septembre", "Payer l'année complète en une seule fois", "Participer au spectacle de fin d'année en juin", "Présenter un justificatif de situation"]
+        answer: 3
+        evidence: "95 euros pour les étudiants et les demandeurs d'emploi sur justificatif"
+        explanation_vi: "Sinh viên và người tìm việc được giảm giá nếu có giấy tờ chứng minh (« sur justificatif »)."
+
+  - id: re-b1-0079
+    level: B1
+    topic: études
+    format: ad
+    title: "Cours du soir d'espagnol et d'anglais — Session d'automne"
+    text: |
+      L'Institut des Langues du Centre ouvre les inscriptions pour sa session d'automne (du 15 septembre au 12 décembre). Nos cours du soir sont conçus pour les salariés et les étudiants qui souhaitent progresser sans perturber leur emploi du temps.
+      Chaque module comprend deux séances hebdomadaires d'1 h 30, en présentiel ou en visioconférence, au choix. Avant de commencer, un test de niveau en ligne d'une durée de vingt minutes est obligatoire pour intégrer un groupe adapté.
+      Les frais d'inscription s'élèvent à 280 euros par trimestre et incluent l'accès illimité à la plateforme d'exercices audio et écrits. Renseignements à l'accueil, du lundi au vendredi de 14 h à 19 h.
+    questions:
+      - id: re-b1-0079-q1
+        prompt: "Quelle formule propose cet institut ?"
+        options: ["Des cours en présentiel ou à distance au choix", "Un stage intensif de deux semaines en juillet", "Des leçons individuelles chaque samedi matin", "Des ateliers gratuits réservés aux chômeurs"]
+        answer: 0
+        evidence: "en présentiel ou en visioconférence, au choix"
+        explanation_vi: "Học viên được chọn học trực tiếp hoặc trực tuyến qua video (« en présentiel ou en visioconférence »)."
+      - id: re-b1-0079-q2
+        prompt: "Que doit faire tout élève avant d'intégrer une classe ?"
+        options: ["Envoyer une lettre de motivation par courrier", "Passer un test de niveau sur Internet", "Acheter deux manuels papier à la librairie", "Assister à une réunion d'information lundi soir"]
+        answer: 1
+        evidence: "un test de niveau en ligne d'une durée de vingt minutes est obligatoire"
+        explanation_vi: "« test de niveau en ligne ... obligatoire » = bắt buộc làm bài kiểm tra xếp lớp trực tuyến."
+      - id: re-b1-0079-q3
+        prompt: "Qu'est-ce qui est compris dans le tarif de 280 euros ?"
+        options: ["Les déplacements en métro vers l'institut", "Un séjour linguistique d'une semaine en Espagne", "L'accès libre aux exercices en ligne de l'école", "La location d'une tablette pendant le trimestre"]
+        answer: 2
+        evidence: "incluent l'accès illimité à la plateforme d'exercices audio et écrits"
+        explanation_vi: "Học phí đã bao gồm quyền truy cập không giới hạn nền tảng bài tập nghe và viết."
+
+  - id: re-b1-0080
+    level: B1
+    topic: travail
+    format: ad
+    title: "Offre d'emploi — Vendeur conseil en librairie (CDD 6 mois)"
+    text: |
+      La librairie indépendante L'Encre Bleue, située en centre-ville de Nantes, recherche un vendeur ou une vendeuse conseil pour un CDD de six mois renouvelable, à pourvoir dès le 1er mai.
+      Vos missions : accueillir et conseiller les clients, ranger les nouveautés en rayon, préparer les commandes des écoles et participer à l'organisation des rencontres avec des auteurs en soirée.
+      Profil recherché : vous aimez lire, vous avez une première expérience dans la vente (même en stage) et vous savez utiliser les outils informatiques courants. Une connaissance du rayon jeunesse serait un plus.
+      Travail du mardi au samedi (35 h). Envoyez votre CV et quelques lignes de motivation à recrutement@encrebleue.fr avant le 12 avril.
+    questions:
+      - id: re-b1-0080-q1
+        prompt: "Quel type de contrat est proposé ?"
+        options: ["Un stage non rémunéré de deux mois", "Un poste à temps partiel le dimanche uniquement", "Un contrat permanent dès la première semaine", "Un contrat temporaire de six mois renouvelable"]
+        answer: 3
+        evidence: "un CDD de six mois renouvelable"
+        explanation_vi: "CDD = hợp đồng có thời hạn (contrat à durée déterminée) 6 tháng, có thể gia hạn."
+      - id: re-b1-0080-q2
+        prompt: "Quelle qualité est appréciée mais non obligatoire ?"
+        options: ["Bien connaître la littérature pour enfants", "Parler couramment trois langues étrangères", "Avoir déjà dirigé une grande équipe commerciale", "Posséder une voiture personnelle pour livrer"]
+        answer: 0
+        evidence: "Une connaissance du rayon jeunesse serait un plus."
+        explanation_vi: "« serait un plus » = là điểm cộng, tức không bắt buộc; « rayon jeunesse » = khu sách thiếu nhi."
+      - id: re-b1-0080-q3
+        prompt: "Quels sont les jours de travail prévus ?"
+        options: ["Du lundi au vendredi en horaires de nuit", "Du mardi au samedi, trente-cinq heures", "Seulement les jeudis, vendredis et samedis", "Du mercredi au dimanche sans jour de repos"]
+        answer: 1
+        evidence: "Travail du mardi au samedi (35 h)."
+        explanation_vi: "Lịch làm việc từ thứ Ba đến thứ Bảy, đủ 35 giờ/tuần."
+
+  - id: re-b1-0081
+    level: B1
+    topic: consommation
+    format: letter
+    title: "Lettre de réclamation — Commande n° 48219"
+    text: |
+      Toulouse, le 8 février
+      Madame, Monsieur,
+      Le 25 janvier dernier, j'ai commandé sur votre site Internet une machine à café d'une valeur de 189 euros (commande n° 48219). Le colis m'a été livré le 3 février, avec cinq jours de retard par rapport au délai annoncé.
+      De plus, en ouvrant l'emballage, j'ai constaté que le réservoir d'eau était fissuré et que l'appareil ne s'allumait pas. J'ai pris des photos du carton abîmé et de la machine dès la réception.
+      Je refuse de garder un produit défectueux. Je vous demande donc de m'envoyer une étiquette de retour prépayée et de procéder au remboursement intégral de mon achat sous quinze jours.
+      Dans l'attente de votre réponse, je vous prie d'agréer mes salutations distinguées.
+      Claire Moreau
+    questions:
+      - id: re-b1-0081-q1
+        prompt: "Quel double problème rencontre Claire ?"
+        options: ["Le prix a augmenté et le colis s'est perdu en route.", "Elle a reçu le mauvais modèle et aucune notice papier.", "Le colis est arrivé en retard et l'appareil est cassé.", "Le livreur n'a pas sonné et le magasin est fermé."]
+        answer: 2
+        evidence: "avec cinq jours de retard par rapport au délai annoncé"
+        explanation_vi: "Cô vừa bị giao trễ 5 ngày vừa nhận máy bị nứt bình nước và không bật lên được."
+      - id: re-b1-0081-q2
+        prompt: "Qu'a fait Claire en découvrant le dommage ?"
+        options: ["Elle a essayé de coller le réservoir cassé.", "Elle a appelé immédiatement la police locale.", "Elle a jeté le carton et racheté une machine.", "Elle a photographié l'emballage et l'appareil."]
+        answer: 3
+        evidence: "J'ai pris des photos du carton abîmé et de la machine dès la réception."
+        explanation_vi: "Cô đã chụp ảnh thùng hàng bị móp và máy hỏng ngay khi nhận."
+      - id: re-b1-0081-q3
+        prompt: "Que réclame-t-elle précisément au vendeur ?"
+        options: ["Un retour gratuit et un remboursement complet", "Un bon d'achat valable dans une boutique locale", "Un nouvel appareil envoyé dès le lendemain matin", "Une remise de vingt pour cent sur son achat"]
+        answer: 0
+        evidence: "m'envoyer une étiquette de retour prépayée et de procéder au remboursement intégral"
+        explanation_vi: "Cô đòi nhãn gửi trả trả trước (miễn phí trả hàng) và hoàn lại toàn bộ tiền."
+
+  - id: re-b1-0082
+    level: B1
+    topic: administration
+    format: letter
+    title: "Demande de carte de stationnement résident"
+    text: |
+      Bordeaux, le 3 mars
+      Madame la Responsable du service voirie,
+      Ayant récemment emménagé au 14 rue des Écoles, dans la zone réglementée du centre-ville, je souhaite obtenir une carte de stationnement résidentiel pour mon véhicule immatriculé GF-314-KP.
+      Vous trouverez ci-joint les pièces demandées sur le site de la mairie : la copie de ma carte grise, mon contrat de location signé le 15 février ainsi qu'une facture d'électricité récente.
+      Comme je commence un nouveau travail lundi prochain et que je dois utiliser ma voiture tôt le matin, pourriez-vous me préciser sous quel délai la carte me sera adressée ?
+      Je reste à votre disposition pour tout renseignement complémentaire.
+      Veuillez agréer, Madame, mes salutations respectueuses.
+      Thomas Lefèvre
+    questions:
+      - id: re-b1-0082-q1
+        prompt: "Pourquoi Thomas écrit-il à la mairie ?"
+        options: ["Il conteste une amende reçue dans sa rue.", "Il demande une autorisation de stationner près de chez lui.", "Il signale des travaux bruyants devant son immeuble.", "Il veut louer un garage public pour un ami visiteur."]
+        answer: 1
+        evidence: "je souhaite obtenir une carte de stationnement résidentiel"
+        explanation_vi: "Ông mới chuyển nhà và xin thẻ đỗ xe dành cho cư dân trong khu vực trung tâm."
+      - id: re-b1-0082-q2
+        prompt: "Quels documents joint-il à son courrier ?"
+        options: ["Son passeport, un bulletin de salaire et un chèque", "Son permis de conduire et une attestation de travail", "La carte grise, le bail et une facture d'électricité", "Deux photos d'identité et l'acte d'achat du vélo"]
+        answer: 2
+        evidence: "la copie de ma carte grise, mon contrat de location signé le 15 février ainsi qu'une facture d'électricité récente"
+        explanation_vi: "Ông đính kèm giấy đăng ký xe (carte grise), hợp đồng thuê nhà (bail) và hóa đơn điện."
+      - id: re-b1-0082-q3
+        prompt: "Quelle information attend-il en retour ?"
+        options: ["Le prix exact d'un abonnement annuel de métro", "L'adresse du parking souterrain le plus proche", "La date des prochains travaux rue des Écoles", "Le délai de réception de la carte demandée"]
+        answer: 3
+        evidence: "pourriez-vous me préciser sous quel délai la carte me sera adressée ?"
+        explanation_vi: "« sous quel délai » = trong bao lâu nữa sẽ nhận được thẻ."
+
+  - id: re-b1-0083
+    level: B1
+    topic: voyage
+    format: letter
+    title: "Demande d'indemnisation suite à un retard de train"
+    text: |
+      Paris, le 19 octobre
+      Madame, Monsieur,
+      Le samedi 11 octobre, j'avais réservé un billet sur le TGV n° 6204 au départ de Paris-Lyon à 8 h 12, à destination de Marseille (arrivée prévue à 11 h 30).
+      En raison d'un incident technique sur la voie, le train s'est arrêté près d'Avignon et est arrivé à Marseille à 13 h 15, soit avec une heure et quarante-cinq minutes de retard. J'ai ainsi manqué ma correspondance régionale pour Toulon et j'ai dû acheter un second billet sur place pour 24 euros.
+      Conformément à vos conditions de garantie ponctualité, je vous remercie de bien vouloir m'indemniser pour ce retard et de me rembourser ce billet supplémentaire, dont je joins le justificatif.
+      Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+      Nadia Haddad
+    questions:
+      - id: re-b1-0083-q1
+        prompt: "Combien de temps de retard le TGV a-t-il eu ?"
+        options: ["Une heure et quarante-cinq minutes", "Trente-cinq minutes tout au plus", "Deux heures et trente minutes exactes", "Moins d'un quart d'heure à l'arrivée"]
+        answer: 0
+        evidence: "soit avec une heure et quarante-cinq minutes de retard"
+        explanation_vi: "Tàu dự kiến tới lúc 11h30 nhưng tới lúc 13h15, tức trễ 1 giờ 45 phút."
+      - id: re-b1-0083-q2
+        prompt: "Quelle conséquence a eu ce retard pour Nadia ?"
+        options: ["Elle a dû passer la nuit dans un hôtel à Avignon.", "Elle a raté son autre train et racheté un billet.", "Elle a perdu sa valise dans le compartiment bagages.", "Elle a annulé entièrement son voyage vers le sud."]
+        answer: 1
+        evidence: "J'ai ainsi manqué ma correspondance régionale pour Toulon et j'ai dû acheter un second billet sur place"
+        explanation_vi: "Vì trễ chuyến nên cô lỡ tàu nối chuyến đi Toulon và phải mua vé mới hết 24 euro."
+      - id: re-b1-0083-q3
+        prompt: "Sur quoi s'appuie-t-elle pour demander un remboursement ?"
+        options: ["Sur une promesse orale du contrôleur du train", "Sur un article lu dans un journal de voyage", "Sur les conditions de garantie de la compagnie", "Sur l'assurance privée de sa carte bancaire"]
+        answer: 2
+        evidence: "Conformément à vos conditions de garantie ponctualité"
+        explanation_vi: "Cô dựa vào điều khoản cam kết đúng giờ của hãng tàu (« conditions de garantie ponctualité »)."
+
+  - id: re-b2-0056
+    level: B2
+    topic: technologie
+    format: email
+    title: "Objet : Migration vers le nouvel espace numérique sécurisé"
+    text: |
+      Chers collaborateurs,
+      Afin de renforcer la protection de nos données personnelles et de limiter les risques de piratage, notre service informatique procédera à la migration de la messagerie et des dossiers partagés vers une nouvelle plateforme chiffrée le week-end des 18 et 19 mai.
+      Concrètement, les accès seront interrompus du vendredi à 20 heures jusqu'au dimanche à 18 heures. Vous devrez donc sauvegarder localement vos documents urgents avant vendredi soir. Dès le lundi matin, il vous sera demandé d'activer la double authentification sur votre téléphone professionnel ; sans cette étape, la connexion restera bloquée.
+      Bien que nous soyons conscients de la gêne passagère occasionnée, cette mise à jour répond à de nouvelles obligations légales européennes. Une équipe d'assistance sera joignable tout le lundi en cas de blocage technique.
+      Merci de votre vigilance et de votre coopération,
+      La direction des systèmes d'information
+    questions:
+      - id: re-b2-0056-q1
+        prompt: "Qu'est-ce qui justifie principalement cette migration ?"
+        options: ["Réduire les coûts d'abonnement aux logiciels actuels", "Supprimer définitivement les dossiers trop anciens", "Embaucher une nouvelle équipe dans le service informatique", "Mieux protéger les données et respecter la loi"]
+        answer: 3
+        evidence: "cette mise à jour répond à de nouvelles obligations légales européennes"
+        explanation_vi: "Việc chuyển đổi nhằm tăng cường bảo mật dữ liệu cá nhân, giảm rủi ro bị tấn công và đáp ứng quy định pháp lý châu Âu."
+      - id: re-b2-0056-q2
+        prompt: "Que doivent impérativement faire les employés avant vendredi soir ?"
+        options: ["Enregistrer sur leur ordinateur les fichiers urgents", "Changer leur téléphone professionnel au service technique", "Envoyer leurs mots de passe par mail à l'assistance", "Installer la nouvelle messagerie avant samedi midi"]
+        answer: 0
+        evidence: "Vous devrez donc sauvegarder localement vos documents urgents avant vendredi soir."
+        explanation_vi: "« sauvegarder localement » = sao lưu về máy cá nhân các tài liệu khẩn trước tối thứ Sáu."
+      - id: re-b2-0056-q3
+        prompt: "Que se passera-t-il lundi si la double authentification n'est pas activée ?"
+        options: ["Les anciens courriels seront immédiatement effacés.", "L'accès à la plateforme sera impossible.", "Le service informatique enverra un mot de passe papier.", "L'employé devra travailler sans ordinateur une semaine."]
+        answer: 1
+        evidence: "sans cette étape, la connexion restera bloquée"
+        explanation_vi: "Nếu không bật xác thực hai bước, tài khoản sẽ không thể đăng nhập (« la connexion restera bloquée »)."
+
+  - id: re-b2-0057
+    level: B2
+    topic: relations
+    format: email
+    title: "Objet : Apaiser les tensions au sein de notre résidence"
+    text: |
+      Chers voisins,
+      Au cours des dernières semaines, plusieurs malentendus ont terni l'ambiance de notre immeuble, notamment à propos du bruit tardif dans la cour intérieure et du rangement des vélos dans le hall. Les messages anonymes collés sur les boîtes aux lettres ne font qu'alimenter la méfiance.
+      Pour éviter que la situation ne s'envenime, le conseil syndical propose d'organiser une rencontre informelle le jeudi 24 avril à 19 heures dans la salle commune. L'objectif n'est nullement de désigner des coupables, mais de renouer le dialogue et de trouver un compromis acceptable pour chacun, des familles avec jeunes enfants aux résidents qui travaillent en horaires décalés.
+      Si vous ne pouvez pas vous déplacer, n'hésitez pas à me transmettre vos suggestions par écrit avant le 22 avril : elles seront lues durant la séance.
+      Avec toute ma bienveillance,
+      Hélène Marchand, représentante du conseil syndical
+    questions:
+      - id: re-b2-0057-q1
+        prompt: "Que critique Hélène dans le premier paragraphe ?"
+        options: ["Le montant trop élevé des charges de l'immeuble", "Le manque d'éclairage dans la cour intérieure", "Les mots anonymes qui aggravent la méfiance", "La présence de nouveaux locataires sans autorisation"]
+        answer: 2
+        evidence: "Les messages anonymes collés sur les boîtes aux lettres ne font qu'alimenter la méfiance."
+        explanation_vi: "Bà phê phán những mẩu giấy nặc danh dán trên hòm thư vì chúng chỉ khiến mọi người thêm nghi kỵ."
+      - id: re-b2-0057-q2
+        prompt: "Quel est l'objectif de la réunion du 24 avril ?"
+        options: ["Voter l'interdiction totale des vélos dans la cour", "Sanctionner officiellement les voisins trop bruyants", "Élire un nouveau syndic pour gérer la résidence", "Rétablir le dialogue et chercher un accord commun"]
+        answer: 3
+        evidence: "renouer le dialogue et de trouver un compromis acceptable pour chacun"
+        explanation_vi: "Mục tiêu không phải quy trách nhiệm (« désigner des coupables ») mà là nối lại đối thoại và tìm thỏa hiệp."
+      - id: re-b2-0057-q3
+        prompt: "Comment les absents peuvent-ils participer ?"
+        options: ["En envoyant leurs idées écrites avant le 22 avril", "En demandant le report de la séance à la semaine suivante", "En votant directement par téléphone le soir même", "En déposant une plainte anonyme à la mairie"]
+        answer: 0
+        evidence: "n'hésitez pas à me transmettre vos suggestions par écrit avant le 22 avril"
+        explanation_vi: "Người vắng mặt có thể gửi góp ý bằng văn bản trước ngày 22/4 để được đọc tại buổi họp."
+
+  - id: re-b2-0058
+    level: B2
+    topic: travail
+    format: email
+    title: "Objet : Bilan annuel et perspectives d'évolution"
+    text: |
+      Bonjour Julien,
+      Suite à notre entretien annuel de mardi, je tenais à formaliser par écrit les décisions évoquées. La direction salue votre polyvalence et votre capacité à déléguer efficacement sur les projets internationaux, même si le respect des délais budgétaires demeure un axe d'amélioration pour l'année à venir.
+      Comme vous l'avez souhaité, vous pourrez consacrer une demi-journée par semaine à une formation continue en gestion de projet dès le mois de septembre, financée intégralement par l'entreprise. En contrepartie, nous attendons que vous formiez votre nouvelle collègue avant votre départ en congés d'été.
+      Concernant votre demande de passage à quatre jours par semaine, aucune réponse définitive ne peut être donnée avant la validation du budget prévisionnel en juin. Je reviendrai vers vous aussitôt que la décision sera arrêtée.
+      Bien à toi,
+      Antoine Vidal
+    questions:
+      - id: re-b2-0058-q1
+        prompt: "Quel point faible Antoine mentionne-t-il chez Julien ?"
+        options: ["Son refus constant de collaborer avec les juniors", "La difficulté à tenir les échéances financières", "Son manque d'intérêt pour les dossiers étrangers", "Ses absences trop fréquentes lors des réunions"]
+        answer: 1
+        evidence: "le respect des délais budgétaires demeure un axe d'amélioration"
+        explanation_vi: "« axe d'amélioration » = điểm cần cải thiện; ở đây là việc tuân thủ đúng tiến độ ngân sách."
+      - id: re-b2-0058-q2
+        prompt: "À quelle condition la formation est-elle associée ?"
+        options: ["Julien doit payer la moitié des frais d'inscription.", "Il doit renoncer à ses vacances d'été cette année.", "Il doit transmettre ses tâches à sa nouvelle collègue.", "Il doit obtenir son diplôme avant la fin du mois de juin."]
+        answer: 2
+        evidence: "En contrepartie, nous attendons que vous formiez votre nouvelle collègue avant votre départ en congés d'été."
+        explanation_vi: "« En contrepartie » = đổi lại, Julien cần đào tạo đồng nghiệp mới trước khi đi nghỉ hè."
+      - id: re-b2-0058-q3
+        prompt: "Qu'en est-il du passage à la semaine de quatre jours ?"
+        options: ["Il est définitivement refusé par la direction générale.", "Il entrera en vigueur dès le début du mois de mai.", "Il sera accordé uniquement pendant les mois d'hiver.", "La décision dépend du vote budgétaire de juin."]
+        answer: 3
+        evidence: "aucune réponse définitive ne peut être donnée avant la validation du budget prévisionnel en juin."
+        explanation_vi: "Chưa có câu trả lời cuối cùng vì còn phải chờ duyệt ngân sách dự kiến vào tháng Sáu."
+
+  - id: re-b2-0059
+    level: B2
+    topic: médias
+    format: ad
+    title: "Appel à contributions — La revue indépendante « Grand Angle » recrute"
+    text: |
+      Fondée il y a cinq ans sans publicité, la revue trimestrielle Grand Angle cherche de nouveaux journalistes pigistes et chroniqueurs pour enrichir son édition d'automne consacrée aux transformations urbaines.
+      Nous privilégions les reportages de terrain documentés, les enquêtes approfondies et les chroniques culturelles au ton libre. Ce que nous refusons : les textes promotionnels déguisés et les synthèses rédigées à partir de simples communiqués de presse.
+      Nos collaborateurs bénéficient d'une totale indépendance éditoriale et d'une rémunération équitable versée dès publication. Si vous disposez déjà d'exemples d'articles diffusés dans la presse ou d'épisodes de podcast, envoyez un synopsis d'une page maximum avant le 30 mai à redaction@grandangle-revue.org.
+      Les projets retenus seront accompagnés par notre comité de lecture durant tout l'été.
+    questions:
+      - id: re-b2-0059-q1
+        prompt: "Quel type de contenu la revue rejette-t-elle clairement ?"
+        options: ["Les contenus publicitaires ou trop superficiels", "Les enquêtes réalisées sur le terrain local", "Les chroniques culturelles écrites par des jeunes", "Les reportages accompagnés d'un podcast audio"]
+        answer: 0
+        evidence: "les textes promotionnels déguisés et les synthèses rédigées à partir de simples communiqués de presse."
+        explanation_vi: "Tạp chí từ chối bài quảng cáo trá hình và bài tổng hợp hời hợt từ thông cáo báo chí."
+      - id: re-b2-0059-q2
+        prompt: "Quel avantage Grand Angle met-il en avant pour ses auteurs ?"
+        options: ["Un contrat à durée indéterminée avec bureau fixe", "Une grande liberté éditoriale et un paiement à parution", "La prise en charge complète de leurs voyages annuels", "Une prime supplémentaire selon le nombre de lecteurs"]
+        answer: 1
+        evidence: "bénéficient d'une totale indépendance éditoriale et d'une rémunération équitable versée dès publication."
+        explanation_vi: "Cộng tác viên được độc lập hoàn toàn về biên tập và trả nhuận bút ngay khi bài đăng."
+      - id: re-b2-0059-q3
+        prompt: "Que doivent envoyer les candidats avant le 30 mai ?"
+        options: ["Un article définitif d'au moins quinze pages", "Une lettre recommandée de leur ancien rédacteur", "Une présentation succincte de leur idée de sujet", "Un enregistrement vidéo de trois minutes minimum"]
+        answer: 2
+        evidence: "envoyez un synopsis d'une page maximum avant le 30 mai"
+        explanation_vi: "« un synopsis d'une page maximum » = bản tóm tắt ý tưởng dài tối đa một trang."
+
+  - id: re-b2-0060
+    level: B2
+    topic: environnement
+    format: ad
+    title: "Appel à projets — « Quartiers Durables 2027 »"
+    text: |
+      La métropole lance la troisième édition de son programme « Quartiers Durables », doté d'un fonds global de 500 000 euros. Associations, collectifs d'habitants et petites entreprises locales peuvent déposer un projet visant à réduire la consommation énergétique, développer le recyclage ou adapter les espaces publics à la sécheresse estivale.
+      Attention : seuls les dossiers portés par au moins deux partenaires différents seront examinés. Les initiatives déjà largement subventionnées par l'État ne sont pas éligibles, afin de soutenir en priorité des actions émergentes.
+      Un jury composé d'élus, d'experts climatiques et de citoyens tirés au sort sélectionnera jusqu'à quinze lauréats en octobre. Un financement maximal de 40 000 euros pourra être accordé par projet.
+      Webinaire de présentation le 12 juin à 17 h 30. Clôture des dépôts le 15 septembre.
+    questions:
+      - id: re-b2-0060-q1
+        prompt: "Quelle condition est indispensable pour que le dossier soit étudié ?"
+        options: ["Créer une grande entreprise nationale avant septembre", "Obtenir d'abord une subvention majeure de l'État", "Embaucher un ingénieur spécialisé dans le recyclage", "Associer au minimum deux porteurs de projet"]
+        answer: 3
+        evidence: "seuls les dossiers portés par au moins deux partenaires différents seront examinés."
+        explanation_vi: "Điều kiện bắt buộc: hồ sơ phải do ít nhất hai đối tác khác nhau cùng đứng tên."
+      - id: re-b2-0060-q2
+        prompt: "Pourquoi certains projets sont-ils exclus du dispositif ?"
+        options: ["Pour réserver l'aide aux initiatives nouvelles peu financées", "Parce que le budget annuel est déjà épuisé en juin", "Car les petites entreprises n'ont pas le droit de postuler", "Parce qu'ils concernent la gestion de l'eau en été"]
+        answer: 0
+        evidence: "Les initiatives déjà largement subventionnées par l'État ne sont pas éligibles, afin de soutenir en priorité des actions émergentes."
+        explanation_vi: "Họ loại dự án đã nhận nhiều tiền nhà nước để ưu tiên sáng kiến mới nổi (« actions émergentes »)."
+      - id: re-b2-0060-q3
+        prompt: "Qui choisira les gagnants ?"
+        options: ["Uniquement les représentants des entreprises locales", "Un jury mixte incluant des citoyens sélectionnés", "Tous les habitants lors d'un vote numérique public", "Le ministère de l'Environnement à la fin de l'été"]
+        answer: 1
+        evidence: "Un jury composé d'élus, d'experts climatiques et de citoyens tirés au sort"
+        explanation_vi: "Ban giám khảo gồm quan chức dân cử, chuyên gia khí hậu và người dân được bốc thăm ngẫu nhiên."
+
+  - id: re-b2-0061
+    level: B2
+    topic: études
+    format: ad
+    title: "Programme de double diplôme franco-québécois — Master Économie sociale"
+    text: |
+      L'Université Lumière et l'Université de Montréal ouvrent les candidatures pour leur parcours intégré en économie sociale et solidaire. Ce programme de deux ans permet d'obtenir simultanément les deux diplômes nationaux, en effectuant la première année en France et la seconde au Québec.
+      L'admission se fait sur dossier académique et entretien de motivation en ligne. Un niveau B2 certifié en français est requis pour les étudiants internationaux, ainsi qu'un solide intérêt pour les enjeux du développement durable.
+      Bonne nouvelle : une bourse d'études couvrant les frais de transport et une partie du loyer est attribuée aux six meilleurs candidats, sans condition de nationalité. Toutefois, les étudiants devront assumer leurs démarches administratives de visa au moins quatre mois avant le départ.
+      Dépôt des candidatures avant le 15 février sur double-diplome-ess.org.
+    questions:
+      - id: re-b2-0061-q1
+        prompt: "Comment s'organise la scolarité de ce parcours ?"
+        options: ["Les cours ont lieu uniquement à distance depuis chez soi.", "Les étudiants choisissent librement entre Lyon et Montréal.", "Une année dans chaque pays pour obtenir deux diplômes.", "Deux années au Québec suivies d'un stage en France."]
+        answer: 2
+        evidence: "obtenir simultanément les deux diplômes nationaux, en effectuant la première année en France et la seconde au Québec."
+        explanation_vi: "Năm 1 học ở Pháp, năm 2 học ở Québec và nhận song bằng quốc gia."
+      - id: re-b2-0061-q2
+        prompt: "Selon quel critère les six bourses sont-elles attribuées ?"
+        options: ["Selon le pays d'origine des étudiants étrangers", "Par tirage au sort parmi tous les inscrits de janvier", "En fonction uniquement des revenus de la famille", "D'après l'excellence des six meilleurs dossiers"]
+        answer: 3
+        evidence: "attribuée aux six meilleurs candidats, sans condition de nationalité"
+        explanation_vi: "Học bổng trao cho 6 ứng viên xuất sắc nhất, không phân biệt quốc tịch."
+      - id: re-b2-0061-q3
+        prompt: "Que doivent gérer les étudiants eux-mêmes ?"
+        options: ["Les formalités pour obtenir leur visa", "La traduction officielle de tous les cours québécois", "L'achat des billets de train entre les universités", "La recherche d'un jury pour valider leur diplôme"]
+        answer: 0
+        evidence: "les étudiants devront assumer leurs démarches administratives de visa"
+        explanation_vi: "Sinh viên phải tự lo thủ tục hành chính xin thị thực ít nhất 4 tháng trước khi khởi hành."
+
+  - id: re-b2-0062
+    level: B2
+    topic: société
+    format: letter
+    title: "Courrier des lecteurs : la piétonnisation du centre-ville"
+    text: |
+      Monsieur le Rédacteur en chef,
+      Votre article d'hier présentait l'extension de la zone piétonne comme une réussite incontestable. Permettez-moi d'apporter un éclairage plus nuancé en tant que riverain et commerçant de la rue Victor-Hugo.
+      Certes, je reconnais que la qualité de l'air s'est améliorée et que les terrasses attirent davantage de promeneurs le week-end. En revanche, les livraisons matinales deviennent un véritable casse-tête, et nos clients âgés ou à mobilité réduite peinent désormais à accéder au quartier, faute de navettes électriques suffisamment fréquentes.
+      Il ne s'agit pas de revenir au tout-voiture, mais d'accompagner cette transition de mesures concrètes. Tant que les transports alternatifs ne seront pas fiables, la piétonnisation risquera de creuser le fossé entre un centre embelli pour les touristes et des habitants exaspérés.
+      Cordialement,
+      Daniel Roussel
+    questions:
+      - id: re-b2-0062-q1
+        prompt: "Quelle est l'attitude générale de Daniel face à la zone piétonne ?"
+        options: ["Il s'y oppose totalement sans reconnaître aucun progrès.", "Il reconnaît des avantages mais pointe de vrais manques.", "Il approuve sans réserve la décision de la mairie.", "Il estime que seuls les touristes gênent la circulation."]
+        answer: 1
+        evidence: "Permettez-moi d'apporter un éclairage plus nuancé en tant que riverain et commerçant"
+        explanation_vi: "Ông đưa ra góc nhìn cân bằng (« éclairage plus nuancé »): công nhận không khí sạch hơn nhưng nêu khó khăn về giao hàng và người già đi lại."
+      - id: re-b2-0062-q2
+        prompt: "Quelle catégorie de clients est particulièrement pénalisée selon lui ?"
+        options: ["Les familles qui habitent juste au-dessus des boutiques", "Les jeunes cyclistes pressés aux heures de pointe", "Les personnes âgées ou ayant du mal à se déplacer", "Les touristes étrangers qui séjournent à l'hôtel"]
+        answer: 2
+        evidence: "nos clients âgés ou à mobilité réduite peinent désormais à accéder au quartier"
+        explanation_vi: "Khách hàng lớn tuổi hoặc hạn chế vận động gặp khó khăn khi tiếp cận khu phố."
+      - id: re-b2-0062-q3
+        prompt: "Que propose l'auteur en conclusion ?"
+        options: ["Rouvrir immédiatement la rue à toutes les voitures", "Supprimer les terrasses de cafés pendant la semaine", "Interdire les livraisons commerciales avant dix heures", "Améliorer les transports alternatifs pour accompagner la réforme"]
+        answer: 3
+        evidence: "Il ne s'agit pas de revenir au tout-voiture, mais d'accompagner cette transition de mesures concrètes."
+        explanation_vi: "Ông không muốn quay lại xe hơi tràn lan mà kêu gọi cải thiện phương tiện thay thế (như xe buýt điện chạy dày hơn)."
+
+  - id: re-b2-0063
+    level: B2
+    topic: santé
+    format: letter
+    title: "Lettre ouverte : l'accès aux soins dans notre vallée"
+    text: |
+      Monsieur le Directeur de l'Agence régionale de santé,
+      Nous vous écrivons au nom des 4 500 habitants de la vallée afin d'alerter une nouvelle fois sur l'aggravation de la désertification médicale. Depuis le départ en retraite du dernier pédiatre en janvier, les familles doivent parcourir près de cinquante kilomètres pour une simple consultation, parfois sans obtenir de rendez-vous avant trois semaines.
+      Certains affirment que la téléconsultation suffit à combler ce vide. Or, comment ausculter un nourrisson fiévreux derrière un écran, surtout lorsque de nombreux foyers âgés ne maîtrisent pas l'outil numérique ?
+      Nous demandons l'ouverture rapide d'une maison de santé regroupant des praticiens salariés, ainsi que le renforcement de la mutuelle locale pour aider les plus modestes. Ignorer cette urgence, c'est renoncer à l'égalité de tous devant la santé.
+      Le collectif des citoyens de la vallée
+    questions:
+      - id: re-b2-0063-q1
+        prompt: "Pourquoi le collectif trouve-t-il la téléconsultation insuffisante ?"
+        options: ["Elle ne convient ni aux bébés ni aux seniors peu équipés.", "Elle coûte deux fois plus cher qu'une visite au cabinet.", "Elle est formellement interdite par les caisses de santé.", "Elle ne fonctionne que durant les heures de bureau."]
+        answer: 0
+        evidence: "comment ausculter un nourrisson fiévreux derrière un écran, surtout lorsque de nombreux foyers âgés ne maîtrisent pas l'outil numérique ?"
+        explanation_vi: "Khám từ xa không thể nghe khám trực tiếp trẻ sơ sinh sốt và khó tiếp cận với người già không rành công nghệ."
+      - id: re-b2-0063-q2
+        prompt: "Quelle conséquence directe a eu le départ du pédiatre ?"
+        options: ["La fermeture immédiate de l'unique pharmacie du bourg", "De longs trajets et des délais d'attente importants", "La baisse du nombre de naissances dans la région", "La grève de tous les médecins des villes voisines"]
+        answer: 1
+        evidence: "les familles doivent parcourir près de cinquante kilomètres pour une simple consultation, parfois sans obtenir de rendez-vous avant trois semaines."
+        explanation_vi: "Các gia đình phải đi gần 50 km và đôi khi chờ 3 tuần mới có lịch khám."
+      - id: re-b2-0063-q3
+        prompt: "Quelle solution principale est réclamée ?"
+        options: ["Obliger les anciens retraités à reprendre leur cabinet", "Distribuer gratuitement des ordinateurs à chaque habitant", "Créer un centre regroupant des médecins salariés", "Déplacer les familles vers les grandes villes côtières"]
+        answer: 2
+        evidence: "l'ouverture rapide d'une maison de santé regroupant des praticiens salariés"
+        explanation_vi: "Họ yêu cầu mở sớm một trung tâm y tế quy tụ các bác sĩ hưởng lương (« praticiens salariés »)."
+
+  - id: re-b2-0064
+    level: B2
+    topic: consommation
+    format: letter
+    title: "Demande de résiliation sans frais — Contrat Internet n° 77402"
+    text: |
+      Lille, le 14 novembre
+      Madame, Monsieur,
+      Par courriel du 2 octobre, vous m'avez informé d'une augmentation mensuelle de 4 euros sur mon abonnement fibre, applicable à compter du 1er décembre, sans évolution de la vitesse ni des services inclus.
+      Or, selon le code de la consommation, toute modification unilatérale du tarif d'un contrat en cours donne droit au client de résilier son abonnement sans frais pendant un délai de quatre mois à compter de l'annonce. J'entends donc exercer ce droit et mettre fin au contrat n° 77402 dès le 30 novembre.
+      Je vous remercie de me confirmer cette clôture par écrit, de cesser les prélèvements bancaires à cette date et de m'indiquer la procédure pour restituer la box dans un point relais proche de mon domicile.
+      Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+      Olivier Garnier
+    questions:
+      - id: re-b2-0064-q1
+        prompt: "Pourquoi Olivier souhaite-t-il résilier son abonnement ?"
+        options: ["Sa connexion fibre est coupée chaque soir depuis un mois.", "Il déménage à l'étranger à la fin du mois de novembre.", "Il a trouvé un fournisseur qui offre la télévision gratuite.", "Le prix augmente sans amélioration des services proposés."]
+        answer: 3
+        evidence: "une augmentation mensuelle de 4 euros sur mon abonnement fibre, applicable à compter du 1er décembre, sans évolution de la vitesse ni des services inclus."
+        explanation_vi: "Giá cước tăng 4 euro/tháng mà tốc độ hay dịch vụ không hề thay đổi."
+      - id: re-b2-0064-q2
+        prompt: "Comment justifie-t-il le fait de ne pas payer de pénalités ?"
+        options: ["La loi autorise la résiliation gratuite après hausse unilatérale.", "Il n'a jamais signé de contrat d'engagement initial.", "Un conseiller téléphonique lui a offert la gratuité hier.", "La hausse a été annoncée moins d'une semaine avant."]
+        answer: 0
+        evidence: "toute modification unilatérale du tarif d'un contrat en cours donne droit au client de résilier son abonnement sans frais"
+        explanation_vi: "Theo luật tiêu dùng, nhà cung cấp tự ý đổi giá thì khách hàng có quyền hủy hợp đồng miễn phí trong 4 tháng."
+      - id: re-b2-0064-q3
+        prompt: "Que demande-t-il à propos du matériel ?"
+        options: ["Une réduction pour racheter définitivement la box", "Les instructions pour rendre la box en point relais", "L'envoi d'un technicien payant pour la démonter", "L'autorisation de la transmettre au prochain locataire"]
+        answer: 1
+        evidence: "m'indiquer la procédure pour restituer la box dans un point relais"
+        explanation_vi: "Ông đề nghị hướng dẫn cách trả lại thiết bị (box) tại một điểm giao nhận gần nhà."

@@ -4,7 +4,7 @@ from datetime import date
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -79,6 +79,8 @@ class DayIn(BaseModel):
 
 
 class ExternalIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     day: date
     minutes: int = Field(ge=1, le=300)
     source: str = Field(min_length=1, max_length=200)

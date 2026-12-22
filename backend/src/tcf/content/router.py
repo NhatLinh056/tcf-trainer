@@ -2,10 +2,10 @@
 
 from collections import defaultdict
 from datetime import date
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -16,6 +16,7 @@ from tcf.content.models import (
     GrammarNote,
     Passage,
     Question,
+    QuestionBookmark,
     QuestionFlag,
     Unit,
     VocabEntry,
@@ -58,6 +59,8 @@ class QuestionOut(BaseModel):
     format: str | None
     audio_url: str | None
     passage: PassageOut | None
+    bookmarked: bool = False
+    bookmark_note: str | None = None
 
 
 class ExampleOut(BaseModel):
@@ -102,18 +105,152 @@ def get_active_question(session: Session, question_id: str) -> Question:
     return question
 
 
+class FlaggedQuestionOut(BaseModel):
+    question_id: str
+    section: str
+    level: str
+    prompt: str
+    reason: str | None = None
+    day: date | None = None
+
+
+@router.get("/questions/flags", response_model=list[FlaggedQuestionOut])
+def list_flagged_questions(session: SessionDep) -> list[FlaggedQuestionOut]:
+    questions = list(session.scalars(
+        select(Question).where(Question.flagged.is_(True)).order_by(Question.id)
+    ))
+    if not questions:
+        return []
+    latest: dict[str, QuestionFlag] = {}
+    for flag in session.scalars(
+        select(QuestionFlag)
+        .where(QuestionFlag.question_id.in_([q.id for q in questions]))
+        .order_by(QuestionFlag.id)
+    ):
+        latest[flag.question_id] = flag
+    return [
+        FlaggedQuestionOut(
+            question_id=q.id,
+            section=q.section,
+            level=q.level,
+            prompt=q.prompt,
+            reason=latest[q.id].reason if q.id in latest else None,
+            day=latest[q.id].day if q.id in latest else None,
+        )
+        for q in questions
+    ]
+
+
+@router.delete("/questions/{question_id}/flag", status_code=204)
+def unflag_question(question_id: str, session: SessionDep) -> Response:
+    question = session.get(Question, question_id)
+    if question is None:
+        raise HTTPException(404, "Question not found")
+    question.flagged = False
+    session.commit()
+    return Response(status_code=204)
+
+
+class BookmarkIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    note: str = Field(default="", max_length=1000)
+    day: date
+
+
+class BookmarkOut(BaseModel):
+    question_id: str
+    section: str
+    level: str
+    topic: str
+    format: str | None = None
+    prompt: str
+    note: str
+    day: date
+    grammar_note_id: str | None = None
+    grammar_note_title: str | None = None
+
+
+@router.get("/bookmarks", response_model=list[BookmarkOut])
+def list_bookmarks(
+    session: SessionDep,
+    section: Literal["listening", "structures", "reading"] | None = None,
+    level: str | None = None,
+    limit: Annotated[int, Query(ge=1, le=200)] = 100,
+) -> list[BookmarkOut]:
+    stmt = (
+        select(QuestionBookmark, Question, GrammarNote.title)
+        .join(Question, Question.id == QuestionBookmark.question_id)
+        .outerjoin(GrammarNote, GrammarNote.id == Question.grammar_note_id)
+        .where(practice_filter(Question))
+        .order_by(QuestionBookmark.day.desc(), QuestionBookmark.question_id)
+    )
+    if section is not None:
+        stmt = stmt.where(Question.section == section)
+    if level is not None:
+        stmt = stmt.where(Question.level == level)
+    rows = session.execute(stmt.limit(limit)).all()
+    return [
+        BookmarkOut(
+            question_id=q.id,
+            section=q.section,
+            level=q.level,
+            topic=q.topic,
+            format=q.format,
+            prompt=q.prompt,
+            note=bm.note,
+            day=bm.day,
+            grammar_note_id=q.grammar_note_id,
+            grammar_note_title=note_title,
+        )
+        for bm, q, note_title in rows
+    ]
+
+
+@router.put("/questions/{question_id}/bookmark")
+def upsert_bookmark(
+    question_id: str, body: BookmarkIn, session: SessionDep
+) -> dict[str, str]:
+    question = get_active_question(session, question_id)
+    bm = session.get(QuestionBookmark, question.id)
+    if bm is None:
+        session.add(QuestionBookmark(question_id=question.id, note=body.note, day=body.day))
+    else:
+        bm.note = body.note
+        bm.day = body.day
+    session.commit()
+    return {"status": "bookmarked", "note": body.note}
+
+
+@router.delete("/questions/{question_id}/bookmark", status_code=204)
+def delete_bookmark(question_id: str, session: SessionDep) -> Response:
+    question = session.get(Question, question_id)
+    if question is None:
+        raise HTTPException(404, "Question not found")
+    bm = session.get(QuestionBookmark, question_id)
+    if bm is not None:
+        session.delete(bm)
+        session.commit()
+    return Response(status_code=204)
+
+
 @router.get("/questions/{question_id}", response_model=QuestionOut)
 def get_question(question_id: str, session: SessionDep, settings: SettingsDep) -> QuestionOut:
     q = get_active_question(session, question_id)
+    bm = session.get(QuestionBookmark, q.id)
     return QuestionOut(
         id=q.id, section=q.section, level=q.level, topic=q.topic, prompt=q.prompt,
         options=q.options, format=q.format,
         audio_url=audio_url_for(q.audio_key, settings.audio_dir),
         passage=passage_out(q.passage) if q.passage else None,
+        bookmarked=bm is not None,
+        bookmark_note=(bm.note or None) if bm is not None else None,
     )
 
 
 class FlagIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     reason: str = Field(min_length=1, max_length=1000)
     day: date
 

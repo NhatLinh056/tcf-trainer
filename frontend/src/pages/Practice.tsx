@@ -1,9 +1,9 @@
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
-import { type PlanTask, type Section, SECTION_NAMES } from '../api/types'
+import { FORMAT_NAMES, type PlanTask, type Section, SECTION_NAMES, themeName } from '../api/types'
 import QuestionCard from '../components/QuestionCard'
 import { localDay } from '../lib/today'
 
@@ -11,6 +11,45 @@ const INTRO: Record<Section, string> = {
   listening: 'Nghe đoạn hội thoại hoặc thông báo rồi chọn câu trả lời. Sau khi trả lời, bạn xem được lời thoại.',
   structures: 'Chọn từ hoặc cấu trúc đúng để hoàn thành câu.',
   reading: 'Đọc văn bản rồi trả lời câu hỏi. Bấm vào một từ để xem nghĩa.',
+}
+
+type PracticeStatus = 'all' | 'unseen' | 'mistakes' | 'bookmarked'
+type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+
+interface FilterState {
+  format: string | null
+  level: Level | null
+  topic: string | null
+  status: PracticeStatus
+  count: number
+}
+
+const EMPTY_FILTER: FilterState = {
+  format: null,
+  level: null,
+  topic: null,
+  status: 'all',
+  count: 10,
+}
+
+const STATUS_LABELS: Record<PracticeStatus, string> = {
+  all: 'Tất cả',
+  unseen: 'Chưa làm',
+  mistakes: 'Hay sai',
+  bookmarked: 'Đã lưu',
+}
+
+function hasCustomFilter(f: FilterState): boolean {
+  return Boolean(f.format || f.level || f.topic || f.status !== 'all')
+}
+
+function filterSummary(f: FilterState): string {
+  const parts: string[] = []
+  if (f.level) parts.push(f.level)
+  if (f.format) parts.push(FORMAT_NAMES[f.format] ?? f.format)
+  if (f.topic) parts.push(themeName(f.topic))
+  if (f.status !== 'all') parts.push(STATUS_LABELS[f.status])
+  return parts.join(' · ')
 }
 
 export default function Practice() {
@@ -25,6 +64,17 @@ export default function Practice() {
 
 function PracticeSession({ section, task }: { section: Section; task: PlanTask }) {
   const qc = useQueryClient()
+  const hasFormats = section === 'listening' || section === 'reading'
+  const filtersQuery = useQuery({
+    queryKey: ['practice-filters', section],
+    queryFn: () => unwrap(api.GET('/api/practice/filters', {
+      params: { query: { section } },
+    })),
+    retry: false,
+  })
+  const [active, setActive] = useState<FilterState>(EMPTY_FILTER)
+  const [draft, setDraft] = useState<FilterState>(EMPTY_FILTER)
+  const [panelOpen, setPanelOpen] = useState(false)
   // Keep the current answer visible while today's progress refreshes.
   const [batch, setBatch] = useState(() => ({
     items: task.remaining_ids ?? task.item_ids, total: task.planned,
@@ -32,16 +82,68 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
   const [index, setIndex] = useState(0)
   const [exam, setExam] = useState(false)
   const [loadingMore, setLoadingMore] = useState(false)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
-  async function more() {
+  const customActive = hasCustomFilter(active)
+
+  async function fetchBatch(nextFilter: FilterState) {
+    setLoadError(null)
+    if (!hasCustomFilter(nextFilter)) {
+      setActive(EMPTY_FILTER)
+      setDraft(EMPTY_FILTER)
+      setBatch({ items: task.remaining_ids ?? task.item_ids, total: task.planned })
+      setIndex(0)
+      return
+    }
     setLoadingMore(true)
     try {
       const next = await unwrap(api.GET('/api/practice/next', {
-        params: { query: { section, count: 10, day: localDay() } },
+        params: {
+          query: {
+            section,
+            count: nextFilter.count,
+            day: localDay(),
+            ...(nextFilter.format ? { format: nextFilter.format } : {}),
+            ...(nextFilter.level ? { level: nextFilter.level } : {}),
+            ...(nextFilter.topic ? { topic: nextFilter.topic } : {}),
+            ...(nextFilter.status !== 'all' ? { status: nextFilter.status } : {}),
+          },
+        },
+      }))
+      setActive(nextFilter)
+      setDraft(nextFilter)
+      setBatch({ items: next.item_ids, total: next.item_ids.length })
+      setIndex(0)
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Không tải được bộ lọc.')
+    } finally {
+      setLoadingMore(false)
+    }
+  }
+
+  async function more() {
+    setLoadError(null)
+    setLoadingMore(true)
+    try {
+      const next = await unwrap(api.GET('/api/practice/next', {
+        params: {
+          query: {
+            section,
+            count: active.count,
+            day: localDay(),
+            ...(active.format ? { format: active.format } : {}),
+            ...(active.level ? { level: active.level } : {}),
+            ...(active.topic ? { topic: active.topic } : {}),
+            ...(active.status !== 'all' ? { status: active.status } : {}),
+          },
+        },
       }))
       setBatch({ items: next.item_ids, total: next.item_ids.length })
       setIndex(0)
       void qc.invalidateQueries({ queryKey: ['today'] })
+      void qc.invalidateQueries({ queryKey: ['practice-filters', section] })
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : 'Không tải được bài mới.')
     } finally {
       setLoadingMore(false)
     }
@@ -49,6 +151,10 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
 
   const { items, total } = batch
   const finished = index >= items.length
+  const filters = filtersQuery.data
+  const formats = filters?.formats ?? []
+  const levels = filters?.levels ?? []
+  const topics = filters?.topics ?? []
 
   return (
     <>
@@ -58,18 +164,143 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
           <span className="counter">Câu {total - items.length + index + 1} / {total}</span>
         )}
       </header>
+      {!finished && total > 0 && (
+        <span className="session-progress" aria-hidden="true">
+          <span style={{ width: `${Math.min(100, ((total - items.length + index) / total) * 100)}%` }} />
+        </span>
+      )}
       <p className="page-intro">{INTRO[section]}</p>
+
+      <div className="format-bar" role="group" aria-label="Lọc theo dạng bài">
+        <button
+          type="button"
+          className={!customActive ? 'chip active' : 'chip'}
+          disabled={loadingMore}
+          onClick={() => void fetchBatch(EMPTY_FILTER)}
+        >
+          Bài hôm nay
+        </button>
+        {hasFormats && formats.map((f) => (
+          <button
+            key={f.value}
+            type="button"
+            className={active.format === f.value ? 'chip active' : 'chip'}
+            disabled={loadingMore}
+            onClick={() => void fetchBatch({ ...active, format: f.value })}
+          >
+            {FORMAT_NAMES[f.value] ?? f.value} ({f.count})
+          </button>
+        ))}
+        <button
+          type="button"
+          className={panelOpen ? 'chip active' : 'chip'}
+          aria-expanded={panelOpen}
+          onClick={() => setPanelOpen((v) => !v)}
+        >
+          Lọc nâng cao
+        </button>
+      </div>
+
+      {panelOpen && filters && (
+        <section className="filter-panel" aria-label="Bộ lọc luyện tập nâng cao">
+          <div className="filter-row">
+            <label>
+              Cấp độ
+              <select
+                aria-label="Lọc cấp độ"
+                value={draft.level ?? ''}
+                onChange={(e) => setDraft((d) => ({ ...d, level: (e.target.value || null) as Level | null }))}
+              >
+                <option value="">Tất cả cấp</option>
+                {levels.map((lvl) => (
+                  <option key={lvl.value} value={lvl.value}>{lvl.value} ({lvl.count})</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Chủ đề
+              <select
+                aria-label="Lọc chủ đề"
+                value={draft.topic ?? ''}
+                onChange={(e) => setDraft((d) => ({ ...d, topic: e.target.value || null }))}
+              >
+                <option value="">Tất cả chủ đề</option>
+                {topics.map((t) => (
+                  <option key={t.value} value={t.value}>{themeName(t.value)} ({t.count})</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Trạng thái
+              <select
+                aria-label="Lọc trạng thái"
+                value={draft.status}
+                onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value as PracticeStatus }))}
+              >
+                <option value="all">Tất cả</option>
+                <option value="unseen">Chưa làm ({filters.unseen_count})</option>
+                <option value="mistakes">Hay sai ({filters.mistake_count})</option>
+                <option value="bookmarked">Đã lưu ({filters.bookmarked_count})</option>
+              </select>
+            </label>
+            <label>
+              Số câu
+              <select
+                aria-label="Số câu mỗi lượt"
+                value={draft.count}
+                onChange={(e) => setDraft((d) => ({ ...d, count: Number(e.target.value) }))}
+              >
+                <option value={5}>5 câu</option>
+                <option value={10}>10 câu</option>
+                <option value={20}>20 câu</option>
+              </select>
+            </label>
+          </div>
+          <div className="actions" style={{ marginTop: 12 }}>
+            <button
+              type="button"
+              disabled={loadingMore}
+              onClick={() => void fetchBatch(draft)}
+            >
+              Áp dụng lọc
+            </button>
+            {customActive && (
+              <button
+                type="button"
+                className="secondary"
+                disabled={loadingMore}
+                onClick={() => void fetchBatch(EMPTY_FILTER)}
+              >
+                Về bài hôm nay
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {customActive && (
+        <p className="hint" style={{ marginTop: 4 }}>
+          Đang lọc: <strong>{filterSummary(active)}</strong> ({active.count} câu/lượt)
+        </p>
+      )}
+
       {section === 'listening' && (
         <label className="field inline">
           <input type="checkbox" checked={exam} onChange={(e) => setExam(e.target.checked)} />
           Chế độ thi thật (chỉ nghe một lần)
         </label>
       )}
+      {loadError && <p role="alert" className="error">{loadError}</p>}
 
-      {total === 0 && (
+      {total === 0 && !customActive && (
         <div className="notice">
           Hôm nay chưa có bài cho phần này, có thể do bộ đề còn ít. Thử luyện thêm, hoặc nhờ
           Claude soạn thêm gói đề.
+        </div>
+      )}
+      {total === 0 && customActive && (
+        <div className="notice">
+          Không tìm thấy câu phù hợp cho bộ lọc <strong>{filterSummary(active)}</strong>.
         </div>
       )}
 
@@ -84,9 +315,17 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
 
       {finished && (
         <section className="done-box">
-          {total > 0 && <h2>Xong phần {SECTION_NAMES[section].toLowerCase()} hôm nay</h2>}
+          {total > 0 && (
+            <h2>
+              {customActive
+                ? `Xong lượt luyện: ${filterSummary(active)}`
+                : `Xong phần ${SECTION_NAMES[section].toLowerCase()} hôm nay`}
+            </h2>
+          )}
           <div className="actions">
-            <button type="button" onClick={more} disabled={loadingMore}>Luyện thêm 10 câu</button>
+            <button type="button" onClick={more} disabled={loadingMore}>
+              Luyện thêm {active.count} câu
+            </button>
             <Link className="button secondary" to="/">Về trang Hôm nay</Link>
           </div>
         </section>

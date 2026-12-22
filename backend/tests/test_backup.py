@@ -190,3 +190,19 @@ def test_backup_keeps_checkpoint_and_exam_answers(client: TestClient, session: S
     session.flush()
     assert client.post("/api/backup", json=backup).status_code == 200
     assert session.query(Attempt).one().mode == mode
+
+
+def test_backup_preserves_personal_pos_and_gender(client: TestClient, session: Session) -> None:
+    from tcf.content.models import VocabEntry
+
+    session.add(VocabEntry(
+        id="pv-meta", fr="la flânerie", vi="sự dạo chơi", pos="noun", gender="f",
+        level="B2", theme="personnel", source="personal", active=True,
+    ))
+    session.flush()
+    backup = client.get("/api/backup").json()
+    assert backup["personal_vocab"][0]["pos"] == "noun"
+    assert backup["personal_vocab"][0]["gender"] == "f"
+    assert client.post("/api/backup", json=backup).status_code == 200
+    restored = session.get(VocabEntry, "pv-meta")
+    assert restored is not None and restored.pos == "noun" and restored.gender == "f"

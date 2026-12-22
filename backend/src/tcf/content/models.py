@@ -131,3 +131,13 @@ class QuestionFlag(Base):
     question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), index=True)
     reason: Mapped[str] = mapped_column(Text)
     day: Mapped[date] = mapped_column(Date)
+
+
+class QuestionBookmark(Base):
+    """A learner-saved question for targeted review, with an optional personal note."""
+
+    __tablename__ = "question_bookmarks"
+
+    question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), primary_key=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    day: Mapped[date] = mapped_column(Date)

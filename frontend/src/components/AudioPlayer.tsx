@@ -1,5 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
+const SPEEDS = [0.75, 0.9, 1, 1.15] as const
+const SPEED_KEY = 'tcf_audio_speed'
+
+function readSavedSpeed(): number {
+  try {
+    const raw = Number(localStorage.getItem(SPEED_KEY))
+    return (SPEEDS as readonly number[]).includes(raw) ? raw : 1
+  } catch {
+    return 1
+  }
+}
+
 interface Props {
   src: string | null | undefined
   mode: 'exam' | 'practice'
@@ -7,28 +19,54 @@ interface Props {
   replay?: number
 }
 
-/** Exam mode: one listen, like the real test. Practice mode: replay and slow speed. */
+function formatTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+  const total = Math.floor(seconds)
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
+
+/** Exam mode: one listen, like the real test. Practice mode: pause, seek, replay and slow speed. */
 export default function AudioPlayer(props: Props) {
   return <Player key={props.src} {...props} />
 }
 
 function Player({ src, mode, replay = 0 }: Props) {
   const audio = useRef<HTMLAudioElement>(null)
-  const [state, setState] = useState<'idle' | 'playing' | 'played'>('idle')
-  const [slow, setSlow] = useState(false)
+  const [state, setState] = useState<'idle' | 'playing' | 'paused' | 'played'>('idle')
+  const [error, setError] = useState<string | null>(null)
+  const [time, setTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [speed, setSpeed] = useState<number>(() => (mode === 'practice' ? readSavedSpeed() : 1))
 
   useEffect(() => {
     if (!audio.current) return
-    audio.current.playbackRate = slow ? 0.8 : 1
+    audio.current.playbackRate = mode === 'exam' ? 1 : speed
     audio.current.preservesPitch = true
-  }, [slow, src])
+  }, [speed, mode, src])
+
+  function chooseSpeed(next: number) {
+    setSpeed(next)
+    try {
+      localStorage.setItem(SPEED_KEY, String(next))
+    } catch {
+      // Ignore storage failures in restricted browsing modes.
+    }
+  }
 
   useEffect(() => {
     const el = audio.current
     if (!replay || mode !== 'practice' || !el) return
+    setError(null)
     el.currentTime = 0
+    setTime(0)
     setState('playing')
-    void el.play()
+    const p = el.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        setState('idle')
+        setError('Không phát được âm thanh, bấm thử lại.')
+      })
+    }
   }, [replay, mode])
 
   if (!src) {
@@ -40,28 +78,118 @@ function Player({ src, mode, replay = 0 }: Props) {
   }
 
   const locked = mode === 'exam' && state !== 'idle'
-  const label = state === 'idle' ? 'Nghe' : mode === 'exam' ? 'Đã nghe' : state === 'playing' ? 'Đang phát…' : 'Nghe lại'
+  const label = state === 'idle'
+    ? 'Nghe'
+    : mode === 'exam'
+      ? 'Đã nghe'
+      : state === 'playing'
+        ? 'Đang phát…'
+        : state === 'paused'
+          ? 'Tiếp tục'
+          : 'Nghe lại'
 
   function play() {
     const el = audio.current
     if (!el) return
-    el.currentTime = 0
+    setError(null)
+    if (state !== 'paused') {
+      el.currentTime = 0
+      setTime(0)
+    }
     setState('playing')
-    void el.play()
+    const p = el.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        setState('idle')
+        setError('Không phát được âm thanh, bấm thử lại.')
+      })
+    }
+  }
+
+  function pause() {
+    const el = audio.current
+    if (!el) return
+    el.pause()
+    setState('paused')
+  }
+
+  function rewind() {
+    const el = audio.current
+    if (!el) return
+    const next = Math.max(0, el.currentTime - 5)
+    el.currentTime = next
+    setTime(next)
+  }
+
+  function seek(value: number) {
+    const el = audio.current
+    if (!el) return
+    el.currentTime = value
+    setTime(value)
   }
 
   return (
     <div className="audio">
-      <audio ref={audio} src={src} preload="auto" onEnded={() => setState('played')} />
+      <audio
+        ref={audio}
+        src={src}
+        preload="auto"
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime || 0)}
+        onEnded={() => {
+          setState('played')
+          if (audio.current?.duration) setTime(audio.current.duration)
+        }}
+        onError={() => {
+          setState('idle')
+          setError('Không tải được file âm thanh.')
+        }}
+      />
       <button type="button" onClick={play} disabled={locked || state === 'playing'}>
         {label}
       </button>
-      {mode === 'practice' && (
-        <button type="button" className="secondary" onClick={() => setSlow((s) => !s)}>
-          {slow ? 'Bình thường' : 'Chậm 0.8×'}
+      {mode === 'practice' && state === 'playing' && (
+        <button type="button" className="secondary" onClick={pause}>
+          Tạm dừng
         </button>
       )}
-      {mode === 'exam' && state === 'idle' && <span className="hint">Chỉ được nghe một lần.</span>}
+      {mode === 'practice' && (state === 'playing' || state === 'paused') && (
+        <button type="button" className="secondary" onClick={rewind}>
+          -5s
+        </button>
+      )}
+      {mode === 'practice' && duration > 0 && (
+        <>
+          <input
+            type="range"
+            className="audio-seek"
+            aria-label="Vị trí âm thanh"
+            min={0}
+            max={duration}
+            step={0.1}
+            value={Math.min(time, duration)}
+            onChange={(e) => seek(Number(e.target.value))}
+          />
+          <span className="audio-time">{formatTime(time)} / {formatTime(duration)}</span>
+        </>
+      )}
+      {mode === 'practice' && (
+        <div className="speed-group" role="group" aria-label="Tốc độ phát">
+          {SPEEDS.map((s) => (
+            <button
+              key={s}
+              type="button"
+              className={speed === s ? 'chip active' : 'chip'}
+              aria-pressed={speed === s}
+              onClick={() => chooseSpeed(s)}
+            >
+              {s}×
+            </button>
+          ))}
+        </div>
+      )}
+      {mode === 'exam' && state === 'idle' && !error && <span className="hint">Chỉ được nghe một lần.</span>}
+      {error && <span role="alert" className="error">{error}</span>}
     </div>
   )
 }

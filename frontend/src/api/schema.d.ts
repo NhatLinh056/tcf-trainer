@@ -21,15 +21,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/questions/{question_id}": {
+    "/api/questions/flags": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get Question */
-        get: operations["get_question_api_questions__question_id__get"];
+        /** List Flagged Questions */
+        get: operations["list_flagged_questions_api_questions_flags_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -52,6 +52,59 @@ export interface paths {
          * @description Hide a question the learner believes is wrong; a later fix clears the flag by hand.
          */
         post: operations["flag_question_api_questions__question_id__flag_post"];
+        /** Unflag Question */
+        delete: operations["unflag_question_api_questions__question_id__flag_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/bookmarks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Bookmarks */
+        get: operations["list_bookmarks_api_bookmarks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/questions/{question_id}/bookmark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upsert Bookmark */
+        put: operations["upsert_bookmark_api_questions__question_id__bookmark_put"];
+        post?: never;
+        /** Delete Bookmark */
+        delete: operations["delete_bookmark_api_questions__question_id__bookmark_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/questions/{question_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Question */
+        get: operations["get_question_api_questions__question_id__get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -164,6 +217,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/practice/mistakes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Mistakes */
+        get: operations["list_mistakes_api_practice_mistakes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/practice/conjugation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Conjugation Drills */
+        get: operations["conjugation_drills_api_practice_conjugation_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/stats/progress": {
         parameters: {
             query?: never;
@@ -253,6 +340,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dictations/{dictation_id}/sentences/{index}/cloze": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Cloze */
+        get: operations["get_cloze_api_dictations__dictation_id__sentences__index__cloze_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dictations/{dictation_id}/sentences/{index}/cloze/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check Cloze */
+        post: operations["check_cloze_api_dictations__dictation_id__sentences__index__cloze_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/vocab/review": {
         parameters: {
             query?: never;
@@ -305,6 +426,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/vocab/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Vocab */
+        get: operations["export_vocab_api_vocab_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/vocab/lookup": {
         parameters: {
             query?: never;
@@ -314,6 +452,23 @@ export interface paths {
         };
         /** Lookup */
         get: operations["lookup_api_vocab_lookup_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/vocab/lexicon": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lexicon Lookup */
+        get: operations["lexicon_lookup_api_vocab_lexicon_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -355,6 +510,23 @@ export interface paths {
         head?: never;
         /** Edit Personal */
         patch: operations["edit_personal_api_vocab_personal__entry_id__patch"];
+        trace?: never;
+    };
+    "/api/vocab/personal/{entry_id}/audio": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Generate Personal Audio */
+        post: operations["generate_personal_audio_api_vocab_personal__entry_id__audio_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/vocab/themes": {
@@ -460,6 +632,57 @@ export interface paths {
         };
         /** Today */
         get: operations["today_api_today_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/today/regenerate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Today Regenerate */
+        post: operations["today_regenerate_api_today_regenerate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/practice/formats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Practice Formats */
+        get: operations["practice_formats_api_practice_formats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/practice/filters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Practice Filters */
+        get: operations["get_practice_filters_api_practice_filters_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -588,6 +811,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/exams/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Active Exam */
+        get: operations["get_active_exam_api_exams_active_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/{session_id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Exam Review */
+        get: operations["get_exam_review_api_exams__session_id__review_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/exams/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Exam */
+        delete: operations["delete_exam_api_exams__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/exams/{form}/start": {
         parameters: {
             query?: never;
@@ -644,6 +918,27 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ActiveExamOut */
+        ActiveExamOut: {
+            /** Session Id */
+            session_id: number;
+            /** Form */
+            form: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Sections */
+            sections: components["schemas"]["ExamSectionOut"][];
+            /** Answered Ids */
+            answered_ids: string[];
+        };
         /** AttemptData */
         AttemptData: {
             /** Question Id */
@@ -725,6 +1020,11 @@ export interface components {
             } | null;
             /** Question Flags */
             question_flags?: components["schemas"]["FlagData"][] | null;
+            /**
+             * Question Bookmarks
+             * @default []
+             */
+            question_bookmarks: components["schemas"]["BookmarkData"][];
             /** Vocab Cards */
             vocab_cards: components["schemas"]["CardData"][];
             /** Vocab Reviews */
@@ -760,6 +1060,60 @@ export interface components {
              * @default []
              */
             exam_sessions: components["schemas"]["ExamSessionData"][];
+        };
+        /** BookmarkData */
+        BookmarkData: {
+            /** Question Id */
+            question_id: string;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
+        /** BookmarkIn */
+        BookmarkIn: {
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
+        /** BookmarkOut */
+        BookmarkOut: {
+            /** Question Id */
+            question_id: string;
+            /** Section */
+            section: string;
+            /** Level */
+            level: string;
+            /** Topic */
+            topic: string;
+            /** Format */
+            format?: string | null;
+            /** Prompt */
+            prompt: string;
+            /** Note */
+            note: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Grammar Note Id */
+            grammar_note_id?: string | null;
+            /** Grammar Note Title */
+            grammar_note_title?: string | null;
         };
         /** CardData */
         CardData: {
@@ -843,6 +1197,91 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** ClozeBlankResult */
+        ClozeBlankResult: {
+            /** Index */
+            index: number;
+            /** Typed */
+            typed: string;
+            /** Correct */
+            correct: boolean;
+            /** Expected */
+            expected?: string | null;
+        };
+        /** ClozeCheckIn */
+        ClozeCheckIn: {
+            /** Answers */
+            answers: string[];
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Reveal
+             * @default false
+             */
+            reveal: boolean;
+        };
+        /** ClozeCheckOut */
+        ClozeCheckOut: {
+            /** Results */
+            results: components["schemas"]["ClozeBlankResult"][];
+            /** Perfect */
+            perfect: boolean;
+            /** Accuracy */
+            accuracy: number | null;
+            /** Expected */
+            expected: string | null;
+            /** Added Entry Ids */
+            added_entry_ids: string[];
+        };
+        /** ClozePart */
+        ClozePart: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "text" | "blank";
+            /** Text */
+            text?: string | null;
+            /** Index */
+            index?: number | null;
+            /** Length */
+            length?: number | null;
+            /** First Letter */
+            first_letter?: string | null;
+        };
+        /** ClozePromptOut */
+        ClozePromptOut: {
+            /** Parts */
+            parts: components["schemas"]["ClozePart"][];
+            /** Blank Count */
+            blank_count: number;
+        };
+        /** ConjugationDrillOut */
+        ConjugationDrillOut: {
+            /** Verb */
+            verb: string;
+            /** Meaning Vi */
+            meaning_vi: string;
+            /** Level */
+            level: string;
+            /** Tense */
+            tense: string;
+            /** Tense Label */
+            tense_label: string;
+            /** Pronoun */
+            pronoun: string;
+            /** Answer */
+            answer: string;
+            /** Accepted */
+            accepted: string[];
+            /** Ipa */
+            ipa?: string | null;
+            /** Hint Vi */
+            hint_vi: string;
+        };
         /** DayIn */
         DayIn: {
             /**
@@ -901,6 +1340,18 @@ export interface components {
              * @default []
              */
             speakers: components["schemas"]["SpeakerCredit"][];
+            /**
+             * Done Indices
+             * @default []
+             */
+            done_indices: number[];
+        };
+        /** DictationProgress */
+        DictationProgress: {
+            /** Sentences 28D */
+            sentences_28d: number;
+            /** Avg Accuracy 28D */
+            avg_accuracy_28d: number | null;
         };
         /** DictationSummary */
         DictationSummary: {
@@ -914,6 +1365,18 @@ export interface components {
             topic: string;
             /** Sentence Count */
             sentence_count: number;
+        };
+        /** EloPoint */
+        EloPoint: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Section */
+            section: string;
+            /** Rating */
+            rating: number;
         };
         /** EntryOut */
         EntryOut: {
@@ -940,6 +1403,8 @@ export interface components {
             /** Audio Url */
             audio_url: string | null;
             human_audio?: components["schemas"]["HumanAudio"] | null;
+            /** Ipa */
+            ipa?: string | null;
         };
         /** EntryPage */
         EntryPage: {
@@ -961,6 +1426,30 @@ export interface components {
             /** Released */
             released: boolean;
         };
+        /** ExamReadiness */
+        ExamReadiness: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "ready" | "on_track" | "needs_work" | "no_data";
+            /** Weakest Section */
+            weakest_section?: string | null;
+            /** Min Rating */
+            min_rating: number;
+            /** Target Score */
+            target_score: number;
+            /** Gap */
+            gap: number;
+            /** Days Left */
+            days_left?: number | null;
+            /** Velocity Per Week */
+            velocity_per_week?: number | null;
+            /** Estimated Weeks */
+            estimated_weeks?: number | null;
+            /** Summary Vi */
+            summary_vi: string;
+        };
         /** ExamReleaseData */
         ExamReleaseData: {
             /** Form */
@@ -979,6 +1468,13 @@ export interface components {
             form: string;
             /** Sections */
             sections: components["schemas"]["SectionResult"][];
+        };
+        /** ExamReviewItemOut */
+        ExamReviewItemOut: {
+            question: components["schemas"]["QuestionOut"];
+            /** Chosen */
+            chosen: number;
+            result: components["schemas"]["ReviewResultOut"];
         };
         /** ExamSectionOut */
         ExamSectionOut: {
@@ -1053,6 +1549,13 @@ export interface components {
             /** Source */
             source: string;
         };
+        /** FilterBucket */
+        FilterBucket: {
+            /** Value */
+            value: string;
+            /** Count */
+            count: number;
+        };
         /** FlagData */
         FlagData: {
             /** Question Id */
@@ -1074,6 +1577,28 @@ export interface components {
              * Format: date
              */
             day: string;
+        };
+        /** FlaggedQuestionOut */
+        FlaggedQuestionOut: {
+            /** Question Id */
+            question_id: string;
+            /** Section */
+            section: string;
+            /** Level */
+            level: string;
+            /** Prompt */
+            prompt: string;
+            /** Reason */
+            reason?: string | null;
+            /** Day */
+            day?: string | null;
+        };
+        /** FormatCount */
+        FormatCount: {
+            /** Format */
+            format: string;
+            /** Count */
+            count: number;
         };
         /** GrammarNoteOut */
         GrammarNoteOut: {
@@ -1148,6 +1673,29 @@ export interface components {
              */
             day: string;
         };
+        /** LexiconInfoOut */
+        LexiconInfoOut: {
+            /** Form */
+            form: string;
+            /** Lemma */
+            lemma: string;
+            /** Ipa */
+            ipa?: string | null;
+            /** Lemma Ipa */
+            lemma_ipa?: string | null;
+            /** Pos */
+            pos?: string | null;
+            /** Pos Raw */
+            pos_raw?: string | null;
+            /** Gender */
+            gender?: string | null;
+            /** Level */
+            level: string;
+            /** Verb Info */
+            verb_info?: string | null;
+            /** Suggested Fr */
+            suggested_fr: string;
+        };
         /**
          * Mark
          * @description What the learner typed, judged word by word, without the expected word.
@@ -1160,6 +1708,32 @@ export interface components {
              * @enum {string}
              */
             status: "correct" | "wrong" | "extra" | "missing";
+        };
+        /** MistakeOut */
+        MistakeOut: {
+            /** Question Id */
+            question_id: string;
+            /** Section */
+            section: string;
+            /** Level */
+            level: string;
+            /** Topic */
+            topic: string;
+            /** Format */
+            format?: string | null;
+            /** Prompt */
+            prompt: string;
+            /** Wrong Count */
+            wrong_count: number;
+            /**
+             * Last Day
+             * Format: date
+             */
+            last_day: string;
+            /** Grammar Note Id */
+            grammar_note_id?: string | null;
+            /** Grammar Note Title */
+            grammar_note_title?: string | null;
         };
         /** PaceOut */
         PaceOut: {
@@ -1233,6 +1807,28 @@ export interface components {
             level: string;
             /** Example Fr */
             example_fr: string | null;
+            /**
+             * Pos
+             * @default other
+             */
+            pos: string;
+            /** Gender */
+            gender?: string | null;
+        };
+        /** PracticeFiltersOut */
+        PracticeFiltersOut: {
+            /** Levels */
+            levels: components["schemas"]["FilterBucket"][];
+            /** Formats */
+            formats: components["schemas"]["FilterBucket"][];
+            /** Topics */
+            topics: components["schemas"]["FilterBucket"][];
+            /** Unseen Count */
+            unseen_count: number;
+            /** Mistake Count */
+            mistake_count: number;
+            /** Bookmarked Count */
+            bookmarked_count: number;
         };
         /** ProfileData */
         ProfileData: {
@@ -1300,6 +1896,24 @@ export interface components {
             topics: components["schemas"]["Topic"][];
             /** Exams */
             exams: components["schemas"]["Sitting"][];
+            /**
+             * Sections
+             * @default []
+             */
+            sections: components["schemas"]["SectionProgress"][];
+            dictation?: components["schemas"]["DictationProgress"] | null;
+            vocab?: components["schemas"]["VocabProgress"] | null;
+            /**
+             * External Listening Minutes 28D
+             * @default 0
+             */
+            external_listening_minutes_28d: number;
+            /**
+             * Elo History
+             * @default []
+             */
+            elo_history: components["schemas"]["EloPoint"][];
+            readiness?: components["schemas"]["ExamReadiness"] | null;
         };
         /** QuestionOut */
         QuestionOut: {
@@ -1320,6 +1934,13 @@ export interface components {
             /** Audio Url */
             audio_url: string | null;
             passage: components["schemas"]["PassageOut"] | null;
+            /**
+             * Bookmarked
+             * @default false
+             */
+            bookmarked: boolean;
+            /** Bookmark Note */
+            bookmark_note?: string | null;
         };
         /** QuestionState */
         QuestionState: {
@@ -1361,6 +1982,38 @@ export interface components {
              */
             day: string;
         };
+        /** ReviewResultOut */
+        ReviewResultOut: {
+            /** Correct */
+            correct: boolean;
+            /** Answer */
+            answer: number;
+            /** Explanation Vi */
+            explanation_vi: string;
+            /** Transcript */
+            transcript: {
+                [key: string]: unknown;
+            }[] | null;
+            /** Evidence */
+            evidence?: string | null;
+            /** Grammar Note Id */
+            grammar_note_id: string | null;
+            /** Section Rating */
+            section_rating: number;
+        };
+        /** SectionProgress */
+        SectionProgress: {
+            /** Section */
+            section: string;
+            /** Rating */
+            rating: number;
+            /** Level */
+            level: string;
+            /** Correct 28D */
+            correct_28d: number;
+            /** Total 28D */
+            total_28d: number;
+        };
         /** SectionResult */
         SectionResult: {
             /** Section */
@@ -1387,6 +2040,8 @@ export interface components {
         };
         /** Sitting */
         Sitting: {
+            /** Session Id */
+            session_id?: number | null;
             /**
              * Day
              * Format: date
@@ -1522,6 +2177,17 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** VocabProgress */
+        VocabProgress: {
+            /** Total */
+            total: number;
+            /** Learned */
+            learned: number;
+            /** Known */
+            known: number;
+            /** Reviews 28D */
+            reviews_28d: number;
+        };
         /** Week */
         Week: {
             /**
@@ -1576,13 +2242,11 @@ export interface operations {
             };
         };
     };
-    get_question_api_questions__question_id__get: {
+    list_flagged_questions_api_questions_flags_get: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                question_id: string;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -1593,16 +2257,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["QuestionOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["FlaggedQuestionOut"][];
                 };
             };
         };
@@ -1631,6 +2286,165 @@ export interface operations {
                     "application/json": {
                         [key: string]: string;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unflag_question_api_questions__question_id__flag_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_bookmarks_api_bookmarks_get: {
+        parameters: {
+            query?: {
+                section?: ("listening" | "structures" | "reading") | null;
+                level?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookmarkOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upsert_bookmark_api_questions__question_id__bookmark_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BookmarkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_bookmark_api_questions__question_id__bookmark_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_question_api_questions__question_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                question_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuestionOut"];
                 };
             };
             /** @description Validation Error */
@@ -1814,6 +2628,72 @@ export interface operations {
             };
         };
     };
+    list_mistakes_api_practice_mistakes_get: {
+        parameters: {
+            query?: {
+                section?: ("listening" | "structures" | "reading") | null;
+                include_fixed?: boolean;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MistakeOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    conjugation_drills_api_practice_conjugation_get: {
+        parameters: {
+            query?: {
+                level?: ("A2" | "B1" | "B2") | null;
+                tense?: ("present" | "imparfait" | "passe_compose" | "plus_que_parfait" | "futur" | "conditionnel" | "subjonctif" | "imperatif") | null;
+                count?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConjugationDrillOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     progress_api_stats_progress_get: {
         parameters: {
             query: {
@@ -1878,7 +2758,9 @@ export interface operations {
     };
     get_dictation_api_dictations__dictation_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                day?: string | null;
+            };
             header?: never;
             path: {
                 dictation_id: string;
@@ -1964,6 +2846,76 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CheckOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_cloze_api_dictations__dictation_id__sentences__index__cloze_get: {
+        parameters: {
+            query?: {
+                hint?: boolean;
+            };
+            header?: never;
+            path: {
+                dictation_id: string;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClozePromptOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    check_cloze_api_dictations__dictation_id__sentences__index__cloze_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                dictation_id: string;
+                index: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClozeCheckIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClozeCheckOut"];
                 };
             };
             /** @description Validation Error */
@@ -2111,6 +3063,38 @@ export interface operations {
             };
         };
     };
+    export_vocab_api_vocab_export_get: {
+        parameters: {
+            query?: {
+                format?: "tsv" | "csv";
+                source?: ("content" | "personal") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     lookup_api_vocab_lookup_get: {
         parameters: {
             query: {
@@ -2129,6 +3113,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EntryOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    lexicon_lookup_api_vocab_lexicon_get: {
+        parameters: {
+            query: {
+                word: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LexiconInfoOut"] | null;
                 };
             };
             /** @description Validation Error */
@@ -2218,6 +3233,37 @@ export interface operations {
                 "application/json": components["schemas"]["PersonalPatch"];
             };
         };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntryOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    generate_personal_audio_api_vocab_personal__entry_id__audio_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description Successful Response */
             200: {
@@ -2437,12 +3483,113 @@ export interface operations {
             };
         };
     };
+    today_regenerate_api_today_regenerate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    practice_formats_api_practice_formats_get: {
+        parameters: {
+            query: {
+                section: "listening" | "reading";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FormatCount"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_practice_filters_api_practice_filters_get: {
+        parameters: {
+            query: {
+                section: "listening" | "structures" | "reading";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PracticeFiltersOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     practice_next_api_practice_next_get: {
         parameters: {
             query: {
                 section: "listening" | "structures" | "reading" | "dictation";
                 day: string;
                 count?: number;
+                format?: string | null;
+                level?: ("A1" | "A2" | "B1" | "B2" | "C1" | "C2") | null;
+                topic?: string | null;
+                status?: "all" | "unseen" | "mistakes" | "bookmarked";
             };
             header?: never;
             path?: never;
@@ -2698,6 +3845,86 @@ export interface operations {
             };
         };
     };
+    get_active_exam_api_exams_active_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActiveExamOut"] | null;
+                };
+            };
+        };
+    };
+    get_exam_review_api_exams__session_id__review_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExamReviewItemOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_exam_api_exams__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     post_start_api_exams__form__start_post: {
         parameters: {
             query?: never;
@@ -2770,7 +3997,9 @@ export interface operations {
     };
     get_backup_api_backup_get: {
         parameters: {
-            query?: never;
+            query?: {
+                day?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2784,6 +4013,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

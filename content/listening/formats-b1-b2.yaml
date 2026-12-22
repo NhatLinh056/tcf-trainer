@@ -1,0 +1,250 @@
+kind: listening
+items:
+  - id: li-b1-0096
+    level: B1
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Diallo, ici Amélie du service des ressources humaines de Nord Logistique. Nous avons bien étudié votre candidature pour le poste de responsable de stock et nous aimerions vous rencontrer. Notre premier créneau libre est jeudi matin à dix heures, mais si cela ne vous convient pas, nous pouvons aussi vous recevoir vendredi à quinze heures. Merci de me rappeler au 03 20 14 55 82 avant demain midi pour confirmer l'horaire qui vous arrange."}
+    prompt: "Que demande Amélie à monsieur Diallo ?"
+    options: ["De rappeler avant demain midi pour fixer l'entretien", "D'envoyer immédiatement une nouvelle lettre de motivation", "De venir directement au bureau sans rendez-vous jeudi", "De confirmer son refus du poste par courrier postal"]
+    answer: 0
+    evidence: "Merci de me rappeler au 03 20 14 55 82 avant demain midi pour confirmer l'horaire"
+    explanation_vi: "Amélie đề nghị ông Diallo gọi lại trước trưa mai để chốt giờ phỏng vấn (thứ Năm 10h hoặc thứ Sáu 15h)."
+
+  - id: li-b1-0097
+    level: B1
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: m2, text: "Allô madame Leroy, c'est Julien, le plombier envoyé par votre agence. Je suis passé devant votre immeuble ce matin comme prévu, mais le code de la porte d'entrée ne fonctionnait pas et personne n'a répondu à l'interphone. Je repasserai donc dans le quartier demain entre treize heures trente et quinze heures. Si vous êtes absente, laissez les clés chez la gardienne, comme me l'a indiqué votre propriétaire."}
+    prompt: "Pourquoi la réparation n'a-t-elle pas eu lieu ce matin ?"
+    options: ["Le plombier a oublié les pièces de rechange chez lui.", "Il n'a pas pu entrer dans l'immeuble de la cliente.", "La locataire avait annulé le rendez-vous la veille.", "Le propriétaire a demandé d'attendre la fin du mois."]
+    answer: 1
+    evidence: "le code de la porte d'entrée ne fonctionnait pas et personne n'a répondu à l'interphone"
+    explanation_vi: "Mã cửa tòa nhà không hoạt động và không ai nghe máy liên lạc nội bộ nên thợ không vào được."
+
+  - id: li-b1-0098
+    level: B1
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f2, text: "Mesdames et messieurs, votre attention s'il vous plaît. En raison d'un malaise voyageur à la station République, la circulation sur la ligne 3 est actuellement interrompue entre Saint-Lazare et Père-Lachaise. Les équipes de secours sont déjà sur place. La reprise du trafic est estimée dans environ vingt-cinq minutes. En attendant, nous vous invitons à emprunter les lignes de bus 20 et 96, renforcées pour l'occasion. Nous vous remercions de votre patience."}
+    prompt: "Que conseille-t-on aux voyageurs pressés ?"
+    options: ["D'attendre sur le quai la fin des travaux de nuit", "De prendre uniquement le train régional de banlieue", "D'utiliser deux lignes de bus renforcées", "De sortir acheter un nouveau billet au guichet"]
+    answer: 2
+    evidence: "nous vous invitons à emprunter les lignes de bus 20 et 96, renforcées pour l'occasion"
+    explanation_vi: "Thông báo khuyên hành khách đi tuyến xe buýt số 20 và 96 được tăng cường tạm thời."
+
+  - id: li-b1-0099
+    level: B1
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: m1, text: "Chers visiteurs, la médiathèque vous informe qu'un atelier gratuit de réparation de vélos aura lieu ce samedi sur le parvis, de dix heures à seize heures. Des bénévoles vous aideront à régler vos freins ou à changer une chambre à air. L'entrée est libre, mais pensez à vous inscrire à l'accueil avant vendredi si vous souhaitez réserver un stand pour une révision complète. Aucune pièce détachée ne sera vendue sur place."}
+    prompt: "Quelle information importante est précisée sur les réparations ?"
+    options: ["Les ateliers sont réservés aux abonnés de la médiathèque.", "Le service est facturé dix euros par roue réparée.", "Un magasin vendra des pneus neufs devant l'entrée.", "Il n'y aura pas de pièces détachées en vente sur place."]
+    answer: 3
+    evidence: "Aucune pièce détachée ne sera vendue sur place."
+    explanation_vi: "Sự kiện miễn phí nhưng lưu ý rõ là tại chỗ không bán linh kiện thay thế (« Aucune pièce détachée ne sera vendue sur place »)."
+
+  - id: li-b1-0100
+    level: B1
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je viens renouveler ma carte de bibliothèque. Mon abonnement expire demain."}
+      - {voice: m2, text: "Bien sûr. Avez-vous apporté un justificatif de domicile de moins de trois mois ?"}
+      - {voice: f1, text: "J'ai ma facture d'électricité du mois dernier sur mon téléphone, cela suffit ?"}
+      - {voice: m2, text: "Tout à fait, il suffit de me l'envoyer à l'adresse affichée sur le comptoir. Je prépare votre nouvelle carte en deux minutes."}
+    prompt: "Comment la femme présente-t-elle son justificatif ?"
+    options: ["Elle transmet sa facture numérique par e-mail.", "Elle montre un contrat de location imprimé sur papier.", "Elle promet de rapporter le document la semaine prochaine.", "Elle demande à son propriétaire d'appeler la mairie."]
+    answer: 0
+    evidence: "il suffit de me l'envoyer à l'adresse affichée sur le comptoir"
+    explanation_vi: "Cô có hóa đơn điện tháng trước trên điện thoại và nhân viên bảo gửi nó qua email ghi trên quầy."
+
+  - id: li-b2-0041
+    level: B2
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour Karim, c'est Laure. Je te laisse un message parce que la réunion avec le client espagnol a été avancée à neuf heures demain matin, au lieu de onze heures. Du coup, il faudrait que tu mettes à jour les chiffres du dernier trimestre sur la présentation dès ce soir, ou au plus tard à huit heures trente demain. Ne touche pas à la partie technique, Marc s'en est déjà chargé. Appelle-moi si tu as besoin d'un coup de main."}
+    prompt: "Que demande Laure à Karim ?"
+    options: ["De refaire entièrement la partie technique du dossier", "D'actualiser les données chiffrées avant la réunion avancée", "De prévenir le client espagnol d'un nouveau retard", "De remplacer Marc pour présenter l'ensemble du projet"]
+    answer: 1
+    evidence: "il faudrait que tu mettes à jour les chiffres du dernier trimestre sur la présentation"
+    explanation_vi: "Họp dời sớm lên 9h nên Karim phải cập nhật số liệu quý trước; phần kỹ thuật thì Marc đã làm xong."
+
+  - id: li-b2-0042
+    level: B2
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour, ici Sébastien Moreau de la société Atex. Suite à notre échange d'hier, j'ai finalement reçu l'accord de ma direction pour vous confier le contrat de maintenance annuelle. Cependant, nos contraintes budgétaires nous empêchent d'accepter la clause de révision semestrielle des tarifs. Si vous êtes prêt à passer à un tarif fixe garanti sur douze mois, nous pourrions signer dès la semaine prochaine. Rappelez-moi quand vous aurez consulté votre responsable."}
+    prompt: "À quelle condition l'entreprise Atex signera-t-elle le contrat ?"
+    options: ["Le contrat doit durer au moins trente-six mois.", "Le prestataire doit embaucher un technicien dédié.", "Le prix doit rester inchangé pendant toute l'année.", "La signature doit avoir lieu avant ce soir même."]
+    answer: 2
+    evidence: "Si vous êtes prêt à passer à un tarif fixe garanti sur douze mois, nous pourrions signer"
+    explanation_vi: "Họ từ chối điều khoản điều chỉnh giá 6 tháng/lần và yêu cầu giá cố định trong 12 tháng."
+
+  - id: li-b2-0043
+    level: B2
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: f1, text: "Salut Emma, c'est Chloé. Je t'appelle parce que je crois qu'il y a eu un gros malentendu après le dîner de vendredi. Je n'ai absolument pas voulu te vexer en parlant de ton projet de reconversion : au contraire, je trouve ton idée courageuse, même si je m'inquiétais un peu pour ta stabilité financière. Je déteste qu'on reste fâchées à cause d'une remarque maladroite. Est-ce qu'on pourrait prendre un café mercredi soir pour en discuter tranquillement ?"}
+    prompt: "Quel est l'objectif du message de Chloé ?"
+    options: ["Demander à Emma de lui prêter une somme d'argent", "Annoncer qu'elle change de métier très prochainement", "Annuler définitivement leur dîner de la semaine prochaine", "Dissiper un malentendu et se réconcilier avec son amie"]
+    answer: 3
+    evidence: "je crois qu'il y a eu un gros malentendu après le dîner de vendredi"
+    explanation_vi: "Chloé gọi để làm rõ hiểu lầm sau bữa tối thứ Sáu và rủ Emma đi cà phê hòa giải."
+
+  - id: li-b2-0044
+    level: B2
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour madame Petit, cabinet du docteur Laurent. Nous avons reçu les résultats de votre prise de sang. Rassurez-vous, il n'y a rien d'inquiétant, mais votre taux de fer est un peu bas, ce qui explique la fatigue que vous ressentez depuis quelques semaines. Le médecin vous propose de passer à l'accueil demain pour récupérer une ordonnance, ou de prendre un créneau de téléconsultation vendredi afin d'adapter votre alimentation et votre traitement."}
+    prompt: "Que révèle l'appel du cabinet médical ?"
+    options: ["Une légère carence pouvant expliquer la fatigue", "La nécessité d'une hospitalisation dès vendredi matin", "Un problème grave nécessitant de refaire tous les examens", "L'annulation du prochain rendez-vous du docteur Laurent"]
+    answer: 0
+    evidence: "votre taux de fer est un peu bas, ce qui explique la fatigue"
+    explanation_vi: "Kết quả không đáng lo nhưng chỉ số sắt hơi thấp, giải thích nguyên nhân mệt mỏi gần đây."
+
+  - id: li-b2-0045
+    level: B2
+    topic: technologie
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour, c'est Nicolas du support technique. Nous avons détecté plusieurs tentatives de connexion inhabituelles sur votre compte professionnel depuis l'étranger cette nuit. Par mesure de sécurité, nous avons temporairement suspendu vos accès. Ne vous inquiétez pas, aucune donnée n'a été dérobée à ce stade. Pour réactiver votre session, présentez-vous en personne au bureau 304 avec votre badge, car nous ne pouvons pas réinitialiser les mots de passe par téléphone."}
+    prompt: "Pourquoi l'utilisateur doit-il se déplacer au bureau 304 ?"
+    options: ["Pour récupérer un nouvel ordinateur portable tout neuf", "Pour réactiver son compte en prouvant son identité", "Pour signer un rapport sur la fuite de fichiers clients", "Pour suivre un cours obligatoire sur les réseaux sociaux"]
+    answer: 1
+    evidence: "présentez-vous en personne au bureau 304 avec votre badge, car nous ne pouvons pas réinitialiser les mots de passe par téléphone"
+    explanation_vi: "Tài khoản bị tạm khóa vì truy cập lạ; bộ phận kỹ thuật không cấp lại mật khẩu qua điện thoại nên phải mang thẻ tới tận nơi."
+
+  - id: li-b2-0046
+    level: B2
+    topic: administration
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour monsieur Benali, service des passeports de la préfecture. Votre dossier a bien été examiné, mais nous ne pouvons pas lancer la fabrication du titre pour le moment : la photo d'identité transmise a plus de six mois et présente un reflet sur vos lunettes. Vous disposez d'un délai de quinze jours pour déposer un nouvel exemplaire conforme directement au guichet rapide, sans reprendre rendez-vous, faute de quoi votre demande sera archivée."}
+    prompt: "Que risque monsieur Benali s'il ne réagit pas sous quinze jours ?"
+    options: ["Il devra payer une amende administrative importante.", "Il ne pourra plus voyager pendant une année entière.", "Sa demande de passeport sera annulée et classée.", "Le guichet rapide gardera son ancien titre périmé."]
+    answer: 2
+    evidence: "faute de quoi votre demande sera archivée"
+    explanation_vi: "Nếu không nộp ảnh mới hợp lệ trong 15 ngày, hồ sơ sẽ bị đưa vào lưu trữ (dừng xử lý)."
+
+  - id: li-b2-0047
+    level: B2
+    topic: consommation
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour, service client de MeubleDirect. Je vous appelle au sujet du canapé que vous avez commandé le 4 mars. Notre atelier vient de nous avertir que le tissu vert choisi est en rupture de stock jusqu'à fin mai. Nous pouvons donc soit maintenir votre commande avec six semaines de délai et vous offrir la livraison, soit vous proposer le même modèle en gris anthracite livrable dès la semaine prochaine, soit annuler et vous rembourser intégralement. Merci de nous indiquer votre choix."}
+    prompt: "Quelle compensation offre le magasin si le client attend le tissu vert ?"
+    options: ["Deux fauteuils assortis offerts avec le canapé", "Une réduction de trente pour cent sur la commande", "Un remboursement immédiat suivi d'un prêt gratuit", "La gratuité des frais de livraison à domicile"]
+    answer: 3
+    evidence: "maintenir votre commande avec six semaines de délai et vous offrir la livraison"
+    explanation_vi: "Nếu chấp nhận chờ 6 tuần cho vải xanh, cửa hàng sẽ miễn phí giao hàng."
+
+  - id: li-b2-0048
+    level: B2
+    topic: études
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour Léa, c'est monsieur Bernard, le responsable de votre master. Je voulais vous prévenir que le jury a beaucoup apprécié le fond de votre mémoire, notamment la partie sur les politiques publiques. En revanche, la bibliographie ne respecte pas les normes universitaires demandées et plusieurs graphiques manquent de légende. Comme votre soutenance a lieu le 20 juin, je vous conseille de déposer une version corrigée sur la plateforme au moins une semaine avant."}
+    prompt: "Que reproche principalement le professeur au mémoire de Léa ?"
+    options: ["Des défauts de présentation dans les sources et les graphiques", "Une analyse insuffisante sur les politiques publiques", "Un retard important dans le choix de son sujet d'étude", "L'absence totale de conclusion à la fin du document"]
+    answer: 0
+    evidence: "la bibliographie ne respecte pas les normes universitaires demandées et plusieurs graphiques manquent de légende"
+    explanation_vi: "Nội dung tốt nhưng danh mục tài liệu tham khảo sai chuẩn và nhiều biểu đồ thiếu chú thích."
+
+  - id: li-b2-0049
+    level: B2
+    topic: médias
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers auditeurs, toute la rédaction de Radio Cité est heureuse de vous annoncer le lancement de notre nouvelle émission consacrée à la vérification de l'information, diffusée chaque jeudi de 19 heures à 20 heures. Face à la multiplication des fausses nouvelles sur les réseaux sociaux, nos journalistes répondront en direct à vos questions pour décrypter une rumeur ou analyser l'origine d'une image. Vous pouvez dès maintenant envoyer vos suggestions de sujets sur notre application mobile."}
+    prompt: "Quel sera le principal sujet de cette nouvelle émission ?"
+    options: ["Les critiques de films sortis récemment au cinéma", "La lutte contre la désinformation et le fact-checking", "Les débats politiques entre maires des grandes villes", "L'apprentissage technique du montage vidéo sur téléphone"]
+    answer: 1
+    evidence: "notre nouvelle émission consacrée à la vérification de l'information"
+    explanation_vi: "Chương trình chuyên về kiểm chứng thông tin (« vérification de l'information »), giải mã tin đồn và nguồn gốc hình ảnh."
+
+  - id: li-b2-0050
+    level: B2
+    topic: environnement
+    format: announcement
+    script:
+      - {voice: m1, text: "Mesdames et messieurs, en raison des fortes chaleurs annoncées et de la baisse exceptionnelle du niveau de la rivière, la préfecture rappelle que des restrictions d'eau entrent en vigueur dès demain matin. L'arrosage des pelouses et le lavage des véhicules particuliers sont désormais interdits entre huit heures et vingt heures. Seule l'irrigation des jardins potagers reste tolérée tôt le matin. Les contrevenants s'exposent à une amende pouvant atteindre mille cinq cents euros."}
+    prompt: "Qu'est-ce qui reste autorisé selon cette annonce officielle ?"
+    options: ["Laver sa voiture devant son garage à midi", "Arroser les gazons municipaux toute la journée", "Arroser un potager tôt dans la matinée", "Remplir sa piscine privée dès huit heures"]
+    answer: 2
+    evidence: "Seule l'irrigation des jardins potagers reste tolérée tôt le matin."
+    explanation_vi: "Chỉ cho phép tưới vườn rau (« jardins potagers ») vào sáng sớm; các hoạt động khác bị cấm từ 8h đến 20h."
+
+  - id: li-b2-0051
+    level: B2
+    topic: société
+    format: announcement
+    script:
+      - {voice: f1, text: "Votre attention s'il vous plaît. Le forum annuel de la vie associative se tiendra cette année place de la République et non plus au parc des Expositions, afin de faciliter l'accès aux habitants du centre-ville. Plus de cent vingt associations culturelles, sportives et solidaires seront présentes dimanche de dix heures à dix-huit heures. La mairie mettra également à disposition un service gratuit de garde d'enfants pendant deux heures, sur présentation d'une pièce d'identité."}
+    prompt: "Pourquoi le lieu du forum a-t-il changé cette année ?"
+    options: ["Le parc des Expositions a subi un incendie récent.", "La place offre un grand parking gratuit pour les voitures.", "Les associations sportives refusent les espaces fermés.", "Le centre-ville est plus accessible aux habitants."]
+    answer: 3
+    evidence: "afin de faciliter l'accès aux habitants du centre-ville"
+    explanation_vi: "Địa điểm dời sang quảng trường Cộng hòa để người dân trung tâm dễ tiếp cận hơn."
+
+  - id: li-b2-0052
+    level: B2
+    topic: transports
+    format: announcement
+    script:
+      - {voice: m2, text: "Chers voyageurs du vol AF 412 à destination de Lisbonne. En raison d'une restriction de contrôle aérien dans le sud-ouest, notre décollage initialement prévu à 14 h 10 est repoussé à 15 h 25. Nous sommes conscients que certains passagers risquent de manquer leur correspondance à l'arrivée. Notre équipe au sol vous invite dès à présent à vous présenter au comptoir B12 afin d'étudier un réacheminement gratuit sur un vol partenaire plus tard dans la soirée."}
+    prompt: "Que doivent faire les passagers ayant une correspondance à Lisbonne ?"
+    options: ["Se rendre au comptoir B12 pour chercher un autre vol", "Rester assis près de la porte d'embarquement sans bouger", "Racheter un billet plein tarif sur le site de l'aéroport", "Annuler leur voyage et rentrer directement chez eux"]
+    answer: 0
+    evidence: "vous présenter au comptoir B12 afin d'étudier un réacheminement gratuit sur un vol partenaire"
+    explanation_vi: "Khách lo lỡ chuyến nối được mời tới quầy B12 để hãng sắp xếp lại chuyến bay miễn phí."
+
+  - id: li-b2-0053
+    level: B2
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f2, text: "Mesdames, messieurs, bienvenue au musée d'Art moderne. Nous vous rappelons que les portes fermeront exceptionnellement à 17 h 30 ce soir, soit trente minutes plus tôt que d'habitude, pour la préparation d'une nocturne privée. Les galeries du troisième étage fermeront dès 17 h 15. Vos billets restent valables pour toute visite libre dans les sept prochains jours si vous n'avez pas eu le temps de parcourir l'exposition temporaire."}
+    prompt: "Quelle compensation est prévue pour les visiteurs du jour ?"
+    options: ["Un remboursement immédiat à la caisse principale", "La réutilisation possible du billet pendant une semaine", "Un catalogue d'art offert à la sortie du troisième étage", "Une invitation gratuite à la soirée privée du musée"]
+    answer: 1
+    evidence: "Vos billets restent valables pour toute visite libre dans les sept prochains jours"
+    explanation_vi: "Do đóng cửa sớm hơn 30 phút, vé hôm nay vẫn được dùng lại trong vòng 7 ngày tới."
+
+  - id: li-b2-0054
+    level: B2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu sais, j'hésite à accepter la promotion qu'on m'a proposée à Bordeaux. C'est une super opportunité, mais mes parents vieillissent et j'ai peur de m'éloigner."}
+      - {voice: m1, text: "Je comprends ton dilemme. Tu leur en as déjà parlé ouvertement ?"}
+      - {voice: f1, text: "Pas encore, je crains qu'ils soient tristes ou qu'ils se sentent abandonnés."}
+      - {voice: m1, text: "À mon avis, tu devrais éviter de décider à leur place. Ils pourraient même être très fiers de toi, et avec le train direct, tu restes à deux heures de chez eux."}
+    prompt: "Quel conseil donne l'homme à son amie ?"
+    options: ["Refuser la promotion pour rester auprès de ses parents", "Déménager d'abord puis annoncer la nouvelle par courrier", "Discuter franchement avec ses parents avant de trancher", "Demander à son entreprise un salaire double à distance"]
+    answer: 2
+    evidence: "tu devrais éviter de décider à leur place"
+    explanation_vi: "Anh khuyên cô đừng tự quyết định thay bố mẹ mà nên nói chuyện thẳng thắn trước, hơn nữa đi tàu cũng chỉ mất 2 giờ."
+
+  - id: li-b2-0055
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "Franchement, je ne m'attendais pas à ce que le bilan du travail hybride soit aussi partagé dans notre service."}
+      - {voice: f2, text: "C'est vrai que la plupart des collègues apprécient de gagner du temps sur les trajets. Mais les jeunes recrues disent avoir du mal à poser des questions spontanées quand tout le monde est derrière son écran."}
+      - {voice: m2, text: "Tu as raison. Il faudrait peut-être imposer deux jours communs de présence par semaine pour recréer du lien."}
+      - {voice: f2, text: "Plutôt que d'imposer, proposons d'abord des ateliers communs le mardi et voyons si la dynamique revient."}
+    prompt: "Quelle nuance apporte la femme à la proposition de son collègue ?"
+    options: ["Elle souhaite supprimer totalement le télétravail dès demain.", "Elle estime que les jeunes salariés n'ont besoin d'aucune aide.", "Elle refuse que l'équipe se réunisse le mardi matin.", "Elle préfère inciter aux échanges plutôt que d'imposer des jours."]
+    answer: 3
+    evidence: "Plutôt que d'imposer, proposons d'abord des ateliers communs le mardi"
+    explanation_vi: "Thay vì bắt buộc có mặt 2 ngày chung, cô đề xuất thử tổ chức buổi làm việc chung vào thứ Ba một cách mềm dẻo hơn."

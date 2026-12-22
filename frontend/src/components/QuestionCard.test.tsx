@@ -132,9 +132,11 @@ it('lets the learner replay the audio and read the script after a single-listen 
   await userEvent.click(await screen.findByRole('button', { name: 'Nghe' }))
   expect(screen.getByRole('button', { name: /Đang phát|Đã nghe/ })).toBeDisabled()
   await userEvent.click(screen.getByRole('button', { name: /viennes$/ }))
-  expect(await screen.findByText('Bonjour, je suis en retard.')).toBeInTheDocument()
+  expect(
+    await screen.findByText((_c, el) => el?.tagName === 'SPAN' && el.textContent === 'Bonjour, je suis en retard.')
+  ).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /Nghe lại|Đang phát/ })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: /Chậm/ })).toBeInTheDocument()
+  expect(screen.getByRole('group', { name: 'Tốc độ phát' })).toBeInTheDocument()
 })
 
 it('quotes the sentence of the text that gives the answer', async () => {
@@ -166,4 +168,88 @@ it('credits the source of an adapted reading text', async () => {
     .toHaveAttribute('href', 'https://fr.wikinews.org/w/index.php?oldid=882248')
   expect(screen.getByText(/Phỏng theo/)).toHaveTextContent(
     'Phỏng theo Wikinews (Contributeurs de Wikinews), CC BY-SA 4.0')
+})
+
+it('formats inline grammar notes with NoteText and links to the full lesson', async () => {
+  mockApi({
+    'GET /api/questions/st-b1-0001': () => question,
+    'POST /api/attempts': () => ({
+      correct: false, answer: 1, explanation_vi: 'Xem ghi chú.', transcript: null,
+      grammar_note_id: 'gn-subjonctif', section_rating: 240,
+    }),
+    'GET /api/grammar-notes/gn-subjonctif': () => ({
+      id: 'gn-subjonctif', level: 'B1', title: 'Le subjonctif',
+      body_md: '• Cấu trúc: que + subjonctif.', category: 'grammar',
+      examples: [], pitfalls_vi: null, quick_check_ids: [],
+    }),
+  })
+  renderWithProviders(<QuestionCard questionId="st-b1-0001" mode="practice" onNext={() => {}} />)
+  await userEvent.click(await screen.findByRole('button', { name: /viens$/ }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Xem ghi chú ngữ pháp' }))
+  expect(await screen.findByText('Cấu trúc')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /Mở bài học đầy đủ/ }))
+    .toHaveAttribute('href', '/knowledge/gn-subjonctif')
+})
+
+it('supports keyboard shortcuts 1-4, Enter, R, and clickable words in transcript', async () => {
+  const next = vi.fn()
+  mockApi({
+    'GET /api/questions/li-b1-0002': () => ({
+      ...question, id: 'li-b1-0002', section: 'listening', audio_url: '/audio/x.wav',
+    }),
+    'POST /api/attempts': () => ({
+      correct: true, answer: 1, explanation_vi: 'Đúng.', grammar_note_id: null, section_rating: 300,
+      transcript: [{ voice: 'f1', text: 'Bonjour.' }],
+    }),
+    'GET /api/vocab/lookup': () => [{
+      id: 'vo-1', fr: 'bonjour', vi: 'xin chào', pos: 'other', gender: null,
+      level: 'A1', theme: 'quotidien', example_fr: null, example_vi: null,
+      source: 'content', audio_url: null, human_audio: null, ipa: 'bɔ̃ʒuʁ',
+    }],
+  })
+  const playSpy = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  renderWithProviders(<QuestionCard questionId="li-b1-0002" mode="practice" onNext={next} />)
+  await screen.findByText(question.prompt)
+
+  await userEvent.keyboard('r')
+  expect(playSpy).toHaveBeenCalled()
+  await userEvent.keyboard('2')
+  expect(await screen.findByText('Đúng rồi')).toBeInTheDocument()
+
+  await userEvent.click(screen.getByRole('button', { name: 'Bonjour' }))
+  expect(await screen.findByText(/xin chào/)).toBeInTheDocument()
+
+  await userEvent.keyboard('{Escape}')
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+
+  // Clear focus off buttons so Enter triggers the global shortcut.
+  ;(document.activeElement as HTMLElement | null)?.blur()
+  await userEvent.keyboard('{Enter}')
+  expect(next).toHaveBeenCalledTimes(1)
+})
+
+it('bookmarks a question, saves a personal note, and removes the bookmark', async () => {
+  const calls = mockApi({
+    'GET /api/questions/st-b1-0001': () => ({ ...question, bookmarked: false, bookmark_note: null }),
+    'PUT /api/questions/st-b1-0001/bookmark': () => ({ status: 'bookmarked', note: 'Nhớ subjonctif' }),
+    'DELETE /api/questions/st-b1-0001/bookmark': () => null,
+  })
+  renderWithProviders(<QuestionCard questionId="st-b1-0001" mode="practice" onNext={() => {}} />)
+  await screen.findByText(question.prompt)
+
+  await userEvent.click(screen.getByRole('button', { name: '☆ Lưu câu' }))
+  expect(await screen.findByRole('button', { name: '★ Đã lưu' })).toBeInTheDocument()
+
+  await userEvent.click(screen.getByRole('button', { name: 'Ghi chú' }))
+  await userEvent.type(screen.getByLabelText('Ghi chú cá nhân'), 'Nhớ subjonctif')
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu ghi chú' }))
+  await waitFor(() => {
+    const puts = calls.filter((c) => c.method === 'PUT' && c.path.endsWith('/bookmark'))
+    expect(puts.length).toBe(2)
+    expect(puts[1].body).toMatchObject({ note: 'Nhớ subjonctif' })
+  })
+
+  await userEvent.click(screen.getByRole('button', { name: '★ Đã lưu' }))
+  expect(await screen.findByRole('button', { name: '☆ Lưu câu' })).toBeInTheDocument()
+  expect(calls.some((c) => c.method === 'DELETE' && c.path.endsWith('/bookmark'))).toBe(true)
 })

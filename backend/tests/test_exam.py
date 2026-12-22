@@ -117,3 +117,34 @@ def test_finish_releases_form_to_practice(client: TestClient, session: Session) 
         select_items(session, "listening", 10, date(2027, 5, 2)))
     again = client.post(f"/api/exams/{session_id}/finish", json={"day": DAY})
     assert again.status_code == 409
+
+
+def test_active_exam_and_abandon(client: TestClient, session: Session) -> None:
+    _exam_questions(session)
+    assert client.get("/api/exams/active").json() is None
+    sid = client.post("/api/exams/A/start", json={"day": DAY}).json()["session_id"]
+    client.post("/api/attempts", json={"question_id": "ex-li-2", "chosen": 0, "mode": "exam",
+                                       "day": DAY, "session_id": sid})
+    active = client.get("/api/exams/active").json()
+    assert active["session_id"] == sid
+    assert active["form"] == "A"
+    assert active["answered_ids"] == ["ex-li-2"]
+
+    assert client.delete(f"/api/exams/{sid}").status_code == 204
+    assert client.get("/api/exams/active").json() is None
+    assert session.get(ExamRelease, "A") is None
+
+
+def test_exam_review_only_after_finish(client: TestClient, session: Session) -> None:
+    _exam_questions(session)
+    sid = client.post("/api/exams/A/start", json={"day": DAY}).json()["session_id"]
+    client.post("/api/attempts", json={"question_id": "ex-li-2", "chosen": 1, "mode": "exam",
+                                       "day": DAY, "session_id": sid})
+    assert client.get(f"/api/exams/{sid}/review").status_code == 409
+    client.post(f"/api/exams/{sid}/finish", json={"day": DAY})
+    review = client.get(f"/api/exams/{sid}/review").json()
+    assert len(review) == 1
+    assert review[0]["question"]["id"] == "ex-li-2"
+    assert review[0]["chosen"] == 1
+    assert review[0]["result"]["answer"] == 0
+    assert review[0]["result"]["correct"] is False

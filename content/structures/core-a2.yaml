@@ -22,8 +22,8 @@ items:
      prompt: "Elle ___ à Paris en 2019.", options: ["est née", "a né", "est né", "naîtra"], answer: 0,
      explanation_vi: "Naître dùng être; chủ ngữ elle nên phân từ thêm -e: est née."}
   - {id: st-a2-0008, level: A2, topic: passe-compose, grammar_note: gn-passe-compose,
-     prompt: "Ce matin, je ___ à six heures.", options: ["ai levé", "me levé", "me suis levé", "suis levé"], answer: 2,
-     explanation_vi: "Se lever là động từ phản thân → passé composé với être và giữ đại từ me: je me suis levé."}
+     prompt: "La semaine dernière, ma sœur ___ en train à Marseille.", options: ["a descendu", "est descendu", "est descendue", "descendra"], answer: 2,
+     explanation_vi: "Descendre (đi xuống/tới) dùng trợ động từ être; chủ ngữ ma sœur (giống cái số ít) → est descendue."}
   - {id: st-a2-0009, level: A2, topic: passe-compose, grammar_note: gn-passe-compose,
      prompt: "Tu ___ tes devoirs hier soir ?", options: ["es fini", "finiras", "as fini", "as finir"], answer: 2,
      explanation_vi: "Hier soir → quá khứ. Finir dùng trợ động từ avoir + phân từ fini."}
@@ -58,8 +58,8 @@ items:
      prompt: "Marie parle anglais ___ que son frère : elle a vécu à Londres.", options: ["mieux", "meilleur", "plus bon", "plus bien"], answer: 0,
      explanation_vi: "Bổ nghĩa cho động từ parler cần trạng từ; so sánh hơn của bien là mieux."}
   - {id: st-a2-0020, level: A2, topic: comparatif, grammar_note: gn-comparatif,
-     prompt: "Il y a ___ touristes en août qu'en novembre.", options: ["plus de", "plus", "plus des", "autant"], answer: 0,
-     explanation_vi: "So sánh số lượng với danh từ: plus de + danh từ + que."}
+     prompt: "Cette année, il a fait ___ neige que l'hiver dernier.", options: ["moins de", "moins", "moins des", "aussi de"], answer: 0,
+     explanation_vi: "So sánh số lượng với danh từ không đếm được: moins de + danh từ + que."}
   - {id: st-a2-0021, level: A2, topic: comparatif, grammar_note: gn-comparatif,
      prompt: "C'est la ville ___ du pays : il y a des monuments partout.", options: ["la plus belle", "plus belle", "la plus beau", "la meilleure belle"], answer: 0,
      explanation_vi: "So sánh nhất: la plus + tính từ hợp giống cái (belle) + de."}
@@ -88,11 +88,11 @@ items:
      prompt: "Je suis arrivé en France ___ deux ans.", options: ["depuis", "dans", "il y a", "pour"], answer: 2,
      explanation_vi: "Hành động đã xong (je suis arrivé) cách đây bao lâu → il y a."}
   - {id: st-a2-0030, level: A2, topic: pronominaux, grammar_note: gn-pronoms-toniques-reflechis,
-     prompt: "Il est tard, ___ !", options: ["dépêche-toi", "te dépêche", "dépêche-te", "toi dépêche"], answer: 0,
-     explanation_vi: "Mệnh lệnh khẳng định: đại từ đứng sau động từ, te → toi: dépêche-toi."}
+     prompt: "Tu as froid ? Alors ___ un pull.", options: ["mets-toi", "te mets", "mets-te", "toi mets"], answer: 0,
+     explanation_vi: "Mệnh lệnh khẳng định với động từ phản thân: đại từ đứng sau động từ, te đổi thành toi (mets-toi)."}
   - {id: st-a2-0031, level: A2, topic: pronominaux, grammar_note: gn-pronoms-toniques-reflechis,
-     prompt: "Le dimanche, nous ___ tard.", options: ["nous levons", "levons", "se levons", "nous lèvent"], answer: 0,
-     explanation_vi: "Se lever với nous: nous nous levons (đại từ phản thân nous + động từ chia ngôi nous)."}
+     prompt: "Après le sport, vous ___ tout de suite ?", options: ["vous douchez", "douchez", "se douchez", "vous douchons"], answer: 0,
+     explanation_vi: "Se doucher với chủ ngữ vous: vous vous douchez (đại từ phản thân vous + động từ chia ngôi vous)."}
   - {id: st-a2-0032, level: A2, topic: pronominaux, grammar_note: gn-pronoms-toniques-reflechis,
      prompt: "Tu viens au cinéma avec ___ ce soir ?", options: ["notre", "on", "nos", "nous"], answer: 3,
      explanation_vi: "Sau giới từ (avec) dùng đại từ nhấn mạnh: avec nous."}

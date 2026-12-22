@@ -17,16 +17,19 @@ items:
         prompt: "Quel est le but de ce courriel ?"
         options: ["Annuler une réunion", "Présenter un nouveau collègue", "Demander l'achat d'ordinateurs", "Informer d'une formation"]
         answer: 3
+        evidence: "une formation sur les nouveaux outils informatiques aura lieu le jeudi 14 mars"
         explanation_vi: "Thư thông báo một buổi đào tạo bắt buộc về công cụ tin học mới."
       - id: re-b1-0001-q2
         prompt: "Que doivent faire les personnes absentes le 14 mars ?"
         options: ["Suivre la formation en ligne", "Venir le 14 mars l'après-midi", "Ne rien faire", "Prévenir Marion avant vendredi"]
         answer: 3
+        evidence: "Merci de me prévenir avant vendredi si vous choisissez cette deuxième date."
         explanation_vi: "Họ học buổi thứ hai ngày 19/3 và phải « me prévenir avant vendredi » (báo cho Marion trước thứ Sáu)."
       - id: re-b1-0001-q3
         prompt: "Que faut-il apporter ?"
         options: ["Un cahier", "Le compte rendu de la réunion", "Son ordinateur portable", "Une pièce d'identité"]
         answer: 2
+        evidence: "Pensez à apporter votre ordinateur portable."
         explanation_vi: "« Pensez à apporter votre ordinateur portable » = nhớ mang máy tính xách tay."
 
   - id: re-b1-0002
@@ -43,16 +46,19 @@ items:
         prompt: "Combien de Français vont au travail à vélo par rapport à il y a cinq ans ?"
         options: ["Deux fois moins", "Autant", "Deux fois plus", "Cinq fois plus"]
         answer: 2
+        evidence: "ils sont deux fois plus nombreux qu'il y a cinq ans."
         explanation_vi: "« Ils sont deux fois plus nombreux qu'il y a cinq ans » = nhiều gấp đôi so với năm năm trước."
       - id: re-b1-0002-q2
         prompt: "Quel avantage du vélo électrique est cité ?"
         options: ["Il coûte moins cher qu'un vélo classique.", "Il ne peut pas être volé.", "Il est obligatoire dans certaines entreprises.", "On arrive moins fatigué."]
         answer: 3
+        evidence: "Il permet de parcourir de plus longues distances sans arriver fatigué au bureau."
         explanation_vi: "Xe điện giúp đi xa hơn « sans arriver fatigué au bureau » (đến chỗ làm không mệt)."
       - id: re-b1-0002-q3
         prompt: "Quel problème reste-t-il ?"
         options: ["Le manque de sécurité hors des grandes villes", "Le prix des pistes cyclables", "Le manque de vélos électriques", "L'interdiction du vélo au bureau"]
         answer: 0
+        evidence: "dans les petites villes et à la campagne, les routes restent dangereuses pour les cyclistes"
         explanation_vi: "Ở thị trấn nhỏ và nông thôn « les routes restent dangereuses » (đường vẫn nguy hiểm cho người đi xe đạp)."
 
   - id: re-b1-0003
@@ -73,16 +79,19 @@ items:
         prompt: "Où faut-il ranger les vélos ?"
         options: ["Dans les couloirs", "Sur les balcons", "Dans un local spécial", "Devant l'immeuble"]
         answer: 2
+        evidence: "Les vélos doivent être rangés dans le local prévu à cet effet"
         explanation_vi: "« Dans le local prévu à cet effet » = trong phòng dành riêng cho việc đó, không để ở hành lang."
       - id: re-b1-0003-q2
         prompt: "Qu'est-ce qui est interdit sur les balcons ?"
         options: ["Mettre des plantes", "Étendre du linge", "Prendre le petit-déjeuner", "Faire un barbecue"]
         answer: 3
+        evidence: "Les barbecues sont interdits sur les balcons."
         explanation_vi: "« Les barbecues sont interdits sur les balcons » = cấm nướng thịt ngoài ban công."
       - id: re-b1-0003-q3
         prompt: "Quand peut-on voir le gardien ?"
         options: ["Tous les jours, le soir", "Le week-end", "En semaine, le matin", "Entre 22 h et 7 h"]
         answer: 2
+        evidence: "présent du lundi au vendredi de 8 h à 12 h."
         explanation_vi: "Người trông coi có mặt « du lundi au vendredi de 8 h à 12 h » (các ngày trong tuần, buổi sáng)."
 
   - id: re-b1-0004
@@ -101,16 +110,19 @@ items:
         prompt: "À qui s'adressent ces cours ?"
         options: ["Aux débutants", "Aux chefs professionnels", "Aux enfants", "Aux restaurants"]
         answer: 0
+        evidence: "vous propose des cours pour débutants"
         explanation_vi: "« Des cours pour débutants » = lớp cho người mới bắt đầu."
       - id: re-b1-0004-q2
         prompt: "Combien coûtent quatre séances ?"
         options: ["180 €", "45 €", "160 €", "120 €"]
         answer: 2
+        evidence: "160 € les quatre séances."
         explanation_vi: "« 160 € les quatre séances » (mua lẻ sẽ là 4 × 45 = 180 €)."
       - id: re-b1-0004-q3
         prompt: "Qu'est-ce qui est inclus dans le prix ?"
         options: ["Un livre de recettes", "Le transport", "Les ingrédients", "Un tablier"]
         answer: 2
+        evidence: "Tous les ingrédients sont fournis."
         explanation_vi: "« Tous les ingrédients sont fournis » = mọi nguyên liệu đều được cung cấp."
 
   - id: re-b1-0005
@@ -130,16 +142,19 @@ items:
         prompt: "Quel est le problème du lave-linge ?"
         options: ["Il n'a pas été livré.", "Il est arrivé en retard.", "Ce n'est pas le bon modèle.", "Il ne fonctionne pas correctement."]
         answer: 3
+        evidence: "l'appareil a fait un bruit anormal, puis il s'est arrêté au milieu du programme."
         explanation_vi: "Máy kêu bất thường rồi dừng giữa chương trình giặt: máy không hoạt động đúng."
       - id: re-b1-0005-q2
         prompt: "Que demande M. Moreau ?"
         options: ["Une réparation à domicile", "Un remplacement ou un remboursement", "Une réduction sur sa prochaine commande", "La visite d'un technicien"]
         answer: 1
+        evidence: "je vous demande de bien vouloir le remplacer ou, à défaut, de me rembourser intégralement."
         explanation_vi: "« Le remplacer ou, à défaut, me rembourser » = đổi máy khác, nếu không thì hoàn tiền."
       - id: re-b1-0005-q3
         prompt: "Que fera-t-il s'il ne reçoit pas de réponse ?"
         options: ["Il rappellera le service client.", "Il achètera un autre appareil.", "Il ira au magasin.", "Il contactera une association de consommateurs."]
         answer: 3
+        evidence: "je me verrai obligé de contacter une association de consommateurs."
         explanation_vi: "« Je me verrai obligé de contacter une association de consommateurs » = sẽ liên hệ hội bảo vệ người tiêu dùng."
 
   - id: re-b1-0006
@@ -155,16 +170,19 @@ items:
         prompt: "Que se passe-t-il dans un café de réparation ?"
         options: ["On achète des objets d'occasion.", "On laisse ses objets à réparer pendant un mois.", "On apprend à réparer ses objets avec l'aide de bénévoles.", "On vend ses objets cassés."]
         answer: 2
+        evidence: "des bénévoles bricoleurs aident les habitants à réparer eux-mêmes leurs objets."
         explanation_vi: "Tình nguyện viên « aident les habitants à réparer eux-mêmes leurs objets » (giúp người dân tự sửa đồ)."
       - id: re-b1-0006-q2
         prompt: "Combien coûte le service ?"
         options: ["Le prix dépend de l'objet.", "Il faut payer une adhésion.", "Il est gratuit.", "Il coûte un euro par objet."]
         answer: 2
+        evidence: "Le service est gratuit"
         explanation_vi: "« Le service est gratuit » (có thể tự nguyện đóng góp một ít)."
       - id: re-b1-0006-q3
         prompt: "Selon Martine, quel est un autre objectif ?"
         options: ["Créer des liens entre voisins", "Gagner de l'argent pour l'association", "Former des réparateurs professionnels", "Vendre des pièces détachées"]
         answer: 0
+        evidence: "et créer des liens entre voisins."
         explanation_vi: "Martine nói muốn « créer des liens entre voisins » (gắn kết hàng xóm)."
 
   - id: re-b1-0007
@@ -183,16 +201,19 @@ items:
         prompt: "Pourquoi Thomas ne doit-il pas acheter de bottes ?"
         options: ["Il ne fait pas froid.", "Il en achètera à Montréal.", "Anaïs peut lui en prêter.", "Il n'y a pas de neige."]
         answer: 2
+        evidence: "Inutile d'acheter des bottes, je peux te prêter celles de mon colocataire."
         explanation_vi: "« Je peux te prêter celles de mon colocataire » = Anaïs cho mượn ủng của bạn ở ghép."
       - id: re-b1-0007-q2
         prompt: "Comment Thomas ira-t-il de l'aéroport chez Anaïs ?"
         options: ["En taxi", "Anaïs viendra le chercher.", "En bus puis en métro", "En train"]
         answer: 2
+        evidence: "le plus simple est de prendre le bus jusqu'au centre-ville, puis le métro."
         explanation_vi: "« Prendre le bus jusqu'au centre-ville, puis le métro »; Anaïs không đón được vì đi làm."
       - id: re-b1-0007-q3
         prompt: "Où Thomas trouvera-t-il la clé ?"
         options: ["Chez la voisine d'Anaïs", "Au travail d'Anaïs", "Sous le paillasson", "Chez le colocataire d'Anaïs"]
         answer: 0
+        evidence: "je laisserai la clé chez ma voisine."
         explanation_vi: "« Je laisserai la clé chez ma voisine » = gửi chìa khóa ở nhà hàng xóm."
 
   - id: re-b1-0008
@@ -209,16 +230,19 @@ items:
         prompt: "Que se passera-t-il du 8 au 23 juillet ?"
         options: ["Les trains seront plus rapides.", "Les gares seront fermées le soir.", "Des bus remplaceront les trains.", "Les billets seront plus chers."]
         answer: 2
+        evidence: "aucun train ne circulera entre les gares de Villeneuve et Saint-Rémy. Des bus de remplacement seront mis en place."
         explanation_vi: "Không có tàu chạy; « des bus de remplacement seront mis en place » (có xe buýt thay thế)."
       - id: re-b1-0008-q2
         prompt: "À quelle heure partiront les bus ?"
         options: ["À l'heure habituelle du train", "10 minutes avant l'heure habituelle du train", "25 minutes après l'heure du train", "Toutes les 10 minutes"]
         answer: 1
+        evidence: "10 minutes avant l'horaire habituel du train."
         explanation_vi: "« 10 minutes avant l'horaire habituel du train ». 25 phút là thời gian đi dài thêm."
       - id: re-b1-0008-q3
         prompt: "Que ne pourra-t-on pas faire pendant les travaux ?"
         options: ["Utiliser son abonnement", "Voyager entre les deux gares", "Prendre son vélo dans le bus", "Acheter un billet"]
         answer: 2
+        evidence: "Les vélos ne pourront pas être transportés."
         explanation_vi: "« Les vélos ne pourront pas être transportés » = không được mang xe đạp lên xe buýt."
 
   - id: re-b1-0009
@@ -235,16 +259,19 @@ items:
         prompt: "Selon l'article, quel avantage ont les enfants ?"
         options: ["Ils comprennent mieux la grammaire.", "Ils imitent mieux l'accent.", "Ils sont plus motivés.", "Ils organisent mieux leur travail."]
         answer: 1
+        evidence: "les enfants imitent plus facilement l'accent"
         explanation_vi: "« Les enfants imitent plus facilement l'accent »; các ý còn lại là ưu điểm của người lớn."
       - id: re-b1-0009-q2
         prompt: "Quel bénéfice pour la santé est mentionné ?"
         options: ["Cela réduit le stress.", "Cela stimule la mémoire.", "Cela améliore le sommeil.", "Cela aide à perdre du poids."]
         answer: 1
+        evidence: "cela stimule la mémoire"
         explanation_vi: "« Cela stimule la mémoire » = kích thích trí nhớ."
       - id: re-b1-0009-q3
         prompt: "Quel conseil donne l'article ?"
         options: ["Pratiquer un peu tous les jours", "Prendre des cours intensifs", "Commencer avant 50 ans", "Étudier une heure et demie par semaine"]
         answer: 0
+        evidence: "Mieux vaut pratiquer quinze minutes chaque jour qu'une heure et demie une fois par semaine."
         explanation_vi: "« Mieux vaut pratiquer quinze minutes chaque jour » = mỗi ngày 15 phút tốt hơn 1 giờ rưỡi mỗi tuần."
 
   - id: re-b1-0010
@@ -263,14 +290,17 @@ items:
         prompt: "Que feront les bénévoles ?"
         options: ["Lire des histoires aux personnes âgées", "Organiser des activités sportives", "Garder des enfants le week-end", "Aider des enfants à faire leurs devoirs"]
         answer: 3
+        evidence: "aider des enfants de 6 à 10 ans à faire leurs devoirs."
         explanation_vi: "« Aider des enfants de 6 à 10 ans à faire leurs devoirs » = giúp trẻ làm bài tập."
       - id: re-b1-0010-q2
         prompt: "Quelle condition faut-il remplir ?"
         options: ["Avoir un diplôme d'enseignant", "Avoir des enfants", "Être disponible au moins une fois par semaine", "Venir les deux jours"]
         answer: 2
+        evidence: "vous devez être patient et disponible au moins une fois par semaine."
         explanation_vi: "« Disponible au moins une fois par semaine »; không cần bằng cấp."
       - id: re-b1-0010-q3
         prompt: "Que propose l'association aux bénévoles ?"
         options: ["Un salaire", "Une formation", "Un diplôme", "Des livres gratuits"]
         answer: 1
+        evidence: "Une courte formation est proposée en septembre."
         explanation_vi: "« Une courte formation est proposée en septembre » = có khóa đào tạo ngắn vào tháng Chín."

@@ -1,9 +1,10 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ChangeEvent, type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useProfile, useSaveProfile } from '../api/hooks'
 import { type ProfileIn, SECTION_NAMES } from '../api/types'
+import { applyTheme, getSavedTheme, type Theme } from '../lib/theme'
 import { localDay } from '../lib/today'
 
 export default function Settings() {
@@ -12,6 +13,7 @@ export default function Settings() {
   const qc = useQueryClient()
   const [draft, setForm] = useState<ProfileIn | null>(null)
   const [restoreMessage, setRestoreMessage] = useState<{ ok: boolean; text: string } | null>(null)
+  const [theme, setTheme] = useState<Theme>(() => getSavedTheme())
 
   if (!profile.data) return <p className="muted">Đang tải…</p>
   const { placement_done: _p, thin_sections: thin, ...saved } = profile.data
@@ -56,9 +58,9 @@ export default function Settings() {
             {['A2', 'B1', 'B2', 'C1'].map((l) => <option key={l}>{l}</option>)}
           </select>
         </div>
-        {thin.length > 0 && (
+        {form.target_level === saved.target_level && thin.length > 0 && (
           <p className="notice">
-            Bộ đề ở mức {form.target_level} còn ít bài cho phần: {thin.map((s) => SECTION_NAMES[s]).join(', ')}.
+            Bộ đề ở mức {saved.target_level} còn ít bài cho phần: {thin.map((s) => SECTION_NAMES[s]).join(', ')}.
             Nhờ Claude soạn thêm gói đề rồi chạy scripts/import.ps1.
           </p>
         )}
@@ -91,10 +93,29 @@ export default function Settings() {
         </div>
       </form>
 
+      <h2 style={{ marginTop: 40 }}>Giao diện</h2>
+      <div className="format-bar" role="group" aria-label="Chế độ màu">
+        {([
+          { id: 'light', label: 'Sáng' },
+          { id: 'sepia', label: 'Giấy ấm' },
+          { id: 'dark', label: 'Tối' },
+        ] as const).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            className={theme === t.id ? 'chip active' : 'chip'}
+            aria-pressed={theme === t.id}
+            onClick={() => { applyTheme(t.id); setTheme(t.id) }}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
       <h2 style={{ marginTop: 40 }}>Sao lưu</h2>
       <p className="page-intro">Tiến độ lưu trên máy này. Thỉnh thoảng hãy tải bản sao lưu về để giữ an toàn.</p>
       <div className="actions">
-        <a className="button secondary" href="/api/backup" download>Tải bản sao lưu</a>
+        <a className="button secondary" href={`/api/backup?day=${localDay()}`} download>Tải bản sao lưu</a>
         <label className="button secondary" htmlFor="restore">Khôi phục từ file</label>
         <input id="restore" type="file" accept="application/json,.json" onChange={restore}
           style={{ position: 'absolute', opacity: 0, width: 1 }} aria-label="Khôi phục từ file" />
@@ -104,6 +125,59 @@ export default function Settings() {
       )}
 
       <RetakePlacement />
+      <FlaggedQuestions />
+    </>
+  )
+}
+
+function FlaggedQuestions() {
+  const qc = useQueryClient()
+  const flags = useQuery({
+    queryKey: ['flagged-questions'],
+    queryFn: () => unwrap(api.GET('/api/questions/flags')),
+    retry: false,
+  })
+  const unflag = useMutation({
+    mutationFn: async (id: string) => {
+      const { response } = await api.DELETE('/api/questions/{question_id}/flag', {
+        params: { path: { question_id: id } },
+      })
+      if (!response.ok) throw new Error(`Không gỡ được báo lỗi (${response.status})`)
+    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ['flagged-questions'] }),
+  })
+  const list = Array.isArray(flags.data) ? flags.data : []
+
+  return (
+    <>
+      <h2 style={{ marginTop: 40 }}>Câu đã báo lỗi</h2>
+      {list.length === 0 ? (
+        <p className="muted">Hiện không có câu nào đang bị báo lỗi.</p>
+      ) : (
+        <ul className="flag-list">
+          {list.map((q) => (
+            <li key={q.question_id} className="mistake-item">
+              <div className="mistake-meta">
+                <span className="level-tag">{q.level}</span>{' '}
+                <span>{SECTION_NAMES[q.section] ?? q.section}</span>
+                {q.day && <span className="muted"> · {q.day.split('-').reverse().join('/')}</span>}
+                <span className="muted"> · {q.question_id}</span>
+              </div>
+              <p className="fr mistake-prompt">{q.prompt}</p>
+              {q.reason && <p className="hint" style={{ margin: '0 0 8px' }}>Lý do: {q.reason}</p>}
+              <button
+                type="button"
+                className="secondary small"
+                disabled={unflag.isPending}
+                onClick={() => unflag.mutate(q.question_id)}
+              >
+                Gỡ báo lỗi
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {unflag.error && <p role="alert" className="error">{unflag.error.message}</p>}
     </>
   )
 }

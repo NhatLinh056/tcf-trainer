@@ -9,13 +9,16 @@ import math
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from tcf.audio.urls import audio_url_for
 from tcf.content.models import Question
+from tcf.content.router import passage_out
 from tcf.exam.models import ExamRelease, ExamSession
 from tcf.practice.models import Attempt
 from tcf.rating import MAX_RATING, MIN_RATING, SCALE, level_for
@@ -93,6 +96,90 @@ def start_exam(session: Session, form: str, day: date) -> tuple[ExamSession, lis
     session.add(exam)
     session.commit()
     return exam, sections
+
+
+def active_exam(session: Session) -> dict[str, Any] | None:
+    """Return the latest unfinished mock exam sitting with its answered question ids."""
+    exam = session.scalars(
+        select(ExamSession)
+        .where(ExamSession.finished_at.is_(None))
+        .order_by(ExamSession.id.desc())
+    ).first()
+    if exam is None:
+        return None
+    answered_ids = list(session.scalars(
+        select(Attempt.question_id)
+        .where(Attempt.mode == "exam", Attempt.session_id == exam.id)
+        .order_by(Attempt.id)
+    ))
+    return {
+        "session_id": exam.id,
+        "form": exam.form,
+        "day": exam.day,
+        "started_at": exam.started_at,
+        "sections": exam.sections,
+        "answered_ids": answered_ids,
+    }
+
+
+def abandon_exam(session: Session, exam: ExamSession) -> None:
+    """Delete an unfinished sitting and its exam-mode answers without releasing the form."""
+    session.query(Attempt).filter(
+        Attempt.mode == "exam", Attempt.session_id == exam.id
+    ).delete()
+    session.delete(exam)
+    session.commit()
+
+
+def exam_review(session: Session, exam: ExamSession, audio_dir: Path) -> list[dict[str, Any]]:
+    """Return every answered question in a finished sitting with its key and explanation."""
+    ids = [qid for s in exam.sections for qid in s["question_ids"]]
+    if not ids:
+        return []
+    latest: dict[str, tuple[int, bool]] = {}
+    for qid, chosen, correct in session.execute(
+        select(Attempt.question_id, Attempt.chosen, Attempt.correct)
+        .where(Attempt.mode == "exam", Attempt.session_id == exam.id,
+               Attempt.question_id.in_(ids))
+        .order_by(Attempt.id)
+    ):
+        latest[qid] = (int(chosen), bool(correct))
+    if not latest:
+        return []
+    questions = {
+        q.id: q
+        for q in session.scalars(select(Question).where(Question.id.in_(list(latest))))
+    }
+    items: list[dict[str, Any]] = []
+    for qid in ids:
+        if qid not in latest or qid not in questions:
+            continue
+        chosen, correct = latest[qid]
+        q = questions[qid]
+        items.append({
+            "question": {
+                "id": q.id,
+                "section": q.section,
+                "level": q.level,
+                "topic": q.topic,
+                "prompt": q.prompt,
+                "options": q.options,
+                "format": q.format,
+                "audio_url": audio_url_for(q.audio_key, audio_dir),
+                "passage": passage_out(q.passage).model_dump() if q.passage else None,
+            },
+            "chosen": chosen,
+            "result": {
+                "correct": correct,
+                "answer": q.answer,
+                "explanation_vi": q.explanation_vi,
+                "transcript": q.script,
+                "evidence": q.evidence,
+                "grammar_note_id": q.grammar_note_id,
+                "section_rating": 0.0,
+            },
+        })
+    return items
 
 
 def finish_exam(session: Session, exam: ExamSession, day: date) -> dict[str, Any]:

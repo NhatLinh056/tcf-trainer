@@ -11,6 +11,7 @@ items:
     prompt: "Combien la cliente doit-elle payer ?"
     options: ["5 €", "2,40 €", "4,30 €", "3,40 €"]
     answer: 3
+    evidence: "Ça fait trois euros quarante."
     explanation_vi: "Người bán nói « ça fait trois euros quarante » (3,40 €). 5 € là số tiền khách đưa."
 
   - id: li-a2-0002
@@ -24,6 +25,7 @@ items:
     prompt: "À quelle heure ont-ils rendez-vous ?"
     options: ["20 h", "19 h 15", "20 h 45", "19 h 45"]
     answer: 3
+    evidence: "Rendez-vous devant le cinéma à dix-neuf heures quarante-cinq ?"
     explanation_vi: "Julie hẹn « à dix-neuf heures quarante-cinq » (19 h 45). 20 h là giờ phim bắt đầu."
 
   - id: li-a2-0003
@@ -35,6 +37,7 @@ items:
     prompt: "Quel est le problème annoncé ?"
     options: ["Le train est en retard.", "Le train est annulé.", "Le train change de quai.", "Le train est complet."]
     answer: 0
+    evidence: "partira avec un retard d'environ vingt minutes."
     explanation_vi: "Thông báo nói tàu « partira avec un retard d'environ vingt minutes »: tàu bị trễ khoảng 20 phút."
 
   - id: li-a2-0004
@@ -46,6 +49,7 @@ items:
     prompt: "Pourquoi le cabinet appelle-t-il ?"
     options: ["Pour annuler le rendez-vous.", "Pour changer l'heure du rendez-vous.", "Pour changer le jour du rendez-vous.", "Pour demander un paiement."]
     answer: 2
+    evidence: "Votre rendez-vous de jeudi est déplacé à vendredi, même heure."
     explanation_vi: "Lịch hẹn được chuyển từ thứ Năm sang thứ Sáu, « même heure » (giờ không đổi): chỉ đổi ngày."
 
   - id: li-a2-0005
@@ -58,6 +62,7 @@ items:
     prompt: "Où se trouve la poste ?"
     options: ["En face de la pharmacie.", "Dans la première rue à gauche.", "Derrière la gare.", "À côté de la pharmacie."]
     answer: 3
+    evidence: "La poste est à côté de la pharmacie."
     explanation_vi: "« La poste est à côté de la pharmacie » = bưu điện ở cạnh hiệu thuốc. Phải rẽ trái ở con phố thứ hai, không phải thứ nhất."
 
   - id: li-a2-0006
@@ -69,6 +74,7 @@ items:
     prompt: "Que doivent faire les clients ?"
     options: ["Revenir dans quinze minutes.", "Aller payer.", "Aller au rayon fruits.", "Attendre à l'entrée."]
     answer: 1
+    evidence: "Merci de vous diriger vers les caisses."
     explanation_vi: "« Merci de vous diriger vers les caisses » = mời quý khách đến quầy thu ngân, tức là đi thanh toán."
 
   - id: li-a2-0007
@@ -80,6 +86,7 @@ items:
     prompt: "Pourquoi Léa ne vient-elle pas à la fête ?"
     options: ["Elle est malade.", "Elle travaille samedi.", "Elle part en voyage.", "Elle a oublié la date."]
     answer: 0
+    evidence: "Je ne peux pas venir à ta fête samedi, je suis malade."
     explanation_vi: "Léa nói « je suis malade » (tôi bị ốm)."
 
   - id: li-a2-0008
@@ -94,6 +101,7 @@ items:
     prompt: "Qu'est-ce que la femme commande à boire ?"
     options: ["Du vin.", "Un jus de fruits.", "Un café.", "De l'eau."]
     answer: 3
+    evidence: "Une carafe d'eau, merci."
     explanation_vi: "« Une carafe d'eau » = một bình nước lọc."
 
   - id: li-a2-0009
@@ -106,6 +114,7 @@ items:
     prompt: "Quel est le numéro de la chambre ?"
     options: ["302", "213", "312", "320"]
     answer: 2
+    evidence: "numéro trois cent douze."
     explanation_vi: "« Trois cent douze » = 312."
 
   - id: li-a2-0010
@@ -117,6 +126,7 @@ items:
     prompt: "Que peut-on faire lundi ?"
     options: ["Emprunter des livres.", "Travailler dans la salle de lecture.", "S'inscrire à la bibliothèque.", "Rendre des livres dans la boîte."]
     answer: 3
+    evidence: "vous pouvez rendre vos livres dans la boîte à l'entrée."
     explanation_vi: "Thư viện đóng cửa thứ Hai, nhưng « vous pouvez rendre vos livres dans la boîte à l'entrée » (có thể trả sách vào hộp ở lối vào)."
 
   - id: li-a2-0011
@@ -128,6 +138,7 @@ items:
     prompt: "Jusqu'à quelle heure peut-on récupérer la voiture ?"
     options: ["18 h", "12 h", "20 h", "17 h"]
     answer: 0
+    evidence: "Vous pouvez venir la chercher aujourd'hui jusqu'à dix-huit heures."
     explanation_vi: "« Jusqu'à dix-huit heures » = đến 18 giờ."
 
   - id: li-a2-0012
@@ -142,6 +153,7 @@ items:
     prompt: "Quel est le problème avec le pull ?"
     options: ["Il est trop petit.", "Il est trop cher.", "La couleur ne lui plaît pas.", "Il est trop grand."]
     answer: 3
+    evidence: "Il est un peu grand"
     explanation_vi: "Cô ấy nói « il est un peu grand » và hỏi cỡ S nhỏ hơn."
 
   - id: li-a2-0013
@@ -153,6 +165,7 @@ items:
     prompt: "Où doivent aller les passagers ?"
     options: ["À la porte 12.", "Au comptoir d'enregistrement.", "À la porte 22.", "À la sortie."]
     answer: 2
+    evidence: "sont priés de se présenter à la porte vingt-deux."
     explanation_vi: "« Se présenter à la porte vingt-deux » = đến cửa số 22."
 
   - id: li-a2-0014
@@ -167,6 +180,7 @@ items:
     prompt: "Que vont-ils faire dimanche ?"
     options: ["Une visite au musée.", "Du shopping.", "Rester à la maison.", "Du vélo."]
     answer: 3
+    evidence: "on fait du vélo dimanche ?"
     explanation_vi: "Thứ Bảy mưa nên đi bảo tàng; Chủ nhật nắng nên « on fait du vélo dimanche » (đạp xe)."
 
   - id: li-a2-0015
@@ -178,6 +192,7 @@ items:
     prompt: "Que propose Sophie ?"
     options: ["D'aller à la poste ensemble.", "De venir chercher un colis chez elle.", "De dîner ensemble ce soir.", "De garder ses clés."]
     answer: 1
+    evidence: "J'ai reçu un colis pour vous ce matin. Vous pouvez passer le chercher ce soir"
     explanation_vi: "Sophie nhận giúp một bưu kiện và mời « passer le chercher ce soir » (tối nay ghé qua lấy)."
 
   - id: li-a2-0016
@@ -192,6 +207,7 @@ items:
     prompt: "Combien de fois par jour faut-il prendre les pastilles ?"
     options: ["Deux fois.", "Une fois.", "Trois fois.", "Quatre fois."]
     answer: 2
+    evidence: "prenez ces pastilles, trois fois par jour."
     explanation_vi: "Dược sĩ nói « trois fois par jour » (ba lần một ngày)."
 
   - id: li-a2-0017
@@ -203,6 +219,7 @@ items:
     prompt: "Qu'est-ce qui est fermé ?"
     options: ["Le petit bassin.", "Toute la piscine.", "Le grand bassin.", "Les vestiaires."]
     answer: 2
+    evidence: "le grand bassin est fermé cet après-midi."
     explanation_vi: "« Le grand bassin est fermé »; bể nhỏ vẫn mở đến 20 giờ."
 
   - id: li-a2-0018
@@ -217,6 +234,7 @@ items:
     prompt: "Où vont-ils déjeuner ?"
     options: ["Au bureau.", "Chez elle.", "Au café de la gare.", "Au restaurant du musée."]
     answer: 2
+    evidence: "Rendez-vous à midi et demi au café de la gare."
     explanation_vi: "« Rendez-vous à midi et demi au café de la gare » = hẹn ở quán cà phê nhà ga."
 
   - id: li-a2-0019
@@ -228,6 +246,7 @@ items:
     prompt: "Que doit faire l'élève ?"
     options: ["Venir mercredi.", "Rappeler le professeur.", "Payer le cours.", "Envoyer un message."]
     answer: 3
+    evidence: "Envoie-moi un message pour confirmer."
     explanation_vi: "Thầy giáo nói « envoie-moi un message pour confirmer » (nhắn tin để xác nhận)."
 
   - id: li-a2-0020
@@ -241,4 +260,5 @@ items:
     prompt: "Quel est l'inconvénient de l'appartement ?"
     options: ["Il est loin du travail.", "Il est trop petit.", "Il est sombre.", "Il est trop cher."]
     answer: 0
+    evidence: "Mais il est loin de mon travail : quarante-cinq minutes en bus."
     explanation_vi: "Căn hộ rộng và sáng, nhưng « il est loin de mon travail » (xa chỗ làm, 45 phút xe buýt)."

@@ -12,6 +12,7 @@ items:
     prompt: "Pourquoi la réunion est-elle reportée ?"
     options: ["Le directeur sera absent.", "La salle n'est pas libre.", "La présentation n'est pas prête.", "Lundi est un jour férié."]
     answer: 0
+    evidence: "parce qu'il sera en déplacement en début de semaine."
     explanation_vi: "Giám đốc « sera en déplacement en début de semaine » (đi công tác đầu tuần) nên vắng mặt."
 
   - id: li-b1-0002
@@ -27,6 +28,7 @@ items:
     prompt: "Quand la visite aura-t-elle probablement lieu ?"
     options: ["Samedi matin.", "Dimanche matin.", "Lundi à 14 heures.", "Samedi après-midi."]
     answer: 3
+    evidence: "Samedi, je suis complet le matin. Je vous propose quatorze heures."
     explanation_vi: "Sáng thứ Bảy đã kín lịch; nhân viên đề nghị « quatorze heures » (14 giờ) cùng ngày thứ Bảy."
 
   - id: li-b1-0003
@@ -38,6 +40,7 @@ items:
     prompt: "Que se passera-t-il demain ?"
     options: ["Toutes les lignes seront fermées.", "Les lignes 4 et 7 seront fermées toute la journée.", "Le métro sera gratuit.", "Il y aura moins de métros sur deux lignes."]
     answer: 3
+    evidence: "sur les lignes quatre et sept. Un métro sur trois circulera."
     explanation_vi: "Trên tuyến 4 và 7 « un métro sur trois circulera » (chỉ 1/3 số chuyến chạy); các tuyến khác bình thường."
 
   - id: li-b1-0004
@@ -49,6 +52,7 @@ items:
     prompt: "Quel est l'objectif de l'appel ?"
     options: ["Organiser un entretien d'embauche.", "Refuser une candidature.", "Proposer un contrat.", "Demander un CV."]
     answer: 0
+    evidence: "Pourriez-vous me rappeler pour fixer une date d'entretien ?"
     explanation_vi: "Người gọi muốn « fixer une date d'entretien » (hẹn ngày phỏng vấn)."
 
   - id: li-b1-0005
@@ -63,6 +67,7 @@ items:
     prompt: "Que conseille le médecin ?"
     options: ["Prendre des somnifères.", "Travailler moins tard.", "Ne plus boire de café l'après-midi.", "Faire du sport le soir."]
     answer: 2
+    evidence: "Je vous conseille d'arrêter le café après seize heures"
     explanation_vi: "Bác sĩ khuyên « arrêter le café après seize heures » (không uống cà phê sau 16 giờ) và tắt màn hình trước khi ngủ."
 
   - id: li-b1-0006
@@ -76,6 +81,7 @@ items:
     prompt: "Combien l'homme va-t-il payer ?"
     options: ["85 €", "17 €", "70 €", "60 €"]
     answer: 3
+    evidence: "Avec votre carte jeune, ce serait soixante euros."
     explanation_vi: "Giá thường 85 €, nhưng với thẻ thanh niên là « soixante euros » (60 €), và anh ấy có thẻ."
 
   - id: li-b1-0007
@@ -87,6 +93,7 @@ items:
     prompt: "Pourquoi conseille-t-on de réserver ?"
     options: ["Les places sont limitées.", "C'est moins cher en ligne.", "Le musée ferme le samedi.", "L'exposition est déjà terminée."]
     answer: 0
+    evidence: "car le nombre de places est limité."
     explanation_vi: "« Car le nombre de places est limité » = vì số chỗ có hạn."
 
   - id: li-b1-0008
@@ -98,6 +105,7 @@ items:
     prompt: "Que doit faire le parent ?"
     options: ["Venir chercher son fils plus tôt.", "Apporter un médicament.", "Prendre rendez-vous chez le médecin.", "Laisser son fils jusqu'au soir."]
     answer: 0
+    evidence: "il faudrait venir le chercher avant dix-sept heures"
     explanation_vi: "Nhà trẻ yêu cầu « venir le chercher avant dix-sept heures » (đón bé trước 17 giờ), tức sớm hơn thường lệ."
 
   - id: li-b1-0009
@@ -113,6 +121,7 @@ items:
     prompt: "Que choisit la cliente ?"
     options: ["Échanger l'appareil.", "Faire réparer l'appareil.", "Être remboursée.", "Garder l'appareil avec une réduction."]
     answer: 2
+    evidence: "Je préfère être remboursée"
     explanation_vi: "Cô ấy nói « je préfère être remboursée » (tôi muốn được hoàn tiền)."
 
   - id: li-b1-0010
@@ -127,6 +136,7 @@ items:
     prompt: "Pourquoi a-t-elle choisi le cours d'italien ?"
     options: ["Parce qu'il est moins cher.", "À cause de l'horaire.", "Parce que son ami y va.", "Parce qu'elle parle déjà espagnol."]
     answer: 1
+    evidence: "Il a lieu le jeudi soir, c'est plus pratique avec mon travail."
     explanation_vi: "Lớp học tối thứ Năm, « c'est plus pratique avec mon travail » (giờ học hợp với công việc)."
 
   - id: li-b1-0011
@@ -138,6 +148,7 @@ items:
     prompt: "Où faut-il apporter les appareils électriques ?"
     options: ["Devant l'immeuble.", "À la mairie.", "Au magasin où on les a achetés.", "À la déchetterie."]
     answer: 3
+    evidence: "ils doivent être apportés à la déchetterie."
     explanation_vi: "Đồ điện « doivent être apportés à la déchetterie » (phải mang đến bãi tập kết rác)."
 
   - id: li-b1-0012
@@ -149,6 +160,7 @@ items:
     prompt: "Qu'est-ce qui a changé pour le pique-nique ?"
     options: ["L'heure.", "Le jour.", "Les participants.", "Le lieu."]
     answer: 3
+    evidence: "on a changé d'endroit : on ne va plus au parc municipal, mais au bord du lac"
     explanation_vi: "« On a changé d'endroit »: đổi từ công viên sang bờ hồ; giờ vẫn là trưa (« toujours à midi »)."
 
   - id: li-b1-0013
@@ -162,6 +174,7 @@ items:
     prompt: "Quel est l'avis de la femme sur le télétravail ?"
     options: ["Elle gagne du temps.", "Elle travaille mieux.", "Elle n'a pas le droit d'en faire.", "Elle se sent isolée."]
     answer: 3
+    evidence: "Je me sens seule chez moi, mes collègues me manquent."
     explanation_vi: "Cô ấy nói « je me sens seule » (tôi thấy cô đơn). Tiết kiệm thời gian là ý kiến của người đàn ông."
 
   - id: li-b1-0014
@@ -176,6 +189,7 @@ items:
     prompt: "Comment les clients achètent-ils dans cette épicerie ?"
     options: ["Ils apportent leurs propres récipients.", "Ils commandent sur internet.", "Ils achètent des produits en grande quantité.", "Ils paient avec une carte de fidélité."]
     answer: 0
+    evidence: "les clients viennent avec leurs propres bocaux"
     explanation_vi: "« Les clients viennent avec leurs propres bocaux » = khách mang lọ của mình đến (bocal = lọ, hũ)."
 
   - id: li-b1-0015
@@ -187,6 +201,7 @@ items:
     prompt: "Quel conseil donne-t-on aux automobilistes ?"
     options: ["Partir samedi vers dix heures.", "Partir très tôt le matin ou l'après-midi.", "Prendre le train plutôt que la voiture.", "Attendre dimanche pour partir."]
     answer: 1
+    evidence: "Il est conseillé de partir avant six heures ou après quatorze heures."
     explanation_vi: "Lời khuyên: « partir avant six heures ou après quatorze heures » (trước 6 giờ sáng hoặc sau 14 giờ)."
 
   - id: li-b1-0016
@@ -201,6 +216,7 @@ items:
     prompt: "Pourquoi la femme ne fera-t-elle pas de sport demain ?"
     options: ["Elle n'aime pas courir.", "Elle n'a pas de vélo.", "Elle travaille demain matin.", "Elle est blessée."]
     answer: 3
+    evidence: "je me suis fait mal à la cheville la semaine dernière."
     explanation_vi: "Cô ấy bị đau mắt cá chân (« je me suis fait mal à la cheville ») và bác sĩ bảo chờ thêm mười ngày."
 
   - id: li-b1-0017
@@ -212,6 +228,7 @@ items:
     prompt: "Que recevront les employés pendant les travaux ?"
     options: ["Des tickets restaurant.", "Des repas gratuits livrés au bureau.", "Une heure de pause en plus.", "Un accès à la cantine d'une autre entreprise."]
     answer: 0
+    evidence: "des tickets restaurant supplémentaires seront distribués à l'accueil."
     explanation_vi: "« Des tickets restaurant supplémentaires seront distribués » = sẽ phát thêm phiếu ăn."
 
   - id: li-b1-0018
@@ -223,6 +240,7 @@ items:
     prompt: "Que demande la propriétaire si le locataire est absent ?"
     options: ["D'appeler le plombier.", "De laisser la clé à la gardienne.", "De changer de jour.", "De laisser la porte ouverte."]
     answer: 1
+    evidence: "Si vous n'êtes pas là, pouvez-vous laisser la clé à la gardienne ?"
     explanation_vi: "« Pouvez-vous laisser la clé à la gardienne ? » = gửi chìa khóa cho bà trông coi tòa nhà."
 
   - id: li-b1-0019
@@ -237,6 +255,7 @@ items:
     prompt: "Pourquoi la femme ne peut-elle pas récupérer son titre de séjour ?"
     options: ["Elle n'a pas de rendez-vous.", "Son titre n'est pas encore prêt.", "Il lui manque un document.", "Le bureau est fermé."]
     answer: 2
+    evidence: "j'ai oublié la convocation à la maison."
     explanation_vi: "Cô ấy quên giấy triệu tập (« j'ai oublié la convocation »), nên thiếu một giấy tờ."
 
   - id: li-b1-0020
@@ -250,6 +269,7 @@ items:
     prompt: "À quoi servira le compost ?"
     options: ["À chauffer l'immeuble.", "Aux jardins du quartier.", "À nourrir des animaux.", "Il sera vendu au marché."]
     answer: 1
+    evidence: "le compost servira aux jardins partagés du quartier."
     explanation_vi: "« Le compost servira aux jardins partagés du quartier » = phân ủ dùng cho các vườn chung của khu phố."
 
   - id: li-b1-0021
@@ -264,6 +284,7 @@ items:
     prompt: "Selon l'infirmière, qu'est-ce qui est le plus difficile ?"
     options: ["Voir peu sa famille.", "La fatigue.", "Le salaire.", "Les relations avec les patients."]
     answer: 0
+    evidence: "Le plus dur, c'est la vie de famille : quand je rentre, mes enfants partent à l'école."
     explanation_vi: "« Le plus dur, c'est la vie de famille »: khi cô về thì con đã đi học. Cô nói rõ không phải sự mệt mỏi."
 
   - id: li-b1-0022
@@ -275,6 +296,7 @@ items:
     prompt: "Qu'est-ce qui est gratuit ?"
     options: ["La première demi-heure de chaque trajet.", "L'abonnement le premier mois.", "Les vélos pour les étudiants.", "Tous les trajets le dimanche."]
     answer: 0
+    evidence: "les trente premières minutes de chaque trajet sont gratuites."
     explanation_vi: "« Les trente premières minutes de chaque trajet sont gratuites » = 30 phút đầu mỗi chuyến miễn phí."
 
   - id: li-b1-0023
@@ -288,6 +310,7 @@ items:
     prompt: "Que demande la femme ?"
     options: ["D'arriver en avance.", "D'apporter des boissons.", "D'inviter d'autres amis.", "De garder le secret."]
     answer: 3
+    evidence: "ne dis rien à Karim, c'est une surprise !"
     explanation_vi: "« Ne dis rien à Karim, c'est une surprise » = đừng nói gì với Karim. (Cô ấy nhờ mang món tráng miệng, không phải đồ uống.)"
 
   - id: li-b1-0024
@@ -299,6 +322,7 @@ items:
     prompt: "Que doivent faire les passagers ?"
     options: ["Consulter les écrans et l'application.", "Se présenter au comptoir.", "Récupérer leurs bagages.", "Quitter l'aéroport."]
     answer: 0
+    evidence: "sont invités à consulter les écrans d'information et l'application de leur compagnie."
     explanation_vi: "Hành khách « sont invités à consulter les écrans d'information et l'application » (xem màn hình và ứng dụng)."
 
   - id: li-b1-0025
@@ -310,6 +334,7 @@ items:
     prompt: "Combien de temps la librairie garde-t-elle le livre ?"
     options: ["Une semaine.", "Un mois.", "Jusqu'à samedi.", "Deux semaines."]
     answer: 3
+    evidence: "Nous le gardons pour vous pendant quinze jours."
     explanation_vi: "« Pendant quinze jours » = trong mười lăm ngày, tức khoảng hai tuần."
 
   - id: li-b1-0026
@@ -324,6 +349,7 @@ items:
     prompt: "Que conseille finalement la femme ?"
     options: ["D'acheter un nouvel ordinateur.", "De redémarrer l'ordinateur.", "D'annuler la mise à jour.", "D'apporter l'ordinateur au service informatique."]
     answer: 3
+    evidence: "Alors apporte-le au service informatique, ils vont vérifier."
     explanation_vi: "Khởi động lại không có tác dụng, nên cuối cùng cô ấy khuyên « apporte-le au service informatique »."
 
   - id: li-b1-0027
@@ -337,6 +363,7 @@ items:
     prompt: "Quel type d'hébergement l'homme préfère-t-il ?"
     options: ["Un camping.", "Une maison de location.", "Un hôtel.", "Une auberge de jeunesse."]
     answer: 1
+    evidence: "Je préférerais louer une petite maison."
     explanation_vi: "Anh ấy nói « je préférerais louer une petite maison » (thuê một ngôi nhà nhỏ)."
 
   - id: li-b1-0028
@@ -348,6 +375,7 @@ items:
     prompt: "Que doit apporter monsieur Bernard ?"
     options: ["Une pièce d'identité.", "Son ancienne carte.", "Un justificatif de domicile.", "Son code secret."]
     answer: 0
+    evidence: "Vous pouvez venir la retirer en agence avec une pièce d'identité."
     explanation_vi: "Nhận thẻ « avec une pièce d'identité » (mang theo giấy tờ tùy thân)."
 
   - id: li-b1-0029
@@ -359,6 +387,7 @@ items:
     prompt: "Pourquoi la sortie est-elle reportée ?"
     options: ["Le zoo est fermé.", "Il manque des accompagnateurs.", "À cause de la météo.", "Le bus est en panne."]
     answer: 2
+    evidence: "est reportée à cause des prévisions de pluie."
     explanation_vi: "« À cause des prévisions de pluie » = vì dự báo có mưa."
 
   - id: li-b1-0030
@@ -373,6 +402,7 @@ items:
     prompt: "Qu'apprend-on sur les fraises ?"
     options: ["Elles viennent d'Espagne.", "Elles sont en promotion.", "Elles sont produites localement.", "Elles sont biologiques."]
     answer: 2
+    evidence: "D'un producteur à dix kilomètres d'ici."
     explanation_vi: "Dâu đến « d'un producteur à dix kilomètres d'ici » (từ một nhà vườn cách đây 10 km): sản xuất tại địa phương."
 
   - id: li-b1-0031
@@ -385,6 +415,7 @@ items:
     prompt: "Qu'est-ce que l'homme apprécie dans son nouveau métier ?"
     options: ["Gagner plus d'argent.", "Avoir plus de temps libre.", "Être fier de son travail.", "Travailler seul."]
     answer: 2
+    evidence: "je suis fier de ce que je fabrique"
     explanation_vi: "« Je suis fier de ce que je fabrique » = tự hào về sản phẩm mình làm. Anh ấy làm nhiều giờ hơn và kiếm ít tiền hơn."
 
   - id: li-b1-0032
@@ -396,6 +427,7 @@ items:
     prompt: "Combien de temps les 18-24 ans passent-ils sur leur téléphone ?"
     options: ["Trois heures par jour.", "Moins de deux heures par jour.", "Vingt-quatre heures par semaine.", "Plus de cinq heures par jour."]
     answer: 3
+    evidence: "Les dix-huit à vingt-quatre ans y consacrent même plus de cinq heures."
     explanation_vi: "Nhóm 18–24 tuổi « y consacrent même plus de cinq heures » (hơn 5 giờ mỗi ngày); 3 giờ là mức trung bình của mọi người."
 
   - id: li-b1-0033
@@ -410,6 +442,7 @@ items:
     prompt: "Pourquoi l'homme obtient-il un rendez-vous ?"
     options: ["Un patient a annulé.", "C'est une urgence.", "Il est un patient régulier.", "Le cabinet ouvre plus tard ce jour-là."]
     answer: 1
+    evidence: "mais pour une urgence, elle peut vous voir à dix-huit heures trente"
     explanation_vi: "Lịch đã kín, nhưng « pour une urgence » (vì là trường hợp khẩn cấp) nha sĩ nhận khám lúc 18 giờ 30."
 
   - id: li-b1-0034
@@ -421,6 +454,7 @@ items:
     prompt: "Où aura lieu l'entraînement ?"
     options: ["Au gymnase.", "Au stade.", "À l'école.", "Au parc."]
     answer: 0
+    evidence: "On se retrouve au gymnase, rue des Écoles"
     explanation_vi: "Sân bị ngập nên « on se retrouve au gymnase » (gặp nhau ở nhà thi đấu). Rue des Écoles chỉ là tên phố."
 
   - id: li-b1-0035
@@ -434,6 +468,7 @@ items:
     prompt: "Que propose le vendeur ?"
     options: ["D'annuler la commande.", "De rembourser la livraison.", "D'envoyer une autre table.", "De faire une réduction sur la table."]
     answer: 1
+    evidence: "nous vous remboursons les frais de livraison."
     explanation_vi: "« Nous vous remboursons les frais de livraison » = hoàn lại phí giao hàng."
 
   - id: li-b1-0036
@@ -445,6 +480,7 @@ items:
     prompt: "Que doivent faire les voyageurs qui vont à Saint-Malo ?"
     options: ["Rester dans ce train.", "Attendre le bus devant la gare.", "Prendre un autre train voie 3.", "Acheter un nouveau billet."]
     answer: 2
+    evidence: "en correspondance vers Saint-Malo, le train partira voie trois"
     explanation_vi: "Rennes là ga cuối; hành khách đi Saint-Malo đổi tàu: « le train partira voie trois »."
 
   - id: li-b1-0037
@@ -459,6 +495,7 @@ items:
     prompt: "Quelle solution trouvent-ils ?"
     options: ["Il part une semaine fin août.", "Il part deux semaines en août.", "Il part en juillet.", "Il ne part pas cet été."]
     answer: 0
+    evidence: "Je pourrais prendre seulement une semaine, la dernière d'août ?"
     explanation_vi: "Anh ấy đề nghị « seulement une semaine, la dernière d'août » và được đồng ý."
 
   - id: li-b1-0038
@@ -471,6 +508,7 @@ items:
     prompt: "Que fait la femme pour progresser ?"
     options: ["Elle écoute la radio en français.", "Elle prend des cours particuliers.", "Elle vit avec une famille française.", "Elle lit beaucoup de romans."]
     answer: 0
+    evidence: "J'écoute la radio française tous les jours dans la voiture"
     explanation_vi: "« J'écoute la radio française tous les jours » = nghe đài tiếng Pháp mỗi ngày."
 
   - id: li-b1-0039
@@ -482,6 +520,7 @@ items:
     prompt: "Qui pourra voyager gratuitement ?"
     options: ["Les jeunes de moins de 18 ans.", "Tous les habitants de la région.", "Les étudiants.", "Les personnes âgées."]
     answer: 0
+    evidence: "les transports en commun seront gratuits pour les moins de dix-huit ans"
     explanation_vi: "« Gratuits pour les moins de dix-huit ans » = miễn phí cho người dưới 18 tuổi."
 
   - id: li-b1-0040
@@ -493,4 +532,5 @@ items:
     prompt: "Que se passera-t-il si la personne ne paie pas avant vendredi ?"
     options: ["Elle paiera plus cher.", "Elle commencera plus tard.", "Elle perdra sa place.", "Elle devra repasser un test."]
     answer: 2
+    evidence: "sinon votre place sera donnée à une autre personne."
     explanation_vi: "« Sinon votre place sera donnée à une autre personne » = nếu không, chỗ sẽ được nhường cho người khác."

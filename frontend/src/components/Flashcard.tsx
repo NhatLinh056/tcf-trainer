@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { VocabEntry } from '../api/types'
 import { speak } from '../lib/french'
 import { licenceInfo } from '../lib/licence'
@@ -19,10 +19,35 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
   const meta = [POS[entry.pos], entry.gender === 'm' ? 'giống đực' : entry.gender === 'f' ? 'giống cái' : '']
     .filter(Boolean).join(', ')
 
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+        return
+      }
+      if (!flipped) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          if (target?.tagName === 'BUTTON') return
+          e.preventDefault()
+          setFlipped(true)
+        }
+      } else if (e.key >= '1' && e.key <= '4') {
+        e.preventDefault()
+        onRate(Number(e.key))
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [flipped, onRate])
+
   return (
     <article className="card">
       <div className="card-front">
-        <p className="card-word fr">{entry.fr}</p>
+        <div className="card-headword">
+          <p className="card-word fr">{entry.fr}</p>
+          {entry.ipa && <p className="ipa">/{entry.ipa}/</p>}
+        </div>
         <div className="card-listen">
           <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.audio_url)}>Nghe phát âm</button>
           {entry.human_audio && (
@@ -36,6 +61,7 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
       {!flipped ? (
         <div className="actions">
           <button type="button" onClick={() => setFlipped(true)} autoFocus>Lật thẻ</button>
+          <span className="hint"><kbd className="kbd">Space</kbd> để lật</span>
         </div>
       ) : (
         <>
@@ -49,7 +75,7 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
             {RATINGS.map((r) => (
               <button key={r.value} type="button" className={r.value === 1 ? 'secondary danger' : 'secondary'}
                 onClick={() => onRate(r.value)}>
-                {r.label}{r.hint && <span className="hint"> {r.hint}</span>}
+                {r.label} <span className="hint">{r.hint ? `${r.hint} (${r.value})` : `(${r.value})`}</span>
               </button>
             ))}
           </div>

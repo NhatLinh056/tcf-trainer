@@ -6,6 +6,7 @@ import { useToday } from '../api/hooks'
 import type { VocabEntry } from '../api/types'
 import Flashcard from '../components/Flashcard'
 import ListenType from '../components/ListenType'
+import { speak } from '../lib/french'
 import { localDay } from '../lib/today'
 
 type Tab = 'review' | 'new' | 'book'
@@ -119,15 +120,34 @@ function WordBook() {
   })
   const pages = entries.data && Math.max(1, Math.ceil(entries.data.total / 50))
   if (pages && page > pages) setPage(pages)
-  const refresh = () => qc.invalidateQueries({ queryKey: ['vocab-entries'] })
+  const refresh = () => {
+    for (const key of ['vocab-entries', 'vocab-review', 'vocab-themes']) {
+      void qc.invalidateQueries({ queryKey: [key] })
+    }
+  }
   const add = useMutation({
     mutationFn: () => unwrap(api.POST('/api/vocab/personal', { body: { fr, vi } })),
-    onSuccess: () => { setFr(''); setVi(''); void refresh() },
+    onSuccess: (created) => {
+      setFr('')
+      setVi('')
+      void refresh()
+      void api.POST('/api/vocab/personal/{entry_id}/audio', {
+        params: { path: { entry_id: created.id } },
+      }).then((res) => { if (!res.error) void refresh() }).catch(() => {})
+    },
   })
   const edit = useMutation({
     mutationFn: (v: { id: string; vi: string }) =>
       unwrap(api.PATCH('/api/vocab/personal/{entry_id}', { params: { path: { entry_id: v.id } }, body: { vi: v.vi } })),
     onSuccess: () => void refresh(),
+  })
+  const synthAudio = useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.POST('/api/vocab/personal/{entry_id}/audio', { params: { path: { entry_id: id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ['vocab-entries'] })
+      void qc.invalidateQueries({ queryKey: ['vocab-review'] })
+    },
   })
   const remove = useMutation({
     mutationFn: async (id: string) => {
@@ -165,8 +185,29 @@ function WordBook() {
       {entries.error && <p role="alert" className="error">{entries.error.message}</p>}
       {add.error && <p role="alert" className="error">{add.error.message}</p>}
       {edit.error && <p role="alert" className="error">{edit.error.message}</p>}
+      {synthAudio.error && <p role="alert" className="error">{synthAudio.error.message}</p>}
       {remove.error && <p role="alert" className="error">{remove.error.message}</p>}
-      {entries.data && <p className="muted">{entries.data.total} từ</p>}
+      {entries.data && (
+        <div className="toolbar" style={{ marginBottom: 10 }}>
+          <span className="muted">{entries.data.total} từ</span>
+          <div className="words-actions">
+            <a
+              className="button secondary small"
+              href={`/api/vocab/export?format=tsv${source ? `&source=${source}` : ''}`}
+              download
+            >
+              Xuất Anki (.tsv)
+            </a>
+            <a
+              className="button secondary small"
+              href={`/api/vocab/export?format=csv${source ? `&source=${source}` : ''}`}
+              download
+            >
+              Xuất CSV
+            </a>
+          </div>
+        </div>
+      )}
       {pages && pages > 1 && (
         <div className="actions">
           <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Trang trước</button>
@@ -178,7 +219,10 @@ function WordBook() {
         <tbody>
           {entries.data?.items.map((e: VocabEntry) => (
             <tr key={e.id}>
-              <td className="fr">{e.fr}</td>
+              <td>
+                <div className="fr">{e.fr}</div>
+                {e.ipa && <div className="ipa">/{e.ipa}/</div>}
+              </td>
               <td>
                 {e.source === 'personal' ? (
                   <input aria-label={`Nghĩa của ${e.fr}`} defaultValue={e.vi} placeholder="Thêm nghĩa"
@@ -187,9 +231,21 @@ function WordBook() {
               </td>
               <td className="muted">{e.level}</td>
               <td>
-                {e.source === 'personal' && (
-                  <button type="button" className="link" disabled={remove.isPending} onClick={() => remove.mutate(e.id)}>Xoá</button>
-                )}
+                <div className="words-actions">
+                  <button type="button" className="secondary small"
+                    onClick={() => speak(e.fr, e.human_audio?.url ?? e.audio_url)}>
+                    Nghe
+                  </button>
+                  {e.source === 'personal' && !e.audio_url && (
+                    <button type="button" className="secondary small" disabled={synthAudio.isPending}
+                      onClick={() => synthAudio.mutate(e.id)}>
+                      Tạo giọng
+                    </button>
+                  )}
+                  {e.source === 'personal' && (
+                    <button type="button" className="link" disabled={remove.isPending} onClick={() => remove.mutate(e.id)}>Xoá</button>
+                  )}
+                </div>
               </td>
             </tr>
           ))}

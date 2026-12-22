@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import QuestionCard from '../components/QuestionCard'
@@ -12,22 +12,26 @@ export default function Checkpoint() {
   const [day] = useState(localDay)
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Reviewed[]>([])
-  const test = useQuery({
-    queryKey: ['checkpoint', unitId, day],
-    queryFn: () => unwrap(api.POST('/api/units/{unit_id}/checkpoint/start', {
-      params: { path: { unit_id: unitId } }, body: { day },
+  const startedFor = useRef<string | null>(null)
+  const test = useMutation({
+    mutationFn: (id: string) => unwrap(api.POST('/api/units/{unit_id}/checkpoint/start', {
+      params: { path: { unit_id: id } }, body: { day },
     })),
-    staleTime: Infinity,
-    gcTime: 0,
-    retry: false,
   })
+  const { mutate: startTest } = test
+  useEffect(() => {
+    if (startedFor.current === unitId) return
+    startedFor.current = unitId
+    startTest(unitId)
+  }, [unitId, startTest])
+
   const ids = test.data?.question_ids ?? []
   const finish = useMutation({
     mutationFn: (session_id: number) => unwrap(api.POST('/api/units/{unit_id}/checkpoint', {
       params: { path: { unit_id: unitId } }, body: { question_ids: ids, day, session_id },
     })),
     onSuccess: () => {
-      for (const key of ['path', 'today']) void qc.invalidateQueries({ queryKey: [key] })
+      for (const key of ['path', 'today', 'stats']) void qc.invalidateQueries({ queryKey: [key] })
     },
   })
   const answeredAll = ids.length > 0 && step >= ids.length
@@ -36,6 +40,16 @@ export default function Checkpoint() {
   useEffect(() => {
     if (answeredAll && isIdle && sessionId) mutate(sessionId)
   }, [answeredAll, isIdle, mutate, sessionId])
+
+  useEffect(() => {
+    if (ids.length === 0 || answeredAll) return
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [ids.length, answeredAll])
 
   if (test.error) return <p className="error">{test.error.message}</p>
   if (!test.data) return <p className="muted">Đang tải…</p>
@@ -55,8 +69,17 @@ export default function Checkpoint() {
     return (
       <>
         <h1>Bài kiểm tra unit</h1>
-        {finish.error && <p className="error">{finish.error.message}</p>}
-        {!result ? <p className="muted">Đang chấm…</p> : (
+        {finish.error && (
+          <div className="error">
+            <p>{finish.error.message}</p>
+            {sessionId && (
+              <button type="button" onClick={() => finish.mutate(sessionId)} disabled={finish.isPending}>
+                Thử lại
+              </button>
+            )}
+          </div>
+        )}
+        {!result ? (!finish.error && <p className="muted">Đang chấm…</p>) : (
           <section className={`feedback ${result.passed ? 'ok' : 'bad'}`} aria-live="polite">
             <h3>
               {result.passed ? 'Đạt ' : 'Chưa đạt 80%: '}
@@ -81,6 +104,9 @@ export default function Checkpoint() {
         <h1>Bài kiểm tra unit</h1>
         <span className="counter">Câu {step + 1} / {ids.length}</span>
       </header>
+      <span className="session-progress" aria-hidden="true">
+        <span style={{ width: `${Math.min(100, (step / ids.length) * 100)}%` }} />
+      </span>
       <p className="muted">Không hiện đáp án trong lúc làm. Kết quả có ở cuối bài.</p>
       <QuestionCard key={ids[step]} questionId={ids[step]} mode="checkpoint" sessionId={test.data.session_id ?? undefined}
         onNext={() => setStep((s) => s + 1)}

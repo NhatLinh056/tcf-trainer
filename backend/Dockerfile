@@ -16,6 +16,7 @@ COPY src ./src
 RUN uv sync --frozen --no-dev --group tts
 
 ENV TCF_CONTENT_DIR=/content \
+    TCF_DATA_DIR=/data \
     TCF_AUDIO_DIR=/data/audio \
     TCF_VOICES_DIR=/data/voices
 EXPOSE 8000

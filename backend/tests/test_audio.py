@@ -293,3 +293,16 @@ def test_user_agent_names_a_contact_only_when_one_is_configured() -> None:
     assert user_agent("learner@example.org").startswith(
         "TCFTrainer/0.1 (personal French study app run locally; low volume; "
         "learner@example.org)")
+
+
+def test_build_generates_audio_for_personal_vocab(session: Session, tmp_path: Path) -> None:
+    session.add(VocabEntry(
+        id="pv-9001", fr="la flânerie", vi="dạo chơi", pos="noun", level="B2",
+        theme="personnel", source="personal", active=True,
+    ))
+    session.flush()
+    report = build_audio(session, FakeSynth(), tmp_path)
+    assert report.generated == 1
+    entry = session.get(VocabEntry, "pv-9001")
+    assert entry is not None and entry.audio_key
+    assert (tmp_path / f"{entry.audio_key}.wav").is_file()

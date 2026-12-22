@@ -1,4 +1,4 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
@@ -37,13 +37,17 @@ const OUTSIDE = [
   { source: 'TV5Monde', label: 'TV5Monde Apprendre le français', url: 'https://apprendre.tv5monde.com/' },
 ]
 
-function OutsideListening() {
+function OutsideListening({ todayMinutes }: { todayMinutes: number }) {
+  const qc = useQueryClient()
   const [minutes, setMinutes] = useState('15')
   const [source, setSource] = useState(OUTSIDE[0].source)
   const log = useMutation({
     mutationFn: (logged: number) => unwrap(api.POST('/api/external-listening', {
       body: { day: localDay(), minutes: logged, source },
     })),
+    onSuccess: () => {
+      for (const key of ['today', 'stats']) void qc.invalidateQueries({ queryKey: [key] })
+    },
   })
   const valid = Number(minutes) >= 1 && Number(minutes) <= 300
   return (
@@ -53,6 +57,9 @@ function OutsideListening() {
         Đề TCF có nhiều giọng (Pháp, Canada, Bỉ…). Nghe thêm bản tin và bài học có giọng người thật,
         rồi ghi lại số phút đã nghe:
       </p>
+      {todayMinutes > 0 && (
+        <p className="muted">Hôm nay đã ghi {todayMinutes} phút nghe ngoài.</p>
+      )}
       <ul className="links">
         {OUTSIDE.map((o) => (
           <li key={o.source}><a href={o.url} target="_blank" rel="noreferrer">{o.label}</a></li>
@@ -102,7 +109,18 @@ function Stats() {
 }
 
 export default function Today() {
+  const qc = useQueryClient()
+  const day = localDay()
   const today = useToday()
+  const regenerate = useMutation({
+    mutationFn: async () =>
+      (await unwrap(api.POST('/api/today/regenerate', { body: { day } }))) as unknown as typeof today.data,
+    onSuccess: (next) => {
+      if (next) qc.setQueryData(['today', day], next)
+      void qc.invalidateQueries({ queryKey: ['today'] })
+    },
+  })
+
   if (today.isError) return <p className="error">{today.error.message}</p>
   if (!today.data) return <p className="muted">Đang tải…</p>
   const { days_left, streak, tasks, thin_sections } = today.data
@@ -112,10 +130,23 @@ export default function Today() {
   return (
     <>
       <h1 className="today-title">{days_left === null ? 'Hôm nay' : `Còn ${days_left} ngày đến kỳ thi`}</h1>
-      <p className="page-intro">
-        {streak > 0 ? `Bạn đã học ${streak} ngày liên tiếp. ` : ''}
-        {allDone ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần bên dưới.' : 'Bài học hôm nay:'}
-      </p>
+      <div className="today-sub">
+        <p className="page-intro" style={{ margin: 0 }}>
+          {streak > 0 ? `Bạn đã học ${streak} ngày liên tiếp. ` : ''}
+          {allDone ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần bên dưới.' : 'Bài học hôm nay:'}
+        </p>
+        {visible.length > 0 && !allDone && (
+          <button
+            type="button"
+            className="secondary small"
+            disabled={regenerate.isPending}
+            onClick={() => regenerate.mutate()}
+          >
+            {regenerate.isPending ? 'Đang đổi…' : 'Đổi bài mới'}
+          </button>
+        )}
+      </div>
+      {regenerate.error && <p role="alert" className="error">{regenerate.error.message}</p>}
       <CurrentUnit />
 
       <ol className="tasks">
@@ -146,7 +177,7 @@ export default function Today() {
       <h2 className="section-gap">Trình độ ước tính</h2>
       <Stats />
 
-      <OutsideListening />
+      <OutsideListening todayMinutes={today.data.external_listening_minutes ?? 0} />
     </>
   )
 }

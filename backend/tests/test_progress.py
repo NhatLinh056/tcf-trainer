@@ -47,3 +47,20 @@ def test_progress_local_weeks_weak_topics_and_history(client: TestClient, sessio
     assert data["target_level"] == "B1" and data["target_score"] == 300
     assert len(data["exams"]) == 1
     assert data["exams"][0]["sections"][0]["score"] == 271
+    assert data["readiness"] is not None
+    assert len(data["elo_history"]) >= 1
+
+
+def test_mistakes_notebook_excludes_fixed_by_default(client: TestClient, session: Session) -> None:
+    q1, q2 = make_questions(session, "structures", "B1", 2)
+    session.add_all([
+        Attempt(question_id=q1, chosen=1, correct=False, mode="practice", day=date(2027, 1, 9)),
+        Attempt(question_id=q2, chosen=1, correct=False, mode="practice", day=date(2027, 1, 8)),
+        Attempt(question_id=q2, chosen=0, correct=True, mode="practice", day=date(2027, 1, 10)),
+    ])
+    session.flush()
+    active = client.get("/api/practice/mistakes").json()
+    assert [m["question_id"] for m in active] == [q1]
+    assert active[0]["wrong_count"] == 1
+    all_rows = client.get("/api/practice/mistakes", params={"include_fixed": True}).json()
+    assert {m["question_id"] for m in all_rows} == {q1, q2}

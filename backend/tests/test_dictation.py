@@ -35,6 +35,11 @@ def test_ignore_accents() -> None:
     assert score_sentence(E, typed, True, True).accuracy == 1.0
 
 
+def test_ignore_accents_handles_ligatures() -> None:
+    assert score_sentence("Mon cœur bat fort.", "mon coeur bat fort", True, True).accuracy == 1.0
+    assert score_sentence("Il mange des œufs.", "il mange des oeufs", True, True).accuracy == 1.0
+
+
 def test_curly_apostrophe() -> None:
     s = score_sentence("L’homme n’est pas là.", "l'homme n'est pas la", True, False)
     assert s.accuracy == 0.75

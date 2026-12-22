@@ -349,3 +349,36 @@ items:
       • Chép chính tả 5 câu mỗi ngày: cách nhanh nhất để nghe ra từng từ, liên âm và đuôi động từ.
       • Nghe thêm tiếng Pháp thật (radio, podcast, video có phụ đề tiếng Pháp) và ghi số phút ở mục « Nghe ngoài » trên trang Hôm nay.
       • Khi nghe lại một bài, hãy cố đoán nghĩa từ mới bằng ngữ cảnh trước khi tra từ điển.
+  - id: gn-tip-b2-nuance
+    level: B2
+    category: strategy
+    order: 8
+    title: "Mẹo B2: bắt thái độ, sắc thái và ý ngầm của người nói"
+    body_md: |
+      Ở trình độ B2, câu hỏi không còn hỏi thông tin bề nổi mà hỏi thái độ (ủng hộ, dè dặt, phản đối, hoài nghi) và ý chính ẩn sau cách diễn đạt:
+      • Conditionnel trong tin tức (« serait dû », « aurait coûté »): thông tin chưa được kiểm chứng chắc chắn, tránh chọn phương án khẳng định tuyệt đối.
+      • Cặp nhượng bộ (« certes… mais », « bien que + subjonctif », « en revanche », « toutefois »): ý thật sự tác giả muốn nhấn mạnh nằm ở vế SAU.
+      • Phân biệt giọng điệu phỏng vấn: đồng ý hoàn toàn khác với đồng ý có điều kiện (« nuancé », « mitigé », « réservé »).
+      • Để ý đại từ thay thế và từ nối phủ định kép: « ne… que » (= chỉ), « ne nie pas » (= thừa nhận), « loin d'être » (= hoàn toàn chưa).
+  - id: gn-tip-b2-paraphrase
+    level: B2
+    category: strategy
+    order: 9
+    title: "Mẹo B2: giải mã paraphrase và danh từ hóa"
+    body_md: |
+      Trong bài nghe và đọc B2, phương án đúng hầu như không bao giờ chép nguyên văn bài gốc mà đổi cách nói:
+      • Danh từ hóa: động từ trong bài đổi thành danh từ trong đáp án (« les prix ont baissé » → « la baisse des prix »; « il manque des médecins » → « la pénurie médicale »).
+      • Đổi góc nhìn / bị động: « les syndicats critiquent les algorithmes » → « les livreurs sont dépendants des algorithmes ».
+      • Cẩn trọng với phương án « nhặt từ »: phương án dùng lại y hệt một cụm từ hiếm trong bài nhưng bóp méo chủ ngữ, thì, hoặc mức độ (ví dụ « certains » thành « tous ») thường là bẫy.
+      • Khi loại trừ còn 2 đáp án, đối chiếu từng mảnh nghĩa (ai làm gì, nguyên nhân hay hệ quả, đã xảy ra hay mới đề xuất).
+  - id: gn-tip-b2-formats
+    level: B2
+    category: strategy
+    order: 10
+    title: "Mẹo B2: xử lý nhanh email, thư khiếu nại và thư thoại công việc"
+    body_md: |
+      Các dạng thực tế như email nội bộ, thư hành chính/khiếu nại và thư thoại công việc thường chứa thông tin quyết định ở 3 vị trí cố định:
+      • Câu mở đầu: xác định ngay ai gọi/viết và vì mục đích gì (thông báo sự cố, đề xuất đổi lịch, xin duyệt, khiếu nại).
+      • Giữa bài (phần điều kiện): nghe/đọc kỹ từ báo hiệu điều kiện & ngoại lệ (« à condition que », « sauf », « en revanche », « cependant », « faute de quoi »).
+      • Câu kết: hạn chót (deadline), hành động tiếp theo phải làm, và kênh liên hệ (gửi lại bằng văn bản hay đến trực tiếp).
+      • Với thư thoại B2, tập trung ghi nhớ 3 ý trong đầu: lý do chính — điều kiện/thay đổi — người nghe cần làm gì tiếp theo.

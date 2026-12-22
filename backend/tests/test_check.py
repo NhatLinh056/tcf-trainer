@@ -70,6 +70,14 @@ def test_exam_grammar_cannot_reuse_practice_prompt(tmp_path: Path) -> None:
     assert "st-a2-1234" in errors and "ex-a-st-01" in errors
 
 
+def test_practice_grammar_cannot_reuse_practice_prompt(tmp_path: Path) -> None:
+    item = {"id": "st-a2-0001", "level": "A2", "topic": "test", "prompt": "Il ___ ici.",
+            "options": ["est", "es", "sont", "êtes"], "answer": 0, "explanation_vi": "abc"}
+    _pack(tmp_path, "structures", [item, {**item, "id": "st-a2-0002", "prompt": "il  ___ ici."}])
+    errors, _ = _report(tmp_path)
+    assert "st-a2-0002: same grammar prompt as st-a2-0001" in errors
+
+
 def test_longest_option_bias_warning(tmp_path: Path) -> None:
     biased = [_listening(i, options=["À midi exactement, comme prévu", "Le soir", "Demain",
                                      "Jamais"]) for i in range(10)]

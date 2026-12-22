@@ -87,10 +87,14 @@ def _lexique_zip(tmp_path: Path, rows: list[list[object]]) -> Path:
 
 def test_build_lexicon_from_lexique_and_flelex(tmp_path: Path) -> None:
     lexique = _lexique_zip(tmp_path, [
-        ["mangeons", "", "", "manger", "VER", "", "", "", "", 5.0, 5.0, 80.0],
-        ["revendications", "", "", "revendication", "NOM", "", "", "", "", 0.5, 0.5, 1.5],
+        ["mangeons", "", "mɑ̃ʒɔ̃", "manger", "VER", "", "", "", "ind:pre:1,imp:pre:1",
+         5.0, 5.0, 80.0],
+        ["revendications", "", "ʁəvɑ̃dikasjɔ̃", "revendication", "NOM", "", "f", "p", "",
+         0.5, 0.5, 1.5],
+        ["congé", "", "kɔ̃ʒe", "congé", "NOM", "", "m", "s", "", 10.0, 10.0, 20.0],
+        ["inscrire", "", "ɛ̃skʁiʁ", "inscrire", "VER", "", "", "", "inf", 8.0, 8.0, 30.0],
         ["zigouiller", "", "", "zigouiller", "VER", "", "", "", "", 0.2, 0.2, 0.2],
-        ["ma", "", "", "mon", "ADJ:pos", "", "", "", "", 900.0, 900.0, 2000.0],
+        ["ma", "", "ma", "mon", "ADJ:pos", "", "f", "s", "", 900.0, 900.0, 2000.0],
     ])
     flelex = tmp_path / "FleLex_CRF.csv"
     flelex.write_text(
@@ -99,11 +103,42 @@ def test_build_lexicon_from_lexique_and_flelex(tmp_path: Path) -> None:
         "revendication\tN\t0.0\t0.2\t0.0\t4.0\t3.0\t1.0\t1.0\t\n"
         "mon\tDET\t0.0\t0.0\t0.0\t0.0\t9.0\t0.0\t1.0\t\n", encoding="utf-8")
     out = tmp_path / "lexicon.tsv"
-    # 4 Lexique forms + 3 FLELex lemmas
-    assert build_lexicon(lexique, flelex, out, min_freq=1.0) == 7
+    # 6 Lexique forms + 3 FLELex lemmas
+    assert build_lexicon(lexique, flelex, out, min_freq=1.0) == 9
     lex = Lexicon.load(out)
     assert lex.level_of("mangeons") == "A1"           # first FLELex level with freq >= 1
     assert lex.level_of("revendications") == "B2"     # 0.2 at A2 is below the threshold
     assert lex.level_of("zigouiller") == "C2"         # not in FLELex: from frequency
     assert lex.level_of("ma") == "A1"                 # very frequent in Lexique wins
     assert lex.level_of("manger") == "A1"             # FLELex lemma added as a form
+    assert lex.lemma_of("mangeons") == "manger"
+    assert lex.ipa_of("mangeons") == "mɑ̃ʒɔ̃"
+    assert lex.ipa_of("le congé") == "kɔ̃ʒe"
+    assert lex.ipa_of("s'inscrire") == "sɛ̃skʁiʁ"
+    assert lex.ipa_of("motinconnu") is None
+    info = lex.info_of("mangeons")
+    assert info is not None and info.verb_info == "ind:pre:1,imp:pre:1"
+
+
+def test_load_optional_lexicon_and_legacy_columns(tmp_path: Path) -> None:
+    from tcf.sources.lexicon import load_optional_lexicon
+
+    legacy = Lexicon.load(LEX)
+    assert legacy.lemma_of("fut") == "être"
+    assert legacy.ipa_of("bonjour") is None
+
+    missing = tmp_path / "nope.tsv"
+    assert load_optional_lexicon(missing) is None
+
+    tsv = tmp_path / "lexicon.tsv"
+    tsv.write_text("form\tlemma\tlevel\tfreq\tipa\tpos\tgender\tverb_info\n"
+                   "bonjour\tbonjour\tA1\t100\tbɔ̃ʒuʁ\tNOM\tm\t\n", encoding="utf-8")
+    first = load_optional_lexicon(tsv)
+    assert first is not None and first.ipa_of("bonjour") == "bɔ̃ʒuʁ"
+    assert load_optional_lexicon(tsv) is first
+
+    tsv.write_text("form\tlemma\tlevel\tfreq\tipa\tpos\tgender\tverb_info\n"
+                   "bonjour\tbonjour\tA1\t100\tbɔ̃ʒuʁ\tNOM\tm\t\n"
+                   "salut\tsalut\tA1\t80\tsaly\tNOM\tm\t\n", encoding="utf-8")
+    refreshed = load_optional_lexicon(tsv)
+    assert refreshed is not None and refreshed.ipa_of("salut") == "saly"

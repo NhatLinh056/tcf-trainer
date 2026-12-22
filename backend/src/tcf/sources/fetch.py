@@ -67,6 +67,31 @@ def http_get(url: str, dest: Path) -> None:
     tmp.replace(dest)
 
 
+def record_manifest(
+    root: Path,
+    name: str,
+    *,
+    licence: str,
+    credit: str,
+    url: str,
+    day: date,
+    files: list[Path],
+) -> None:
+    """Update ``root/manifest.json`` for source ``name`` with file sizes and SHA-256."""
+    manifest_path = root / "manifest.json"
+    manifest = (json.loads(manifest_path.read_text(encoding="utf-8"))
+                if manifest_path.is_file() else {})
+    manifest[name] = {
+        "licence": licence, "credit": credit, "url": url,
+        "retrieved": day.isoformat(),
+        "files": [{"path": f.relative_to(root).as_posix(), "bytes": f.stat().st_size,
+                   "sha256": hashlib.sha256(f.read_bytes()).hexdigest()} for f in files],
+    }
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+                             encoding="utf-8", newline="\n")
+
+
 def fetch(name: str, root: Path, day: date,
           get: Callable[[str, Path], None] = http_get) -> list[Path]:
     """Download every file of source ``name``; update ``root/manifest.json``."""
@@ -79,15 +104,13 @@ def fetch(name: str, root: Path, day: date,
         get(url, dest)
         files.append(dest)
 
-    manifest_path = root / "manifest.json"
-    manifest = (json.loads(manifest_path.read_text(encoding="utf-8"))
-                if manifest_path.is_file() else {})
-    manifest[name] = {
-        "licence": source.licence, "credit": source.credit, "url": source.homepage,
-        "retrieved": day.isoformat(),
-        "files": [{"path": f.relative_to(root).as_posix(), "bytes": f.stat().st_size,
-                   "sha256": hashlib.sha256(f.read_bytes()).hexdigest()} for f in files],
-    }
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False),
-                             encoding="utf-8", newline="\n")
+    record_manifest(
+        root,
+        name,
+        licence=source.licence,
+        credit=source.credit,
+        url=source.homepage,
+        day=day,
+        files=files,
+    )
     return files

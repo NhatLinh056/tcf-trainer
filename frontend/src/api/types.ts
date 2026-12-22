@@ -7,6 +7,35 @@ export type Question = S['QuestionOut']
 export type AttemptResult = S['AttemptOut']
 export type VocabEntry = S['EntryOut']
 export type VocabCard = S['CardOut']
+export type LexiconInfo = S['LexiconInfoOut']
+export type Mistake = S['MistakeOut']
+export type ConjugationDrill = S['ConjugationDrillOut']
+export type EloPoint = S['EloPoint']
+export type ExamReadiness = S['ExamReadiness']
+export type ActiveExam = S['ActiveExamOut']
+export type FormatCount = S['FormatCount']
+export type FlaggedQuestion = S['FlaggedQuestionOut']
+export type ExamReviewItem = S['ExamReviewItemOut']
+export type Bookmark = S['BookmarkOut']
+export type FilterBucket = S['FilterBucket']
+export type PracticeFilters = S['PracticeFiltersOut']
+export type ClozePart = S['ClozePart']
+export type ClozePrompt = S['ClozePromptOut']
+export type ClozeBlankResult = S['ClozeBlankResult']
+export type ClozeCheckResult = S['ClozeCheckOut']
+
+export const FORMAT_NAMES: Record<string, string> = {
+  dialogue: 'Hội thoại',
+  announcement: 'Thông báo',
+  voicemail: 'Thư thoại',
+  interview: 'Phỏng vấn',
+  news: 'Bản tin',
+  notice: 'Bảng thông báo',
+  email: 'Email',
+  ad: 'Quảng cáo',
+  article: 'Bài báo',
+  letter: 'Thư',
+}
 export type DictationDetail = S['DictationDetail']
 export type DictationSummary = S['DictationSummary']
 export type CheckResult = S['CheckOut']
@@ -32,6 +61,7 @@ export interface Today {
   streak: number
   tasks: PlanTask[]
   thin_sections: string[]
+  external_listening_minutes?: number
 }
 
 export interface SectionStats {

@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import IO, get_args
 
-from tcf.content.schemas import Licence
+from tcf.content.schemas import PUBLIC_LICENCES, Licence
 from tcf.sources.lexicon import Lexicon
 from tcf.sources.tagger import _words, text_level
 from tcf.sources.themes import SERVICE_PUBLIC_SUBJECTS, theme_of
@@ -67,15 +67,40 @@ class Candidate:
     audio_licence: str
     audio_author: str
     en: str | None
+    vi: str | None = None
 
 
-def tatoeba_candidates(folder: Path, lex: Lexicon, level: str, theme: str | None,
-                       limit: int) -> list[Candidate]:
+def tatoeba_candidates(
+    folder: Path,
+    lex: Lexicon,
+    level: str,
+    theme: str | None,
+    limit: int,
+    *,
+    public_only: bool = False,
+    has_vi: bool = False,
+) -> list[Candidate]:
+    vie_links_path = folder / "fra-vie_links.tsv.bz2"
+    vie_path = folder / "vie_sentences.tsv.bz2"
+    has_vie_dump = vie_links_path.is_file() and vie_path.is_file()
+    if has_vi and not has_vie_dump:
+        return []
+
+    vie_links_all: dict[int, int] = {}
+    if has_vi:
+        with bz2.open(vie_links_path) as fh:
+            for row in _rows(fh):
+                if len(row) >= 2:
+                    vie_links_all.setdefault(int(row[0]), int(row[1]))
+
     audio: dict[int, tuple[int, str, str]] = {}
     for row in _tar_rows(folder / "sentences_with_audio.tar.bz2"):
         licence = normalize_licence(row[3] if len(row) > 3 else "")
-        if licence is not None:
-            audio[int(row[0])] = (int(row[1]), licence, row[2])
+        if licence is None:
+            continue
+        if public_only and licence not in PUBLIC_LICENCES:
+            continue
+        audio[int(row[0])] = (int(row[1]), licence, row[2])
     excluded = {int(row[0]) for row in _tar_rows(folder / "tags.tar.bz2")
                 if row[1] in EXCLUDED_TAGS or row[1].startswith("by ")}
 
@@ -84,6 +109,8 @@ def tatoeba_candidates(folder: Path, lex: Lexicon, level: str, theme: str | None
         for row in _rows(fh):
             sid, text = int(row[0]), row[2]
             if sid not in audio or sid in excluded:
+                continue
+            if has_vi and sid not in vie_links_all:
                 continue
             words = _words(text)
             if not MIN_WORDS <= len(words) <= MAX_WORDS:
@@ -114,6 +141,25 @@ def tatoeba_candidates(folder: Path, lex: Lexicon, level: str, theme: str | None
                 english[int(row[0])] = row[2]
     for c in found:
         c.en = english.get(links.get(c.id, -1))
+
+    if has_vie_dump and wanted:
+        if has_vi:
+            vie_links = {sid: vie_links_all[sid] for sid in wanted if sid in vie_links_all}
+        else:
+            vie_links = {}
+            with bz2.open(vie_links_path) as fh:
+                for row in _rows(fh):
+                    if len(row) >= 2 and int(row[0]) in wanted:
+                        vie_links.setdefault(int(row[0]), int(row[1]))
+        if vie_links:
+            vie_targets = set(vie_links.values())
+            vietnamese: dict[int, str] = {}
+            with bz2.open(vie_path) as fh:
+                for row in _rows(fh):
+                    if len(row) >= 3 and int(row[0]) in vie_targets:
+                        vietnamese[int(row[0])] = row[2]
+            for c in found:
+                c.vi = vietnamese.get(vie_links.get(c.id, -1))
     return found
 
 

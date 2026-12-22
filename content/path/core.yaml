@@ -171,3 +171,27 @@ items:
     title_vi: "Ôn tập: văn phong trang trọng"
     grammar_note_ids: [gn-passif, gn-relatifs-composes, gn-nominalisation]
     theme: santé
+  - id: unit-c1-01
+    level: C1
+    order: 1
+    title_vi: "Lập luận nâng cao và từ nối trang trọng"
+    grammar_note_ids: [gn-c1-nuances-connecteurs]
+    theme: société
+  - id: unit-c1-02
+    level: C1
+    order: 2
+    title_vi: "Subjonctif passé: đánh giá việc đã xảy ra"
+    grammar_note_ids: [gn-c1-subjonctif-passe]
+    theme: environnement
+  - id: unit-c1-03
+    level: C1
+    order: 3
+    title_vi: "Participe présent và adjectif verbal trong báo chí"
+    grammar_note_ids: [gn-c1-participe-present]
+    theme: médias
+  - id: unit-c1-04
+    level: C1
+    order: 4
+    title_vi: "Văn phong trang trọng: đảo ngữ và ne explétif"
+    grammar_note_ids: [gn-c1-registre-soutenu]
+    theme: santé

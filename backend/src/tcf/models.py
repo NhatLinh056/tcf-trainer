@@ -5,6 +5,7 @@ from tcf.content.models import (
     GrammarNote,
     Passage,
     Question,
+    QuestionBookmark,
     QuestionFlag,
     Unit,
     VocabEntry,
@@ -20,7 +21,8 @@ from tcf.vocab.models import VocabCard, VocabReview
 __all__ = [
     "Attempt", "CheckpointSession", "Dictation", "DictationAttempt", "ExamRelease", "ExamSession",
     "ExternalListening",
-    "GrammarNote", "LessonView", "Passage", "Profile", "Question", "QuestionFlag",
+    "GrammarNote", "LessonView", "Passage", "Profile", "Question", "QuestionBookmark",
+    "QuestionFlag",
     "SkillRating", "StudyDay", "Unit", "UnitProgress", "VocabCard", "VocabEntry",
     "VocabReview",
 ]

@@ -10,6 +10,7 @@ items:
     prompt: "Quel problème reste à résoudre selon l'urbaniste ?"
     options: ["La baisse du nombre de clients dans les magasins.", "Le bruit des navettes électriques dans les rues.", "Le manque de commerces de proximité au centre.", "L'accès au centre pour les personnes âgées."]
     answer: 3
+    evidence: "Le vrai défi, aujourd'hui, c'est l'accès pour les personnes âgées qui habitent loin du centre."
     explanation_vi: "« Le vrai défi, aujourd'hui, c'est l'accès pour les personnes âgées » = thách thức còn lại là việc người cao tuổi sống xa trung tâm đi vào phố. Lượng khách thực ra đã tăng 15 %."
 
   - id: li-b2-0002
@@ -21,6 +22,7 @@ items:
     prompt: "Que reprochent les associations de consommateurs à ce plan ?"
     options: ["L'absence de sanctions.", "Le coût pour les supermarchés.", "Le délai trop court.", "L'obligation pour les restaurants."]
     answer: 0
+    evidence: "regrettent qu'aucune sanction ne soit prévue en cas de non-respect."
     explanation_vi: "Họ « regrettent qu'aucune sanction ne soit prévue » = tiếc là không có chế tài khi vi phạm."
 
   - id: li-b2-0003
@@ -36,6 +38,7 @@ items:
     prompt: "Quelle est la position de la femme ?"
     options: ["Elle a refusé la formation.", "Elle va démissionner.", "Elle est entièrement satisfaite de la proposition.", "Elle compte renouveler sa demande plus tard."]
     answer: 3
+    evidence: "Je vais redemander en janvier, quand le nouveau budget sera voté."
     explanation_vi: "« Je vais redemander en janvier » = cô ấy sẽ hỏi lại vào tháng Giêng. Cô vẫn còn phân vân, không từ chối khóa đào tạo."
 
   - id: li-b2-0004
@@ -48,6 +51,7 @@ items:
     prompt: "Selon la chercheuse, quelle est la première cause du manque de sommeil ?"
     options: ["L'utilisation des écrans.", "Un changement biologique.", "La quantité de devoirs.", "Le stress des examens."]
     answer: 1
+    evidence: "Il y a d'abord une raison biologique : à l'adolescence, l'horloge interne se décale"
     explanation_vi: "« Il y a d'abord une raison biologique » (trước hết là lý do sinh học: đồng hồ sinh học lệch đi). Màn hình chỉ là yếu tố cộng thêm (« à cela s'ajoutent »)."
 
   - id: li-b2-0005
@@ -59,6 +63,7 @@ items:
     prompt: "Qu'ont obtenu les salariés ?"
     options: ["Une augmentation de six pour cent pour tous les salariés.", "Le passage à la semaine de quatre jours dès janvier.", "Le départ du directeur à la fin de l'année.", "Une augmentation inférieure à leur demande initiale."]
     answer: 3
+    evidence: "une hausse de salaire de quatre pour cent, au lieu des six pour cent demandés au départ"
     explanation_vi: "Họ được tăng 4 % « au lieu des six pour cent demandés » (thay vì 6 % như yêu cầu ban đầu)."
 
   - id: li-b2-0006
@@ -74,6 +79,7 @@ items:
     prompt: "Comment résolvent-ils le désaccord ?"
     options: ["L'homme fera désormais toutes les courses de la semaine.", "Ils vont engager une femme de ménage deux fois par mois.", "La femme arrête complètement de cuisiner le soir.", "Ils alternent le nettoyage de la salle de bains."]
     answer: 3
+    evidence: "Chacun s'occupe de la salle de bains une semaine sur deux."
     explanation_vi: "« Chacun s'occupe de la salle de bains une semaine sur deux » = mỗi người dọn phòng tắm luân phiên tuần này tuần kia."
 
   - id: li-b2-0007
@@ -85,6 +91,7 @@ items:
     prompt: "Pourquoi la réunion aura-t-elle lieu en ligne ?"
     options: ["Il y a trop d'étudiants.", "L'intervenant est à l'étranger.", "Le bâtiment est en travaux.", "C'est plus pratique pour les stagiaires."]
     answer: 2
+    evidence: "en raison des travaux de rénovation du bâtiment."
     explanation_vi: "« En raison des travaux de rénovation du bâtiment » = vì tòa nhà đang cải tạo."
 
   - id: li-b2-0008
@@ -97,6 +104,7 @@ items:
     prompt: "Pourquoi les premières années ont-elles été difficiles ?"
     options: ["Il n'avait plus assez de clients pour ses légumes.", "Les aides régionales aux agriculteurs ont été supprimées.", "Il produisait moins sans pouvoir vendre plus cher.", "Les cantines scolaires ont refusé d'acheter ses produits."]
     answer: 2
+    evidence: "Les rendements ont baissé, et je ne pouvais pas encore vendre mes produits avec le label bio, donc à un meilleur prix."
     explanation_vi: "Sản lượng giảm (« les rendements ont baissé ») mà chưa được bán với nhãn bio giá cao hơn."
 
   - id: li-b2-0009
@@ -111,6 +119,7 @@ items:
     prompt: "Qu'a compris la femme grâce au médecin ?"
     options: ["Elle doit s'inscrire dans une salle de sport.", "Les gestes du quotidien peuvent remplacer le sport.", "Elle doit changer d'emploi du temps.", "Trente minutes de marche par semaine suffisent."]
     answer: 1
+    evidence: "ce n'était pas forcément du sport. Monter les escaliers au lieu de prendre l'ascenseur, descendre du bus un arrêt plus tôt"
     explanation_vi: "Bác sĩ nói vận động « pas forcément du sport »: leo cầu thang, xuống xe buýt sớm một trạm cũng được tính."
 
   - id: li-b2-0010
@@ -122,6 +131,7 @@ items:
     prompt: "Comment explique-t-on le succès des livres audio ?"
     options: ["Ils sont moins chers que les livres papier.", "Les libraires les recommandent.", "On peut les écouter en faisant autre chose.", "Les écoles les utilisent."]
     answer: 2
+    evidence: "par la possibilité d'écouter pendant d'autres activités"
     explanation_vi: "« La possibilité d'écouter pendant d'autres activités » = có thể nghe trong lúc làm việc khác."
 
   - id: li-b2-0011
@@ -134,6 +144,7 @@ items:
     prompt: "Quelle difficulté rencontre l'association ?"
     options: ["Elle n'a pas assez d'argent pour payer ses frais.", "Elle manque de certains profils de bénévoles.", "Les personnes âgées refusent souvent les visites.", "Les visites durent trop longtemps pour les bénévoles."]
     answer: 1
+    evidence: "nous manquons d'hommes et de jeunes parmi nos bénévoles"
     explanation_vi: "Hội thiếu tình nguyện viên nam và người trẻ (« nous manquons d'hommes et de jeunes »)."
 
   - id: li-b2-0012
@@ -148,6 +159,7 @@ items:
     prompt: "Que reproche la femme à la vidéo ?"
     options: ["Elle est trop ancienne.", "Elle est trop longue.", "Elle critique le gouvernement.", "Elle déforme une information."]
     answer: 3
+    evidence: "l'interdiction concerne la vente de voitures neuves, et seulement à partir de deux mille trente-cinq."
     explanation_vi: "Video nói sai: thực ra lệnh cấm chỉ áp dụng cho xe mới bán ra và từ năm 2035, nên video đã bóp méo thông tin."
 
   - id: li-b2-0013
@@ -159,6 +171,7 @@ items:
     prompt: "Que doivent faire les mairies ?"
     options: ["Fermer les établissements publics.", "Contacter les personnes âgées isolées.", "Distribuer des climatiseurs.", "Interdire le sport en plein air."]
     answer: 1
+    evidence: "les mairies doivent contacter les personnes âgées isolées inscrites sur leurs registres"
     explanation_vi: "« Les mairies doivent contacter les personnes âgées isolées » = tòa thị chính phải liên lạc với người cao tuổi sống một mình."
 
   - id: li-b2-0014
@@ -171,6 +184,7 @@ items:
     prompt: "Quel inconvénient le chef d'entreprise mentionne-t-il ?"
     options: ["La production de l'entreprise a nettement baissé depuis l'essai.", "Certains clients ne peuvent pas joindre l'entreprise le vendredi.", "Les salariés ont perdu une partie de leur salaire mensuel.", "Les réunions d'équipe sont devenues beaucoup plus longues."]
     answer: 1
+    evidence: "certains clients ont eu du mal à s'habituer à ne pas pouvoir nous joindre le vendredi."
     explanation_vi: "« Le seul vrai point négatif »: một số khách hàng không liên lạc được với công ty vào thứ Sáu. Sản lượng thì vẫn ổn định."
 
   - id: li-b2-0015
@@ -185,6 +199,7 @@ items:
     prompt: "Qu'est-ce qui inquiète le fils ?"
     options: ["Le manque de stages en entreprise pendant la formation.", "Ne pas pouvoir poursuivre ses études après le BTS.", "La durée de la licence, trop longue pour elle.", "Le coût des études supérieures pour sa famille."]
     answer: 1
+    evidence: "il a peur de ne pas pouvoir continuer ses études ensuite."
     explanation_vi: "« Il a peur de ne pas pouvoir continuer ses études ensuite » = sợ không học tiếp được sau BTS. Thực tập lại là điều cậu ấy thích."
 
   - id: li-b2-0016
@@ -196,6 +211,7 @@ items:
     prompt: "Que doivent faire les salariés qui travaillent tard ?"
     options: ["Apporter une lampe.", "Travailler depuis chez eux.", "Demander l'autorisation à leur responsable.", "Prévenir l'accueil."]
     answer: 3
+    evidence: "Les salariés qui doivent travailler plus tard sont invités à le signaler à l'accueil"
     explanation_vi: "« Sont invités à le signaler à l'accueil » = báo cho quầy lễ tân để giữ một phòng còn đèn."
 
   - id: li-b2-0017
@@ -210,6 +226,7 @@ items:
     prompt: "Quelle autre raison la femme donne-t-elle, en plus du prix ?"
     options: ["Une meilleure batterie qu'un neuf.", "Une garantie de trois ans.", "Un modèle plus récent.", "Une raison écologique."]
     answer: 3
+    evidence: "ça me plaît aussi de ne pas contribuer à la fabrication d'un appareil supplémentaire."
     explanation_vi: "Cô ấy thích việc không góp phần sản xuất thêm một thiết bị mới: đó là lý do môi trường. Bảo hành chỉ một năm."
 
   - id: li-b2-0018
@@ -221,6 +238,7 @@ items:
     prompt: "Que critique l'opposition ?"
     options: ["Le vote en ligne.", "Le montant, jugé trop faible.", "Le choix des projets par les élus.", "Le calendrier du projet."]
     answer: 1
+    evidence: "estimant que ce montant ne représente qu'une petite part du budget de la ville."
     explanation_vi: "Phe đối lập cho rằng số tiền « ne représente qu'une petite part du budget » (chỉ là phần nhỏ ngân sách)."
 
   - id: li-b2-0019
@@ -233,6 +251,7 @@ items:
     prompt: "Quelle est l'opinion de la traductrice ?"
     options: ["L'intelligence artificielle va remplacer les traducteurs.", "L'intelligence artificielle est inutile pour traduire.", "Son métier se transforme mais ne disparaît pas.", "Seuls les textes littéraires seront traduits par des machines."]
     answer: 2
+    evidence: "Notre rôle évolue plutôt qu'il ne disparaît."
     explanation_vi: "« Notre rôle évolue plutôt qu'il ne disparaît » = vai trò của chúng tôi thay đổi chứ không biến mất."
 
   - id: li-b2-0020
@@ -248,4 +267,5 @@ items:
     prompt: "Quelle objection l'homme soulève-t-il à la fin ?"
     options: ["Le coût du voyage.", "La durée du trajet en bateau.", "Le manque de confort du train.", "La pollution du bateau."]
     answer: 0
+    evidence: "Mais ça coûtera sûrement plus cher."
     explanation_vi: "Cuối cùng anh ấy nói « ça coûtera sûrement plus cher » (chắc sẽ đắt hơn)."

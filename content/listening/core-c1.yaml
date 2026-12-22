@@ -1,0 +1,259 @@
+kind: listening
+items:
+  # société (5 items)
+  - id: li-c1-0001
+    level: C1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f1, text: "As-tu parcouru la dernière enquête sur la cohésion sociale dans les villes moyennes ?"}
+      - {voice: m1, text: "Oui, et le constat est nuancé. Quoique les associations restent très actives, le sentiment d'isolement progresse nettement chez les jeunes actifs, notamment parce que les lieux de rencontre gratuits se raréfient."}
+    prompt: "Que souligne l'homme à propos des villes moyennes ?"
+    options: ["L'isolement des jeunes actifs augmente malgré le dynamisme associatif.", "Les associations locales perdent rapidement la majorité de leurs bénévoles.", "Les jeunes actifs préfèrent désormais les quartiers très éloignés.", "Les lieux de rencontre gratuits suffisent largement à créer du lien."]
+    answer: 0
+    evidence: "Quoique les associations restent très actives, le sentiment d'isolement progresse nettement chez les jeunes actifs"
+    explanation_vi: "Dù các hội đoàn vẫn năng động, cảm giác cô lập ở người trẻ đi làm vẫn gia tăng."
+
+  - id: li-c1-0002
+    level: C1
+    topic: société
+    format: interview
+    script:
+      - {voice: m2, text: "Pourquoi cette réforme du temps de travail suscite-t-elle un tel clivage ?"}
+      - {voice: f2, text: "En apparence, chacun souhaite plus de flexibilité. Mais lorsqu'on examine les modalités concrètes, les salariés craignent un glissement vers des horaires imprévisibles, tandis que les employeurs redoutent une rigidité nuisant à leur compétitivité."}
+    prompt: "D'où provient principalement le désaccord ?"
+    options: ["Du refus total de toute flexibilité par les salariés.", "Des modalités pratiques perçues différemment par chaque camp.", "De l'absence complète de dialogue avec les autorités publiques.", "De la baisse immédiate des salaires annoncée par la réforme."]
+    answer: 1
+    evidence: "lorsqu'on examine les modalités concrètes, les salariés craignent un glissement vers des horaires imprévisibles, tandis que les employeurs redoutent une rigidité"
+    explanation_vi: "Cả hai bên đều muốn linh hoạt, nhưng bất đồng khi đi vào cách triển khai cụ thể."
+
+  - id: li-c1-0003
+    level: C1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m1, text: "Le conseil municipal a finalement adopté le budget participatif hier soir."}
+      - {voice: f1, text: "J'ai vu cela, et l'assentiment était presque unanime. Il n'en demeure pas moins que la part allouée aux quartiers périphériques reste insuffisante selon plusieurs riverains."}
+    prompt: "Quelle réserve la femme exprime-t-elle ?"
+    options: ["Le vote a été reporté faute de quorum suffisant.", "Les riverains refusent le principe même du budget participatif proposé.", "La part réservée aux quartiers périphériques demeure trop faible.", "La mairie n'a publié aucun détail sur les dépenses prévues."]
+    answer: 2
+    evidence: "la part allouée aux quartiers périphériques reste insuffisante selon plusieurs riverains."
+    explanation_vi: "Dù ngân sách được tán thành gần như tuyệt đối, phần dành cho vùng ngoại ô vẫn chưa đủ."
+
+  - id: li-c1-0004
+    level: C1
+    topic: société
+    format: news
+    script:
+      - {voice: f2, text: "Face à la hausse persistante de l'abstention lors des scrutins locaux, plusieurs collectifs prônent la mise en place de conventions citoyennes tirées au sort. Sans remettre en cause la légitimité des élus, ils estiment qu'une participation directe renforcerait l'adhésion aux décisions publiques."}
+    prompt: "Quel objectif poursuivent ces collectifs ?"
+    options: ["Supprimer entièrement les élections municipales locales.", "Remplacer les représentants élus par des experts économiques.", "Rendre le vote obligatoire sous peine d'amende élevée.", "Renforcer l'adhésion aux décisions grâce à la participation directe."]
+    answer: 3
+    evidence: "ils estiment qu'une participation directe renforcerait l'adhésion aux décisions publiques."
+    explanation_vi: "Họ muốn tăng sự đồng thuận với quyết định công thông qua sự tham gia trực tiếp."
+
+  - id: li-c1-0005
+    level: C1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f2, text: "Penses-tu que le recours déposé par le syndicat aboutira avant l'été ?"}
+      - {voice: m2, text: "Honnêtement, j'en doute. Les délais d'instruction s'allongent considérablement, et il s'avère que le dossier manque encore de pièces justificatives déterminantes."}
+    prompt: "Pourquoi l'homme est-il sceptique quant à l'aboutissement du recours ?"
+    options: ["Les délais s'allongent et le dossier demeure incomplet.", "Le syndicat a déjà retiré sa plainte devant le tribunal.", "La décision définitive a été rendue la semaine dernière.", "Aucun avocat n'accepte de représenter les plaignants."]
+    answer: 0
+    evidence: "Les délais d'instruction s'allongent considérablement, et il s'avère que le dossier manque encore de pièces justificatives"
+    explanation_vi: "Thời gian xét duyệt kéo dài và hồ sơ còn thiếu tài liệu chứng minh quan trọng."
+
+  # environnement (5 items)
+  - id: li-c1-0006
+    level: C1
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f1, text: "Les municipalités investissent massivement dans la végétalisation. Est-ce suffisant face aux canicules ?"}
+      - {voice: m1, text: "C'est une avancée louable, mais elle ne saurait se substituer à une véritable sobriété énergétique. Planter des arbres atténue la chaleur de deux à trois degrés, à condition toutefois de repenser simultanément l'isolation des bâtiments et la mobilité urbaine."}
+    prompt: "Quel avertissement formule le spécialiste ?"
+    options: ["Planter des arbres aggrave en réalité les périodes de sécheresse.", "La végétalisation seule ne remplace pas la sobriété énergétique globale.", "Les bâtiments anciens ne peuvent jamais être isolés correctement.", "La chaleur urbaine ne varie pas selon la présence de végétation."]
+    answer: 1
+    evidence: "elle ne saurait se substituer à une véritable sobriété énergétique."
+    explanation_vi: "Trồng cây xanh là bước tiến tốt nhưng không thể thay thế tiết chế năng lượng tổng thể."
+
+  - id: li-c1-0007
+    level: C1
+    topic: environnement
+    format: news
+    script:
+      - {voice: m2, text: "Un rapport hydrologique publié ce matin tire la sonnette d'alarme : bien que les pluies de janvier aient dépassé les moyennes saisonnières, elles n'ont guère suffi à recharger les nappes phréatiques profondes, tant les sols demeurent desséchés par trois étés consécutifs de sécheresse."}
+    prompt: "Que révèle ce rapport hydrologique ?"
+    options: ["Les nappes phréatiques ont entièrement retrouvé leur niveau maximal.", "Les pluies de janvier ont été nettement inférieures aux moyennes.", "Des sols trop secs ont empêché la recharge des nappes profondes.", "Trois étés pluvieux ont provoqué de graves inondations durables."]
+    answer: 2
+    evidence: "elles n'ont guère suffi à recharger les nappes phréatiques profondes, tant les sols demeurent desséchés"
+    explanation_vi: "Dù mưa tháng Giêng vượt trung bình, đất quá khô nên mạch nước ngầm sâu chưa hồi phục."
+
+  - id: li-c1-0008
+    level: C1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m1, text: "La loi limitant l'artificialisation des sols va bloquer notre extension commerciale."}
+      - {voice: f1, text: "Je comprends ta frustration, mais elle vise à enrayer l'érosion de la biodiversité. À défaut d'agrandir en périphérie, il conviendrait plutôt de réhabiliter les friches déjà construites au centre-ville."}
+    prompt: "Quelle alternative propose la femme ?"
+    options: ["Renoncer définitivement à toute activité commerciale locale.", "Construire de nouveaux entrepôts sur les terres agricoles.", "Demander une dérogation fiscale auprès du ministère.", "Réhabiliter les friches urbaines déjà construites au centre."]
+    answer: 3
+    evidence: "il conviendrait plutôt de réhabiliter les friches déjà construites au centre-ville."
+    explanation_vi: "Cô ấy đề xuất cải tạo lại các khu đất bỏ hoang đã xây dựng ở trung tâm thay vì mở rộng ra rìa."
+
+  - id: li-c1-0009
+    level: C1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Avez-vous réduit votre empreinte carbone depuis le lancement du plan mobilité ?"}
+      - {voice: m2, text: "En partie seulement. Les déplacements quotidiens en train ont bondi, mais les vols professionnels longue distance annulent encore une large part des efforts accomplis par nos équipes."}
+    prompt: "Pourquoi le bilan reste-t-il mitigé ?"
+    options: ["Les vols longue distance compensent négativement les gains du train.", "Les employés refusent catégoriquement d'utiliser le réseau ferré.", "Le plan mobilité n'a pas encore été adopté par la direction.", "Le nombre de trains quotidiens a fortement diminué cette année."]
+    answer: 0
+    evidence: "les vols professionnels longue distance annulent encore une large part des efforts accomplis"
+    explanation_vi: "Đi tàu tăng mạnh nhưng các chuyến bay công tác đường dài làm tiêu tan phần lớn nỗ lực."
+
+  - id: li-c1-0010
+    level: C1
+    topic: environnement
+    format: announcement
+    script:
+      - {voice: f1, text: "En raison d'un seuil critique d'ozone attendu dès midi, la préfecture instaure la circulation différenciée jusqu'à demain soir. Seuls les véhicules les moins polluants ainsi que les transports collectifs, gratuits pour l'occasion, sont autorisés dans le périmètre central."}
+    prompt: "Quelle mesure d'accompagnement accompagne cette restriction ?"
+    options: ["La fermeture complète des parkings situés en périphérie.", "La gratuité temporaire des transports en commun.", "Une amende automatique pour les cyclistes urbains.", "L'interdiction totale des livraisons alimentaires de nuit."]
+    answer: 1
+    evidence: "les transports collectifs, gratuits pour l'occasion, sont autorisés"
+    explanation_vi: "Phương tiện công cộng được miễn phí trong thời gian hạn chế giao thông."
+
+  # médias (5 items)
+  - id: li-c1-0011
+    level: C1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu lis toujours la presse écrite le matin ?"}
+      - {voice: f2, text: "Oui, précisément pour échapper à l'infobésité des réseaux sociaux. Au moins, un éditorial relu par une rédaction offre un recul et une hiérarchisation que les alertes permanentes détruisent."}
+    prompt: "Pourquoi la femme privilégie-t-elle la presse écrite ?"
+    options: ["Elle est systématiquement diffusée avant les sites web.", "Elle ne contient jamais aucune opinion ni prise de position.", "Elle propose du recul et une hiérarchisation de l'information.", "Elle remplace entièrement le besoin de vérifier ses sources."]
+    answer: 2
+    evidence: "un éditorial relu par une rédaction offre un recul et une hiérarchisation"
+    explanation_vi: "Báo in giúp nhìn lại có chiều sâu và phân loại tin chính phụ, tránh bội thực thông tin."
+
+  - id: li-c1-0012
+    level: C1
+    topic: médias
+    format: interview
+    script:
+      - {voice: f1, text: "Comment une rédaction lutte-t-elle concrètement contre la désinformation ?"}
+      - {voice: m1, text: "D'abord en renonçant à la course à l'exclusivité lorsque le temps manque. Mieux vaut publier vingt minutes plus tard après recoupement de deux sources indépendantes que relayer une rumeur exigeant ensuite un démenti pénible."}
+    prompt: "Quelle priorité défend ce journaliste ?"
+    options: ["Publier chaque information avant tous les concurrents directs.", "Multiplier les alertes en continu pour retenir les lecteurs.", "Éviter de consulter des sources indépendantes trop lentes.", "Vérifier et recouper les faits avant de publier rapidement."]
+    answer: 3
+    evidence: "Mieux vaut publier vingt minutes plus tard après recoupement de deux sources indépendantes"
+    explanation_vi: "Thà đăng chậm 20 phút sau khi kiểm chứng chéo hai nguồn độc lập còn hơn chạy theo tin nhanh."
+
+  - id: li-c1-0013
+    level: C1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Ce titre de journal m'a paru particulièrement tendancieux."}
+      - {voice: m2, text: "Je partage ton avis. L'article lui-même nuance pourtant les chiffres, mais beaucoup de lecteurs ne dépassent pas l'accroche, et c'est justement là que le sensationnalisme fausse la perception."}
+    prompt: "Quel décalage relève l'homme ?"
+    options: ["Le titre est sensationnaliste alors que le texte reste nuancé.", "Le texte contredit entièrement les statistiques du ministère.", "Les lecteurs préfèrent désormais lire des rapports techniques.", "La rédaction a publié un article sans aucun titre explicite."]
+    answer: 0
+    evidence: "L'article lui-même nuance pourtant les chiffres, mais beaucoup de lecteurs ne dépassent pas l'accroche"
+    explanation_vi: "Bài viết thực ra nêu rõ sắc thái số liệu, nhưng tiêu đề giật gân làm người đọc hiểu lệch."
+
+  - id: li-c1-0014
+    level: C1
+    topic: médias
+    format: news
+    script:
+      - {voice: m1, text: "Une étude universitaire souligne l'effet de chambre d'écho amplifié par les algorithmes de recommandation : plus un internaute consulte un type d'opinion, moins il se voit exposé à des points de vue contradictoires, ce qui renforce insidieusement ses biais cognitifs."}
+    prompt: "Quel mécanisme met en évidence cette étude ?"
+    options: ["Les algorithmes suppriment les opinions majoritaires en ligne.", "La répétition d'opinions proches réduit l'exposition aux idées contraires.", "Les internautes rejettent spontanément les contenus recommandés.", "La presse universitaire remplace progressivement les réseaux sociaux."]
+    answer: 1
+    evidence: "plus un internaute consulte un type d'opinion, moins il se voit exposé à des points de vue contradictoires"
+    explanation_vi: "Thuật toán lặp lại cùng kiểu quan điểm khiến người dùng ít tiếp xúc góc nhìn trái chiều."
+
+  - id: li-c1-0015
+    level: C1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m1, text: "Le ministère a fermement démenti la fuite évoquée hier soir."}
+      - {voice: f1, text: "Oui, toutefois ce démenti arrive tardivement ; la rumeur ayant déjà atteint des millions de vues, sa portée réelle sur l'opinion risque d'être difficile à corriger."}
+    prompt: "Pourquoi la femme estime-t-elle ce démenti insuffisant ?"
+    options: ["Le communiqué officiel a été rédigé en langue étrangère.", "La presse écrite a refusé de reprendre le texte du ministère officiel.", "La rumeur avait déjà touché un très large public avant la réponse.", "Le ministère a confirmé l'essentiel de la fuite dans la foulée."]
+    answer: 2
+    evidence: "la rumeur ayant déjà atteint des millions de vues, sa portée réelle sur l'opinion risque d'être difficile à corriger."
+    explanation_vi: "Tin đồn đã lan rộng hàng triệu lượt xem trước khi cải chính được đưa ra."
+
+  # santé (5 items)
+  - id: li-c1-0016
+    level: C1
+    topic: santé
+    format: interview
+    script:
+      - {voice: m2, text: "Quels résultats attendez-vous de ce programme national de dépistage ?"}
+      - {voice: f2, text: "Notre objectif dépasse la simple détection : nous voulons repérer les anomalies avant qu'elles n'évoluent vers des pathologies chroniques lourdes, ce qui améliore nettement la qualité de vie tout en allégeant la pression financière sur les hôpitaux."}
+    prompt: "Quel double bénéfice souligne la responsable médicale ?"
+    options: ["Réduire les heures de travail et supprimer les urgences locales.", "Remplacer les généralistes et automatiser les prescriptions.", "Diminuer le prix des médicaments et raccourcir les vacances.", "Améliorer la vie des patients et réduire la charge des hôpitaux."]
+    answer: 3
+    evidence: "améliore nettement la qualité de vie tout en allégeant la pression financière sur les hôpitaux."
+    explanation_vi: "Tầm soát sớm vừa cải thiện chất lượng sống của bệnh nhân vừa giảm gánh nặng tài chính bệnh viện."
+
+  - id: li-c1-0017
+    level: C1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Dans notre département rural, trouver un ophtalmologue relève presque de l'impossible."}
+      - {voice: m1, text: "Malheureusement, le désert médical s'aggrave. Pour endiguer cette tendance, le conseil régional finance désormais des maisons de santé pluridisciplinaires et propose des bourses aux internes acceptant de s'y installer."}
+    prompt: "Quelle solution finance le conseil régional ?"
+    options: ["Des maisons de santé et des bourses pour les jeunes médecins.", "Le remboursement intégral des trajets vers la capitale voisine.", "La fermeture des cliniques privées déficitaires du canton.", "Le recrutement exclusif de spécialistes en téléconsultation."]
+    answer: 0
+    evidence: "finance désormais des maisons de santé pluridisciplinaires et propose des bourses aux internes"
+    explanation_vi: "Hội đồng vùng tài trợ trung tâm y tế đa khoa và cấp học bổng cho bác sĩ nội trú về công tác."
+
+  - id: li-c1-0018
+    level: C1
+    topic: santé
+    format: news
+    script:
+      - {voice: f2, text: "Les autorités sanitaires préconisent un respect rigoureux de la nouvelle posologie pour cet antibiotique. Plusieurs cas d'inefficacité ont en effet été attribués à des interruptions prématurées de traitement, favorisant l'émergence de bactéries résistantes."}
+    prompt: "Qu'entraîne l'interruption prématurée du traitement ?"
+    options: ["Une accélération immédiate de la guérison du patient.", "L'apparition de bactéries résistantes et une baisse d'efficacité.", "La disparition définitive de tous les effets secondaires.", "Une réduction automatique du prix de la boîte en pharmacie."]
+    answer: 1
+    evidence: "des interruptions prématurées de traitement, favorisant l'émergence de bactéries résistantes."
+    explanation_vi: "Ngưng thuốc sớm làm thuốc kém hiệu quả và thúc đẩy vi khuẩn kháng thuốc."
+
+  - id: li-c1-0019
+    level: C1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Le protocole d'urgence a été révisé après l'audit de printemps."}
+      - {voice: f1, text: "Oui, et bien qu'il ait fallu plusieurs semaines de formation supplémentaire, les équipes reconnaissent que les délais de prise en charge des patients vulnérables ont sensiblement diminué."}
+    prompt: "Quel résultat positif est observé après la révision du protocole ?"
+    options: ["Le budget annuel des hôpitaux a été réduit de moitié.", "Les équipes n'ont plus besoin de formations complémentaires.", "Les patients vulnérables sont pris en charge beaucoup plus vite.", "Le nombre de lits d'urgence a doublé dans chaque service."]
+    answer: 2
+    evidence: "les délais de prise en charge des patients vulnérables ont sensiblement diminué."
+    explanation_vi: "Thời gian tiếp nhận và xử trí cho bệnh nhân dễ tổn thương đã giảm đáng kể."
+
+  - id: li-c1-0020
+    level: C1
+    topic: santé
+    format: announcement
+    script:
+      - {voice: m2, text: "Le service de médecine préventive rappelle qu'une conférence consacrée à la sédentarité et au sommeil aura lieu jeudi à dix-huit heures dans l'amphithéâtre central. L'entrée est libre dans la limite des places disponibles, et un temps d'échange avec les chercheurs clôturera la séance."}
+    prompt: "Que propose la fin de la conférence ?"
+    options: ["Une consultation médicale individuelle et gratuite pour chacun.", "La distribution d'un bilan sanguin complet sur ordonnance.", "Une démonstration pratique d'appareils de mesure cardiaque.", "Un moment de discussion ouverte avec les chercheurs invités."]
+    answer: 3
+    evidence: "un temps d'échange avec les chercheurs clôturera la séance."
+    explanation_vi: "Cuối buổi hội thảo sẽ có phần trao đổi với các nhà nghiên cứu."

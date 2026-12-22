@@ -1,0 +1,138 @@
+kind: grammar_notes
+items:
+  - id: gn-c1-nuances-connecteurs
+    level: C1
+    order: 31
+    title: "Articulateurs logiques avancés : concession, restriction et conséquence"
+    body_md: |
+      Ở trình độ C1, ngoài *mais*, *bien que* hay *donc*, bài đọc và bài nghe trang trọng dùng nhiều từ nối sắc thái tinh tế:
+      • **Nhượng bộ (concession):** *quoique* (+ subjonctif), *avoir beau* + nguyên mẫu (dù có cố gắng đến đâu), *quand bien même* (+ conditionnel), *force est de constater que* (buộc phải thừa nhận rằng).
+      • **Hạn chế / điều chỉnh (restriction):** *toutefois*, *néanmoins*, *il n'en demeure pas moins que* (dù vậy vẫn không thể phủ nhận), *du moins* (ít ra thì).
+      • **Hệ quả / nhấn mạnh (conséquence):** *dès lors* (kể từ đó / do đó), *par conséquent*, *aussi* + đảo ngữ ở đầu câu (vì vậy mà).
+      • **Bổ sung lập luận:** *de surcroît* (hơn thế nữa), *en outre*, *qui plus est* (điều đáng nói thêm là).
+    examples:
+      - {fr: "Il a beau multiplier les arguments, l'assemblée reste sceptique.", vi: "Dù ông ấy có đưa ra nhiều lập luận đến đâu, hội đồng vẫn hoài nghi."}
+      - {fr: "Cette réforme est coûteuse ; aussi convient-il d'en évaluer les retombées à long terme.", vi: "Cải cách này tốn kém; vì vậy cần đánh giá tác động dài hạn của nó."}
+      - {fr: "Les résultats sont encourageants ; il n'en demeure pas moins que des inégalités persistent.", vi: "Kết quả rất đáng khích lệ; tuy nhiên vẫn không thể phủ nhận sự bất bình đẳng."}
+    pitfalls_vi: |
+      • *Quoique* (mặc dù, viết liền) + subjonctif khác với *quoi que* (bất kể điều gì, viết rời).
+      • *Aussi* ở đầu mệnh đề mang nghĩa « vì vậy nên » BẮT BUỘC đảo ngữ: *aussi avons-nous décidé...*
+      • *Quand bien même* luôn đi với **conditionnel** chứ không dùng subjonctif.
+    quick_check:
+      - id: gn-c1-nuances-connecteurs-qc1
+        prompt: "___ il ait reconnu son erreur, la sanction a été maintenue."
+        options: ["Quoiqu'", "Parce qu'", "Puisqu'", "Dès lors"]
+        answer: 0
+        explanation_vi: "Quoique (mặc dù) đi với subjonctif (ait reconnu) diễn tả sự nhượng bộ."
+      - id: gn-c1-nuances-connecteurs-qc2
+        prompt: "Les délais sont courts ; aussi ___ agir sans tarder."
+        options: ["nous devons", "faut-il", "il faut", "devons"]
+        answer: 1
+        explanation_vi: "Sau aussi đầu mệnh đề (= do đó), bắt buộc đảo ngữ: aussi faut-il."
+      - id: gn-c1-nuances-connecteurs-qc3
+        prompt: "Elle a ___ s'excuser, ses collègues demeurent blessés."
+        options: ["eu beau", "bien que", "malgré", "quand même"]
+        answer: 0
+        explanation_vi: "Avoir beau + nguyên mẫu: dù có cố làm gì đi nữa, kết quả vẫn không đổi."
+
+  - id: gn-c1-subjonctif-passe
+    level: C1
+    order: 32
+    title: "Le subjonctif passé et l'expression de l'antériorité"
+    body_md: |
+      **Subjonctif passé** = trợ động từ *avoir / être* ở subjonctif présent + quá khứ phân từ (*qu'il ait fini*, *qu'elle soit partie*).
+      • Dùng để diễn tả một hành động **đã hoàn thành trước** thời điểm của động từ chính trong các cấu trúc đòi hỏi subjonctif: cảm xúc (*être ravi que*, *regretter que*), nghi ngờ (*douter que*), nhượng bộ (*bien que*, *quoique*), thời gian (*avant que*, *jusqu'à ce que*).
+      • Lưu ý **chủ ngữ trùng nhau**: thay *je regrette que j'aie oublié* bằng infinitif passé *je regrette d'avoir oublié*.
+      • Trong văn bản rất trang trọng có thể gặp *subjonctif imparfait* (chỉ cần nhận diện khi đọc hiểu, ví dụ *qu'il fût*, *qu'elle eût*).
+    examples:
+      - {fr: "Le ministre regrette que le rapport n'ait pas été publié plus tôt.", vi: "Bộ trưởng lấy làm tiếc rằng báo cáo đã không được công bố sớm hơn."}
+      - {fr: "Nous partirons dès qu'il est prêt, mais vérifiez qu'il ait bien éteint les lumières.", vi: "Chúng ta sẽ đi ngay khi anh ấy sẵn sàng, nhưng hãy kiểm tra chắc chắn anh ấy đã tắt đèn."}
+      - {fr: "Il semble peu probable qu'une telle décision ait pu être prise sans concertation.", vi: "Có vẻ khó tin rằng một quyết định như vậy lại được đưa ra mà không tham vấn."}
+    pitfalls_vi: |
+      • Quên hợp giống/số khi dùng *être*: *je suis étonné qu'elle soit **revenue** si vite*.
+      • *Avant que* có thể kèm *ne explétif* không mang nghĩa phủ định: *avant qu'il ne soit parti*.
+      • Đừng dùng *après que* với subjonctif trong chuẩn ngữ pháp viết (dùng indicatif: *après qu'il a parlé*).
+    quick_check:
+      - id: gn-c1-subjonctif-passe-qc1
+        prompt: "Je doute que les experts ___ déjà cette hypothèse."
+        options: ["ont écarté", "aient écarté", "écartent", "écarteraient"]
+        answer: 1
+        explanation_vi: "Douter que + hành động đã xong trước hiện tại → subjonctif passé (aient écarté)."
+      - id: gn-c1-subjonctif-passe-qc2
+        prompt: "Elle est ravie que sa candidature ___ retenue par le jury."
+        options: ["a été", "soit", "ait été", "fût"]
+        answer: 2
+        explanation_vi: "Thể bị động ở subjonctif passé: ait été + retenue."
+      - id: gn-c1-subjonctif-passe-qc3
+        prompt: "Bien qu'elle ___ tôt ce matin, elle est arrivée après la réunion."
+        options: ["soit partie", "a parti", "est partie", "partirait"]
+        answer: 0
+        explanation_vi: "Bien que + partir (chia với être, chủ ngữ elle) ở subjonctif passé → soit partie."
+
+  - id: gn-c1-participe-present
+    level: C1
+    order: 33
+    title: "Participe présent, adjectif verbal et gérondif"
+    body_md: |
+      Trong báo chí và văn học thuật C1, ba dạng đuôi *-ant* này rất hay bị nhầm:
+      • **Participe présent** (LUÔN bất biến): diễn tả hành động hoặc nguyên nhân, thường thay mệnh đề *qui + verbe* hoặc *comme*. Ví dụ: *Les candidats **possédant** une expérience…*
+      • **Adjectif verbal** (HỢP giống/số như tính từ): chỉ phẩm chất, trạng thái lâu dài. Một số từ đổi chính tả: *fatigant / fatiguant*, *négligent / négligeant*, *convaincant / convainquant*, *précédent / précédant*.
+      • **Gérondif** (*en + -ant*): luôn đồng chủ ngữ với mệnh đề chính, diễn tả tính đồng thời, cách thức hoặc điều kiện.
+    examples:
+      - {fr: "Les études démontrant ce lien restent toutefois peu nombreuses.", vi: "Các nghiên cứu chứng minh mối liên hệ này tuy nhiên vẫn còn ít."}
+      - {fr: "Cette argumentation est particulièrement convaincante face aux critiques.", vi: "Lập luận này đặc biệt thuyết phục trước các ý kiến chỉ trích."}
+      - {fr: "En agissant de concert, les municipalités réduiront sensiblement les émissions.", vi: "Bằng cách phối hợp hành động, các đô thị sẽ giảm đáng kể lượng khí thải."}
+    pitfalls_vi: |
+      • *Différent* (khác nhau, tính từ) vs *différant* (hoãn lại, phân từ hiện tại); *excellant* vs *excellent*.
+      • Nếu có bổ ngữ theo sau (*une équipe **convainquant** les juges*), đó là động từ → participe présent bất biến.
+      • Gérondif đòi hỏi cùng chủ ngữ: *En entrant, j'ai vu...* (không dùng khi hai vế khác chủ ngữ).
+    quick_check:
+      - id: gn-c1-participe-present-qc1
+        prompt: "Les journalistes ___ cette affaire ont publié un nouveau dossier."
+        options: ["suivants", "suivant", "suivantes", "suivaient"]
+        answer: 1
+        explanation_vi: "Có bổ ngữ trực tiếp (cette affaire) → participe présent bất biến: suivant."
+      - id: gn-c1-participe-present-qc2
+        prompt: "La directrice a présenté une stratégie ___ à l'ensemble du conseil."
+        options: ["convainquant", "convainquante", "convaincante", "convaincants"]
+        answer: 2
+        explanation_vi: "Tính từ chỉ tính chất (thuyết phục) hợp với stratégie (giống cái) → convaincante."
+      - id: gn-c1-participe-present-qc3
+        prompt: "Les années ___, la région avait connu une forte sécheresse."
+        options: ["précédant", "précédentes", "précédents", "précédente"]
+        answer: 1
+        explanation_vi: "Adjectif verbal hợp với les années (giống cái số nhiều) → précédentes."
+
+  - id: gn-c1-registre-soutenu
+    level: C1
+    order: 34
+    title: "Registre soutenu : inversion, ne explétif et tournures impersonnelles"
+    body_md: |
+      Văn phong trang trọng C1 (diễn văn, xã luận, thông cáo chính thức) thường có ba đặc điểm:
+      • **Đảo ngữ sau trạng từ mở đầu câu:** *à peine*, *peut-être*, *sans doute*, *en vain*, *ainsi*, *du moins*. Ví dụ: *À peine le décret fut-il signé que…*
+      • **Ne explétif** (không mang nghĩa phủ định!): xuất hiện trong văn viết sau *craindre que*, *avoir peur que*, *à moins que*, *avant que*, *de peur que*, hoặc so sánh hơn (*plus grand que je ne pensais*).
+      • **Cấu trúc vô nhân xưng trang trọng:** *il convient de* (nên), *il importe de* (điều quan trọng là), *il s'avère que* (hóa ra là), *il en va de* (liên quan đến).
+    examples:
+      - {fr: "Peut-être conviendrait-il de revoir entièrement ce calendrier de vaccination.", vi: "Có lẽ nên xem xét lại toàn bộ lịch tiêm chủng này."}
+      - {fr: "Les chercheurs craignent que cette souche ne résiste aux traitements actuels.", vi: "Các nhà nghiên cứu lo ngại chủng này có thể kháng lại các phương pháp điều trị hiện nay."}
+      - {fr: "À peine la loi a-t-elle été votée que les recours se sont multipliés.", vi: "Vừa mới thông qua luật thì các đơn khiếu kiện đã tăng nhanh."}
+    pitfalls_vi: |
+      • Đừng dịch *ne* sau *craindre que* / *avant que* thành « không » — nó chỉ làm câu mang sắc thái trang trọng.
+      • Với chủ ngữ là danh từ, đảo ngữ lặp lại đại từ: *À peine **le rapport** fut-**il** remis…*
+      • Chú ý *à moins que* luôn đi với subjonctif (và thường kèm *ne* explétif): *à moins qu'il ne pleuve*.
+    quick_check:
+      - id: gn-c1-registre-soutenu-qc1
+        prompt: "Je crains que le délai ___ trop court pour analyser les échantillons."
+        options: ["ne soit", "n'est pas", "est", "sera"]
+        answer: 0
+        explanation_vi: "Craindre que đòi hỏi subjonctif và có thể kèm ne explétif (không mang nghĩa phủ định): ne soit."
+      - id: gn-c1-registre-soutenu-qc2
+        prompt: "En vain ___ d'apaiser les tensions entre les deux services."
+        options: ["a-t-il tenté", "il a tenté", "tentait", "il tenterait"]
+        answer: 0
+        explanation_vi: "Mở đầu bằng en vain (vô ích) trong văn trang trọng → đảo ngữ: a-t-il tenté."
+      - id: gn-c1-registre-soutenu-qc3
+        prompt: "Après vérification, il ___ que le protocole initial comportait une faille."
+        options: ["convient", "s'avère", "importe", "demeure"]
+        answer: 1
+        explanation_vi: "Il s'avère que = hóa ra là, thực tế cho thấy rằng."

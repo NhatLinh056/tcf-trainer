@@ -2,13 +2,20 @@ import { useState } from 'react'
 import { tokenize } from '../lib/tokenize'
 import WordPopover from './WordPopover'
 
+interface Props {
+  text: string
+  as?: 'div' | 'p' | 'span'
+  className?: string
+}
+
 /** French text where every word can be clicked to see its meaning. */
-export default function ClickableText({ text }: { text: string }) {
+export default function ClickableText({ text, as = 'div', className = 'fr reading-text' }: Props) {
   const [open, setOpen] = useState<{ word: string; index: number } | null>(null)
   const tokens = tokenize(text)
+  const Tag = as
 
   return (
-    <div className="fr reading-text">
+    <Tag className={className}>
       {tokens.map((token, index) =>
         token.word ? (
           <span key={index} className="word-wrap">
@@ -25,6 +32,6 @@ export default function ClickableText({ text }: { text: string }) {
           <span key={index}>{token.text}</span>
         ),
       )}
-    </div>
+    </Tag>
   )
 }

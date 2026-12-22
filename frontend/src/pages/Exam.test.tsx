@@ -5,6 +5,7 @@ import { mockApi, renderWithProviders } from '../test/utils'
 import Exam from './Exam'
 
 beforeEach(() => {
+  localStorage.clear()
   vi.useFakeTimers({ shouldAdvanceTime: true })
 })
 afterEach(() => {
@@ -59,4 +60,29 @@ it('says when no exam form exists yet', async () => {
   mockApi({ 'GET /api/exams': () => [] })
   renderWithProviders(<Exam />)
   expect(await screen.findByText(/Chưa có đề thi thử/)).toBeInTheDocument()
+})
+
+it('resumes an interrupted sitting after remount', async () => {
+  const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+  mockApi({
+    'GET /api/exams': () => [{ form: 'A', counts: { listening: 2, structures: 0, reading: 0 }, taken: false, released: false }],
+    'GET /api/exams/active': () => ({
+      session_id: 9, form: 'A', day: '2027-01-10', started_at: '2027-01-10T08:00:00Z',
+      sections: [{ section: 'listening', minutes: 5, question_ids: ['q1', 'q2'] }],
+      answered_ids: ['q1'],
+    }),
+    'GET /api/questions/q2': () => question('q2', 'listening'),
+    'POST /api/attempts': () => ({ correct: true, answer: 0, explanation_vi: 'ok', transcript: null,
+      grammar_note_id: null, section_rating: 260 }),
+    'POST /api/exams/9/finish': () => ({ session_id: 9, form: 'A', sections: [
+      { section: 'listening', total: 2, answered: 2, correct: 2, score: 350, se: 40, level: 'B1' },
+    ] }),
+  })
+  renderWithProviders(<Exam />)
+  expect(await screen.findByText(/Bạn đang làm dở/)).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Tiếp tục làm bài' }))
+  await user.click(screen.getByRole('button', { name: 'Bắt đầu' }))
+  expect(await screen.findByText('Câu q2')).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: /un$/ }))
+  expect(await screen.findByText(/350 ± 40/)).toBeInTheDocument()
 })

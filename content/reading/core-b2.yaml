@@ -14,16 +14,19 @@ items:
         prompt: "Quel effet positif les enseignants observent-ils ?"
         options: ["Les notes ont nettement augmenté.", "Les parents sont plus présents.", "Les élèves lisent davantage.", "Les élèves sont plus attentifs."]
         answer: 3
+        evidence: "Selon les enseignants, les élèves sont plus concentrés en classe"
         explanation_vi: "Giáo viên thấy học sinh « plus concentrés en classe » (tập trung hơn). Chưa thể nói điểm số tăng."
       - id: re-b2-0001-q2
         prompt: "Que craignent certains parents ?"
         options: ["Que leur enfant perde son téléphone", "Que les casiers coûtent cher aux familles", "Que les élèves s'ennuient pendant les pauses", "Ne pas pouvoir contacter leur enfant"]
         answer: 3
+        evidence: "Certains parents s'inquiètent de ne pas pouvoir joindre leur enfant en cas de problème"
         explanation_vi: "« Ne pas pouvoir joindre leur enfant en cas de problème » = không liên lạc được với con khi có chuyện."
       - id: re-b2-0001-q3
         prompt: "Quelle est la position des chercheurs ?"
         options: ["Le dispositif est inefficace.", "Il faut l'étendre à toutes les écoles.", "Les résultats scolaires ont baissé.", "Il est trop tôt pour conclure."]
         answer: 3
+        evidence: "l'expérience est encore trop récente pour mesurer un effet réel sur les résultats scolaires."
         explanation_vi: "« L'expérience est encore trop récente pour mesurer un effet réel » = còn quá sớm để kết luận."
 
   - id: re-b2-0002
@@ -43,16 +46,19 @@ items:
         prompt: "Quel est le but de cette lettre ?"
         options: ["Remercier la maire pour la modernisation", "Proposer d'ouvrir une supérette", "Se plaindre des horaires de la supérette", "Demander une consultation des habitants"]
         answer: 3
+        evidence: "je vous demande d'organiser au moins une réunion publique avant toute décision définitive"
         explanation_vi: "Ông yêu cầu « organiser au moins une réunion publique » để người dân được nêu ý kiến."
       - id: re-b2-0002-q2
         prompt: "Selon l'auteur, pourquoi le bureau de poste est-il important ?"
         options: ["C'est le seul commerce du village.", "Il emploie beaucoup d'habitants.", "Il joue un rôle social et pratique.", "Il est récent et moderne."]
         answer: 2
+        evidence: "C'est l'endroit où l'on retire de l'argent, où l'on demande conseil pour une démarche administrative, où l'on croise ses voisins."
         explanation_vi: "Bưu điện là nơi rút tiền, hỏi thủ tục và gặp hàng xóm: vừa có vai trò thực tế vừa có vai trò xã hội."
       - id: re-b2-0002-q3
         prompt: "Quelle est l'attitude de l'auteur face aux difficultés financières ?"
         options: ["Il les nie.", "Il n'en parle pas.", "Il les reconnaît.", "Il propose de les payer."]
         answer: 2
+        evidence: "Je ne nie pas les difficultés financières du service postal."
         explanation_vi: "« Je ne nie pas les difficultés financières » = tôi không phủ nhận, tức là ông thừa nhận chúng."
 
   - id: re-b2-0003
@@ -69,16 +75,19 @@ items:
         prompt: "Comment la plupart des livreurs sont-ils payés ?"
         options: ["À chaque livraison effectuée", "Avec un salaire mensuel fixe", "À l'heure", "Par les restaurants"]
         answer: 0
+        evidence: "sans salaire fixe ni congés payés, et sont rémunérés à la course."
         explanation_vi: "« Rémunérés à la course » = được trả theo từng chuyến giao hàng."
       - id: re-b2-0003-q2
         prompt: "Quel argument les plateformes avancent-elles ?"
         options: ["La liberté d'organiser son temps", "La sécurité de l'emploi à long terme", "Des revenus plus élevés qu'ailleurs", "Une meilleure protection sociale"]
         answer: 0
+        evidence: "chacun choisirait ses horaires et pourrait travailler autant qu'il le souhaite."
         explanation_vi: "Các nền tảng nói về tự do: « chacun choisirait ses horaires » (mỗi người tự chọn giờ làm)."
       - id: re-b2-0003-q3
         prompt: "Que critiquent les syndicats ?"
         options: ["Le manque de commandes le soir en semaine", "La dépendance des livreurs aux algorithmes", "Le prix élevé des vélos électriques", "Les décisions de justice contre les plateformes"]
         answer: 1
+        evidence: "les livreurs dépendent entièrement des algorithmes"
         explanation_vi: "Công đoàn nói người giao hàng « dépendent entièrement des algorithmes » (hoàn toàn phụ thuộc thuật toán)."
 
   - id: re-b2-0004
@@ -98,16 +107,19 @@ items:
         prompt: "Pourquoi l'entreprise déménage-t-elle ?"
         options: ["Le loyer actuel a fortement augmenté.", "Les bureaux actuels sont sous-utilisés.", "L'entreprise embauche beaucoup.", "Le quartier de la gare est plus prestigieux."]
         answer: 1
+        evidence: "en moyenne, seuls 60 % des postes sont occupés chaque jour."
         explanation_vi: "Vì làm việc từ xa, « seuls 60 % des postes sont occupés » (chỉ 60 % chỗ ngồi được dùng)."
       - id: re-b2-0004-q2
         prompt: "Qu'est-ce qui change dans les nouveaux bureaux ?"
         options: ["Le télétravail sera supprimé pour tout le monde.", "Il n'y aura plus de salles de réunion.", "Les salariés n'auront plus de place fixe.", "Les casiers individuels seront supprimés."]
         answer: 2
+        evidence: "il n'y aura plus de places attribuées, et chacun réservera son poste la veille via l'application interne."
         explanation_vi: "« Il n'y aura plus de places attribuées » = không còn chỗ ngồi cố định; mỗi người đặt chỗ hôm trước."
       - id: re-b2-0004-q3
         prompt: "À quoi serviront les ateliers d'avril ?"
         options: ["Former les salariés à l'application", "Recueillir l'avis des salariés", "Choisir le nouveau quartier", "Présenter le nouveau directeur"]
         answer: 1
+        evidence: "Vos remarques nous aideront à aménager les lieux au mieux."
         explanation_vi: "« Vos remarques nous aideront à aménager les lieux » = các buổi trao đổi để lắng nghe ý kiến nhân viên."
 
   - id: re-b2-0005
@@ -124,14 +136,17 @@ items:
         prompt: "Qu'est-ce qu'un « îlot de chaleur urbain » ?"
         options: ["Un parc où l'on se rafraîchit pendant les fortes chaleurs", "Une ville située dans le sud, où il fait chaud toute l'année", "Une zone de la ville qui reste plus chaude à cause des matériaux", "Un quartier sans bâtiments ni routes goudronnées"]
         answer: 2
+        evidence: "Le béton et l'asphalte accumulent la chaleur pendant la journée et la restituent la nuit"
         explanation_vi: "Bê tông và nhựa đường giữ nhiệt ban ngày và tỏa ra ban đêm, làm khu đô thị nóng hơn."
       - id: re-b2-0005-q2
         prompt: "Pourquoi repeint-on certains toits en blanc ?"
         options: ["Pour renvoyer la lumière du soleil", "Pour les rendre plus beaux", "Pour y planter des végétaux", "Pour économiser la peinture"]
         answer: 0
+        evidence: "D'autres villes repeignent les toits en blanc pour réfléchir le soleil."
         explanation_vi: "« Pour réfléchir le soleil » = để phản chiếu ánh nắng."
       - id: re-b2-0005-q3
         prompt: "Quelle limite de la végétalisation est mentionnée ?"
         options: ["Les arbres coûtent trop cher aux petites communes.", "Les habitants n'aiment pas les arbres dans leur rue.", "Les arbres mettent longtemps à être efficaces.", "Les arbres augmentent la température la nuit."]
         answer: 2
+        evidence: "un arbre planté aujourd'hui ne sera vraiment efficace que dans quinze ou vingt ans."
         explanation_vi: "« Un arbre planté aujourd'hui ne sera vraiment efficace que dans quinze ou vingt ans » = cây cần 15–20 năm mới phát huy hiệu quả."

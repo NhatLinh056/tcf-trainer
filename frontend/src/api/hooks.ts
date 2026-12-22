@@ -13,7 +13,7 @@ export function useSaveProfile() {
     mutationFn: (body: ProfileIn) => unwrap(api.PUT('/api/profile', { body })),
     onSuccess: (profile) => {
       qc.setQueryData(['profile'], profile)
-      qc.invalidateQueries({ queryKey: ['today'] })
+      for (const key of ['today', 'path', 'stats']) void qc.invalidateQueries({ queryKey: [key] })
     },
   })
 }

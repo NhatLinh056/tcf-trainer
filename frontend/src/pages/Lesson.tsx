@@ -2,12 +2,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
+import ClickableText from '../components/ClickableText'
 import NoteText from '../components/NoteText'
 import QuestionCard from '../components/QuestionCard'
 import { localDay } from '../lib/today'
 
 function PlayButton({ src, label }: { src: string; label: string }) {
-  const audio = useRef<HTMLAudioElement | null>(null)
+  const audio = useRef<{ src: string; el: HTMLAudioElement } | null>(null)
   return (
     <button
       type="button"
@@ -15,9 +16,12 @@ function PlayButton({ src, label }: { src: string; label: string }) {
       aria-label={`Nghe: ${label}`}
       title="Nghe"
       onClick={() => {
-        audio.current ??= new Audio(src)
-        audio.current.currentTime = 0
-        void audio.current.play()
+        if (!audio.current || audio.current.src !== src) {
+          audio.current = { src, el: new Audio(src) }
+        }
+        audio.current.el.currentTime = 0
+        const p = audio.current.el.play()
+        if (p && typeof p.catch === 'function') p.catch(() => {})
       }}
     >
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
@@ -27,11 +31,20 @@ function PlayButton({ src, label }: { src: string; label: string }) {
 
 export default function Lesson() {
   const { noteId = '' } = useParams()
+  return <LessonBody key={noteId} noteId={noteId} />
+}
+
+function LessonBody({ noteId }: { noteId: string }) {
   const qc = useQueryClient()
   const [step, setStep] = useState(0)
   const note = useQuery({
     queryKey: ['grammar-note', noteId],
     queryFn: () => unwrap(api.GET('/api/grammar-notes/{note_id}', { params: { path: { note_id: noteId } } })),
+  })
+  const notes = useQuery({
+    queryKey: ['grammar-notes'],
+    queryFn: () => unwrap(api.GET('/api/grammar-notes')),
+    enabled: Boolean(note.data),
   })
   const done = useMutation({
     mutationFn: () => unwrap(api.POST('/api/lessons/{note_id}/done', {
@@ -52,6 +65,10 @@ export default function Lesson() {
   if (note.error) return <p className="error">{note.error.message}</p>
   if (!note.data) return <p className="muted">Đang tải…</p>
   const n = note.data
+  const sameCategory = (notes.data ?? []).filter((item) => item.category === n.category)
+  const currentIdx = sameCategory.findIndex((item) => item.id === noteId)
+  const prevNote = currentIdx > 0 ? sameCategory[currentIdx - 1] : null
+  const nextNote = currentIdx >= 0 && currentIdx + 1 < sameCategory.length ? sameCategory[currentIdx + 1] : null
 
   return (
     <article className="lesson">
@@ -69,7 +86,7 @@ export default function Lesson() {
             {n.examples.map((ex) => (
               <li key={ex.fr}>
                 {ex.audio_url ? <PlayButton src={ex.audio_url} label={ex.fr} /> : <span className="play-gap" />}
-                <span className="fr ex-fr">{ex.fr}</span>
+                <ClickableText as="span" className="fr ex-fr" text={ex.fr} />
                 <span className="ex-vi">{ex.vi}</span>
               </li>
             ))}
@@ -88,7 +105,8 @@ export default function Lesson() {
         <section className="feedback ok" aria-live="polite">
           <h3>Đã học xong bài này.</h3>
           <div className="actions">
-            <Link className="button" to="/path">Về lộ trình</Link>
+            {nextNote && <Link className="button" to={`/knowledge/${nextNote.id}`}>Bài tiếp: {nextNote.title}</Link>}
+            <Link className={nextNote ? 'button secondary' : 'button'} to="/path">Về lộ trình</Link>
             <Link className="button secondary" to="/knowledge">Bài khác</Link>
           </div>
         </section>
@@ -106,6 +124,13 @@ export default function Lesson() {
         </div>
       )}
       {done.error && <p className="error">{done.error.message}</p>}
+
+      {(prevNote || nextNote) && (
+        <nav className="lesson-nav" aria-label="Chuyển bài">
+          {prevNote ? <Link to={`/knowledge/${prevNote.id}`}>← {prevNote.title}</Link> : <span />}
+          {nextNote ? <Link to={`/knowledge/${nextNote.id}`}>{nextNote.title} →</Link> : <span />}
+        </nav>
+      )}
     </article>
   )
 }

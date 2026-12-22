@@ -1,0 +1,49 @@
+kind: dictation
+items:
+  - id: di-c1-0001
+    level: C1
+    topic: société
+    title: "L'équité intergénérationnelle"
+    voice: m1
+    sentences:
+      - "Force est de constater que la cohésion sociale repose sur un équilibre fragile entre les générations."
+      - "Quoique les dispositifs d'aide se soient multipliés, la précarité demeure palpable chez les jeunes diplômés."
+      - "Il n'en demeure pas moins que l'accès au logement constitue un enjeu déterminant pour leur autonomie."
+      - "Aussi convient-il de repenser les politiques publiques afin d'éviter un clivage durable."
+      - "Sans concertation approfondie, toute réforme ambitieuse risque de se heurter à une vive opposition."
+
+  - id: di-c1-0002
+    level: C1
+    topic: environnement
+    title: "Vers une sobriété pérenne"
+    voice: f2
+    sentences:
+      - "Face à la multiplication des canicules, la résilience des villes devient une priorité absolue."
+      - "Les scientifiques craignent que les nappes phréatiques ne peinent à se recharger durablement."
+      - "En limitant l'artificialisation des terres, les collectivités contribuent à atténuer les inondations."
+      - "Il importe d'enrayer l'érosion des sols avant que les pertes agricoles ne deviennent irrémédiables."
+      - "La sobriété énergétique ne saurait être réduite à une simple contrainte passagère."
+
+  - id: di-c1-0003
+    level: C1
+    topic: médias
+    title: "L'épreuve de la désinformation"
+    voice: m2
+    sentences:
+      - "Dans un contexte d'infobésité, le recoupement méthodique des sources s'avère indispensable."
+      - "Les algorithmes enfermant les usagers dans des chambres d'écho renforcent leurs biais cognitifs."
+      - "Certains titres tendancieux privilégient le sensationnalisme au détriment de la déontologie."
+      - "Les rédactions ont beau publier des démentis rigoureux, la rumeur conserve souvent une vaste portée."
+      - "Seule une éducation critique aux médias permettra de préserver la crédibilité du débat public."
+
+  - id: di-c1-0004
+    level: C1
+    topic: santé
+    title: "Prévention et santé publique"
+    voice: f1
+    sentences:
+      - "Les essais cliniques récents confirment l'efficacité remarquable de ce nouveau protocole de soins."
+      - "Les autorités sanitaires préconisent un dépistage précoce afin de limiter les complications chroniques."
+      - "À peine la campagne d'immunisation a-t-elle débuté que les centres ruraux ont affiché complet."
+      - "Il est regrettable que certains déserts médicaux entravent encore l'égalité d'accès aux spécialistes."
+      - "En luttant contre la sédentarité, on réduit sensiblement les risques liés à la surcharge pondérale."

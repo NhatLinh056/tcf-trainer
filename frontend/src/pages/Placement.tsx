@@ -22,6 +22,7 @@ export default function Placement() {
       >,
   })
 
+  if (ids.isError) return <p className="error">{ids.error.message}</p>
   if (!ids.data) return <p className="muted">Đang tải…</p>
   const list = ids.data.question_ids
 
@@ -32,8 +33,9 @@ export default function Placement() {
   }
 
   async function finish() {
-    await qc.invalidateQueries({ queryKey: ['profile'] })
-    await qc.invalidateQueries({ queryKey: ['today'] })
+    for (const key of ['profile', 'today', 'path', 'stats']) {
+      await qc.invalidateQueries({ queryKey: [key] })
+    }
     navigate('/')
   }
 
@@ -84,7 +86,12 @@ export default function Placement() {
       ) : (
         <p className="muted">Đang tính kết quả…</p>
       )}
-      {complete.error && <p className="error">{complete.error.message}</p>}
+      {complete.error && (
+        <div className="error">
+          <p>{complete.error.message}</p>
+          <button type="button" onClick={() => complete.mutate()} disabled={complete.isPending}>Thử lại</button>
+        </div>
+      )}
     </>
   )
 }

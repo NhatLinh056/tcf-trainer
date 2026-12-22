@@ -14,23 +14,27 @@ import math
 import random
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
-from typing import Any
+from typing import Any, Literal
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from tcf.content.models import Dictation, GrammarNote, Passage, Question, Unit
+from tcf.content.models import Dictation, GrammarNote, Passage, Question, QuestionBookmark, Unit
 from tcf.content.pool import practice_filter
 from tcf.dictation.models import DictationAttempt
-from tcf.path.models import LessonView
-from tcf.path.service import current_unit, unit_pool
+from tcf.path.models import ExternalListening, LessonView
+from tcf.path.service import current_unit, unit_pool_tiers
 from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import get_rating
 from tcf.profile.service import get_profile
 from tcf.rating import LEVEL_RATING, START_RATING, expected
+from tcf.sources.lexicon import LEVELS
 from tcf.vocab.models import VocabCard, VocabReview
 from tcf.vocab.router import pick_new_entries
+
+PracticeStatus = Literal["all", "unseen", "mistakes", "bookmarked"]
 
 SHARES = {"listening": 0.25, "dictation": 0.20, "vocab": 0.20, "structures": 0.15,
           "reading": 0.20}
@@ -49,12 +53,51 @@ EXPLORE_BELOW = 5  # topic attempts under which a topic gets an exploration bonu
 RETRY_DAYS = (2, 7)  # a failed item comes back after 2 days, then 7 after a second failure
 
 
-def plan_counts(minutes: int, due: int) -> dict[str, int]:
-    """Number of items per task for ``minutes`` of study with ``due`` vocabulary reviews."""
-    def n(kind: str, share: str) -> int:
-        return math.floor(minutes * SHARES[share] / COSTS[kind])
+def dynamic_shares(
+    ratings: dict[str, float], target_level: str, days_left: int | None
+) -> dict[str, float]:
+    """Adjust daily study shares toward weak skills and final-month exam sprint.
 
-    budget = minutes * SHARES["vocab"]
+    Returns exact ``SHARES`` when section ratings are equal and ``days_left`` is not
+    within the final 28 days.
+    """
+    del target_level
+    result = dict(SHARES)
+    secs = ("listening", "structures", "reading")
+    vals = {s: ratings[s] for s in secs if s in ratings}
+    shifted = False
+    if len(vals) == 3:
+        strongest = max(vals, key=lambda s: vals[s])
+        weakest = min(vals, key=lambda s: vals[s])
+        spread = vals[strongest] - vals[weakest]
+        if spread >= 30.0:
+            delta = min(0.06, spread / 2000.0 * 1.5)
+            result[weakest] += delta
+            result[strongest] -= delta
+            shifted = True
+    if days_left is not None and days_left <= 28:
+        result["vocab"] -= 0.05
+        result["dictation"] -= 0.03
+        result["listening"] += 0.04
+        result["reading"] += 0.04
+        shifted = True
+    if not shifted:
+        return dict(SHARES)
+    clamped = {k: max(0.10, min(0.35, v)) for k, v in result.items()}
+    total = sum(clamped.values())
+    return {k: v / total for k, v in clamped.items()}
+
+
+def plan_counts(
+    minutes: int, due: int, shares: dict[str, float] | None = None
+) -> dict[str, int]:
+    """Number of items per task for ``minutes`` of study with ``due`` vocabulary reviews."""
+    active = shares or SHARES
+
+    def n(kind: str, share: str) -> int:
+        return math.floor(minutes * active[share] / COSTS[kind])
+
+    budget = minutes * active["vocab"]
     review = min(due, math.floor(budget / COSTS["vocab_review"]))
     rest = budget - review * COSTS["vocab_review"]
     return {
@@ -147,7 +190,15 @@ def retry_tier(answers: list[tuple[bool, date]], day: date) -> int:
     return 1 if (day - last).days >= wait else 2
 
 
-def _picks(session: Session, section: str, day: date) -> list[Pick]:
+def _picks(
+    session: Session,
+    section: str,
+    day: date,
+    fmt: str | None = None,
+    level: str | None = None,
+    topic: str | None = None,
+    status: PracticeStatus = "all",
+) -> list[Pick]:
     if section == "dictation":
         seen = {
             did: float(acc) for did, acc in session.execute(
@@ -155,8 +206,13 @@ def _picks(session: Session, section: str, day: date) -> list[Pick]:
                 .where(DictationAttempt.day <= day).group_by(DictationAttempt.dictation_id)
             )
         }
+        d_stmt = select(Dictation).where(practice_filter(Dictation))
+        if level is not None:
+            d_stmt = d_stmt.where(Dictation.level == level)
+        if topic is not None:
+            d_stmt = d_stmt.where(Dictation.topic == topic)
         picks = []
-        for d in session.scalars(select(Dictation).where(practice_filter(Dictation))):
+        for d in session.scalars(d_stmt):
             difficulty = float(LEVEL_RATING[d.level])
             if d.id in seen:
                 difficulty += 100 * (0.9 - seen[d.id])
@@ -165,12 +221,37 @@ def _picks(session: Session, section: str, day: date) -> list[Pick]:
                               item_ids=[d.id], size=len(d.sentences)))
         return picks
     history = _question_history(session, day)
+    bookmarked_ids = (
+        set(session.scalars(select(QuestionBookmark.question_id)))
+        if status == "bookmarked"
+        else set()
+    )
+
+    def matches_status(qid: str) -> bool:
+        if status == "unseen":
+            return qid not in history
+        if status == "mistakes":
+            answers = history.get(qid, [])
+            return bool(answers) and not answers[-1][0]
+        if status == "bookmarked":
+            return qid in bookmarked_ids
+        return True
+
     if section == "reading":
         usable = {q.id: q for q in session.scalars(
             select(Question).where(practice_filter(Question), Question.section == "reading"))}
+        stmt = select(Passage).where(practice_filter(Passage))
+        if fmt is not None:
+            stmt = stmt.where(Passage.format == fmt)
+        if level is not None:
+            stmt = stmt.where(Passage.level == level)
+        if topic is not None:
+            stmt = stmt.where(Passage.topic == topic)
         picks = []
-        for p in session.scalars(select(Passage).where(practice_filter(Passage))):
-            questions = [usable[q.id] for q in p.questions if q.id in usable]
+        for p in session.scalars(stmt):
+            questions = [
+                usable[q.id] for q in p.questions if q.id in usable and matches_status(q.id)
+            ]
             if questions:
                 tier = min(retry_tier(history.get(q.id, []), day) for q in questions)
                 difficulty = sum(q.difficulty for q in questions) / len(questions)
@@ -178,13 +259,95 @@ def _picks(session: Session, section: str, day: date) -> list[Pick]:
                                   item_ids=[q.id for q in questions], size=len(questions),
                                   topic=questions[0].topic))
         return picks
+    q_stmt = select(Question).where(practice_filter(Question), Question.section == section)
+    if fmt is not None and section == "listening":
+        q_stmt = q_stmt.where(Question.format == fmt)
+    if level is not None:
+        q_stmt = q_stmt.where(Question.level == level)
+    if topic is not None:
+        q_stmt = q_stmt.where(Question.topic == topic)
     return [
         Pick(id=q.id, difficulty=q.difficulty, tier=retry_tier(history.get(q.id, []), day),
              item_ids=[q.id], topic=q.topic)
-        for q in session.scalars(
+        for q in session.scalars(q_stmt)
+        if matches_status(q.id)
+    ]
+
+
+def practice_filters(
+    session: Session, section: Literal["listening", "structures", "reading"]
+) -> dict[str, Any]:
+    """Return available level/format/topic buckets and status counts for custom practice."""
+    questions = list(
+        session.scalars(
             select(Question).where(practice_filter(Question), Question.section == section)
         )
+    )
+    q_ids = {q.id for q in questions}
+    level_counts: dict[str, int] = {}
+    topic_counts: dict[str, int] = {}
+    for q in questions:
+        level_counts[q.level] = level_counts.get(q.level, 0) + 1
+        topic_counts[q.topic] = topic_counts.get(q.topic, 0) + 1
+
+    levels = [
+        {"value": lvl, "count": level_counts[lvl]}
+        for lvl in LEVELS
+        if level_counts.get(lvl, 0) > 0
     ]
+    topics = [
+        {"value": topic, "count": count}
+        for topic, count in sorted(topic_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    ]
+
+    formats: list[dict[str, Any]] = []
+    if section == "reading":
+        reading_rows = session.execute(
+            select(Passage.format, func.count(Passage.id))
+            .where(practice_filter(Passage))
+            .group_by(Passage.format)
+            .order_by(func.count(Passage.id).desc(), Passage.format)
+        ).all()
+        formats = [{"value": str(fmt), "count": int(cnt)} for fmt, cnt in reading_rows if fmt]
+    elif section == "listening":
+        fmt_counts: dict[str, int] = {}
+        for q in questions:
+            if q.format:
+                fmt_counts[q.format] = fmt_counts.get(q.format, 0) + 1
+        formats = [
+            {"value": fmt, "count": cnt}
+            for fmt, cnt in sorted(fmt_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        ]
+
+    last_correct: dict[str, bool] = {}
+    if q_ids:
+        for qid, correct in session.execute(
+            select(Attempt.question_id, Attempt.correct)
+            .where(Attempt.question_id.in_(q_ids))
+            .order_by(Attempt.day, Attempt.id)
+        ):
+            last_correct[qid] = bool(correct)
+    bookmarked_ids = (
+        set(
+            session.scalars(
+                select(QuestionBookmark.question_id).where(
+                    QuestionBookmark.question_id.in_(q_ids)
+                )
+            )
+        )
+        if q_ids
+        else set()
+    )
+    unseen_count = len(q_ids) - len(last_correct)
+    mistake_count = sum(1 for right in last_correct.values() if not right)
+    return {
+        "levels": levels,
+        "formats": formats,
+        "topics": topics,
+        "unseen_count": unseen_count,
+        "mistake_count": mistake_count,
+        "bookmarked_count": len(bookmarked_ids),
+    }
 
 
 def _adaptive_keys(session: Session, section: str, picks: list[Pick],
@@ -211,15 +374,30 @@ def _adaptive_keys(session: Session, section: str, picks: list[Pick],
 
 
 def select_items(
-    session: Session, section: str, needed: int, day: date, exclude: set[str] | None = None,
-    salt: str = "", unit: Unit | None = None,
+    session: Session,
+    section: str,
+    needed: int,
+    day: date,
+    exclude: set[str] | None = None,
+    salt: str = "",
+    unit: Unit | None = None,
+    fmt: str | None = None,
+    level: str | None = None,
+    topic: str | None = None,
+    status: PracticeStatus = "all",
 ) -> list[str]:
     """Item ids for a section (question ids; dictation ids for dictation).
 
     With a ``unit``, about 70 % come from the unit's pool (unseen first); the adaptive
     selection fills the rest, and the whole gap when the unit pool is short."""
     exclude = exclude or set()
-    picks = [p for p in _picks(session, section, day) if not set(p.item_ids) & exclude]
+    picks = [
+        p
+        for p in _picks(
+            session, section, day, fmt=fmt, level=level, topic=topic, status=status
+        )
+        if not set(p.item_ids) & exclude
+    ]
     window_section = "listening" if section == "dictation" else section
     lo, hi = _window(session, window_section)
     rng = random.Random(f"{day.isoformat()}:{section}:{salt}")
@@ -227,11 +405,18 @@ def select_items(
 
     chosen: list[Pick] = []
     if unit is not None and needed > 0:
-        pool = set(unit_pool(session, unit, section))  # type: ignore[arg-type]
-        in_unit = sorted((p for p in picks if pool & set(p.item_ids) or p.id in pool),
-                         key=lambda p: (p.tier, keys[p.id]))
+        tiers = unit_pool_tiers(session, unit, section)  # type: ignore[arg-type]
+
+        def unit_tier(pick: Pick) -> int | None:
+            matched = [tiers[key] for key in (pick.id, *pick.item_ids) if key in tiers]
+            return min(matched) if matched else None
+
+        in_unit = sorted(
+            ((p, u_tier) for p in picks if (u_tier := unit_tier(p)) is not None),
+            key=lambda pair: (pair[0].tier, pair[1], keys[pair[0].id]),
+        )
         share = math.ceil(UNIT_SHARE * needed)
-        for pick in in_unit:
+        for pick, _u_tier in in_unit:
             if _size(chosen) >= share:
                 break
             chosen.append(pick)
@@ -254,13 +439,18 @@ def _lesson_task(session: Session, unit: Unit | None) -> dict[str, Any] | None:
             "planned": len(notes), "item_ids": notes}
 
 
-def _new_plan(session: Session, day: date) -> list[dict[str, Any]]:
+def _new_plan(
+    session: Session, day: date, *, salt: str = "", exclude: set[str] | None = None
+) -> list[dict[str, Any]]:
     profile = get_profile(session)
     now = datetime.now(UTC)
     due_ids = list(session.scalars(
         select(VocabCard.entry_id).where(VocabCard.due <= now).order_by(VocabCard.due)
     ))
-    counts = plan_counts(profile.daily_minutes, len(due_ids))
+    ratings = {s: get_rating(session, s).rating for s in ("listening", "structures", "reading")}
+    days_left = max(0, (profile.exam_date - day).days) if profile.exam_date else None
+    shares = dynamic_shares(ratings, profile.target_level, days_left)
+    counts = plan_counts(profile.daily_minutes, len(due_ids), shares=shares)
     unit = current_unit(session)
     new_words = pick_new_entries(session, counts["vocab_new"],
                                  theme=unit.theme if unit else None,
@@ -270,7 +460,9 @@ def _new_plan(session: Session, day: date) -> list[dict[str, Any]]:
         "vocab_new": [e.id for e in new_words],
     }
     for section in ("listening", "dictation", "structures", "reading"):
-        items[section] = select_items(session, section, counts[section], day, unit=unit)
+        items[section] = select_items(
+            session, section, counts[section], day, exclude=exclude, salt=salt, unit=unit
+        )
 
     plan = []
     lesson = _lesson_task(session, unit)
@@ -287,12 +479,61 @@ def _new_plan(session: Session, day: date) -> list[dict[str, Any]]:
     return plan
 
 
+def regenerate_plan(session: Session, day: date) -> list[dict[str, Any]]:
+    """Replace unfinished items in today's plan while keeping already-completed progress."""
+    stored = session.get(StudyDay, day)
+    salt = f"regen-{datetime.now(UTC).isoformat()}"
+    if stored is None:
+        fresh = _new_plan(session, day, salt=salt)
+        session.add(StudyDay(day=day, plan=fresh))
+        session.commit()
+        return fresh
+
+    kept: dict[str, list[str]] = {}
+    old_unfinished: set[str] = set()
+    for task in stored.plan:
+        prog = _progress(session, task, day)
+        remaining = set(prog.get("remaining_ids", []))
+        kept[task["kind"]] = [i for i in task["item_ids"] if i not in remaining]
+        old_unfinished |= remaining
+
+    fresh = _new_plan(session, day, salt=salt, exclude=old_unfinished)
+    merged: list[dict[str, Any]] = []
+    for task in fresh:
+        kind = task["kind"]
+        keep = kept.get(kind, [])
+        if kind in ("listening", "structures", "reading", "dictation"):
+            combined = list(keep)
+            for item_id in task["item_ids"]:
+                if item_id not in combined:
+                    combined.append(item_id)
+            target_len = max(len(keep), len(task["item_ids"]))
+            if kind == "dictation":
+                sizes = dict(session.execute(select(Dictation.id, Dictation.sentences)).all())
+                combined = combined[:target_len]
+                planned = sum(len(sizes.get(i, ())) for i in combined)
+            else:
+                combined = combined[:target_len]
+                planned = len(combined)
+            merged.append({**task, "item_ids": combined, "planned": planned})
+        else:
+            merged.append(task)
+    stored.plan = merged
+    session.commit()
+    return merged
+
+
 def get_plan(session: Session, day: date) -> list[dict[str, Any]]:
     stored = session.get(StudyDay, day)
     if stored is None:
-        stored = StudyDay(day=day, plan=_new_plan(session, day))
-        session.add(stored)
+        session.execute(
+            insert(StudyDay)
+            .values(day=day, plan=_new_plan(session, day))
+            .on_conflict_do_nothing(index_elements=["day"])
+        )
         session.commit()
+        stored = session.get(StudyDay, day)
+        assert stored is not None
     return stored.plan
 
 
@@ -301,11 +542,31 @@ def _progress(session: Session, task: dict[str, Any], day: date) -> dict[str, An
     if not item_ids:
         return {**task, "done": 0, "remaining_ids": []}
     if kind == "dictation":
-        # Dictation counts sentences, not whole items.
-        sentences = select(DictationAttempt.dictation_id, DictationAttempt.sentence_index).where(
-            DictationAttempt.day == day, DictationAttempt.dictation_id.in_(item_ids))
-        done = session.scalar(select(func.count()).select_from(sentences.distinct().subquery()))
-        return {**task, "done": min(task["planned"], done or 0)}
+        # Dictation counts finalized sentences, not unfinished wrong guesses.
+        done_by_id = dict(session.execute(
+            select(
+                DictationAttempt.dictation_id,
+                func.count(func.distinct(DictationAttempt.sentence_index)),
+            )
+            .where(
+                DictationAttempt.day == day,
+                DictationAttempt.dictation_id.in_(item_ids),
+                DictationAttempt.final.is_(True),
+            )
+            .group_by(DictationAttempt.dictation_id)
+        ).all())
+        sizes = {
+            did: len(sentences)
+            for did, sentences in session.execute(
+                select(Dictation.id, Dictation.sentences).where(Dictation.id.in_(item_ids))
+            ).all()
+        }
+        done = sum(done_by_id.values())
+        return {
+            **task,
+            "done": min(task["planned"], done),
+            "remaining_ids": [i for i in item_ids if done_by_id.get(i, 0) < sizes.get(i, 0)],
+        }
     if kind == "lesson":
         stmt = select(LessonView.note_id).where(
             LessonView.day == day, LessonView.note_id.in_(item_ids))
@@ -324,7 +585,18 @@ def tasks_with_progress(session: Session, day: date) -> list[dict[str, Any]]:
     return [_progress(session, task, day) for task in get_plan(session, day)]
 
 
+def external_minutes(session: Session, day: date) -> int:
+    """Total minutes of outside listening logged on ``day``."""
+    total = session.scalar(
+        select(func.coalesce(func.sum(ExternalListening.minutes), 0))
+        .where(ExternalListening.day == day)
+    )
+    return int(total or 0)
+
+
 def _completed_any(session: Session, day: date) -> bool:
+    if external_minutes(session, day) >= 10:
+        return True
     stored = session.get(StudyDay, day)
     if stored is None:
         return False

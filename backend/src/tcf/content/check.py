@@ -61,8 +61,9 @@ def check_packs(packs: list[Pack]) -> CheckReport:
     prompts: dict[str, tuple[str, str]] = {}
 
     def grammar(qid: str, prompt: str, split: str) -> None:
-        first, kind = prompts.setdefault(_norm(prompt), (qid, split))
-        if first != qid and "exam" in (kind, split):
+        del split
+        first, _kind = prompts.setdefault(_norm(prompt), (qid, ""))
+        if first != qid:
             report.errors.append(f"{qid}: same grammar prompt as {first}")
 
     for pack in packs:

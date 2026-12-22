@@ -1,0 +1,65 @@
+kind: dictation
+items:
+  - id: di-a2-0011
+    level: A2
+    topic: transports
+    title: "En route pour la gare"
+    voice: f2
+    sentences:
+      - "Ce matin, je prends le bus numéro huit pour aller à la gare."
+      - "Il y a beaucoup de voitures sur le boulevard."
+      - "Je descends au troisième arrêt, juste devant la poste."
+      - "Ensuite, je marche cinq minutes jusqu'au quai numéro deux."
+      - "Mon train part à neuf heures quinze et j'ai déjà mon billet."
+
+  - id: di-b2-0006
+    level: B2
+    topic: relations
+    title: "Vivre ensemble au quotidien"
+    voice: f1
+    sentences:
+      - "Vivre en colocation demande beaucoup de tolérance et une communication sincère."
+      - "Au début, chacun s'efforce de respecter les habitudes des autres."
+      - "Pourtant, les petits malentendus apparaissent vite lorsque les tâches ne sont pas partagées."
+      - "C'est pourquoi il est essentiel d'établir un planning clair dès le premier mois."
+      - "Prendre le temps de discuter calmement permet souvent d'éviter des conflits inutiles."
+      - "Ainsi, la colocation devient une expérience humaine vraiment enrichissante."
+
+  - id: di-b2-0007
+    level: B2
+    topic: technologie
+    title: "Protéger ses données personnelles"
+    voice: m1
+    sentences:
+      - "Aujourd'hui, nous partageons sans y penser de nombreuses informations personnelles sur internet."
+      - "Pourtant, les arnaques en ligne et le piratage de comptes sont de plus en plus fréquents."
+      - "Les experts recommandent de choisir un mot de passe différent pour chaque site important."
+      - "Il convient également de vérifier les paramètres de confidentialité de nos applications."
+      - "Avant de cliquer sur un lien suspect, il vaut mieux s'assurer de l'identité de l'expéditeur."
+      - "Adopter ces réflexes simples limite considérablement les risques numériques."
+
+  - id: di-b2-0008
+    level: B2
+    topic: études
+    title: "Se former tout au long de la vie"
+    voice: m2
+    sentences:
+      - "L'idée selon laquelle les études s'arrêtent à la fin de l'université appartient au passé."
+      - "Face à l'évolution rapide des métiers, la formation continue est devenue indispensable."
+      - "De nombreux salariés suivent des cours du soir afin d'approfondir leurs compétences."
+      - "D'autres choisissent l'apprentissage à distance pour concilier travail et vie de famille."
+      - "Bien que cet effort exige de la discipline, il ouvre souvent de nouvelles perspectives."
+      - "Apprendre régulièrement permet aussi de rester curieux et confiant face au changement."
+
+  - id: di-b2-0009
+    level: B2
+    topic: santé
+    title: "Mieux dormir malgré un rythme chargé"
+    voice: f2
+    sentences:
+      - "Un sommeil de qualité joue un rôle fondamental dans notre équilibre physique et mental."
+      - "Malheureusement, le stress quotidien et l'usage tardif des écrans perturbent nos nuits."
+      - "Les spécialistes conseillent de se coucher et de se lever à des heures régulières."
+      - "Pratiquer une activité physique modérée pendant la journée facilite également l'endormissement."
+      - "En revanche, il est préférable d'éviter les boissons excitantes en fin d'après-midi."
+      - "Quelques ajustements simples suffisent parfois à retrouver une énergie durable."

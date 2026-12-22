@@ -45,7 +45,7 @@ it('shows the lesson, plays an example, runs the quick check, then marks it done
   await userEvent.click(screen.getByRole('button', { name: 'Nghe: Il faut que tu viennes.' }))
   expect(plays[0]).toContain('/audio/k1.wav')
 
-  await userEvent.click(await screen.findByRole('button', { name: /viennes$/ }))
+  await userEvent.click(await screen.findByRole('button', { name: /B viennes$/ }))
   await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
   expect(await screen.findByText('Đã học xong bài này.')).toBeInTheDocument()
   await waitFor(() => expect(calls.some((c) => c.path === '/api/lessons/gn-x/done')).toBe(true))

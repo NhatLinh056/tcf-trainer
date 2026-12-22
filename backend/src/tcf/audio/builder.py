@@ -52,6 +52,22 @@ def human_key(url: str) -> str:
     return "h-" + _hash(url)
 
 
+def piper_voice_ready(voices_dir: Path, voice: str = VOCAB_VOICE) -> bool:
+    """True when the Piper ONNX model for ``voice`` is present locally."""
+    return (voices_dir / f"{VOICE_MAP[voice].model}.onnx").is_file()
+
+
+def ensure_vocab_audio(entry: VocabEntry, synth: Synthesizer, audio_dir: Path) -> str:
+    """Synthesize and attach WAV audio for one vocab entry if missing; return its key."""
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    key = audio_key(VOCAB_VOICE, entry.fr)
+    path = audio_dir / f"{key}.wav"
+    if not path.is_file():
+        _write(path, synth.synthesize(entry.fr, VOCAB_VOICE))
+    entry.audio_key = key
+    return key
+
+
 def user_agent(contact: str | None) -> str:
     """A descriptive User-Agent; Wikimedia throttles clients without one much harder.
 
@@ -189,6 +205,8 @@ def build_audio(
         key = human_key(url)
         if (audio_dir / f"{key}.mp3").is_file():
             report.skipped += 1
+        elif url.startswith(("common-voice://", "local://")):
+            report.failed.append(url)
         else:
             downloads[key] = url
         return key
@@ -205,8 +223,7 @@ def build_audio(
                                          [(VOCAB_VOICE, ex["fr"])])}
                 for ex in note.examples
             ]
-    for e in session.scalars(select(VocabEntry).where(VocabEntry.active.is_(True),
-                                                      VocabEntry.source == "content")):
+    for e in session.scalars(select(VocabEntry).where(VocabEntry.active.is_(True))):
         e.audio_key = plan(audio_key(VOCAB_VOICE, e.fr), [(VOCAB_VOICE, e.fr)])
         if e.audio_ref:
             download(e.audio_ref["url"])

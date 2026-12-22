@@ -27,3 +27,12 @@ it('counts a wrong spelling as forgotten', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Tiếp' }))
   expect(results).toEqual([false])
 })
+
+it('inserts accented letters from the accent keyboard', async () => {
+  render(<ListenType entry={entry} onResult={() => {}} />)
+  const input = screen.getByLabelText('Từ bạn nghe được')
+  await userEvent.type(input, "l'h")
+  await userEvent.click(screen.getByRole('button', { name: 'ô' }))
+  await userEvent.type(input, 'tel')
+  expect(input).toHaveValue("l'hôtel")
+})

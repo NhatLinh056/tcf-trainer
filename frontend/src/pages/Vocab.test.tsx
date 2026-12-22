@@ -73,3 +73,20 @@ it('keeps the row visible and reports a failed delete', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('404')
   expect(screen.getByText('mot0')).toBeInTheDocument()
 })
+
+it('shows IPA and lets the learner generate audio for a personal word', async () => {
+  const entry = { ...words[0], ipa: 'mɔ' }
+  const calls = mockApi({
+    'GET /api/vocab/review': () => [],
+    'GET /api/vocab/entries': () => ({ total: 1, items: [entry] }),
+    'POST /api/vocab/personal/pv-0/audio': () => ({ ...entry, audio_url: '/audio/pv-0.wav' }),
+  })
+  await openBook()
+  expect(await screen.findByText('/mɔ/')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Tạo giọng' }))
+  expect(calls.some((c) => c.method === 'POST' && c.path === '/api/vocab/personal/pv-0/audio')).toBe(true)
+  expect(screen.getByRole('link', { name: 'Xuất Anki (.tsv)' }))
+    .toHaveAttribute('href', '/api/vocab/export?format=tsv')
+  expect(screen.getByRole('link', { name: 'Xuất CSV' }))
+    .toHaveAttribute('href', '/api/vocab/export?format=csv')
+})

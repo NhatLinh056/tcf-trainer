@@ -1,11 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import type { AttemptResult } from '../api/types'
 import { licenceInfo } from '../lib/licence'
 import { localDay } from '../lib/today'
 import AudioPlayer from './AudioPlayer'
 import ClickableText from './ClickableText'
+import NoteText from './NoteText'
 import type { Reviewed } from './ReviewList'
 
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -47,6 +49,106 @@ function FlagQuestion({ questionId }: { questionId: string }) {
   )
 }
 
+function BookmarkControl({
+  questionId,
+  initialBookmarked,
+  initialNote,
+}: {
+  questionId: string
+  initialBookmarked: boolean
+  initialNote: string
+}) {
+  const qc = useQueryClient()
+  const [saved, setSaved] = useState(initialBookmarked)
+  const [note, setNote] = useState(initialNote)
+  const [draft, setDraft] = useState(initialNote)
+  const [open, setOpen] = useState(false)
+
+  function invalidate() {
+    void qc.invalidateQueries({ queryKey: ['question', questionId] })
+    void qc.invalidateQueries({ queryKey: ['bookmarks'] })
+    void qc.invalidateQueries({ queryKey: ['practice-filters'] })
+  }
+
+  const upsert = useMutation({
+    mutationFn: (text: string) => unwrap(api.PUT('/api/questions/{question_id}/bookmark', {
+      params: { path: { question_id: questionId } },
+      body: { note: text.trim(), day: localDay() },
+    })),
+    onSuccess: (_data, text) => {
+      setSaved(true)
+      setNote(text.trim())
+      setDraft(text.trim())
+      setOpen(false)
+      invalidate()
+    },
+  })
+
+  const remove = useMutation({
+    mutationFn: () => unwrap(api.DELETE('/api/questions/{question_id}/bookmark', {
+      params: { path: { question_id: questionId } },
+    })),
+    onSuccess: () => {
+      setSaved(false)
+      setNote('')
+      setDraft('')
+      setOpen(false)
+      invalidate()
+    },
+  })
+
+  const pending = upsert.isPending || remove.isPending
+
+  return (
+    <div className="bookmark-control">
+      <div className="bookmark-bar">
+        <button
+          type="button"
+          className={saved ? 'bookmark-btn active' : 'bookmark-btn'}
+          aria-pressed={saved}
+          disabled={pending}
+          onClick={() => (saved ? remove.mutate() : upsert.mutate(note))}
+        >
+          {saved ? '★ Đã lưu' : '☆ Lưu câu'}
+        </button>
+        {saved && (
+          <button
+            type="button"
+            className="link"
+            onClick={() => { setDraft(note); setOpen((v) => !v) }}
+          >
+            {open ? 'Ẩn ghi chú' : note ? 'Sửa ghi chú' : 'Ghi chú'}
+          </button>
+        )}
+      </div>
+      {open && saved && (
+        <form
+          className="bookmark-note-form"
+          onSubmit={(e) => {
+            e.preventDefault()
+            upsert.mutate(draft)
+          }}
+        >
+          <textarea
+            aria-label="Ghi chú cá nhân"
+            rows={2}
+            maxLength={1000}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder="Ghi nhớ từ mới, bẫy hoặc mẹo giải…"
+          />
+          <div className="actions" style={{ marginTop: 8 }}>
+            <button type="submit" className="secondary small" disabled={pending}>Lưu ghi chú</button>
+          </div>
+        </form>
+      )}
+      {(upsert.error || remove.error) && (
+        <p className="error">{(upsert.error ?? remove.error)?.message}</p>
+      )}
+    </div>
+  )
+}
+
 function GrammarNote({ id }: { id: string }) {
   const note = useQuery({
     queryKey: ['grammar-note', id],
@@ -56,7 +158,10 @@ function GrammarNote({ id }: { id: string }) {
   return (
     <div className="grammar-note">
       <h3>{note.data.title}</h3>
-      <div className="note-body">{note.data.body_md}</div>
+      <NoteText text={note.data.body_md} />
+      <p className="hint" style={{ marginBottom: 0 }}>
+        <Link to={`/knowledge/${id}`}>Mở bài học đầy đủ (có ví dụ nghe)</Link>
+      </p>
     </div>
   )
 }
@@ -66,6 +171,7 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
   const [chosen, setChosen] = useState<number | null>(null)
   const [result, setResult] = useState<AttemptResult | null>(null)
   const [showNote, setShowNote] = useState(false)
+  const [replay, setReplay] = useState(0)
   const question = useQuery({
     queryKey: ['question', questionId],
     queryFn: () => unwrap(api.GET('/api/questions/{question_id}', { params: { path: { question_id: questionId } } })),
@@ -88,9 +194,62 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
     },
   })
 
+  const qData = question.data
+
+  useEffect(() => {
+    if (!qData) return
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      if (!result && !attempt.isPending) {
+        const lower = e.key.toLowerCase()
+        const idx =
+          lower >= '1' && lower <= '4'
+            ? Number(lower) - 1
+            : lower >= 'a' && lower <= 'd'
+              ? lower.charCodeAt(0) - 97
+              : -1
+        if (idx >= 0 && idx < qData!.options.length) {
+          if (deadline !== undefined && Date.now() >= deadline) return
+          const sinceLast = Date.now() - lastAnswerAt
+          if (sinceLast >= 0 && sinceLast < CLICK_GUARD_MS) return
+          e.preventDefault()
+          lastAnswerAt = Date.now()
+          setChosen(idx)
+          attempt.mutate(idx)
+          return
+        }
+      } else if (result && e.key === 'Enter') {
+        if (target?.tagName === 'BUTTON' || target?.tagName === 'A') return
+        e.preventDefault()
+        onNext()
+        return
+      }
+      if (
+        e.key.toLowerCase() === 'r' &&
+        qData!.section === 'listening' &&
+        (mode === 'practice' || result !== null)
+      ) {
+        e.preventDefault()
+        setReplay((n) => n + 1)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [qData, result, attempt, deadline, mode, onNext])
+
   if (question.isError) return <p className="error">{question.error.message}</p>
-  if (!question.data) return <p className="muted">Đang tải câu hỏi…</p>
-  const q = question.data
+  if (!qData) return <p className="muted">Đang tải câu hỏi…</p>
+  const q = qData
 
   function choose(index: number) {
     if (result || attempt.isPending || (deadline !== undefined && Date.now() >= deadline)) return
@@ -110,6 +269,14 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
 
   return (
     <article className="question">
+      {(mode === 'practice' || mode === 'exam') && (
+        <BookmarkControl
+          key={`${q.id}-${q.bookmarked ? '1' : '0'}-${q.bookmark_note ?? ''}`}
+          questionId={q.id}
+          initialBookmarked={Boolean(q.bookmarked)}
+          initialNote={q.bookmark_note ?? ''}
+        />
+      )}
       {q.passage && (
         <section className="passage">
           <h2 className="fr">{q.passage.title}</h2>
@@ -124,7 +291,7 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
       )}
       {q.section === 'listening' && (
         <AudioPlayer key={q.id} src={q.audio_url}
-          mode={mode === 'practice' || result ? 'practice' : 'exam'} />
+          mode={mode === 'practice' || result ? 'practice' : 'exam'} replay={replay} />
       )}
       <p className="prompt fr">{q.prompt}</p>
       <div className="options">
@@ -135,6 +302,12 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
           </button>
         ))}
       </div>
+      {mode === 'practice' && !result && (
+        <p className="hint" style={{ marginTop: 10 }}>
+          Phím tắt: <kbd className="kbd">1–4</kbd> hoặc <kbd className="kbd">A–D</kbd> chọn đáp án
+          {q.section === 'listening' ? <>, <kbd className="kbd">R</kbd> nghe lại</> : null}.
+        </p>
+      )}
       {attempt.error && <p className="error">{attempt.error.message}</p>}
 
       {result && (
@@ -147,7 +320,10 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
           {result.transcript && (
             <div className="transcript fr">
               {result.transcript.map((turn, i) => (
-                <p key={i}><span className="speaker">{String(turn.voice).startsWith('f') ? 'Nữ' : 'Nam'}</span> {String(turn.text)}</p>
+                <div key={i} className="transcript-turn">
+                  <span className="speaker">{String(turn.voice).startsWith('f') ? 'Nữ' : 'Nam'}</span>{' '}
+                  <ClickableText as="span" className="fr" text={String(turn.text)} />
+                </div>
               ))}
             </div>
           )}

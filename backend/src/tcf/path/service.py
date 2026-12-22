@@ -76,6 +76,20 @@ def path_units(session: Session) -> list[UnitView]:
         key=lambda u: (_rank(u.level), u.order, u.id),
     )
     progress = {p.unit_id: p for p in session.scalars(select(UnitProgress))}
+    done_ranks = [
+        _rank(u.level) for u in units
+        if (p := progress.get(u.id)) is not None and p.status in DONE
+    ]
+    learning_ranks = [
+        _rank(u.level) for u in units
+        if (p := progress.get(u.id)) is not None and p.status == "learning"
+    ]
+    if learning_ranks and (not done_ranks or max(learning_ranks) >= max(done_ranks)):
+        effective_start = max(learning_ranks)
+    elif done_ranks:
+        effective_start = max(start, max(done_ranks))
+    else:
+        effective_start = start
     views: list[UnitView] = []
     current_found = False
     for unit in units:
@@ -84,7 +98,7 @@ def path_units(session: Session) -> list[UnitView]:
         status: Status
         if p is not None and p.status in DONE:
             status = "done"
-        elif _rank(unit.level) < start:
+        elif _rank(unit.level) < effective_start:
             status = "skippable"
         elif not current_found:
             status, current_found = "current", True
@@ -140,6 +154,11 @@ def _pool_tiers(session: Session, unit: Unit, section: PoolSection) -> list[tupl
     rows = session.execute(query).all()
     return sorted(((item_id, int(topic != unit.theme)) for item_id, topic in rows),
                   key=lambda r: (r[1], r[0]))
+
+
+def unit_pool_tiers(session: Session, unit: Unit, section: PoolSection) -> dict[str, int]:
+    """Map item id -> tier (0 close match, 1 fallback) for a unit's practice pool."""
+    return dict(_pool_tiers(session, unit, section))
 
 
 def unit_pool(session: Session, unit: Unit, section: PoolSection) -> list[str]:

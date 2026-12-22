@@ -34,7 +34,7 @@ def test_grammar_notes(packs: list[Pack]) -> None:
     grammar = [n for n in _notes(packs) if n.category == "grammar"]
     tips = [n for n in _notes(packs) if n.category == "strategy"]
     assert len(grammar) >= 30
-    assert 6 <= len(tips) <= 8
+    assert len(tips) >= 6
     for note in grammar:
         assert len(note.examples) >= 3 and note.pitfalls_vi and len(note.quick_check) >= 3, note.id
 

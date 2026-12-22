@@ -113,10 +113,16 @@ def test_resume_after_lesson_quiz_skips_only_the_answered_question(
 def test_dictation_done_counts_sentences(client: TestClient, session: Session) -> None:
     _seed_full_pool(session)
     did = _tasks(client)["dictation"]["item_ids"][0]
-    for index in (0, 1):
-        client.post(f"/api/dictations/{did}/sentences/{index}/check",
-                    json={"typed": "un", "day": DAY})
-    assert _tasks(client)["dictation"]["done"] == 2
+    # An unfinished wrong guess must not count as completed.
+    client.post(f"/api/dictations/{did}/sentences/0/check", json={"typed": "wrong", "day": DAY})
+    assert _tasks(client)["dictation"]["done"] == 0
+    # Finalizing (perfect or revealed) counts as done.
+    client.post(f"/api/dictations/{did}/sentences/0/check", json={"typed": "Un.", "day": DAY})
+    client.post(f"/api/dictations/{did}/sentences/1/check",
+                json={"typed": "x", "day": DAY, "reveal": True})
+    task = _tasks(client)["dictation"]
+    assert task["done"] == 2
+    assert did in task["remaining_ids"]
 
 
 def test_empty_pool_returns_zero_planned(client: TestClient) -> None:
@@ -141,8 +147,9 @@ def test_prefers_unseen_over_answered(client: TestClient, session: Session) -> N
         client.post("/api/attempts", json={"question_id": qid, "chosen": 0, "mode": "practice",
                                            "day": "2027-01-01"})
     planned = _tasks(client)["structures"]["item_ids"]
-    assert len(planned) == 12
-    assert set(ids[4:]) <= set(planned)
+    # Dynamic shares adapt task length once ratings diverge; every planned item must be unseen.
+    assert len(planned) >= 8
+    assert set(planned) <= set(ids[4:])
 
 
 def test_days_left(client: TestClient) -> None:
@@ -322,3 +329,59 @@ def test_learned_difficulty_for_passages_and_dictations(session: Session) -> Non
     assert passage.difficulty == 360
     dictation = next(p for p in _picks(session, "dictation", date(2027, 1, 10)))
     assert dictation.difficulty == 350 + 100 * (0.9 - 0.5)
+
+
+def test_select_items_prefers_unit_theme_before_same_level_fallback(session: Session) -> None:
+    from tcf.content.models import Question
+    from tcf.planner.service import select_items
+
+    unit = _path_unit(session, theme="travail", level="B1")
+    ids = make_questions(session, "listening", "B1", 6)
+    for n, qid in enumerate(ids):
+        q = session.get(Question, qid)
+        assert q is not None
+        q.topic = "travail" if n < 2 else "logement"
+    session.flush()
+    chosen = select_items(session, "listening", 3, date(2027, 1, 10), unit=unit)
+    assert set(ids[:2]) <= set(chosen)
+
+
+def test_external_listening_counts_in_today_and_streak(client: TestClient) -> None:
+    client.post("/api/external-listening", json={"day": "2027-01-09", "minutes": 15,
+                                                 "source": "RFI"})
+    client.post("/api/external-listening", json={"day": DAY, "minutes": 20, "source": "TV5Monde"})
+    body = client.get("/api/today", params={"day": DAY}).json()
+    assert body["external_listening_minutes"] == 20
+    assert body["streak"] == 2
+
+
+def test_regenerate_plan_keeps_completed_and_swaps_unfinished(
+    client: TestClient, session: Session
+) -> None:
+    make_questions(session, "structures", "A2", 24)
+    first = _tasks(client)["structures"]
+    done_id = first["item_ids"][0]
+    client.post("/api/attempts", json={"question_id": done_id, "chosen": 0, "mode": "practice",
+                                       "day": DAY})
+    regen = client.post("/api/today/regenerate", json={"day": DAY}).json()
+    task = {t["kind"]: t for t in regen["tasks"]}["structures"]
+    assert done_id in task["item_ids"]
+    assert task["done"] == 1
+    assert set(task["item_ids"]) != set(first["item_ids"])
+
+
+def test_practice_formats_and_filter(client: TestClient, session: Session) -> None:
+    from tcf.content.models import Question
+
+    ids = make_questions(session, "listening", "A2", 6)
+    for n, qid in enumerate(ids):
+        q = session.get(Question, qid)
+        assert q is not None
+        q.format = "dialogue" if n < 4 else "news"
+    session.flush()
+    formats = client.get("/api/practice/formats", params={"section": "listening"}).json()
+    assert formats == [{"format": "dialogue", "count": 4}, {"format": "news", "count": 2}]
+    filtered = client.get("/api/practice/next", params={
+        "section": "listening", "day": DAY, "count": 5, "format": "news",
+    }).json()["item_ids"]
+    assert set(filtered) == set(ids[4:])

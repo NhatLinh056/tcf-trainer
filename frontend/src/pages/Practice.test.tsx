@@ -41,3 +41,77 @@ it('resumes at the first unanswered question and skips the one answered in a les
   await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
   expect(screen.getByText(/Xong phần ngữ pháp/)).toBeInTheDocument()
 })
+
+it('filters listening practice by selected format chip', async () => {
+  const calls = mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', streak: 0, days_left: null, thin_sections: [],
+      tasks: [{ kind: 'listening', title_vi: 'Nghe', planned: 1, done: 0, item_ids: ['q1'] }],
+    }),
+    'GET /api/practice/filters': () => ({
+      levels: [{ value: 'B1', count: 10 }, { value: 'B2', count: 6 }],
+      formats: [{ value: 'dialogue', count: 12 }, { value: 'announcement', count: 4 }],
+      topics: [{ value: 'travail', count: 8 }],
+      unseen_count: 14,
+      mistake_count: 2,
+      bookmarked_count: 1,
+    }),
+    'GET /api/practice/next': () => ({ item_ids: ['q-ann'] }),
+    'GET /api/questions/q1': () => ({
+      id: 'q1', section: 'listening', level: 'B1', topic: 't', prompt: 'Câu gốc',
+      options: ['a', 'b'], format: 'dialogue', audio_url: null, passage: null,
+    }),
+    'GET /api/questions/q-ann': () => ({
+      id: 'q-ann', section: 'listening', level: 'B1', topic: 't', prompt: 'Thông báo sân bay',
+      options: ['a', 'b'], format: 'announcement', audio_url: null, passage: null,
+    }),
+  })
+  renderWithProviders(
+    <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/listening',
+  )
+  expect(await screen.findByText('Câu gốc')).toBeInTheDocument()
+  await userEvent.click(await screen.findByRole('button', { name: 'Thông báo (4)' }))
+  expect(await screen.findByText('Thông báo sân bay')).toBeInTheDocument()
+  expect(calls.some((c) => c.path === '/api/practice/next')).toBe(true)
+})
+
+it('applies combined custom practice filters (level + status)', async () => {
+  const nextUrls: string[] = []
+  mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', streak: 0, days_left: null, thin_sections: [],
+      tasks: [{ kind: 'structures', title_vi: 'Ngữ pháp', planned: 1, done: 0, item_ids: ['q1'] }],
+    }),
+    'GET /api/practice/filters': () => ({
+      levels: [{ value: 'B1', count: 10 }, { value: 'B2', count: 5 }],
+      formats: [],
+      topics: [{ value: 'travail', count: 4 }],
+      unseen_count: 12,
+      mistake_count: 2,
+      bookmarked_count: 3,
+    }),
+    'GET /api/practice/next': (url) => {
+      nextUrls.push(url.search)
+      return { item_ids: ['q-bm'] }
+    },
+    'GET /api/questions/q1': () => ({
+      id: 'q1', section: 'structures', level: 'B1', topic: 'travail', prompt: 'Câu ngữ pháp gốc',
+      options: ['a', 'b'], format: null, audio_url: null, passage: null,
+    }),
+    'GET /api/questions/q-bm': () => ({
+      id: 'q-bm', section: 'structures', level: 'B2', topic: 'travail', prompt: 'Câu B2 đã lưu',
+      options: ['a', 'b'], format: null, audio_url: null, passage: null,
+    }),
+  })
+  renderWithProviders(
+    <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/structures',
+  )
+  expect(await screen.findByText('Câu ngữ pháp gốc')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Lọc nâng cao' }))
+  await userEvent.selectOptions(await screen.findByLabelText('Lọc cấp độ'), 'B2')
+  await userEvent.selectOptions(screen.getByLabelText('Lọc trạng thái'), 'bookmarked')
+  await userEvent.click(screen.getByRole('button', { name: 'Áp dụng lọc' }))
+  expect(await screen.findByText('Câu B2 đã lưu')).toBeInTheDocument()
+  expect(nextUrls[0]).toContain('level=B2')
+  expect(nextUrls[0]).toContain('status=bookmarked')
+})

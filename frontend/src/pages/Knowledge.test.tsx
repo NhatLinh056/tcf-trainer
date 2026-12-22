@@ -28,4 +28,9 @@ it('lists grammar notes by level in path order, tips and vocabulary themes', asy
   const row = await screen.findByRole('row', { name: /travail/ })
   expect(row).toHaveTextContent('12/40')
   expect(row).toHaveTextContent('5')
+
+  const { default: userEvent } = await import('@testing-library/user-event')
+  await userEvent.type(screen.getByLabelText('Tìm bài học hoặc chủ đề'), 'subjonctif')
+  expect(screen.getByRole('link', { name: /Le subjonctif/ })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /Les articles/ })).not.toBeInTheDocument()
 })

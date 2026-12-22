@@ -1,0 +1,105 @@
+kind: structures
+items:
+  # gn-c1-nuances-connecteurs (8 questions)
+  - {id: st-c1-0001, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "___ on puisse en penser, ce rapport marque un tournant.", options: ["Quoi qu'", "Quoiqu'", "Puisqu'", "Afin qu'"], answer: 0,
+     explanation_vi: "Quoi que (viết rời, = bất kể điều gì) đi với subjonctif (puisse). Quoique (viết liền) nghĩa là mặc dù."}
+  - {id: st-c1-0002, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "La réforme est contestée ; ___ demeure-t-elle jugée nécessaire.", options: ["car", "toutefois", "puisqu'elle", "tandis"], answer: 1,
+     explanation_vi: "Toutefois mở đầu vế điều chỉnh/đối lập nhẹ và có thể kèm đảo ngữ trong văn trang trọng."}
+  - {id: st-c1-0003, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "___ même il accepterait cette clause, le comité refuserait.", options: ["Quoiqu'elle", "Bien que", "Quand bien", "Malgré"], answer: 2,
+     explanation_vi: "Quand bien même + conditionnel (accepterait): ngay cả khi ông ấy có chấp nhận."}
+  - {id: st-c1-0004, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "Les fonds manquent ; ___ le projet doit être différé.", options: ["quoique", "malgré", "en outre", "dès lors"], answer: 3,
+     explanation_vi: "Dès lors diễn tả hệ quả logic (do đó, kể từ đó dự án phải hoãn lại)."}
+  - {id: st-c1-0005, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "Ils ont ___ protester, la municipalité maintient son arrêté.", options: ["beau", "bien", "dû", "tard"], answer: 0,
+     explanation_vi: "Avoir beau + nguyên mẫu: dù có phản đối bao nhiêu đi nữa."}
+  - {id: st-c1-0006, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "Le budget s'est accru ; ___ de nouvelles bourses verront le jour.", options: ["en vain", "de surcroît", "auparavant", "plutôt"], answer: 1,
+     explanation_vi: "De surcroît = hơn thế nữa, bổ sung một lợi ích hoặc lập luận mới."}
+  - {id: st-c1-0007, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "La décision est impopulaire ; ___ convient-il de l'expliquer clairement.", options: ["quoique", "pourtant", "aussi", "tandis"], answer: 2,
+     explanation_vi: "Aussi ở đầu mệnh đề + đảo ngữ (convient-il) mang nghĩa vì vậy mà."}
+  - {id: st-c1-0008, level: C1, topic: société, grammar_note: gn-c1-nuances-connecteurs,
+     prompt: "Ce plan réduit les coûts, ___ il exige une réorganisation totale.", options: ["car", "donc", "ainsi", "néanmoins"], answer: 3,
+     explanation_vi: "Néanmoins = tuy nhiên, diễn tả sự hạn chế đối với vế trước."}
+
+  # gn-c1-subjonctif-passe (8 questions)
+  - {id: st-c1-0009, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Nous regrettons vivement que cette mesure ___ adoptée trop tard.", options: ["ait été", "a été", "sera été", "était"], answer: 0,
+     explanation_vi: "Regretter que + thể bị động đã xảy ra trước hiện tại → subjonctif passé (ait été)."}
+  - {id: st-c1-0010, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Il est surprenant que la sécheresse ___ autant de régions.", options: ["a touché", "ait touché", "touchait", "touchera"], answer: 1,
+     explanation_vi: "Il est surprenant que đòi hỏi subjonctif; sự việc đã diễn ra → ait touché."}
+  - {id: st-c1-0011, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Le maire se félicite que la qualité de l'air ___ nettement.", options: ["s'est améliorée", "améliore", "se soit améliorée", "améliorerait"], answer: 2,
+     explanation_vi: "Se féliciter que + động từ phản thân ở subjonctif passé → se soit améliorée."}
+  - {id: st-c1-0012, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Je ne crois pas qu'ils ___ la gravité de l'érosion côtière.", options: ["ont mesuré", "mesurent", "mesuraient", "aient mesuré"], answer: 3,
+     explanation_vi: "Ne pas croire que + hành động hoàn thành trước đó → subjonctif passé (aient mesuré)."}
+  - {id: st-c1-0013, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Quoique l'accord ___ signé en mai, sa mise en œuvre piétine.", options: ["ait été", "est", "fut", "a été"], answer: 0,
+     explanation_vi: "Quoique + bị động quá khứ → subjonctif passé (ait été signé)."}
+  - {id: st-c1-0014, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Il faut agir avant que les dommages ___ irréversibles.", options: ["deviennent", "ne soient devenus", "sont devenus", "deviendront"], answer: 1,
+     explanation_vi: "Avant que (+ ne explétif) + subjonctif passé (ne soient devenus) nhấn mạnh sự hoàn tất."}
+  - {id: st-c1-0015, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Nous sommes étonnés qu'elle ___ à convaincre toute l'assemblée.", options: ["a réussi", "réussira", "ait réussi", "réussissait"], answer: 2,
+     explanation_vi: "Être étonné que + hành động đã hoàn tất → subjonctif passé (ait réussi)."}
+  - {id: st-c1-0016, level: C1, topic: environnement, grammar_note: gn-c1-subjonctif-passe,
+     prompt: "Elle regrette ___ le rapport avant la séance plénière.", options: ["qu'elle oublie", "d'avoir oublier", "qu'elle oublia", "d'avoir oublié"], answer: 3,
+     explanation_vi: "Khi hai vế cùng chủ ngữ, dùng infinitif passé: regretter d'avoir oublié."}
+
+  # gn-c1-participe-present (8 questions)
+  - {id: st-c1-0017, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "Les articles ___ une enquête rigoureuse gagnent la confiance.", options: ["présentant", "présentants", "présentantes", "présentaient"], answer: 0,
+     explanation_vi: "Có bổ ngữ trực tiếp (une enquête rigoureuse) → participe présent bất biến (présentant)."}
+  - {id: st-c1-0018, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "C'est une démonstration ___ qui a rallié les indécis.", options: ["convainquant", "convaincante", "convainquante", "convaincants"], answer: 1,
+     explanation_vi: "Adjectif verbal hợp với une démonstration (giống cái số ít) → convaincante."}
+  - {id: st-c1-0019, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "Une équipe ___ les règles déontologiques perd sa légitimité.", options: ["négligente", "négligeante", "négligeant", "négligents"], answer: 2,
+     explanation_vi: "Có bổ ngữ trực tiếp (les règles) → participe présent bất biến: négligeant."}
+  - {id: st-c1-0020, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "La diffusion a été repoussée à cause d'une panne très ___.", options: ["fatiguante", "fatiguant", "fatigants", "fatigante"], answer: 3,
+     explanation_vi: "Tính từ chỉ tính chất (gây mệt mỏi) viết không có chữ u và hợp với panne → fatigante."}
+  - {id: st-c1-0021, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "___ plusieurs sources fiables, l'éditeur a évité une erreur.", options: ["En recoupant", "Recoupants", "En recoupé", "Recoupées"], answer: 0,
+     explanation_vi: "Gérondif (en + -ant) đồng chủ ngữ diễn tả cách thức: bằng cách đối chiếu nhiều nguồn."}
+  - {id: st-c1-0022, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "Les déclarations ___ la crise ont suscité une vive polémique.", options: ["précédentes", "précédant", "précédents", "précédaient"], answer: 1,
+     explanation_vi: "Có bổ ngữ trực tiếp (la crise) → participe présent: précédant."}
+  - {id: st-c1-0023, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "Il s'agit de deux points de vue totalement ___ sur le sujet.", options: ["différant", "différants", "différents", "différentes"], answer: 2,
+     explanation_vi: "Tính từ mang nghĩa khác nhau hợp với deux points de vue (giống đực số nhiều) → différents."}
+  - {id: st-c1-0024, level: C1, topic: médias, grammar_note: gn-c1-participe-present,
+     prompt: "Une rédactrice ___ dans le domaine scientifique dirige la rubrique.", options: ["excellente", "excellant", "excellentes", "excellents"], answer: 1,
+     explanation_vi: "Đi kèm giới từ dans + hành động xuất sắc trong lĩnh vực → participe présent bất biến: excellant."}
+
+  # gn-c1-registre-soutenu (8 questions)
+  - {id: st-c1-0025, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "À peine le vaccin ___ que la demande a bondi.", options: ["fut-il homologué", "il fut homologué", "est homologué", "homologuait"], answer: 0,
+     explanation_vi: "Mở đầu câu bằng à peine bắt buộc đảo ngữ lặp đại từ chủ ngữ: fut-il homologué."}
+  - {id: st-c1-0026, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "Il ___ de vérifier attentivement les contre-indications avant l'usage.", options: ["s'avère", "convient", "demeure", "surgit"], answer: 1,
+     explanation_vi: "Il convient de + nguyên mẫu = điều nên làm / phù hợp là."}
+  - {id: st-c1-0027, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "Le traitement s'avère bien plus efficace que nous ___ l'espérions.", options: ["n'avons", "en", "ne", "pas"], answer: 2,
+     explanation_vi: "Sau phép so sánh hơn (plus efficace que), văn viết trang trọng thường thêm ne explétif."}
+  - {id: st-c1-0028, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "Le médecin maintient l'opération à moins que la fièvre ___.", options: ["ne monte pas", "monte", "montera", "ne monte"], answer: 3,
+     explanation_vi: "À moins que đòi hỏi subjonctif và thường kèm ne explétif (không mang nghĩa phủ định)."}
+  - {id: st-c1-0029, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "Sans doute ___ de nouvelles recommandations dès le mois prochain.", options: ["publiera-t-on", "on publiera", "on publie", "publierait"], answer: 0,
+     explanation_vi: "Sau sans doute ở đầu câu trong văn phong trang trọng → đảo ngữ: publiera-t-on."}
+  - {id: st-c1-0030, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "Il ___ de la sécurité collective que ce protocole soit appliqué.", options: ["convient", "en va", "s'avère", "résulte"], answer: 1,
+     explanation_vi: "Il en va de = điều đó liên quan trực tiếp đến, ảnh hưởng đến."}
+  - {id: st-c1-0031, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "De peur que l'infection ___ davantage, l'équipe a isolé le patient.", options: ["se propageait", "se propagera", "ne se propage", "se propagea"], answer: 2,
+     explanation_vi: "De peur que + ne explétif + subjonctif présent: ne se propage."}
+  - {id: st-c1-0032, level: C1, topic: santé, grammar_note: gn-c1-registre-soutenu,
+     prompt: "Ainsi ___ un débat essentiel sur le financement hospitalier.", options: ["il s'ouvre", "s'ouvrait", "ouvrira", "s'ouvre-t-il"], answer: 3,
+     explanation_vi: "Mở đầu bằng ainsi ở văn viết trang trọng → đảo ngữ: s'ouvre-t-il."}

@@ -16,11 +16,13 @@ items:
         prompt: "Pourquoi l'ascenseur ne marche-t-il pas ?"
         options: ["Il est cassé depuis longtemps.", "Il y a des travaux.", "Il est trop vieux.", "Il y a une coupure d'électricité."]
         answer: 1
+        evidence: "Des travaux auront lieu dans l'ascenseur du lundi 3 au vendredi 7 mars."
         explanation_vi: "Thang máy ngừng hoạt động vì có « travaux » (sửa chữa) từ thứ Hai đến thứ Sáu."
       - id: re-a2-0021-q2
         prompt: "Qui peut aider les habitants ?"
         options: ["Le syndic", "La gardienne", "Les voisins du premier", "Un technicien"]
         answer: 1
+        evidence: "peuvent appeler la gardienne, Mme Rossi"
         explanation_vi: "Có thể gọi bà quản lý tòa nhà Mme Rossi để được giúp mang đồ lên."
 
   - id: re-a2-0022
@@ -38,11 +40,13 @@ items:
         prompt: "Pour qui sont ces cours ?"
         options: ["Pour les enfants", "Pour les professionnels", "Pour les couples seulement", "Pour les débutants"]
         answer: 3
+        evidence: "propose des cours de salsa pour débutants"
         explanation_vi: "Lớp salsa dành cho « débutants » (người mới bắt đầu), không cần đi cùng bạn nhảy."
       - id: re-a2-0022-q2
         prompt: "Combien coûte le premier cours ?"
         options: ["10 euros", "120 euros", "20 euros", "Rien"]
         answer: 3
+        evidence: "Le premier cours est gratuit."
         explanation_vi: "Buổi đầu tiên miễn phí (« gratuit »); cả năm 120 euro."
 
   - id: re-a2-0023
@@ -61,11 +65,13 @@ items:
         prompt: "Pourquoi Sylvie écrit-elle ce mail ?"
         options: ["Pour inviter à une fête de départ", "Pour présenter un nouveau collègue", "Pour annoncer une réunion de travail", "Pour fêter l'anniversaire de Jacques"]
         answer: 0
+        evidence: "Pour lui dire au revoir, nous organisons un pot le vendredi 28 juin à 17 h"
         explanation_vi: "Thư mời dự tiệc chia tay Jacques nghỉ hưu."
       - id: re-a2-0023-q2
         prompt: "Que faut-il faire pour participer au cadeau ?"
         options: ["Acheter un cadeau soi-même", "Écrire à Jacques", "Donner de l'argent à Nadia", "Venir mercredi à 17 h"]
         answer: 2
+        evidence: "donnez quelques euros à Nadia, à l'accueil, avant mercredi."
         explanation_vi: "Góp vài euro cho Nadia ở quầy lễ tân trước thứ Tư."
 
   - id: re-a2-0024
@@ -85,11 +91,13 @@ items:
         prompt: "Le samedi après-midi, la pharmacie est…"
         options: ["ouverte jusqu'à 19 h 30.", "ouverte seulement pour les livraisons.", "ouverte de 14 h à 18 h.", "fermée."]
         answer: 3
+        evidence: "le samedi : 9 h – 13 h"
         explanation_vi: "Thứ Bảy chỉ mở từ 9 h đến 13 h, nên buổi chiều đóng cửa."
       - id: re-a2-0024-q2
         prompt: "Qui peut recevoir ses médicaments chez lui sans payer la livraison ?"
         options: ["Tous les clients", "Les personnes de plus de 70 ans", "Les familles avec enfants", "Les clients du dimanche"]
         answer: 1
+        evidence: "Nous livrons vos médicaments à domicile, gratuitement, pour les personnes de plus de 70 ans."
         explanation_vi: "Giao thuốc tận nhà miễn phí cho người trên 70 tuổi."
 
   - id: re-a2-0025
@@ -108,11 +116,13 @@ items:
         prompt: "Avec qui Lucie est-elle en vacances ?"
         options: ["Avec Anne", "Avec des amis", "Avec ses parents", "Seule"]
         answer: 2
+        evidence: "où je passe une semaine avec mes parents."
         explanation_vi: "Lucie đi nghỉ một tuần với bố mẹ (« avec mes parents »)."
       - id: re-a2-0025-q2
         prompt: "Que propose Lucie à Anne ?"
         options: ["De venir à Nice samedi", "De manger une socca ensemble", "De se baigner ensemble", "D'aller au cinéma dimanche"]
         answer: 3
+        evidence: "On se voit dimanche pour le cinéma ?"
         explanation_vi: "Lucie rủ Anne đi xem phim vào Chủ nhật sau khi về."
 
   - id: re-a2-0026
@@ -129,11 +139,13 @@ items:
         prompt: "Qu'est-ce qui change à partir du 15 avril ?"
         options: ["Les horaires du bus", "L'endroit de l'arrêt", "Le numéro de la ligne", "Le prix du ticket"]
         answer: 1
+        evidence: "l'arrêt « Place de la République » de la ligne 5 est déplacé rue Gambetta"
         explanation_vi: "Điểm dừng được dời sang phố Gambetta; giờ chạy không đổi."
       - id: re-a2-0026-q2
         prompt: "Combien de temps dure ce changement ?"
         options: ["Deux mois", "Dix jours", "Deux semaines", "Toute l'année"]
         answer: 0
+        evidence: "À partir du 15 avril et pendant deux mois"
         explanation_vi: "Thay đổi kéo dài « pendant deux mois » (hai tháng)."
 
   - id: re-a2-0027
@@ -151,11 +163,13 @@ items:
         prompt: "Où récupère-t-on le panier ?"
         options: ["À la ferme", "À la boulangerie", "À la maison", "Au marché du samedi"]
         answer: 1
+        evidence: "Vous venez chercher votre panier à la boulangerie Dupain"
         explanation_vi: "Khách đến lấy giỏ rau ở tiệm bánh Dupain từ 16 h đến 19 h."
       - id: re-a2-0027-q2
         prompt: "Une famille de quatre personnes paie…"
         options: ["25 euros par semaine.", "15 euros par semaine.", "40 euros par semaine.", "30 euros par mois."]
         answer: 0
+        evidence: "Chaque jeudi"
         explanation_vi: "Giỏ lớn cho 4 người giá 25 euro, giao mỗi thứ Năm."
 
   - id: re-a2-0028
@@ -174,11 +188,13 @@ items:
         prompt: "Que doivent faire les parents ?"
         options: ["Signer et rendre un document", "Payer la sortie", "Accompagner la classe", "Préparer le car"]
         answer: 0
+        evidence: "Merci de signer l'autorisation ci-jointe et de la rendre à l'enseignant avant lundi."
         explanation_vi: "Phụ huynh ký giấy cho phép và nộp lại cho giáo viên trước thứ Hai."
       - id: re-a2-0028-q2
         prompt: "Que doit apporter l'enfant ?"
         options: ["De l'argent pour le musée", "Son repas de midi", "Un cahier et un stylo", "Un ticket de car"]
         answer: 1
+        evidence: "Votre enfant doit apporter un pique-nique et une bouteille d'eau."
         explanation_vi: "Trẻ mang theo đồ ăn trưa (« un pique-nique ») và một chai nước."
 
   - id: re-a2-0029
@@ -196,9 +212,11 @@ items:
         prompt: "Un client rapporte une chemise sans ticket. Que se passe-t-il ?"
         options: ["Il reçoit de l'argent.", "Il reçoit un avoir.", "Il peut l'échanger.", "Le magasin refuse le retour."]
         answer: 3
+        evidence: "Vous pouvez rapporter un article dans un délai de 30 jours après l'achat, avec le ticket de caisse."
         explanation_vi: "Phải có « ticket de caisse » (hóa đơn) mới được trả hàng."
       - id: re-a2-0029-q2
         prompt: "Quel article ne peut-on pas rendre ?"
         options: ["Un maillot de bain", "Un pantalon", "Une veste", "Une paire de chaussures"]
         answer: 0
+        evidence: "Les sous-vêtements et les maillots de bain ne sont ni repris ni échangés."
         explanation_vi: "Đồ lót và đồ bơi không được nhận lại hay đổi."

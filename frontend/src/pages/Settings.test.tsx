@@ -52,3 +52,30 @@ it('backs up, then reopens the placement test after a confirmation', async () =>
   expect(await screen.findByText('Trang kiểm tra đầu vào')).toBeInTheDocument()
   expect(calls.find((c) => c.path === '/api/placement/restart')?.method).toBe('POST')
 })
+
+it('hides the saved thin-section warning when switching to an unsaved target level', async () => {
+  stubFetch(200)
+  renderWithProviders(<Settings />)
+  expect(await screen.findByText(/Nghe, Đọc/)).toBeInTheDocument()
+  await userEvent.selectOptions(screen.getByLabelText('Trình độ mục tiêu'), 'B1')
+  expect(screen.queryByText(/Nghe, Đọc/)).not.toBeInTheDocument()
+})
+
+it('lists flagged questions and lets the learner unflag one', async () => {
+  const { mockApi } = await import('../test/utils')
+  let flags = [{
+    question_id: 'st-b1-0099', section: 'structures', level: 'B1',
+    prompt: 'Câu lỗi mẫu', reason: 'Đáp án trùng', day: '2027-01-10',
+  }]
+  const calls = mockApi({
+    'GET /api/profile': () => profile,
+    'GET /api/questions/flags': () => flags,
+    'DELETE /api/questions/st-b1-0099/flag': () => { flags = []; return null },
+  })
+  renderWithProviders(<Settings />)
+  expect(await screen.findByText('Câu lỗi mẫu')).toBeInTheDocument()
+  expect(screen.getByText(/Đáp án trùng/)).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Gỡ báo lỗi' }))
+  expect(await screen.findByText(/Hiện không có câu nào đang bị báo lỗi/)).toBeInTheDocument()
+  expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/questions/st-b1-0099/flag')).toBe(true)
+})

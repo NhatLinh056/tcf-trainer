@@ -299,3 +299,22 @@ def test_lesson_starts_the_current_unit(client: TestClient, session: Session) ->
     client.post("/api/lessons/gn-a/done", json={"day": DAY.isoformat()})
     progress = session.get(UnitProgress, "u-a2-1")
     assert progress is not None and (progress.status, progress.started_day) == ("learning", DAY)
+
+
+@pytest.mark.usefixtures("course")
+def test_path_does_not_regress_on_elo_fluctuation(session: Session) -> None:
+    # Once B1 is in progress, a dip in Elo back to A2 must not re-lock B1.
+    _ratings(session, listening=260, structures=260, reading=260)
+    session.add(UnitProgress(unit_id="u-b1-1", status="learning", started_day=DAY))
+    session.flush()
+    assert _statuses(session) == {
+        "u-a2-1": "skippable", "u-a2-2": "skippable", "u-b1-1": "current", "u-b1-2": "locked",
+    }
+
+
+@pytest.mark.usefixtures("course")
+def test_path_keeps_in_progress_unit_when_elo_rises(session: Session) -> None:
+    _ratings(session, listening=350, structures=350, reading=350)
+    session.add(UnitProgress(unit_id="u-a2-1", status="learning", started_day=DAY))
+    session.flush()
+    assert _statuses(session)["u-a2-1"] == "current"

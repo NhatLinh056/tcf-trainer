@@ -258,6 +258,16 @@ def import_packs(session: Session, packs: list[Pack]) -> ImportReport:
             continue
         changed = not row.active
         for key, value in values.items():
+            if model is GrammarNote and key == "examples":
+                existing = {
+                    ex["fr"]: ex["audio_key"]
+                    for ex in (row.examples or [])
+                    if ex.get("audio_key")
+                }
+                value = [
+                    ({**ex, "audio_key": existing[ex["fr"]]} if ex["fr"] in existing else ex)
+                    for ex in value
+                ]
             if getattr(row, key) != value:
                 setattr(row, key, value)
                 changed = True

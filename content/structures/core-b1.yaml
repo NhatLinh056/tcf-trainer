@@ -85,8 +85,8 @@ items:
      prompt: "Elle parle lentement pour que tout le monde la ___.", options: ["comprenne", "comprend", "comprendra", "comprenait"], answer: 0,
      explanation_vi: "Pour que (mục đích) + subjonctif. Comprendre: ils comprennent → qu'il comprenne."}
   - {id: st-b1-0029, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
-     prompt: "J'espère que tu ___ bientôt.", options: ["viennes", "viendras", "venir", "venu"], answer: 1,
-     explanation_vi: "Espérer ở thể khẳng định + indicatif (thường là futur): j'espère que tu viendras."}
+     prompt: "J'espère que votre voyage ___ bien.", options: ["se passe", "se passera", "se passait", "se soit passé"], answer: 0,
+     explanation_vi: "Sau espérer ở thể khẳng định dùng indicatif (hiện tại hoặc tương lai), không dùng subjonctif: se passe."}
   - {id: st-b1-0030, level: B1, topic: subjonctif, grammar_note: gn-subjonctif,
      prompt: "Je veux ___ avant la nuit.", options: ["que je parte", "partir", "que je pars", "partirai"], answer: 1,
      explanation_vi: "Cùng một chủ ngữ (je veux / je pars) → dùng nguyên mẫu: je veux partir."}

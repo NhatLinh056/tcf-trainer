@@ -1,0 +1,180 @@
+kind: reading
+items:
+  - id: re-b1-0071
+    level: B1
+    topic: alimentation
+    format: notice
+    title: "Cantine du lycée : inscription aux repas végétariens"
+    text: |
+      À partir du 1er mars, le restaurant scolaire propose un menu végétarien complet tous les jours de la semaine, et non plus seulement le mardi.
+      Les élèves déjà inscrits à la demi-pension n'ont aucune démarche supplémentaire à faire s'ils souhaitent garder le menu classique. En revanche, ceux qui veulent choisir l'option végétarienne doivent remplir le formulaire disponible sur l'espace numérique avant le 20 février.
+      Le tarif reste identique pour tous : 4,20 € le repas. Pour des raisons d'organisation, il ne sera possible de changer de formule qu'à la fin de chaque trimestre.
+    questions:
+      - id: re-b1-0071-q1
+        prompt: "Qu'est-ce qui change à partir du 1er mars ?"
+        options: ["Le repas coûte moins cher pour tous.", "Le menu végétarien est servi chaque jour.", "La cantine reste fermée tous les mardis.", "Les élèves apportent leur propre repas."]
+        answer: 1
+        evidence: "le restaurant scolaire propose un menu végétarien complet tous les jours de la semaine"
+        explanation_vi: "Trước đây thực đơn chay chỉ có thứ Ba; từ ngày 1/3 sẽ phục vụ hằng ngày."
+      - id: re-b1-0071-q2
+        prompt: "Que doivent faire les élèves qui veulent le menu végétarien ?"
+        options: ["On doit payer un supplément à la caisse.", "Il faut prévenir la direction chaque mardi.", "Remplir un formulaire en ligne.", "Il faut se réinscrire à la demi-pension."]
+        answer: 2
+        evidence: "ceux qui veulent choisir l'option végétarienne doivent remplir le formulaire disponible sur l'espace numérique avant le 20 février."
+        explanation_vi: "Học sinh muốn ăn chay phải điền mẫu đăng ký trực tuyến trước ngày 20/2."
+      - id: re-b1-0071-q3
+        prompt: "Quand peut-on modifier son choix de menu ?"
+        options: ["À la fin de chaque trimestre.", "Au début de chaque semaine.", "Tous les jours avant midi.", "À n'importe quel moment."]
+        answer: 0
+        evidence: "il ne sera possible de changer de formule qu'à la fin de chaque trimestre."
+        explanation_vi: "Vì lý do tổ chức, chỉ có thể đổi thực đơn vào cuối mỗi học kỳ (trimestre)."
+
+  - id: re-b1-0072
+    level: B1
+    topic: alimentation
+    format: article
+    title: "Les paniers anti-gaspillage séduisent les étudiants"
+    text: |
+      Chaque soir, peu avant la fermeture, plusieurs boulangeries et épiceries du centre-ville vendent leurs invendus à prix réduit grâce à des applications mobiles. Pour quatre ou cinq euros, les clients repartent avec un panier surprise contenant du pain, des viennoiseries, des fruits ou des plats préparés qui ne pourraient plus être vendus le lendemain.
+      Selon les commerçants, cette pratique permet de limiter fortement les pertes tout en attirant de nouveaux clients. Les étudiants représentent aujourd'hui près de la moitié des acheteurs.
+      La seule contrainte est qu'on ne choisit pas le contenu du panier à l'avance : il faut donc aimer cuisiner avec ce que l'on reçoit et venir récupérer sa commande dans un créneau horaire précis.
+    questions:
+      - id: re-b1-0072-q1
+        prompt: "Que contient un panier surprise ?"
+        options: ["Uniquement des produits bio.", "Des produits frais invendus du jour.", "Des conserves proches de la date.", "Les plats choisis par le client."]
+        answer: 1
+        evidence: "un panier surprise contenant du pain, des viennoiseries, des fruits ou des plats préparés qui ne pourraient plus être vendus le lendemain."
+        explanation_vi: "Giỏ bất ngờ gồm các món còn lại cuối ngày của tiệm bánh hoặc cửa hàng tạp hóa."
+      - id: re-b1-0072-q2
+        prompt: "Quelle limite est mentionnée pour les acheteurs ?"
+        options: ["Il faut acheter plusieurs paniers.", "Le paiement se fait en espèces.", "On ne connaît pas le contenu exact.", "Le prix double le week-end."]
+        answer: 2
+        evidence: "La seule contrainte est qu'on ne choisit pas le contenu du panier à l'avance"
+        explanation_vi: "Hạn chế duy nhất là không chọn trước được món trong giỏ và phải lấy đúng khung giờ."
+      - id: re-b1-0072-q3
+        prompt: "Qui achète très souvent ces paniers ?"
+        options: ["Les restaurants du centre.", "Les hôtels de la gare.", "Les retraités du quartier.", "Les étudiants de la ville."]
+        answer: 3
+        evidence: "Les étudiants représentent aujourd'hui près de la moitié des acheteurs."
+        explanation_vi: "Sinh viên chiếm gần một nửa lượng người mua các giỏ đồ ăn chống lãng phí."
+
+  - id: re-b1-0073
+    level: B1
+    topic: technologie
+    format: email
+    title: "Objet : Mise à jour de votre mot de passe"
+    text: |
+      Bonjour,
+      Afin de renforcer la sécurité de nos comptes professionnels, le service informatique vous demande de modifier votre mot de passe avant le vendredi 12 avril.
+      Le nouveau mot de passe devra contenir au moins douze caractères, dont une majuscule, un chiffre et un symbole. Il ne doit pas reprendre votre prénom ni votre date de naissance.
+      Si vous rencontrez une difficulté ou si vous pensez avoir reçu un courriel suspect, n'ouvrez aucun lien et contactez directement le support technique par téléphone au poste 405.
+      Cordialement,
+      L'équipe informatique
+    questions:
+      - id: re-b1-0073-q1
+        prompt: "Pourquoi faut-il changer son mot de passe ?"
+        options: ["Pour installer un nouveau logiciel métier.", "Pour améliorer la sécurité des comptes.", "Pour accéder au réseau wifi des invités.", "Parce que le serveur principal est en panne."]
+        answer: 1
+        evidence: "Afin de renforcer la sécurité de nos comptes professionnels"
+        explanation_vi: "Phòng tin học yêu cầu đổi mật khẩu nhằm tăng cường bảo mật cho tài khoản công việc."
+      - id: re-b1-0073-q2
+        prompt: "Que faut-il éviter dans le nouveau mot de passe ?"
+        options: ["Utiliser une lettre majuscule.", "Écrire plus de douze caractères.", "Mettre son propre prénom.", "Ajouter un chiffre ou symbole."]
+        answer: 2
+        evidence: "Il ne doit pas reprendre votre prénom ni votre date de naissance."
+        explanation_vi: "Không được dùng tên riêng hoặc ngày sinh trong mật khẩu mới."
+      - id: re-b1-0073-q3
+        prompt: "Que faire en cas de courriel suspect ?"
+        options: ["Appeler le support technique.", "Répondre à l'expéditeur.", "Cliquer sur le lien reçu.", "Transférer le mail à tous."]
+        answer: 0
+        evidence: "n'ouvrez aucun lien et contactez directement le support technique par téléphone au poste 405."
+        explanation_vi: "Không mở đường dẫn lạ và gọi trực tiếp cho bộ phận hỗ trợ kỹ thuật."
+
+  - id: re-b1-0074
+    level: B1
+    topic: technologie
+    format: article
+    title: "Des ateliers numériques pour les seniors"
+    text: |
+      Dans de nombreuses villes, les démarches administratives et bancaires se font désormais surtout en ligne. Pour aider les personnes âgées à ne pas se sentir exclues, la maison de quartier organise chaque mercredi après-midi des ateliers gratuits d'initiation au numérique.
+      En petits groupes de six participants, les bénévoles montrent comment envoyer un courriel, prendre un rendez-vous médical sur internet ou reconnaître les arnaques en ligne.
+      Chaque participant peut apporter son propre téléphone ou sa tablette. Les inscriptions se font à l'accueil de la mairie ou par téléphone, sans obligation de venir chaque semaine.
+    questions:
+      - id: re-b1-0074-q1
+        prompt: "Quel est l'objectif de ces ateliers ?"
+        options: ["Vendre des tablettes numériques aux seniors.", "Aider les seniors à utiliser internet.", "Former de nouveaux bénévoles informatiques.", "Réparer les téléphones portables en panne."]
+        answer: 1
+        evidence: "Pour aider les personnes âgées à ne pas se sentir exclues, la maison de quartier organise chaque mercredi après-midi des ateliers gratuits d'initiation au numérique."
+        explanation_vi: "Lớp học giúp người cao tuổi làm quen với công nghệ số để không bị bỏ lại phía sau."
+      - id: re-b1-0074-q2
+        prompt: "Comment se déroule la participation ?"
+        options: ["Les groupes comptent environ trente personnes.", "On doit obligatoirement payer par séance.", "Il faut suivre un an de cours complets.", "On peut venir selon ses disponibilités."]
+        answer: 2
+        evidence: "sans obligation de venir chaque semaine."
+        explanation_vi: "Không bắt buộc phải đến hằng tuần, nhóm nhỏ chỉ 6 người và hoàn toàn miễn phí."
+
+  - id: re-b2-0053
+    level: B2
+    topic: médias
+    format: article
+    title: "Comment vérifier une image sur les réseaux sociaux ?"
+    text: |
+      Face à la diffusion rapide de photos sorties de leur contexte ou modifiées, plusieurs rédactions proposent désormais des guides de vérification destinés au grand public. Le premier réflexe consiste à identifier la source initiale du document plutôt que de se fier au compte qui l'a partagé. Une recherche d'image inversée permet souvent de retrouver la date et le lieu exacts de la prise de vue.
+      Les journalistes recommandent également d'observer les détails visuels — ombres incohérentes, panneaux illisibles, déformations des visages — qui peuvent trahir une retouche ou une génération artificielle. Enfin, croiser l'information avec au moins deux médias indépendants reste la méthode la plus fiable avant de relayer une publication.
+    questions:
+      - id: re-b2-0053-q1
+        prompt: "À quoi sert une recherche d'image inversée ?"
+        options: ["Retrouver l'origine de la photo.", "Améliorer la qualité générale de l'image.", "Masquer le nom du photographe d'origine.", "Partager la photo beaucoup plus vite."]
+        answer: 0
+        evidence: "Une recherche d'image inversée permet souvent de retrouver la date et le lieu exacts de la prise de vue."
+        explanation_vi: "Tìm kiếm ảnh ngược giúp xác định ngày và nơi bức ảnh thực sự được chụp."
+      - id: re-b2-0053-q2
+        prompt: "Que conseille-t-on avant de partager une nouvelle ?"
+        options: ["Attendre les commentaires.", "Consulter des médias indépendants.", "Écrire au créateur du compte.", "Supprimer les détails visuels."]
+        answer: 1
+        evidence: "croiser l'information avec au moins deux médias indépendants reste la méthode la plus fiable"
+        explanation_vi: "Cần đối chiếu thông tin với ít nhất hai nguồn báo chí độc lập trước khi chia sẻ lại."
+
+  - id: re-b2-0054
+    level: B2
+    topic: relations
+    format: article
+    title: "La colocation intergénérationnelle gagne du terrain"
+    text: |
+      Face à la hausse des loyers dans les villes universitaires, de plus en plus d'étudiants choisissent de vivre chez une personne âgée. Le principe de la colocation intergénérationnelle repose sur un accord simple : l'étudiant bénéficie d'une chambre à loyer modéré, voire gratuit, en échange d'une présence régulière et de petits services quotidiens comme les courses ou l'accompagnement chez le médecin.
+      Pour les seniors, cette cohabitation permet de rompre l'isolement et d'augmenter légèrement leurs revenus. Toutefois, les associations qui mettent en relation les binômes insistent sur la nécessité de clarifier les règles dès le départ : rythme de vie, accueil des amis et partage des espaces communs. Sans ce cadre, les malentendus peuvent rapidement fragiliser la relation.
+    questions:
+      - id: re-b2-0054-q1
+        prompt: "Quel avantage les étudiants retirent-ils de cette formule ?"
+        options: ["Un logement moins coûteux.", "Un salaire mensuel garanti.", "Des cours gratuits à domicile.", "Un appartement entier pour eux."]
+        answer: 0
+        evidence: "l'étudiant bénéficie d'une chambre à loyer modéré, voire gratuit"
+        explanation_vi: "Sinh viên thuê phòng với giá thấp hoặc miễn phí đổi lại việc ở cùng và hỗ trợ vài việc nhỏ."
+      - id: re-b2-0054-q2
+        prompt: "Pourquoi faut-il définir des règles dès le début ?"
+        options: ["Pour fixer la date du bail.", "Pour obtenir une aide de l'État.", "Pour éviter les conflits quotidiens.", "Pour limiter le nombre d'invités à vie."]
+        answer: 2
+        evidence: "Sans ce cadre, les malentendus peuvent rapidement fragiliser la relation."
+        explanation_vi: "Nếu không thống nhất trước thói quen sinh hoạt, những hiểu lầm dễ làm mối quan hệ rạn nứt."
+
+  - id: re-b2-0055
+    level: B2
+    topic: technologie
+    format: article
+    title: "Le droit à la déconnexion dans les entreprises"
+    text: |
+      Avec les smartphones professionnels et le télétravail, la frontière entre vie privée et vie professionnelle est devenue plus floue. En France, le droit à la déconnexion oblige les entreprises d'au moins cinquante salariés à négocier des règles pour garantir le respect des temps de repos.
+      Certaines sociétés bloquent l'accès à la messagerie après dix-neuf heures ou le week-end, tandis que d'autres se contentent de diffuser des chartes de bonne conduite. Les spécialistes du travail observent néanmoins que ces règles restent insuffisantes si les managers eux-mêmes continuent d'envoyer des courriels tard le soir : l'exemple doit venir de la hiérarchie pour que les employés osent réellement couper leurs notifications.
+    questions:
+      - id: re-b2-0055-q1
+        prompt: "Qui est concerné par l'obligation de négocier des règles ?"
+        options: ["Seulement les travailleurs indépendants.", "Les entreprises de 50 salariés ou plus.", "Toutes les boutiques de quartier.", "Uniquement les services informatiques."]
+        answer: 1
+        evidence: "oblige les entreprises d'au moins cinquante salariés à négocier des règles"
+        explanation_vi: "Luật yêu cầu các doanh nghiệp có từ 50 nhân viên trở lên phải thương lượng quy định ngắt kết nối."
+      - id: re-b2-0055-q2
+        prompt: "Selon les spécialistes, qu'est-ce qui rend la mesure efficace ?"
+        options: ["Interdire le télétravail.", "Changer de téléphone chaque année.", "Le comportement des responsables.", "Supprimer les chartes écrites."]
+        answer: 2
+        evidence: "l'exemple doit venir de la hiérarchie pour que les employés osent réellement couper leurs notifications."
+        explanation_vi: "Quản lý phải làm gương trước thì nhân viên mới dám thực sự tắt thông báo sau giờ làm."

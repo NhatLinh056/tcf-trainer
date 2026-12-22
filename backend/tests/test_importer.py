@@ -146,3 +146,21 @@ def test_personal_vocab_untouched(session: Session, content_dir: Path) -> None:
     personal = session.get(VocabEntry, "pv-1")
     assert personal is not None and personal.active is True
     assert report.deactivated == 0
+
+
+def test_reimport_preserves_grammar_example_audio_key(session: Session, content_dir: Path) -> None:
+    import_packs(session, load_packs(content_dir))
+    note = session.get(GrammarNote, "gn-subjonctif")
+    assert note is not None
+    original_fr = note.examples[0]["fr"] if note.examples else "Il faut que tu viennes."
+    note.examples = [{"fr": original_fr, "vi": "vi", "audio_key": "abc123"}]
+    session.flush()
+
+    path = content_dir / "grammar_notes" / "sample.yaml"
+    examples = [{"fr": original_fr, "vi": "vi updated"}, {"fr": "Nouvel exemple.", "vi": "mới"}]
+    _edit(path, lambda d: d["items"][0].__setitem__("examples", examples))
+    import_packs(session, load_packs(content_dir))
+    updated = session.get(GrammarNote, "gn-subjonctif")
+    assert updated is not None
+    assert updated.examples[0].get("audio_key") == "abc123"
+    assert updated.examples[1].get("audio_key") is None
