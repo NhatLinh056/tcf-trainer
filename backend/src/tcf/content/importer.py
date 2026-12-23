@@ -243,17 +243,22 @@ def _rows(packs: list[Pack]) -> list[tuple[Any, str, dict[str, Any]]]:
 def import_packs(session: Session, packs: list[Pack]) -> ImportReport:
     report = ImportReport()
     models: tuple[Any, ...] = (GrammarNote, Passage, VocabEntry, Question, Dictation, Unit)
+    existing_by_model: dict[Any, dict[str, Any]] = {
+        m: {r.id: r for r in session.scalars(select(m))} for m in models
+    }
     seen: dict[Any, set[str]] = {m: set() for m in models}
     for model, item_id, values in _rows(packs):
         seen[model].add(item_id)
-        row = session.get(model, item_id)
+        row = existing_by_model[model].get(item_id)
         if row is None:
             extra: dict[str, Any] = {"active": True}
             if model is Question:
                 extra["difficulty"] = LEVEL_RATING[values["level"]]
             if model is Dictation:
                 extra["audio_keys"] = [None] * len(values["sentences"])
-            session.add(model(id=item_id, **values, **extra))
+            new_row = model(id=item_id, **values, **extra)
+            session.add(new_row)
+            existing_by_model[model][item_id] = new_row
             report.created += 1
             continue
         changed = not row.active
@@ -278,10 +283,11 @@ def import_packs(session: Session, packs: list[Pack]) -> ImportReport:
     session.flush()
 
     for model, ids in seen.items():
-        stmt: Any = select(model).where(model.active.is_(True))
-        if model is VocabEntry:
-            stmt = stmt.where(VocabEntry.source == "content")
-        for row in session.scalars(stmt):
+        for row in existing_by_model[model].values():
+            if not row.active:
+                continue
+            if model is VocabEntry and row.source != "content":
+                continue
             if row.id not in ids:
                 row.active = False
                 report.deactivated += 1

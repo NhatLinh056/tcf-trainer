@@ -3,6 +3,8 @@
 import os
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -17,6 +19,12 @@ from tcf.content.importer import import_packs, load_packs
 from tcf.content.models import Question
 from tcf.db import engine_for
 
+_LOG_STEP_BYTES = 10 * 1024 * 1024
+
+
+def _log(msg: str) -> None:
+    print(f"[boot] {msg}", flush=True)
+
 
 def _safe_extract_tar(archive: Path, dest: Path) -> None:
     root = dest.resolve()
@@ -28,33 +36,62 @@ def _safe_extract_tar(archive: Path, dest: Path) -> None:
         tf.extractall(dest, filter="data")
 
 
+def _download_with_progress(url: str, dest: Path) -> None:
+    req = urllib.request.Request(url, headers={"User-Agent": "tcf-trainer-deploy/1.0"})
+    started = time.monotonic()
+    downloaded = 0
+    next_report = _LOG_STEP_BYTES
+    with urllib.request.urlopen(req, timeout=180) as resp, dest.open("wb") as out:
+        total_raw = resp.headers.get("Content-Length")
+        total_mb = int(total_raw) / 1_048_576 if total_raw and total_raw.isdigit() else None
+        while chunk := resp.read(512 * 1024):
+            out.write(chunk)
+            downloaded += len(chunk)
+            if downloaded >= next_report:
+                dl_mb = downloaded / 1_048_576
+                if total_mb is not None:
+                    _log(f"Downloaded {dl_mb:.1f} / {total_mb:.1f} MB")
+                else:
+                    _log(f"Downloaded {dl_mb:.1f} MB")
+                next_report += _LOG_STEP_BYTES
+    elapsed = time.monotonic() - started
+    _log(f"Download finished: {downloaded / 1_048_576:.1f} MB in {elapsed:.1f}s")
+
+
 def _ensure_media(media_url: str | None, data_dir: Path) -> None:
     if not media_url:
         return
     data_dir.mkdir(parents=True, exist_ok=True)
     marker = data_dir / ".media_ready"
     if marker.is_file() and (data_dir / "audio").is_dir():
-        print(f"[boot] Media already present at {data_dir}")
+        _log(f"Media already present at {data_dir}")
         return
-    print(f"[boot] Downloading media archive from {media_url} ...")
-    with tempfile.TemporaryDirectory() as tmp:
+    _log(f"Downloading media archive from {media_url} ...")
+    with tempfile.TemporaryDirectory(dir=data_dir) as tmp:
         archive = Path(tmp) / "tcf-media.tar.gz"
-        req = urllib.request.Request(
-            media_url, headers={"User-Agent": "tcf-trainer-deploy/1.0"}
-        )
-        with urllib.request.urlopen(req, timeout=300) as resp, archive.open("wb") as out:
-            while chunk := resp.read(1024 * 1024):
-                out.write(chunk)
-        print("[boot] Extracting media archive ...")
+        for attempt in (1, 2):
+            try:
+                _download_with_progress(media_url, archive)
+                break
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                if attempt == 2:
+                    raise
+                _log(f"Download attempt {attempt} failed ({exc}); retrying in 2s ...")
+                time.sleep(2)
+        t_extract = time.monotonic()
+        _log("Extracting media archive ...")
         _safe_extract_tar(archive, data_dir)
+        _log(f"Extraction finished in {time.monotonic() - t_extract:.1f}s")
     marker.write_text("ok\n", encoding="utf-8")
-    print("[boot] Media ready.")
+    _log("Media ready.")
 
 
 def _run_migrations() -> None:
-    print("[boot] Running Alembic migrations ...")
+    started = time.monotonic()
+    _log("Running Alembic migrations ...")
     cfg = Config("alembic.ini")
     command.upgrade(cfg, "head")
+    _log(f"Migrations finished in {time.monotonic() - started:.1f}s")
 
 
 def _seed_content_if_needed() -> None:
@@ -64,16 +101,18 @@ def _seed_content_if_needed() -> None:
     with Session(bind=engine) as session:
         count = int(session.scalar(select(func.count(Question.id))) or 0)
         if count == 0 or force:
-            print(f"[boot] Importing content from {settings.content_dir} (existing={count}) ...")
+            started = time.monotonic()
+            _log(f"Importing content from {settings.content_dir} (existing={count}) ...")
             packs = load_packs(settings.content_dir, [])
             report = import_packs(session, packs)
             session.commit()
-            print(
-                f"[boot] Content imported: created={report.created} "
-                f"updated={report.updated} deactivated={report.deactivated}"
+            _log(
+                f"Content imported in {time.monotonic() - started:.1f}s: "
+                f"created={report.created} updated={report.updated} "
+                f"deactivated={report.deactivated}"
             )
         else:
-            print(f"[boot] Content already seeded ({count} questions).")
+            _log(f"Content already seeded ({count} questions).")
 
 
 def main() -> None:
@@ -82,7 +121,7 @@ def main() -> None:
     _run_migrations()
     _seed_content_if_needed()
     port = int(os.environ.get("PORT", "7860"))
-    print(f"[boot] Starting uvicorn on 0.0.0.0:{port} (multi_user={settings.multi_user})")
+    _log(f"Starting uvicorn on 0.0.0.0:{port} (multi_user={settings.multi_user})")
     uvicorn.run("tcf.main:app", host="0.0.0.0", port=port)
 
 
