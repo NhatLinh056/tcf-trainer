@@ -126,3 +126,95 @@ def test_multi_user_schemas_isolate_learners_and_support_switching() -> None:
             conn.execute(text("DELETE FROM public.grammar_notes WHERE id = 'gn-multi-test'"))
         clear_space_cache()
         eng.dispose()
+
+
+def test_link_existing_audio_and_sync_to_existing_spaces(tmp_path: object) -> None:
+    from pathlib import Path
+
+    from sqlalchemy.orm import Session
+
+    from tcf.audio.builder import VOCAB_VOICE, audio_key, link_existing_audio, script_key
+    from tcf.content.models import Dictation, Question, VocabEntry
+    from tcf.spaces import ensure_space, sync_audio_keys_to_all_spaces
+
+    assert isinstance(tmp_path, Path)
+    clear_space_cache()
+    eng = create_engine(TEST_DATABASE_URL)
+    import tcf.models  # noqa: F401
+
+    Base.metadata.create_all(eng)
+    space_name = "u_audiotest1"
+    script = [{"voice": "f1", "text": "Bonjour tout le monde."}]
+    q_key = script_key(script)
+    d_key = audio_key("f1", "Il pleut.")
+    v_key = audio_key(VOCAB_VOICE, "bonjour-test-audio")
+    ex_key = audio_key(VOCAB_VOICE, "Salut test.")
+    audio_dir = tmp_path / "audio"
+    audio_dir.mkdir(parents=True)
+    for k in (q_key, d_key, v_key, ex_key):
+        (audio_dir / f"{k}.mp3").write_bytes(b"mp3")
+
+    try:
+        with Session(bind=eng) as sess:
+            sess.add(GrammarNote(
+                id="gn-audio-test", level="A2", title="T", body_md="B",
+                category="grammar", order=1,
+                examples=[{"fr": "Salut test.", "vi": "Chào"}],
+            ))
+            sess.add(Question(
+                id="q-audio-test", section="listening", level="A2", topic="t",
+                prompt="P?", options=["a", "b"], answer=0, explanation_vi="E",
+                script=script, difficulty=250.0,
+            ))
+            sess.add(Dictation(
+                id="di-audio-test", level="A2", topic="t", title="D",
+                voice="f1", sentences=["Il pleut."], audio_keys=[None],
+            ))
+            sess.add(VocabEntry(
+                id="vo-audio-test", fr="bonjour-test-audio", vi="chào",
+                level="A2", theme="t", source="content",
+            ))
+            sess.commit()
+
+        # Create learner space BEFORE audio keys exist in public.
+        ensure_space(eng, space_name, allow_create=True, max_spaces=50)
+
+        with Session(bind=eng) as sess:
+            updated = link_existing_audio(sess, audio_dir)
+            sess.commit()
+            assert updated == 4
+            assert sess.get(Question, "q-audio-test").audio_key == q_key  # type: ignore[union-attr]
+            assert sess.get(Dictation, "di-audio-test").audio_keys == [d_key]  # type: ignore[union-attr]
+            assert sess.get(VocabEntry, "vo-audio-test").audio_key == v_key  # type: ignore[union-attr]
+            assert sess.get(GrammarNote, "gn-audio-test").examples[0]["audio_key"] == ex_key  # type: ignore[union-attr]
+
+        synced = sync_audio_keys_to_all_spaces(eng)
+        assert synced >= 1
+        with eng.connect() as conn:
+            got_q = conn.execute(
+                text(f'SELECT audio_key FROM "{space_name}".questions WHERE id = :id'),
+                {"id": "q-audio-test"},
+            ).scalar()
+            got_d = conn.execute(
+                text(f'SELECT audio_keys FROM "{space_name}".dictations WHERE id = :id'),
+                {"id": "di-audio-test"},
+            ).scalar()
+            got_v = conn.execute(
+                text(f'SELECT audio_key FROM "{space_name}".vocab_entries WHERE id = :id'),
+                {"id": "vo-audio-test"},
+            ).scalar()
+            assert got_q == q_key
+            assert got_d == [d_key]
+            assert got_v == v_key
+    finally:
+        with eng.begin() as conn:
+            conn.exec_driver_sql(f'DROP SCHEMA IF EXISTS "{space_name}" CASCADE')
+            for tbl, col, val in (
+                ("questions", "id", "q-audio-test"),
+                ("dictations", "id", "di-audio-test"),
+                ("vocab_entries", "id", "vo-audio-test"),
+                ("grammar_notes", "id", "gn-audio-test"),
+            ):
+                conn.execute(text(f"DELETE FROM public.{tbl} WHERE {col} = :v"), {"v": val})
+        clear_space_cache()
+        eng.dispose()

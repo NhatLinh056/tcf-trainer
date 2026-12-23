@@ -86,6 +86,50 @@ def sync_content_to_schema(engine: Engine, schema: str) -> None:
             conn.exec_driver_sql(_copy_content_sql(schema, table))
 
 
+def sync_audio_keys_to_all_spaces(engine: Engine) -> int:
+    """Propagate updated ``audio_key``/``audio_keys``/``examples`` from ``public`` to spaces."""
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text(
+                "SELECT schema_name FROM information_schema.schemata "
+                "WHERE schema_name LIKE 'u\\_%'"
+            )
+        ).scalars().all()
+    schemas = [s for s in rows if is_valid_space(s)]
+    if not schemas:
+        return 0
+    with engine.begin() as conn:
+        for schema in schemas:
+            conn.exec_driver_sql(
+                f'UPDATE "{schema}".questions dst '
+                "SET audio_key = src.audio_key "
+                "FROM public.questions src "
+                "WHERE dst.id = src.id AND dst.audio_key IS DISTINCT FROM src.audio_key"
+            )
+            conn.exec_driver_sql(
+                f'UPDATE "{schema}".dictations dst '
+                "SET audio_keys = src.audio_keys "
+                "FROM public.dictations src "
+                "WHERE dst.id = src.id "
+                "AND dst.audio_keys::text IS DISTINCT FROM src.audio_keys::text"
+            )
+            conn.exec_driver_sql(
+                f'UPDATE "{schema}".grammar_notes dst '
+                "SET examples = src.examples "
+                "FROM public.grammar_notes src "
+                "WHERE dst.id = src.id "
+                "AND dst.examples::text IS DISTINCT FROM src.examples::text"
+            )
+            conn.exec_driver_sql(
+                f'UPDATE "{schema}".vocab_entries dst '
+                "SET audio_key = src.audio_key "
+                "FROM public.vocab_entries src "
+                "WHERE dst.id = src.id AND dst.source = 'content' "
+                "AND dst.audio_key IS DISTINCT FROM src.audio_key"
+            )
+    return len(schemas)
+
+
 def ensure_space(
     engine: Engine,
     schema: str,

@@ -21,6 +21,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from tcf.audio.synth import Synthesizer
+from tcf.audio.urls import audio_url_for
 from tcf.audio.voices import VOICE_MAP
 from tcf.config import get_settings
 from tcf.content.models import Dictation, GrammarNote, Question, VocabEntry
@@ -245,3 +246,64 @@ def build_audio(
 
     session.flush()
     return report
+
+
+def link_existing_audio(session: Session, audio_dir: Path) -> int:
+    """Populate ``audio_key``/``audio_keys`` columns for audio files already in ``audio_dir``.
+
+    Uses the exact deterministic keys produced by ``build_audio`` so cloud deployments
+    can attach pre-packed ``.mp3``/``.wav`` media without Piper TTS or downloads.
+    """
+    if not audio_dir.is_dir():
+        return 0
+    updated = 0
+
+    def has_file(key: str) -> bool:
+        return audio_url_for(key, audio_dir) is not None
+
+    for q in session.scalars(
+        select(Question).where(Question.active.is_(True), Question.section == "listening")
+    ):
+        if q.script:
+            k = script_key(q.script)
+            if has_file(k) and q.audio_key != k:
+                q.audio_key = k
+                updated += 1
+
+    for d in session.scalars(select(Dictation).where(Dictation.active.is_(True))):
+        if d.audio_refs:
+            keys: list[str | None] = [
+                human_key(ref["url"]) if has_file(human_key(ref["url"])) else None
+                for ref in d.audio_refs
+            ]
+        else:
+            keys = [
+                audio_key(d.voice, s) if has_file(audio_key(d.voice, s)) else None
+                for s in d.sentences
+            ]
+        if d.audio_keys != keys:
+            d.audio_keys = keys
+            updated += 1
+
+    for note in session.scalars(select(GrammarNote).where(GrammarNote.active.is_(True))):
+        if note.examples:
+            new_examples = [
+                (
+                    {**ex, "audio_key": audio_key(VOCAB_VOICE, ex["fr"])}
+                    if has_file(audio_key(VOCAB_VOICE, ex["fr"]))
+                    else ex
+                )
+                for ex in note.examples
+            ]
+            if note.examples != new_examples:
+                note.examples = new_examples
+                updated += 1
+
+    for e in session.scalars(select(VocabEntry).where(VocabEntry.active.is_(True))):
+        k = audio_key(VOCAB_VOICE, e.fr)
+        if has_file(k) and e.audio_key != k:
+            e.audio_key = k
+            updated += 1
+
+    session.flush()
+    return updated

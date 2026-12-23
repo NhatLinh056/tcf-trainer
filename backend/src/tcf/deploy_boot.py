@@ -14,10 +14,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from alembic import command
+from tcf.audio.builder import link_existing_audio
 from tcf.config import get_settings
 from tcf.content.importer import import_packs, load_packs
 from tcf.content.models import Question
 from tcf.db import engine_for
+from tcf.spaces import sync_audio_keys_to_all_spaces
 
 _LOG_STEP_BYTES = 10 * 1024 * 1024
 
@@ -115,11 +117,27 @@ def _seed_content_if_needed() -> None:
             _log(f"Content already seeded ({count} questions).")
 
 
+def _link_audio_keys() -> None:
+    settings = get_settings()
+    engine = engine_for(settings.database_url)
+    started = time.monotonic()
+    with Session(bind=engine) as session:
+        updated = link_existing_audio(session, settings.audio_dir)
+        if updated:
+            session.commit()
+    _log(f"Audio keys linked in {time.monotonic() - started:.1f}s: updated={updated}")
+    if settings.multi_user:
+        synced = sync_audio_keys_to_all_spaces(engine)
+        if synced:
+            _log(f"Audio keys synced to {synced} existing learner space(s).")
+
+
 def main() -> None:
     settings = get_settings()
     _ensure_media(settings.media_url, settings.data_dir)
     _run_migrations()
     _seed_content_if_needed()
+    _link_audio_keys()
     port = int(os.environ.get("PORT", "7860"))
     _log(f"Starting uvicorn on 0.0.0.0:{port} (multi_user={settings.multi_user})")
     uvicorn.run("tcf.main:app", host="0.0.0.0", port=port)
