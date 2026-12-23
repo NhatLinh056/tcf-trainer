@@ -34,3 +34,26 @@ it('checks a conjugated verb answer with accented letters and advances', async (
   await userEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }))
   expect(await screen.findByText('faire')).toBeInTheDocument()
 })
+
+it('offers retrying missed conjugation items at the end of a round', async () => {
+  mockApi({
+    'GET /api/practice/conjugation': () => [
+      {
+        verb: 'avoir', meaning_vi: 'có', level: 'A2', tense: 'present',
+        tense_label: 'Présent', pronoun: 'nous', answer: 'avons',
+        accepted: ['avons'], ipa: 'avɔ̃', hint_vi: 'Động từ bất quy tắc.',
+      },
+    ],
+  })
+  renderWithProviders(<Conjugation />, '/conjugation')
+  const input = await screen.findByLabelText('nous')
+  await userEvent.type(input, 'avez')
+  await userEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }))
+  expect(await screen.findByText('Chưa đúng')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Câu tiếp' }))
+
+  expect(await screen.findByText('Hoàn thành: 0/1 câu đúng')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Làm lại 1 câu vừa sai' }))
+  expect(await screen.findByText('avoir')).toBeInTheDocument()
+  expect(screen.getByText('Câu 1 / 1')).toBeInTheDocument()
+})

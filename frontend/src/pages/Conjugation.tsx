@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { type FormEvent, useRef, useState } from 'react'
 import { api, unwrap } from '../api/client'
 import AccentKeyboard from '../components/AccentKeyboard'
+import { IconCheckCircle, IconRepeat } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
 import { normalizeFr, speak } from '../lib/french'
 import { insertAtCursor } from '../lib/insertAtCursor'
@@ -25,38 +26,57 @@ const LEVELS = [
   { id: 'B2', label: 'B2' },
 ] as const
 
+type DrillItem = Awaited<ReturnType<typeof fetchDrills>>[number]
+
+function fetchDrills(tense: string, level: string) {
+  return unwrap(api.GET('/api/practice/conjugation', {
+    params: {
+      query: {
+        count: 10,
+        ...(tense ? { tense: tense as 'present' } : {}),
+        ...(level ? { level: level as 'A2' } : {}),
+      },
+    },
+  }))
+}
+
 export default function Conjugation() {
   const [tense, setTense] = useState('')
   const [level, setLevel] = useState('')
   const [round, setRound] = useState(0)
   const [index, setIndex] = useState(0)
   const [score, setScore] = useState(0)
+  const [retryQueue, setRetryQueue] = useState<DrillItem[] | null>(null)
+  const [wrongDrills, setWrongDrills] = useState<DrillItem[]>([])
   const [typed, setTyped] = useState('')
   const [checked, setChecked] = useState<boolean | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const drills = useQuery({
     queryKey: ['conjugation', tense, level, round],
-    queryFn: () => unwrap(api.GET('/api/practice/conjugation', {
-      params: {
-        query: {
-          count: 10,
-          ...(tense ? { tense: tense as 'present' } : {}),
-          ...(level ? { level: level as 'A2' } : {}),
-        },
-      },
-    })),
+    queryFn: () => fetchDrills(tense, level),
     staleTime: Infinity,
   })
 
   function reset(nextTense = tense, nextLevel = level) {
     setTense(nextTense)
     setLevel(nextLevel)
+    setRetryQueue(null)
+    setWrongDrills([])
     setIndex(0)
     setScore(0)
     setTyped('')
     setChecked(null)
     setRound((r) => r + 1)
+  }
+
+  function retryMissed() {
+    setRetryQueue(wrongDrills)
+    setWrongDrills([])
+    setIndex(0)
+    setScore(0)
+    setTyped('')
+    setChecked(null)
   }
 
   function insert(char: string) {
@@ -72,9 +92,10 @@ export default function Conjugation() {
     })
   }
 
-  const list = drills.data ?? []
+  const list = retryQueue ?? drills.data ?? []
   const current = list[index]
   const finished = list.length > 0 && index >= list.length
+  const pct = list.length > 0 ? Math.round((score / list.length) * 100) : 0
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -89,6 +110,7 @@ export default function Conjugation() {
     const ok = current.accepted.some((a) => normalizeFr(a) === normalizeFr(typed))
     setChecked(ok)
     if (ok) setScore((s) => s + 1)
+    else setWrongDrills((prev) => [...prev, current])
   }
 
   function fullPhrase(pronoun: string, answer: string): string {
@@ -111,18 +133,31 @@ export default function Conjugation() {
         </select>
       </div>
 
-      {drills.isPending && <PageSkeleton lines={4} />}
-      {drills.error && <p role="alert" className="error">{drills.error.message}</p>}
-      {list.length > 0 && !finished && (
-        <span className="session-progress" aria-hidden="true">
-          <span style={{ width: `${Math.min(100, (index / list.length) * 100)}%` }} />
-        </span>
-      )}
+      {retryQueue === null && drills.isPending && <PageSkeleton lines={4} />}
+      {retryQueue === null && drills.error && <p role="alert" className="error">{drills.error.message}</p>}
 
       {finished && (
-        <section className="done-box">
-          <h2>Hoàn thành: {score}/{list.length} câu đúng</h2>
+        <section className="done-box summary-card">
+          <h2 className="feedback-title">
+            <IconCheckCircle size={20} className="task-done-icon" />
+            <span>Hoàn thành: {score}/{list.length} câu đúng</span>
+          </h2>
+          <div className="summary-score">
+            <div className="today-overall-meta">
+              <span>Độ chính xác lượt này</span>
+              <strong className="num">{pct}%</strong>
+            </div>
+            <span className="meter" aria-hidden="true">
+              <span style={{ width: `${pct}%` }} />
+            </span>
+          </div>
           <div className="actions">
+            {wrongDrills.length > 0 && (
+              <button type="button" className="secondary button-icon" onClick={retryMissed}>
+                <IconRepeat size={15} />
+                <span>Làm lại {wrongDrills.length} câu vừa sai</span>
+              </button>
+            )}
             <button type="button" onClick={() => reset()}>Bộ mới (10 câu)</button>
           </div>
         </section>
@@ -141,7 +176,7 @@ export default function Conjugation() {
             <strong className="fr">{current.verb}</strong>{' '}
             <span className="muted">({current.meaning_vi})</span>
           </p>
-          <p className="hint" style={{ marginTop: 0 }}>{current.tense_label}</p>
+          <p className="hint mt-0">{current.tense_label}</p>
           <form onSubmit={onSubmit}>
             <div className="conj-prompt">
               <label htmlFor="conj-input" className="fr">{current.pronoun}</label>

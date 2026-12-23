@@ -6,6 +6,7 @@ import { type Bookmark, FORMAT_NAMES, type Section, SECTION_NAMES, themeName } f
 import { IconBookmark } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
 import PageSkeleton from '../components/Skeleton'
+import { useToast } from '../components/Toast'
 import { localDay } from '../lib/today'
 
 const TABS: { id: Section | 'all'; label: string }[] = [
@@ -30,6 +31,7 @@ function BookmarkRow({
   onPractice: (id: string) => void
   onChanged: () => void
 }) {
+  const { showToast } = useToast()
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(item.note)
 
@@ -40,6 +42,7 @@ function BookmarkRow({
     })),
     onSuccess: () => {
       setEditing(false)
+      showToast('Đã lưu ghi chú', 'ok')
       onChanged()
     },
   })
@@ -48,7 +51,10 @@ function BookmarkRow({
     mutationFn: () => unwrap(api.DELETE('/api/questions/{question_id}/bookmark', {
       params: { path: { question_id: item.question_id } },
     })),
-    onSuccess: () => onChanged(),
+    onSuccess: () => {
+      showToast('Đã bỏ lưu câu', 'info')
+      onChanged()
+    },
   })
 
   return (

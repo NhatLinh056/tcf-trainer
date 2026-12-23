@@ -7,6 +7,7 @@ import AccentKeyboard from '../components/AccentKeyboard'
 import AudioPlayer from '../components/AudioPlayer'
 import ClickableText from '../components/ClickableText'
 import DiffView from '../components/DiffView'
+import { IconCheckCircle, IconRepeat } from '../components/Icons'
 import MarksView from '../components/MarksView'
 import PageSkeleton from '../components/Skeleton'
 import { useCtrlTap } from '../lib/ctrlTap'
@@ -33,6 +34,7 @@ function ClozeExercise({
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<string[]>([])
   const [result, setResult] = useState<ClozeCheckResult | null>(null)
+  const [scores, setScores] = useState<number[]>([])
   const [showHint, setShowHint] = useState(false)
   const [replay, setReplay] = useState(0)
   useCtrlTap(() => setReplay((n) => n + 1))
@@ -77,7 +79,10 @@ function ClozeExercise({
     })),
     onSuccess: (data) => {
       setResult(data)
-      if (data.expected != null) void qc.invalidateQueries({ queryKey: ['today'] })
+      if (data.expected != null) {
+        if (typeof data.accuracy === 'number') setScores((prev) => [...prev, data.accuracy ?? 0])
+        void qc.invalidateQueries({ queryKey: ['today'] })
+      }
     },
   })
 
@@ -129,11 +134,41 @@ function ClozeExercise({
     activeBlank.current = 0
   }
 
+  function restartExercise() {
+    setIndex(0)
+    setAnswers([])
+    setResult(null)
+    setScores([])
+    setShowHint(false)
+    activeBlank.current = 0
+  }
+
   if (finished) {
+    const avgPct = scores.length > 0
+      ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100)
+      : null
     return (
-      <section>
-        <h2>Xong bài «{d.title}»</h2>
+      <section className="done-box summary-card">
+        <h2 className="feedback-title">
+          <IconCheckCircle size={20} className="task-done-icon" />
+          <span>Xong bài «{d.title}»</span>
+        </h2>
+        {avgPct !== null && (
+          <div className="summary-score">
+            <div className="today-overall-meta">
+              <span>Độ chính xác trung bình (lần kiểm tra đầu)</span>
+              <strong className="num">{avgPct}%</strong>
+            </div>
+            <span className="meter" aria-hidden="true">
+              <span style={{ width: `${avgPct}%` }} />
+            </span>
+          </div>
+        )}
         <div className="actions">
+          <button type="button" className="secondary button-icon" onClick={restartExercise}>
+            <IconRepeat size={15} />
+            <span>Làm lại bài này</span>
+          </button>
           <button type="button" onClick={onBack}>Chọn bài khác</button>
         </div>
       </section>
@@ -152,6 +187,9 @@ function ClozeExercise({
         <h2 className="fr">{d.title}</h2>
         <span className="counter">Câu {index + 1} / {d.sentence_count}</span>
       </header>
+      <span className="session-progress" aria-hidden="true">
+        <span style={{ width: `${Math.min(100, (index / d.sentence_count) * 100)}%` }} />
+      </span>
       <AudioPlayer key={`${d.id}-${index}`} src={d.audio_urls[index]} mode="practice" replay={replay} />
       {d.speakers && d.speakers.length > 0 && (
         <p className="hint credit">
@@ -264,6 +302,7 @@ function Exercise({
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
   const [result, setResult] = useState<CheckResult | null>(null)
+  const [scores, setScores] = useState<number[]>([])
   const [hint, setHint] = useState<string | null>(null)
   const [replay, setReplay] = useState(0)
   useCtrlTap(() => setReplay((n) => n + 1))
@@ -295,7 +334,10 @@ function Exercise({
     })),
     onSuccess: (data) => {
       setResult(data)
-      if (data.score) void qc.invalidateQueries({ queryKey: ['today'] })
+      if (data.score) {
+        setScores((prev) => [...prev, data.score!.accuracy])
+        void qc.invalidateQueries({ queryKey: ['today'] })
+      }
     },
   })
   const hintQuery = useMutation({
@@ -341,11 +383,41 @@ function Exercise({
     requestAnimationFrame(() => box.current?.focus())
   }
 
+  function restartExercise() {
+    setIndex(0)
+    setTyped('')
+    setResult(null)
+    setScores([])
+    setHint(null)
+    requestAnimationFrame(() => box.current?.focus())
+  }
+
   if (finished) {
+    const avgPct = scores.length > 0
+      ? Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 100)
+      : null
     return (
-      <section>
-        <h2>Xong bài «{d.title}»</h2>
+      <section className="done-box summary-card">
+        <h2 className="feedback-title">
+          <IconCheckCircle size={20} className="task-done-icon" />
+          <span>Xong bài «{d.title}»</span>
+        </h2>
+        {avgPct !== null && (
+          <div className="summary-score">
+            <div className="today-overall-meta">
+              <span>Độ chính xác trung bình (lần kiểm tra đầu)</span>
+              <strong className="num">{avgPct}%</strong>
+            </div>
+            <span className="meter" aria-hidden="true">
+              <span style={{ width: `${avgPct}%` }} />
+            </span>
+          </div>
+        )}
         <div className="actions">
+          <button type="button" className="secondary button-icon" onClick={restartExercise}>
+            <IconRepeat size={15} />
+            <span>Làm lại bài này</span>
+          </button>
           <button type="button" onClick={onBack}>Chọn bài khác</button>
         </div>
       </section>
@@ -362,6 +434,9 @@ function Exercise({
         <h2 className="fr">{d.title}</h2>
         <span className="counter">Câu {index + 1} / {d.sentence_count}</span>
       </header>
+      <span className="session-progress" aria-hidden="true">
+        <span style={{ width: `${Math.min(100, (index / d.sentence_count) * 100)}%` }} />
+      </span>
       <AudioPlayer key={`${d.id}-${index}`} src={d.audio_urls[index]} mode="practice" replay={replay} />
       {d.speakers && d.speakers.length > 0 && (
         <p className="hint credit">

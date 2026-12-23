@@ -11,6 +11,7 @@ import { IconBookmark, IconCheckCircle, IconXCircle } from './Icons'
 import NoteText from './NoteText'
 import type { Reviewed } from './ReviewList'
 import PageSkeleton from './Skeleton'
+import { useToast } from './Toast'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 /** A click this soon after the previous answer is a stray double-click, not a new answer. */
@@ -61,6 +62,7 @@ function BookmarkControl({
   initialNote: string
 }) {
   const qc = useQueryClient()
+  const { showToast } = useToast()
   const [saved, setSaved] = useState(initialBookmarked)
   const [note, setNote] = useState(initialNote)
   const [draft, setDraft] = useState(initialNote)
@@ -78,10 +80,12 @@ function BookmarkControl({
       body: { note: text.trim(), day: localDay() },
     })),
     onSuccess: (_data, text) => {
+      const wasOpen = open
       setSaved(true)
       setNote(text.trim())
       setDraft(text.trim())
       setOpen(false)
+      showToast(wasOpen ? 'Đã lưu ghi chú' : 'Đã lưu câu', 'ok')
       invalidate()
     },
   })
@@ -95,6 +99,7 @@ function BookmarkControl({
       setNote('')
       setDraft('')
       setOpen(false)
+      showToast('Đã bỏ lưu câu', 'info')
       invalidate()
     },
   })
@@ -140,7 +145,7 @@ function BookmarkControl({
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ghi nhớ từ mới, bẫy hoặc mẹo giải…"
           />
-          <div className="actions" style={{ marginTop: 8 }}>
+          <div className="actions actions-tight-top">
             <button type="submit" className="secondary small" disabled={pending}>Lưu ghi chú</button>
           </div>
         </form>
@@ -162,7 +167,7 @@ function GrammarNote({ id }: { id: string }) {
     <div className="grammar-note">
       <h3>{note.data.title}</h3>
       <NoteText text={note.data.body_md} />
-      <p className="hint" style={{ marginBottom: 0 }}>
+      <p className="hint mb-0">
         <Link to={`/knowledge/${id}`}>Mở bài học đầy đủ (có ví dụ nghe)</Link>
       </p>
     </div>
@@ -270,8 +275,8 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
     return 'option'
   }
 
-  return (
-    <article className="question">
+  const workPane = (
+    <div className="question-work">
       {(mode === 'practice' || mode === 'exam') && (
         <BookmarkControl
           key={`${q.id}-${q.bookmarked ? '1' : '0'}-${q.bookmark_note ?? ''}`}
@@ -279,18 +284,6 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
           initialBookmarked={Boolean(q.bookmarked)}
           initialNote={q.bookmark_note ?? ''}
         />
-      )}
-      {q.passage && (
-        <section className="passage">
-          <h2 className="fr">{q.passage.title}</h2>
-          <ClickableText text={q.passage.text} />
-          {q.passage.source && (
-            <p className="hint credit">
-              Phỏng theo <a href={q.passage.source.url} target="_blank" rel="noreferrer">{q.passage.source.name}</a>
-              {q.passage.source.author && ` (${q.passage.source.author})`}, {licenceInfo(q.passage.source.licence).name}
-            </p>
-          )}
-        </section>
       )}
       {q.section === 'listening' && (
         <AudioPlayer key={q.id} src={q.audio_url}
@@ -306,7 +299,7 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
         ))}
       </div>
       {mode === 'practice' && !result && (
-        <p className="hint" style={{ marginTop: 10 }}>
+        <p className="hint mt-10">
           Phím tắt: <kbd className="kbd">1–4</kbd> hoặc <kbd className="kbd">A–D</kbd> chọn đáp án
           {q.section === 'listening' ? <>, <kbd className="kbd">R</kbd> nghe lại</> : null}.
         </p>
@@ -347,6 +340,32 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
           <FlagQuestion questionId={q.id} />
         </section>
       )}
+    </div>
+  )
+
+  if (q.passage) {
+    return (
+      <article className="question has-passage">
+        <div className="question-reading">
+          <section className="passage">
+            <h2 className="fr">{q.passage.title}</h2>
+            <ClickableText text={q.passage.text} />
+            {q.passage.source && (
+              <p className="hint credit">
+                Phỏng theo <a href={q.passage.source.url} target="_blank" rel="noreferrer">{q.passage.source.name}</a>
+                {q.passage.source.author && ` (${q.passage.source.author})`}, {licenceInfo(q.passage.source.licence).name}
+              </p>
+            )}
+          </section>
+        </div>
+        {workPane}
+      </article>
+    )
+  }
+
+  return (
+    <article className="question">
+      {workPane}
     </article>
   )
 }

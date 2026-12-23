@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { usePath } from '../api/hooks'
 import { themeName } from '../api/types'
+import { IconCheck, IconLock } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
 
 const STATUS: Record<string, string> = {
@@ -35,35 +36,49 @@ export default function Path() {
       )}
       {units.length === 0 && <p className="notice">Chưa có lộ trình học nào được tải.</p>}
 
-      {levels.map((level) => (
-        <section key={level}>
-          <h2 className="level-heading">{level}</h2>
-          <ol className="units">
-            {units.filter((u) => u.level === level).map((u) => (
-              <li key={u.id} className={`unit ${u.status}`}>
-                <div className="unit-head">
-                  <span className="unit-title">{u.title_vi}</span>
-                  <span className="unit-status">
-                    {STATUS[u.status]}
-                    {u.status === 'done' && u.best_score !== null ? `, ${Math.round(u.best_score * 100)}%` : ''}
+      {levels.map((level) => {
+        const levelUnits = units.filter((u) => u.level === level)
+        const doneCount = levelUnits.filter((u) => u.status === 'done').length
+        return (
+          <section key={level}>
+            <div className="level-heading-row">
+              <h2 className="level-heading">{level}</h2>
+              <span className="muted num">{doneCount}/{levelUnits.length} unit đã xong</span>
+            </div>
+            <ol className="units units-timeline">
+              {levelUnits.map((u) => (
+                <li key={u.id} className={`unit ${u.status}`}>
+                  <span className="timeline-node" aria-hidden="true">
+                    {u.status === 'done' && <IconCheck size={12} />}
+                    {u.status === 'locked' && <IconLock size={11} />}
+                    {u.status === 'current' && <span className="timeline-dot" />}
                   </span>
-                </div>
-                <p className="muted">{themeName(u.theme)}</p>
-                {(u.status === 'current' || u.status === 'skippable') && (
-                  <div className="actions">
-                    {u.status === 'current' && u.grammar_note_ids.map((id) => (
-                      <Link key={id} className="button secondary" to={`/knowledge/${id}`}>{titles.get(id) ?? id}</Link>
-                    ))}
-                    <Link className="button" to={`/path/${u.id}/checkpoint`}>
-                      {u.status === 'current' ? 'Làm bài kiểm tra' : 'Kiểm tra để bỏ qua'}
-                    </Link>
+                  <div className="unit-body">
+                    <div className="unit-head">
+                      <span className="unit-title">{u.title_vi}</span>
+                      <span className="unit-status">
+                        {STATUS[u.status]}
+                        {u.status === 'done' && u.best_score !== null ? `, ${Math.round(u.best_score * 100)}%` : ''}
+                      </span>
+                    </div>
+                    <p className="muted">{themeName(u.theme)}</p>
+                    {(u.status === 'current' || u.status === 'skippable') && (
+                      <div className="actions">
+                        {u.status === 'current' && u.grammar_note_ids.map((id) => (
+                          <Link key={id} className="button secondary" to={`/knowledge/${id}`}>{titles.get(id) ?? id}</Link>
+                        ))}
+                        <Link className="button" to={`/path/${u.id}/checkpoint`}>
+                          {u.status === 'current' ? 'Làm bài kiểm tra' : 'Kiểm tra để bỏ qua'}
+                        </Link>
+                      </div>
+                    )}
                   </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      })}
     </>
   )
 }

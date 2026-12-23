@@ -36,7 +36,7 @@ export default function ListenType({ entry, onResult }: { entry: VocabEntry; onR
   return (
     <article className="card">
       <form onSubmit={check}>
-        <div className="actions" style={{ marginTop: 0 }}>
+        <div className="actions mt-0">
           <button type="button" className="secondary" onClick={() => speak(entry.fr, primaryAudio)}>Nghe từ</button>
           {hasBothVoices && (
             <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.audio_url)}>
@@ -45,7 +45,7 @@ export default function ListenType({ entry, onResult }: { entry: VocabEntry; onR
           )}
           <span className="hint">Ctrl: nghe lại</span>
         </div>
-        <div className="field" style={{ marginTop: 16 }}>
+        <div className="field mt-16">
           <label htmlFor="listen-type">Từ bạn nghe được</label>
           <input ref={input} id="listen-type" className="fr" value={typed} lang="fr" autoComplete="off" spellCheck={false}
             onChange={(e) => setTyped(e.target.value)} readOnly={checked !== null} autoFocus />

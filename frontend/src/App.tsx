@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { api, unwrap } from './api/client'
 import { useProfile } from './api/hooks'
@@ -11,18 +12,26 @@ import {
   IconClipboardCheck,
   IconFileText,
   IconHeadphones,
+  IconKeyboard,
   IconLayers,
   IconMap,
+  IconMinimize2,
   IconMoon,
+  IconMoreHorizontal,
   IconPenLine,
   IconRepeat,
   IconSettings,
   IconSliders,
   IconSun,
   IconTrendingUp,
+  IconX,
 } from './components/Icons'
+import ShortcutHelp from './components/ShortcutHelp'
 import PageSkeleton from './components/Skeleton'
+import { ToastProvider } from './components/Toast'
+import { FocusModeProvider, useFocusMode } from './lib/focusMode'
 import { useTheme } from './lib/theme'
+import { useIsMobile } from './lib/useMediaQuery'
 import Bookmarks from './pages/Bookmarks'
 import Checkpoint from './pages/Checkpoint'
 import Conjugation from './pages/Conjugation'
@@ -70,12 +79,49 @@ const THEME_OPTIONS = [
 
 const SETUP_ROUTES = ['/onboarding', '/placement']
 
-export default function App() {
+function AppShell() {
   const profile = useProfile()
   const location = useLocation()
   const [theme, setTheme] = useTheme()
+  const isMobile = useIsMobile()
+  const { focused, setFocused } = useFocusMode()
+  const [shortcutsOpen, setShortcutsOpen] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
   const inSetup = SETUP_ROUTES.includes(location.pathname)
   const ready = Boolean(profile.data?.placement_done) && !inSetup
+  const isFocusActive = focused && !inSetup
+
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const target = e.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      if (e.key === '?') {
+        e.preventDefault()
+        setShortcutsOpen((v) => !v)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  useEffect(() => {
+    if (!drawerOpen) return
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setDrawerOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [drawerOpen])
 
   const dueVocab = useQuery({
     queryKey: ['vocab-review'],
@@ -100,6 +146,8 @@ export default function App() {
     '/mistakes': Array.isArray(mistakes.data) ? mistakes.data.length : 0,
     '/bookmarks': Array.isArray(bookmarks.data) ? bookmarks.data.length : 0,
   }
+  const moreBadge = (badges['/mistakes'] ?? 0) + (badges['/bookmarks'] ?? 0)
+  const inPractice = location.pathname.startsWith('/practice')
 
   if (profile.isError) {
     return (
@@ -120,56 +168,96 @@ export default function App() {
 
   if (!profile.data.placement_done && !inSetup) return <Navigate to="/onboarding" replace />
 
+  const themeSwitch = (
+    <div className="theme-switch" role="group" aria-label="Chế độ màu">
+      {THEME_OPTIONS.map(({ id, label, Icon }) => (
+        <button
+          key={id}
+          type="button"
+          className={theme === id ? 'active' : undefined}
+          aria-pressed={theme === id}
+          onClick={() => setTheme(id)}
+        >
+          <Icon size={13} />
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+  )
+
   return (
-    <div className="shell">
+    <div className={`shell${isFocusActive ? ' shell-focus' : ''}${isMobile && !inSetup && !isFocusActive ? ' shell-mobile-nav' : ''}`}>
       <a className="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
-      <aside className="sidebar">
-        <div className="sidebar-top">
-          <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
-          <div className="theme-switch" role="group" aria-label="Chế độ màu">
-            {THEME_OPTIONS.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                className={theme === id ? 'active' : undefined}
-                aria-pressed={theme === id}
-                onClick={() => setTheme(id)}
-              >
-                <Icon size={13} />
-                <span>{label}</span>
-              </button>
-            ))}
+
+      {!isMobile && !isFocusActive && (
+        <aside className="sidebar">
+          <div className="sidebar-top">
+            <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
+            {themeSwitch}
           </div>
-        </div>
-        {!inSetup && (
-          <nav className="nav" aria-label="Chính">
-            {NAV.map(({ group, items }) => (
-              <div key={group} className="nav-group">
-                <p className="nav-label">{group}</p>
-                {items.map(({ to, label, Icon }) => {
-                  const count = badges[to] ?? 0
-                  return (
-                    <NavLink key={to} to={to} end={to === '/'}>
-                      <span className="nav-item-label">
-                        <Icon size={15} />
-                        <span>{label}</span>
-                      </span>
-                      {count > 0 && <span className="nav-badge" aria-label={`${count} mục cần ôn`}>{count}</span>}
-                    </NavLink>
-                  )
-                })}
+          {!inSetup && (
+            <nav className="nav" aria-label="Chính">
+              {NAV.map(({ group, items }) => (
+                <div key={group} className="nav-group">
+                  <p className="nav-label">{group}</p>
+                  {items.map(({ to, label, Icon }) => {
+                    const count = badges[to] ?? 0
+                    return (
+                      <NavLink key={to} to={to} end={to === '/'}>
+                        <span className="nav-item-label">
+                          <Icon size={15} />
+                          <span>{label}</span>
+                        </span>
+                        {count > 0 && <span className="nav-badge" aria-label={`${count} mục cần ôn`}>{count}</span>}
+                      </NavLink>
+                    )
+                  })}
+                </div>
+              ))}
+              <div className="nav-footer">
+                <NavLink className="nav-settings" to="/settings">
+                  <span className="nav-item-label">
+                    <IconSettings size={15} />
+                    <span>Cài đặt</span>
+                  </span>
+                </NavLink>
+                <button
+                  type="button"
+                  className="nav-shortcut-btn"
+                  onClick={() => setShortcutsOpen(true)}
+                >
+                  <span className="nav-item-label">
+                    <IconKeyboard size={15} />
+                    <span>Phím tắt</span>
+                  </span>
+                  <kbd className="kbd">?</kbd>
+                </button>
               </div>
-            ))}
-            <NavLink className="nav-settings" to="/settings">
-              <span className="nav-item-label">
-                <IconSettings size={15} />
-                <span>Cài đặt</span>
-              </span>
-            </NavLink>
-          </nav>
-        )}
-      </aside>
+            </nav>
+          )}
+        </aside>
+      )}
+
+      {isMobile && !isFocusActive && (
+        <header className="mobile-header">
+          <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
+          {themeSwitch}
+        </header>
+      )}
+
       <main id="main-content" className="main" tabIndex={-1}>
+        {isFocusActive && (
+          <div className="focus-exit-bar">
+            <button
+              type="button"
+              className="secondary small button-icon"
+              onClick={() => setFocused(false)}
+            >
+              <IconMinimize2 size={14} />
+              <span>Thoát tập trung</span>
+            </button>
+          </div>
+        )}
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/path" element={<Path />} />
@@ -190,6 +278,126 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      {isMobile && !inSetup && !isFocusActive && (
+        <>
+          <nav className="mobile-bottom-nav" aria-label="Chính">
+            <NavLink to="/" end onClick={() => setDrawerOpen(false)}>
+              <IconCalendar size={18} />
+              <span>Hôm nay</span>
+            </NavLink>
+            <NavLink
+              to="/practice/listening"
+              className={inPractice ? 'active' : undefined}
+              onClick={() => setDrawerOpen(false)}
+            >
+              <IconHeadphones size={18} />
+              <span>Luyện</span>
+            </NavLink>
+            <NavLink to="/vocab" onClick={() => setDrawerOpen(false)}>
+              <span className="mobile-icon-wrap">
+                <IconLayers size={18} />
+                {(badges['/vocab'] ?? 0) > 0 && <span className="mobile-dot" aria-hidden="true" />}
+              </span>
+              <span>Từ vựng</span>
+            </NavLink>
+            <NavLink to="/exam" onClick={() => setDrawerOpen(false)}>
+              <IconClipboardCheck size={18} />
+              <span>Thi thử</span>
+            </NavLink>
+            <button
+              type="button"
+              className={drawerOpen ? 'mobile-more-btn active' : 'mobile-more-btn'}
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-drawer"
+              onClick={() => setDrawerOpen((v) => !v)}
+            >
+              <span className="mobile-icon-wrap">
+                <IconMoreHorizontal size={18} />
+                {moreBadge > 0 && <span className="mobile-dot" aria-hidden="true" />}
+              </span>
+              <span>Thêm</span>
+            </button>
+          </nav>
+
+          {drawerOpen && (
+            <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)}>
+              <div
+                id="mobile-drawer"
+                className="mobile-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Danh mục học tập"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="drawer-head">
+                  <strong>Danh mục</strong>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    aria-label="Đóng menu"
+                    onClick={() => setDrawerOpen(false)}
+                  >
+                    <IconX size={16} />
+                  </button>
+                </div>
+                <div className="drawer-body">
+                  {NAV.map(({ group, items }) => (
+                    <div key={group} className="drawer-group">
+                      <p className="nav-label">{group}</p>
+                      <div className="drawer-grid">
+                        {items.map(({ to, label, Icon }) => {
+                          const count = badges[to] ?? 0
+                          return (
+                            <NavLink key={to} to={to} end={to === '/'} onClick={() => setDrawerOpen(false)}>
+                              <span className="nav-item-label">
+                                <Icon size={15} />
+                                <span>{label}</span>
+                              </span>
+                              {count > 0 && <span className="nav-badge">{count}</span>}
+                            </NavLink>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="drawer-footer">
+                    <NavLink to="/settings" onClick={() => setDrawerOpen(false)}>
+                      <span className="nav-item-label">
+                        <IconSettings size={15} />
+                        <span>Cài đặt</span>
+                      </span>
+                    </NavLink>
+                    <button
+                      type="button"
+                      className="secondary small button-icon"
+                      onClick={() => {
+                        setDrawerOpen(false)
+                        setShortcutsOpen(true)
+                      }}
+                    >
+                      <IconKeyboard size={14} />
+                      <span>Phím tắt</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      <ShortcutHelp open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <FocusModeProvider>
+        <AppShell />
+      </FocusModeProvider>
+    </ToastProvider>
   )
 }

@@ -6,6 +6,7 @@ import { useProfile, useSaveProfile } from '../api/hooks'
 import { type ProfileIn, SECTION_NAMES } from '../api/types'
 import { IconBook, IconMoon, IconSun } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
+import { useToast } from '../components/Toast'
 import { useTheme } from '../lib/theme'
 import { localDay } from '../lib/today'
 
@@ -19,6 +20,7 @@ export default function Settings() {
   const profile = useProfile()
   const save = useSaveProfile()
   const qc = useQueryClient()
+  const { showToast } = useToast()
   const [draft, setForm] = useState<ProfileIn | null>(null)
   const [restoreMessage, setRestoreMessage] = useState<{ ok: boolean; text: string } | null>(null)
   const [theme, setTheme] = useTheme()
@@ -33,7 +35,9 @@ export default function Settings() {
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    save.mutate(form)
+    save.mutate(form, {
+      onSuccess: () => showToast('Đã lưu cài đặt', 'ok'),
+    })
   }
 
   async function restore(event: ChangeEvent<HTMLInputElement>) {
@@ -46,6 +50,7 @@ export default function Settings() {
       await qc.invalidateQueries()
       setForm(null)
       setRestoreMessage({ ok: true, text: 'Đã khôi phục tiến độ từ file.' })
+      showToast('Đã khôi phục sao lưu', 'ok')
     } catch (error) {
       const text = error instanceof SyntaxError ? 'File không phải JSON hợp lệ.' : String((error as Error).message)
       setRestoreMessage({ ok: false, text: `Không khôi phục được: ${text}` })

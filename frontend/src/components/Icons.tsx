@@ -246,3 +246,80 @@ export function IconVolume2(props: IconProps) {
     </IconBase>
   )
 }
+
+export function IconMaximize2(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <polyline points="15 3 21 3 21 9" />
+      <polyline points="9 21 3 21 3 15" />
+      <line x1="21" y1="3" x2="14" y2="10" />
+      <line x1="3" y1="21" x2="10" y2="14" />
+    </IconBase>
+  )
+}
+
+export function IconMinimize2(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <polyline points="4 14 10 14 10 20" />
+      <polyline points="20 10 14 10 14 4" />
+      <line x1="14" y1="10" x2="21" y2="3" />
+      <line x1="3" y1="21" x2="10" y2="14" />
+    </IconBase>
+  )
+}
+
+export function IconKeyboard(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M7 16h10" />
+    </IconBase>
+  )
+}
+
+export function IconMoreHorizontal(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none" />
+      <circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none" />
+    </IconBase>
+  )
+}
+
+export function IconX(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </IconBase>
+  )
+}
+
+export function IconCheck(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <polyline points="20 6 9 17 4 12" />
+    </IconBase>
+  )
+}
+
+export function IconLock(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </IconBase>
+  )
+}
+
+export function IconPrinter(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <polyline points="6 9 6 2 18 2 18 9" />
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <rect x="6" y="14" width="12" height="8" />
+    </IconBase>
+  )
+}

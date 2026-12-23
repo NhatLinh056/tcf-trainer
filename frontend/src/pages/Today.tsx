@@ -152,7 +152,7 @@ export default function Today() {
             </span>
           )}
         </div>
-        <p className="page-intro" style={{ marginBottom: plannedTotal > 0 ? 12 : 0 }}>
+        <p className={plannedTotal > 0 ? 'page-intro mb-12' : 'page-intro mb-0'}>
           {allDone
             ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần bên trái.'
             : 'Mở bài chưa xong bên dưới hoặc bấm tiếp tục để vào học ngay.'}
@@ -168,7 +168,7 @@ export default function Today() {
             </span>
           </div>
         )}
-        <div className="actions" style={{ marginTop: 16 }}>
+        <div className="actions mt-16">
           {nextTask && (
             <Link className="button button-icon" to={routeFor(nextTask)}>
               <span>Tiếp tục học ngay</span>

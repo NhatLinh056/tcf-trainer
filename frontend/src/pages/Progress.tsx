@@ -13,14 +13,37 @@ const SERIES_COLORS: Record<string, string> = {
   reading: 'var(--margin)',
 }
 
+const CEFR_BANDS = [
+  { label: 'A1', min: 100 },
+  { label: 'A2', min: 200 },
+  { label: 'B1', min: 300 },
+  { label: 'B2', min: 400 },
+  { label: 'C1', min: 500 },
+  { label: 'C2', min: 600 },
+]
+
+function ratingPct(val: number): number {
+  return Math.max(0, Math.min(100, ((val - 100) / 599) * 100))
+}
+
 function Accuracy({ label, correct, total }: { label: string; correct: number; total: number }) {
+  const pct = total > 0 ? Math.round((100 * correct) / total) : 0
   return (
     <div className="progress-row">
       <span>{label}</span>
       {total > 0 ? (
         <>
-          <meter min={0} max={total} value={correct} aria-label={label} />
-          <strong>{correct}/{total} · {Math.round(100 * correct / total)}%</strong>
+          <span
+            className="meter progress-meter"
+            role="progressbar"
+            aria-label={label}
+            aria-valuenow={correct}
+            aria-valuemin={0}
+            aria-valuemax={total}
+          >
+            <span style={{ width: `${pct}%` }} />
+          </span>
+          <strong>{correct}/{total} · {pct}%</strong>
         </>
       ) : <span className="muted">Chưa luyện</span>}
     </div>
@@ -30,31 +53,59 @@ function Accuracy({ label, correct, total }: { label: string; correct: number; t
 const shortDate = (day: string) => day.slice(5).split('-').reverse().join('/')
 
 function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: number }) {
+  const allSections = (['listening', 'structures', 'reading'] as const).filter((s) =>
+    points.some((p) => p.section === s)
+  )
+  const [visible, setVisible] = useState<Record<string, boolean>>({
+    listening: true, structures: true, reading: true,
+  })
+  const [activeDay, setActiveDay] = useState<string | null>(null)
+
   const days = Array.from(new Set(points.map((p) => p.day))).sort()
   if (days.length < 2) return null
+
+  const activeSections = allSections.filter((s) => visible[s] !== false)
   const width = 620
-  const height = 190
+  const height = 200
   const padL = 40
-  const padR = 14
-  const padT = 14
+  const padR = 16
+  const padT = 16
   const padB = 26
   const innerW = width - padL - padR
   const innerH = height - padT - padB
 
-  const ratings = [...points.map((p) => p.rating), targetScore]
+  const visiblePoints = points.filter((p) => visible[p.section] !== false)
+  const ratings = [...visiblePoints.map((p) => p.rating), targetScore]
   const minY = Math.max(100, Math.floor((Math.min(...ratings) - 30) / 50) * 50)
   const maxY = Math.min(699, Math.ceil((Math.max(...ratings) + 30) / 50) * 50)
   const xFor = (day: string) => padL + (days.indexOf(day) / (days.length - 1)) * innerW
   const yFor = (val: number) => padT + (1 - (val - minY) / Math.max(1, maxY - minY)) * innerH
 
   const targetY = yFor(targetScore)
-  const sections = (['listening', 'structures', 'reading'] as const).filter((s) =>
-    points.some((p) => p.section === s)
-  )
+
+  function toggleSection(sec: string) {
+    setVisible((prev) => {
+      const currentlyOn = prev[sec] !== false
+      const onCount = allSections.filter((s) => prev[s] !== false).length
+      if (currentlyOn && onCount <= 1) return prev
+      return { ...prev, [sec]: !currentlyOn }
+    })
+  }
+
+  const dayPoints = activeDay
+    ? activeSections
+      .map((sec) => ({ sec, pt: points.find((p) => p.section === sec && p.day === activeDay) }))
+      .filter((row): row is { sec: typeof allSections[number]; pt: EloPoint } => Boolean(row.pt))
+    : []
 
   return (
     <figure className="elo-chart" aria-label="Biểu đồ Elo theo thời gian">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Xu hướng điểm Elo 3 kỹ năng">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Xu hướng điểm Elo 3 kỹ năng"
+        onMouseLeave={() => setActiveDay(null)}
+      >
         <line x1={padL} x2={width - padR} y1={padT} y2={padT} stroke="var(--rule)" />
         <line x1={padL} x2={width - padR} y1={padT + innerH} y2={padT + innerH} stroke="var(--rule-strong)" />
         <line
@@ -65,6 +116,16 @@ function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: nu
           stroke="var(--warn)"
           strokeDasharray="5 4"
         />
+        {activeDay && (
+          <line
+            x1={xFor(activeDay)}
+            x2={xFor(activeDay)}
+            y1={padT}
+            y2={padT + innerH}
+            stroke="var(--rule-strong)"
+            strokeDasharray="3 3"
+          />
+        )}
         <text x={padL - 6} y={padT + 4} textAnchor="end" fontSize="10" fill="var(--ink-soft)">{maxY}</text>
         <text x={padL - 6} y={padT + innerH + 3} textAnchor="end" fontSize="10" fill="var(--ink-soft)">{minY}</text>
         <text x={width - padR} y={targetY - 4} textAnchor="end" fontSize="10" fill="var(--warn)">
@@ -76,29 +137,73 @@ function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: nu
         <text x={width - padR} y={height - 6} textAnchor="end" fontSize="10" fill="var(--ink-soft)">
           {shortDate(days[days.length - 1])}
         </text>
-        {sections.map((sec) => {
+        {activeSections.map((sec) => {
           const pts = points
             .filter((p) => p.section === sec)
             .sort((a, b) => a.day.localeCompare(b.day))
           const d = pts.map((p) => `${xFor(p.day).toFixed(1)},${yFor(p.rating).toFixed(1)}`).join(' ')
           return (
-            <polyline
-              key={sec}
-              fill="none"
-              stroke={SERIES_COLORS[sec]}
-              strokeWidth="2.2"
-              points={d}
-            />
+            <g key={sec}>
+              <polyline
+                fill="none"
+                stroke={SERIES_COLORS[sec]}
+                strokeWidth="2.2"
+                points={d}
+              />
+              {pts.map((p) => {
+                const isActive = activeDay === p.day
+                return (
+                  <circle
+                    key={`${sec}-${p.day}`}
+                    cx={xFor(p.day)}
+                    cy={yFor(p.rating)}
+                    r={isActive ? 5 : 3.2}
+                    fill={isActive ? 'var(--surface)' : SERIES_COLORS[sec]}
+                    stroke={SERIES_COLORS[sec]}
+                    strokeWidth={isActive ? 2.2 : 1}
+                    className="elo-dot"
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${SECTION_NAMES[sec]} ngày ${shortDate(p.day)}: ${Math.round(p.rating)} điểm`}
+                    onMouseEnter={() => setActiveDay(p.day)}
+                    onFocus={() => setActiveDay(p.day)}
+                    onClick={() => setActiveDay(p.day)}
+                  />
+                )
+              })}
+            </g>
           )
         })}
       </svg>
+
+      {activeDay && dayPoints.length > 0 && (
+        <div className="elo-tooltip" aria-live="polite">
+          <strong>Ngày {shortDate(activeDay)}</strong>
+          {dayPoints.map(({ sec, pt }) => (
+            <span key={sec} className="elo-tooltip-item">
+              <i style={{ background: SERIES_COLORS[sec] }} />
+              {SECTION_NAMES[sec]}: <strong className="num">{Math.round(pt.rating)}</strong>
+            </span>
+          ))}
+        </div>
+      )}
+
       <figcaption className="elo-legend">
-        {sections.map((sec) => (
-          <span key={sec}>
-            <i style={{ background: SERIES_COLORS[sec] }} />
-            {SECTION_NAMES[sec]}
-          </span>
-        ))}
+        {allSections.map((sec) => {
+          const on = visible[sec] !== false
+          return (
+            <button
+              key={sec}
+              type="button"
+              className={on ? 'elo-toggle active' : 'elo-toggle'}
+              aria-pressed={on}
+              onClick={() => toggleSection(sec)}
+            >
+              <i style={{ background: SERIES_COLORS[sec] }} />
+              <span>{SECTION_NAMES[sec]}</span>
+            </button>
+          )
+        })}
       </figcaption>
     </figure>
   )
@@ -114,16 +219,16 @@ function ExamReviewPanel({ sessionId }: { sessionId: number }) {
     enabled: open,
   })
   return (
-    <div style={{ marginTop: 10 }}>
+    <div className="mt-10">
       <button type="button" className="secondary small" onClick={() => setOpen((o) => !o)}>
         {open ? 'Ẩn bài làm' : 'Xem lại bài làm'}
       </button>
-      {open && review.isPending && <p className="muted" style={{ marginTop: 8 }}>Đang tải bài làm…</p>}
+      {open && review.isPending && <p className="muted mt-8">Đang tải bài làm…</p>}
       {open && review.error && <p role="alert" className="error">{review.error.message}</p>}
       {open && review.data && (
         review.data.length > 0
           ? <ReviewList items={review.data} />
-          : <p className="muted" style={{ marginTop: 8 }}>Phiên thi này chưa có dữ liệu câu trả lời chi tiết.</p>
+          : <p className="muted mt-8">Phiên thi này chưa có dữ liệu câu trả lời chi tiết.</p>
       )}
     </div>
   )
@@ -137,7 +242,7 @@ export default function Progress() {
   })
   if (error) return <p className="error">{error.message}</p>
   if (!data) return <PageSkeleton lines={6} />
-  const hasPractice = data.weeks.some(w => w.total > 0)
+  const hasPractice = data.weeks.some((w) => w.total > 0)
   const sections = data.sections ?? []
   const dictation = data.dictation
   const vocab = data.vocab
@@ -158,7 +263,7 @@ export default function Progress() {
       )}
 
       {(dictation || vocab || extMinutes > 0) && (
-        <dl className="stats" style={{ marginTop: 18 }}>
+        <dl className="stats stats-spaced">
           {dictation && (
             <div>
               <dt>Chép chính tả (28 ngày)</dt>
@@ -194,7 +299,30 @@ export default function Progress() {
       {sections.length > 0 && (
         <>
           <h2>Theo từng kỹ năng (28 ngày)</h2>
-          {sections.map(s => (
+          <div className="cefr-gauges cefr-track" aria-label="Vị trí Elo theo khung CEFR">
+            <div className="cefr-scale-labels" aria-hidden="true">
+              {CEFR_BANDS.map((b) => <span key={b.label}>{b.label}</span>)}
+            </div>
+            <div className="cefr-bar">
+              {CEFR_BANDS.map((b) => <span key={b.label} className="cefr-band" />)}
+              <span
+                className="cefr-target-line"
+                style={{ left: `${ratingPct(data.target_score)}%` }}
+                title={`Mục tiêu ${data.target_score}`}
+                aria-hidden="true"
+              />
+              {sections.map((s) => (
+                <span
+                  key={s.section}
+                  className="cefr-marker"
+                  style={{ left: `${ratingPct(s.rating)}%`, background: SERIES_COLORS[s.section] }}
+                  title={`${SECTION_NAMES[s.section]}: ${Math.round(s.rating)}`}
+                  aria-hidden="true"
+                />
+              ))}
+            </div>
+          </div>
+          {sections.map((s) => (
             <Accuracy
               key={s.section}
               label={`${SECTION_NAMES[s.section]} · ${s.level} (${Math.round(s.rating)})`}
@@ -214,7 +342,7 @@ export default function Progress() {
 
       <h2>Độ chính xác trong 4 tuần</h2>
       <p className="hint">Chỉ tính các lượt luyện nghe, ngữ pháp và đọc. Khi làm ít câu, tỉ lệ đúng dễ thay đổi.</p>
-      {hasPractice ? data.weeks.map(w => (
+      {hasPractice ? data.weeks.map((w) => (
         <Accuracy key={w.start} label={shortDate(w.start) + ' – ' + shortDate(w.end)} {...w} />
       )) : <p className="muted">Chưa có lượt luyện tập trong 28 ngày qua.</p>}
 
@@ -225,7 +353,7 @@ export default function Progress() {
         </div>
         <p className="hint">Xếp theo số lần sai trong 28 ngày. Mỗi dòng hiển thị số câu đúng trên tổng số lượt làm.</p>
         {data.topics.length === 0 && <p>Chưa có câu sai trong kỳ này.</p>}
-        {data.topics.map(t => (
+        {data.topics.map((t) => (
           <Accuracy key={t.section + '/' + t.topic}
             label={SECTION_NAMES[t.section] + ' · ' + themeName(t.topic)} {...t} />
         ))}
@@ -237,7 +365,7 @@ export default function Progress() {
       {data.exams.map((e, i) => (
         <details key={i} open={i === 0}>
           <summary>Đề {e.form} · {e.day.split('-').reverse().join('/')}</summary>
-          {e.sections.map(s => (
+          {e.sections.map((s) => (
             <div className="progress-row" key={s.section}>
               <span>{SECTION_NAMES[s.section]} · {s.level}</span>
               <span>{s.score} ± {s.se}</span>

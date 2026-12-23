@@ -1,10 +1,86 @@
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { api, unwrap } from '../api/client'
+import { useProfile } from '../api/hooks'
 import { SECTION_NAMES } from '../api/types'
+import { IconCheck } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
 import ReviewList, { type Reviewed } from '../components/ReviewList'
+import { useFocusMode } from '../lib/focusMode'
 import { localDay } from '../lib/today'
+
+const CEFR_BANDS = [
+  { label: 'A1', min: 100, max: 199 },
+  { label: 'A2', min: 200, max: 299 },
+  { label: 'B1', min: 300, max: 399 },
+  { label: 'B2', min: 400, max: 499 },
+  { label: 'C1', min: 500, max: 599 },
+  { label: 'C2', min: 600, max: 699 },
+]
+
+const TARGET_MIN_SCORE: Record<string, number> = {
+  A1: 100, A2: 200, B1: 300, B2: 400, C1: 500, C2: 600,
+}
+
+function scorePct(score: number): number {
+  return Math.max(0, Math.min(100, ((score - 100) / 599) * 100))
+}
+
+function CefrGauges({
+  sections,
+  targetScore,
+}: {
+  sections: { section: string; score: number; se: number; level: string }[]
+  targetScore?: number
+}) {
+  return (
+    <div className="cefr-gauges" aria-label="Thước điểm TCF 100–699">
+      <div className="cefr-scale-labels" aria-hidden="true">
+        {CEFR_BANDS.map((b) => (
+          <span key={b.label}>{b.label}</span>
+        ))}
+      </div>
+      {sections.map((s) => {
+        const left = scorePct(s.score - s.se)
+        const right = scorePct(s.score + s.se)
+        const marker = scorePct(s.score)
+        const target = targetScore ? scorePct(targetScore) : null
+        return (
+          <div key={s.section} className="cefr-gauge-row">
+            <div className="cefr-gauge-meta">
+              <span>{sectionName(s.section)}</span>
+              <strong className="num">{s.score} · {s.level}</strong>
+            </div>
+            <div className="cefr-bar">
+              {CEFR_BANDS.map((b) => (
+                <span key={b.label} className="cefr-band" />
+              ))}
+              <span
+                className="cefr-se-span"
+                style={{ left: `${left}%`, width: `${Math.max(1.5, right - left)}%` }}
+                aria-hidden="true"
+              />
+              {target !== null && (
+                <span
+                  className="cefr-target-line"
+                  style={{ left: `${target}%` }}
+                  title={`Mục tiêu ${targetScore}`}
+                  aria-hidden="true"
+                />
+              )}
+              <span
+                className="cefr-marker"
+                style={{ left: `${marker}%` }}
+                title={`${sectionName(s.section)}: ${s.score}`}
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 type Started = { session_id: number; form: string; sections: { section: string; minutes: number; question_ids: string[] }[] }
 
@@ -89,6 +165,8 @@ function Sitting({
   onReset: () => void
 }) {
   const qc = useQueryClient()
+  const profile = useProfile()
+  const { setFocused } = useFocusMode()
   const sections = exam.sections.filter((s) => s.question_ids.length > 0)
   const [resumeState] = useState(() => {
     const expired = Boolean(
@@ -121,6 +199,11 @@ function Sitting({
   })
 
   const inProgress = part < sections.length
+  useEffect(() => {
+    setFocused(inProgress && deadline !== null)
+    return () => setFocused(false)
+  }, [inProgress, deadline, setFocused])
+
   useEffect(() => {
     if (inProgress) {
       writeSavedSitting({
@@ -189,6 +272,10 @@ function Sitting({
                 ))}
               </tbody>
             </table>
+            <CefrGauges
+              sections={result.sections}
+              targetScore={profile.data?.target_level ? TARGET_MIN_SCORE[profile.data.target_level] : undefined}
+            />
             <p className="hint">
               Điểm là ước tính trên thang TCF (100–699) từ đề luyện tập của app, không phải điểm thi
               chính thức. Đề ít câu thì sai số (±) lớn. Các câu của đề này giờ được dùng trong phần luyện tập.
@@ -206,8 +293,24 @@ function Sitting({
   const current = sections[part]
   if (deadline === null) {
     return (
-      <section>
+      <section className="settings-card exam-intro-card">
         {timedOut && <p className="notice">Hết giờ phần trước.</p>}
+        <ol className="exam-stepper" aria-label="Các phần của đề thi">
+          {sections.map((sec, idx) => {
+            const state = idx < part ? 'done' : idx === part ? 'active' : 'upcoming'
+            return (
+              <li key={sec.section} className={`exam-step ${state}`}>
+                <span className="exam-step-dot" aria-hidden="true">
+                  {state === 'done' ? <IconCheck size={12} /> : idx + 1}
+                </span>
+                <span className="exam-step-meta">
+                  <strong>{sectionName(sec.section)}</strong>
+                  <span className="hint">{sec.question_ids.length} câu · {sec.minutes} phút</span>
+                </span>
+              </li>
+            )
+          })}
+        </ol>
         <h2>Phần {part + 1}/{sections.length}: {sectionName(current.section)}</h2>
         <p>{current.question_ids.length} câu, {current.minutes} phút. Không quay lại được câu trước{current.section === 'listening' ? ', mỗi bài chỉ nghe một lần' : ''}.</p>
         <div className="actions">
@@ -324,10 +427,10 @@ export default function Exam() {
       </p>
       {resumable && (
         <div className="notice">
-          <p style={{ marginBottom: 8 }}>
+          <p className="mb-8">
             Bạn đang làm dở <strong>Đề {resumable.form}</strong> (Phần {Math.min(resumable.part + 1, resumable.sections.length)}/{resumable.sections.length}).
           </p>
-          <div className="actions" style={{ marginTop: 0 }}>
+          <div className="actions mt-0">
             <button type="button" onClick={() => setResumed(resumable)}>Tiếp tục làm bài</button>
             <button
               type="button"

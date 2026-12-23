@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import ClickableText from '../components/ClickableText'
+import { IconPrinter } from '../components/Icons'
 import NoteText from '../components/NoteText'
 import QuestionCard from '../components/QuestionCard'
 import PageSkeleton from '../components/Skeleton'
@@ -75,7 +76,17 @@ function LessonBody({ noteId }: { noteId: string }) {
     <article className="lesson">
       <p className="crumbs"><Link to="/knowledge">Kiến thức</Link></p>
       <header className="lesson-head">
-        <span className="level-tag">{n.level}</span>
+        <div className="lesson-head-top">
+          <span className="level-tag">{n.level}</span>
+          <button
+            type="button"
+            className="secondary small button-icon print-hide"
+            onClick={() => window.print()}
+          >
+            <IconPrinter size={14} />
+            <span>In bài</span>
+          </button>
+        </div>
         <h1 className="fr">{n.title}</h1>
       </header>
       <NoteText text={n.body_md} />

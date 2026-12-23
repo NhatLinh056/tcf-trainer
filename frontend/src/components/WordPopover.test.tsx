@@ -49,3 +49,27 @@ it('shows lexicon IPA/tense/lemma info and saves the base lemma when missing fro
   expect(calls.find((c) => c.path === '/api/vocab/personal')?.body)
     .toMatchObject({ fr: 'manger', vi: '' })
 })
+
+it('lets the learner type an inline Vietnamese meaning when saving a new word', async () => {
+  const calls = mockApi({
+    'GET /api/vocab/lookup': () => [],
+    'GET /api/vocab/lexicon': () => null,
+    'POST /api/vocab/personal': () => ({
+      id: 'pv-2', fr: 'parapluie', vi: 'cái ô', pos: 'noun', gender: 'm', level: 'A2',
+      theme: 'personnel', example_fr: null, example_vi: null, source: 'personal',
+      audio_url: null, human_audio: null, ipa: null,
+    }),
+    'POST /api/vocab/personal/pv-2/audio': () => ({
+      id: 'pv-2', fr: 'parapluie', vi: 'cái ô', pos: 'noun', gender: 'm', level: 'A2',
+      theme: 'personnel', example_fr: null, example_vi: null, source: 'personal',
+      audio_url: '/audio/p.wav', human_audio: null, ipa: null,
+    }),
+  })
+  renderWithProviders(<WordPopover word="parapluie" onClose={() => {}} />)
+  const input = await screen.findByLabelText('Nghĩa tiếng Việt (tuỳ chọn)')
+  await userEvent.type(input, 'cái ô')
+  await userEvent.click(screen.getByRole('button', { name: 'Thêm vào sổ từ' }))
+  expect(await screen.findByText(/Đã thêm vào sổ từ/)).toBeInTheDocument()
+  expect(calls.find((c) => c.path === '/api/vocab/personal')?.body)
+    .toMatchObject({ fr: 'parapluie', vi: 'cái ô' })
+})

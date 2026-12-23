@@ -35,7 +35,7 @@ function Review() {
     <>
       <div className="toolbar">
         <span className="counter">{remaining.length} thẻ đến hạn</span>
-        <label className="field inline" style={{ margin: 0 }}>
+        <label className="field inline m-0">
           <input type="checkbox" checked={listen} onChange={(e) => setListen(e.target.checked)} />
           Nghe rồi gõ
         </label>
@@ -189,7 +189,7 @@ function WordBook() {
       {synthAudio.error && <p role="alert" className="error">{synthAudio.error.message}</p>}
       {remove.error && <p role="alert" className="error">{remove.error.message}</p>}
       {entries.data && (
-        <div className="toolbar" style={{ marginBottom: 10 }}>
+        <div className="toolbar mb-10">
           <span className="muted">{entries.data.total} từ</span>
           <div className="words-actions">
             <a

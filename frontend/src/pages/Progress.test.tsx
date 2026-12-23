@@ -61,6 +61,12 @@ it('renders Elo trend chart and readiness forecast when provided', async () => {
   expect(await screen.findByText(/Dự báo sẵn sàng thi/)).toBeInTheDocument()
   expect(screen.getByText(/dự kiến đạt sau khoảng 2 tuần/)).toBeInTheDocument()
   expect(screen.getByRole('img', { name: /Xu hướng điểm Elo/ })).toBeInTheDocument()
+
+  const { default: userEvent } = await import('@testing-library/user-event')
+  const toggleListening = screen.getByRole('button', { name: 'Nghe' })
+  expect(toggleListening).toHaveAttribute('aria-pressed', 'true')
+  await userEvent.click(toggleListening)
+  expect(toggleListening).toHaveAttribute('aria-pressed', 'false')
 })
 
 it('loads and displays review details for a finished exam sitting', async () => {

@@ -51,11 +51,11 @@ export default function Knowledge() {
       <div className="filters">
         <input
           type="search"
+          className="search-input"
           aria-label="Tìm bài học hoặc chủ đề"
           placeholder="Tìm bài ngữ pháp, mẹo thi, chủ đề từ vựng…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          style={{ maxWidth: 420, width: '100%' }}
         />
       </div>
       {notes.error && <p className="error">{notes.error.message}</p>}

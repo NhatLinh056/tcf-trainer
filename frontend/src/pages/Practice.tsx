@@ -4,10 +4,11 @@ import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import { FORMAT_NAMES, type PlanTask, type Section, SECTION_NAMES, themeName } from '../api/types'
-import { IconCheckCircle, IconRepeat } from '../components/Icons'
+import { IconCheckCircle, IconMaximize2, IconMinimize2, IconRepeat } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
 import type { Reviewed } from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
+import { useFocusMode } from '../lib/focusMode'
 import { localDay } from '../lib/today'
 
 const INTRO: Record<Section, string> = {
@@ -67,6 +68,7 @@ export default function Practice() {
 
 function PracticeSession({ section, task }: { section: Section; task: PlanTask }) {
   const qc = useQueryClient()
+  const { focused, toggleFocused } = useFocusMode()
   const hasFormats = section === 'listening' || section === 'reading'
   const filtersQuery = useQuery({
     queryKey: ['practice-filters', section],
@@ -174,14 +176,23 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
     <>
       <header className="page-head">
         <h1>{SECTION_NAMES[section]}</h1>
-        {!finished && items.length > 0 && (
-          <div className="page-head-meta">
-            {answers.length > 0 && (
-              <span className="score-pill">Đúng {correctCount}/{answers.length}</span>
-            )}
+        <div className="page-head-meta">
+          {!finished && items.length > 0 && answers.length > 0 && (
+            <span className="score-pill">Đúng {correctCount}/{answers.length}</span>
+          )}
+          {!finished && items.length > 0 && (
             <span className="counter">Câu {total - items.length + index + 1} / {total}</span>
-          </div>
-        )}
+          )}
+          <button
+            type="button"
+            className="secondary small button-icon focus-toggle-btn"
+            aria-pressed={focused}
+            onClick={toggleFocused}
+          >
+            {focused ? <IconMinimize2 size={14} /> : <IconMaximize2 size={14} />}
+            <span>{focused ? 'Hiện menu' : 'Tập trung'}</span>
+          </button>
+        </div>
       </header>
       {!finished && total > 0 && (
         <span className="session-progress" aria-hidden="true">
