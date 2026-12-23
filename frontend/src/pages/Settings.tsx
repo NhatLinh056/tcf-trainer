@@ -61,6 +61,7 @@ export default function Settings() {
     <>
       <h1>Cài đặt</h1>
       <div className="settings-stack">
+        <SpaceSyncCard />
         <section className="settings-card">
           <h2>Hồ sơ học</h2>
           <form onSubmit={submit}>
@@ -147,6 +148,98 @@ export default function Settings() {
         <FlaggedQuestions />
       </div>
     </>
+  )
+}
+
+function SpaceSyncCard() {
+  const qc = useQueryClient()
+  const navigate = useNavigate()
+  const { showToast } = useToast()
+  const [code, setCode] = useState('')
+  const space = useQuery({
+    queryKey: ['space-current'],
+    queryFn: () => unwrap(api.GET('/api/spaces/current')),
+    retry: false,
+  })
+  const switchSpace = useMutation({
+    mutationFn: (spaceId: string) =>
+      unwrap(api.POST('/api/spaces/switch', { body: { space_id: spaceId.trim().toLowerCase() } })),
+    onSuccess: async () => {
+      setCode('')
+      await qc.invalidateQueries()
+      showToast('Đã chuyển sang hồ sơ đã chọn', 'ok')
+    },
+  })
+  const createSpace = useMutation({
+    mutationFn: () => unwrap(api.POST('/api/spaces/new')),
+    onSuccess: async () => {
+      await qc.invalidateQueries()
+      showToast('Đã tạo hồ sơ học mới', 'ok')
+      navigate('/onboarding')
+    },
+  })
+
+  if (!space.data?.multi_user) return null
+  const currentId = space.data.space_id ?? ''
+
+  async function copyCode() {
+    if (!currentId) return
+    try {
+      await navigator.clipboard.writeText(currentId)
+      showToast('Đã sao chép mã hồ sơ', 'ok')
+    } catch {
+      showToast(`Mã hồ sơ: ${currentId}`, 'info')
+    }
+  }
+
+  return (
+    <section className="settings-card">
+      <h2>Đồng bộ thiết bị & Mã hồ sơ</h2>
+      <p className="page-intro">
+        Mỗi người / thiết bị có một hồ sơ học riêng biệt. Lưu mã bên dưới để mở tiếp tiến độ của bạn
+        trên điện thoại hoặc máy tính khác.
+      </p>
+      {currentId && (
+        <div className="space-code-box">
+          <span className="muted">Mã hồ sơ hiện tại:</span>
+          <code className="space-code">{currentId}</code>
+          <button type="button" className="secondary small" onClick={() => void copyCode()}>
+            Sao chép mã
+          </button>
+        </div>
+      )}
+      <form
+        className="space-switch-form"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (code.trim()) switchSpace.mutate(code)
+        }}
+      >
+        <input
+          type="text"
+          aria-label="Mã hồ sơ từ thiết bị khác"
+          placeholder="Nhập mã hồ sơ (vd: u_a1b2c3d4e5)"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+        />
+        <button type="submit" disabled={!code.trim() || switchSpace.isPending}>
+          Mở hồ sơ
+        </button>
+      </form>
+      {(switchSpace.error ?? createSpace.error) && (
+        <p role="alert" className="error">{(switchSpace.error ?? createSpace.error)?.message}</p>
+      )}
+      <div className="actions actions-tight-top">
+        <button
+          type="button"
+          className="secondary small"
+          disabled={createSpace.isPending}
+          onClick={() => createSpace.mutate()}
+        >
+          Tạo hồ sơ mới (cho người khác)
+        </button>
+      </div>
+    </section>
   )
 }
 

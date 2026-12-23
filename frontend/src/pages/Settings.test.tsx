@@ -79,3 +79,18 @@ it('lists flagged questions and lets the learner unflag one', async () => {
   expect(await screen.findByText(/Hiện không có câu nào đang bị báo lỗi/)).toBeInTheDocument()
   expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/questions/st-b1-0099/flag')).toBe(true)
 })
+
+it('shows multi-user space sync card and switches profile by space code', async () => {
+  const { mockApi } = await import('../test/utils')
+  const calls = mockApi({
+    'GET /api/profile': () => profile,
+    'GET /api/spaces/current': () => ({ multi_user: true, space_id: 'u_aaaabbbb11' }),
+    'POST /api/spaces/switch': () => ({ multi_user: true, space_id: 'u_ccccdddd22' }),
+  })
+  renderWithProviders(<Settings />)
+  expect(await screen.findByText('u_aaaabbbb11')).toBeInTheDocument()
+  await userEvent.type(screen.getByLabelText('Mã hồ sơ từ thiết bị khác'), 'u_ccccdddd22')
+  await userEvent.click(screen.getByRole('button', { name: 'Mở hồ sơ' }))
+  expect(calls.find((c) => c.path === '/api/spaces/switch')?.body)
+    .toMatchObject({ space_id: 'u_ccccdddd22' })
+})

@@ -1637,3 +1637,36 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
   .handbook-card, .compare-card { break-inside: avoid; box-shadow: none; }
   .handbook-controls, .verb-list { display: none !important; }
 }
+
+/* ---------- Multi-user Space Sync ---------- */
+.space-code-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 14px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+}
+.space-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+.space-switch-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.space-switch-form input { flex: 1 1 220px; max-width: 320px; }
+.onboarding-restore {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.onboarding-restore summary { cursor: pointer; font-weight: 500; color: var(--ink-soft); }

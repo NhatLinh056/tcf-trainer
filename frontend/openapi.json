@@ -27,6 +27,89 @@
         }
       }
     },
+    "/api/spaces/current": {
+      "get": {
+        "tags": [
+          "spaces"
+        ],
+        "summary": "Current Space",
+        "operationId": "current_space_api_spaces_current_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/spaces/switch": {
+      "post": {
+        "tags": [
+          "spaces"
+        ],
+        "summary": "Switch Space",
+        "operationId": "switch_space_api_spaces_switch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceSwitchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/spaces/new": {
+      "post": {
+        "tags": [
+          "spaces"
+        ],
+        "summary": "Create New Space",
+        "operationId": "create_new_space_api_spaces_new_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/questions/flags": {
       "get": {
         "tags": [
@@ -6547,6 +6630,43 @@
         ],
         "title": "SourceCredit",
         "description": "Where an adapted text comes from, as its licence asks to credit it."
+      },
+      "SpaceOut": {
+        "properties": {
+          "multi_user": {
+            "type": "boolean",
+            "title": "Multi User"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "multi_user"
+        ],
+        "title": "SpaceOut"
+      },
+      "SpaceSwitchIn": {
+        "properties": {
+          "space_id": {
+            "type": "string",
+            "title": "Space Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "space_id"
+        ],
+        "title": "SpaceSwitchIn"
       },
       "SpeakerCredit": {
         "properties": {
