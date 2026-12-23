@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { type EloPoint, SECTION_NAMES, themeName } from '../api/types'
 import ReviewList from '../components/ReviewList'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 const SERIES_COLORS: Record<string, string> = {
@@ -135,7 +136,7 @@ export default function Progress() {
     queryFn: () => unwrap(api.GET('/api/stats/progress', { params: { query: { day } } })),
   })
   if (error) return <p className="error">{error.message}</p>
-  if (!data) return <p className="muted">Đang tải…</p>
+  if (!data) return <PageSkeleton lines={6} />
   const hasPractice = data.weeks.some(w => w.total > 0)
   const sections = data.sections ?? []
   const dictation = data.dictation

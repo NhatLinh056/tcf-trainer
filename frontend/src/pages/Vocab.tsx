@@ -6,6 +6,7 @@ import { useToday } from '../api/hooks'
 import type { VocabEntry } from '../api/types'
 import Flashcard from '../components/Flashcard'
 import ListenType from '../components/ListenType'
+import PageSkeleton from '../components/Skeleton'
 import { speak } from '../lib/french'
 import { localDay } from '../lib/today'
 
@@ -26,7 +27,7 @@ function Review() {
   })
 
   if (queue.error) return <p role="alert" className="error">{queue.error.message}</p>
-  if (!queue.data) return <p className="muted">Đang tải…</p>
+  if (!queue.data) return <PageSkeleton lines={4} />
   const remaining = queue.data.filter((c) => !doneIds.includes(c.entry.id))
   const current = remaining[0]
 
@@ -81,7 +82,7 @@ function NewWords({ onLearned }: { onLearned: () => void }) {
   })
 
   if (today.error) return <p role="alert" className="error">{today.error.message}</p>
-  if (!task) return <p className="muted">Đang tải…</p>
+  if (!task) return <PageSkeleton lines={3} />
   const pending = task.remaining_ids ?? task.item_ids
   return (
     <div>
@@ -181,7 +182,7 @@ function WordBook() {
           <option value="personal">Từ của tôi</option>
         </select>
       </div>
-      {entries.isPending && <p className="muted">Đang tải…</p>}
+      {entries.isPending && <PageSkeleton lines={5} />}
       {entries.error && <p role="alert" className="error">{entries.error.message}</p>}
       {add.error && <p role="alert" className="error">{add.error.message}</p>}
       {edit.error && <p role="alert" className="error">{edit.error.message}</p>}

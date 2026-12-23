@@ -5,6 +5,7 @@ import { api, unwrap } from '../api/client'
 import { SECTION_NAMES } from '../api/types'
 import QuestionCard from '../components/QuestionCard'
 import ReviewList, { type Reviewed } from '../components/ReviewList'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 export default function Placement() {
@@ -23,7 +24,7 @@ export default function Placement() {
   })
 
   if (ids.isError) return <p className="error">{ids.error.message}</p>
-  if (!ids.data) return <p className="muted">Đang tải…</p>
+  if (!ids.data) return <PageSkeleton lines={4} />
   const list = ids.data.question_ids
 
   function next() {
@@ -80,6 +81,9 @@ export default function Placement() {
         <h1>Kiểm tra đầu vào</h1>
         <span className="counter">Câu {Math.min(index + 1, list.length)} / {list.length}</span>
       </header>
+      <span className="session-progress" aria-hidden="true">
+        <span style={{ width: `${Math.min(100, (index / Math.max(1, list.length)) * 100)}%` }} />
+      </span>
       {index < list.length ? (
         <QuestionCard key={list[index]} questionId={list[index]} mode="placement" onNext={next}
           onAnswered={(a) => setAnswers((list) => [...list, a])} />

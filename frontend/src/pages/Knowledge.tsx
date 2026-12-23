@@ -126,7 +126,7 @@ export default function Knowledge() {
       ) : (
         themes.isSuccess && (
           <p className="muted">
-            {needle ? 'Không tìm thấy chủ đề từ vựng phù hợp.' : 'Chưa có từ vựng. Chạy scripts/import.ps1 để nhập bộ từ.'}
+            {needle ? 'Không tìm thấy chủ đề từ vựng phù hợp.' : 'Chưa có từ vựng nào.'}
           </p>
         )
       )}

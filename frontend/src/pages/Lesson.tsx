@@ -5,6 +5,7 @@ import { api, unwrap } from '../api/client'
 import ClickableText from '../components/ClickableText'
 import NoteText from '../components/NoteText'
 import QuestionCard from '../components/QuestionCard'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 function PlayButton({ src, label }: { src: string; label: string }) {
@@ -63,7 +64,7 @@ function LessonBody({ noteId }: { noteId: string }) {
   }, [finishedChecks, isIdle, mutate])
 
   if (note.error) return <p className="error">{note.error.message}</p>
-  if (!note.data) return <p className="muted">Đang tải…</p>
+  if (!note.data) return <PageSkeleton lines={6} />
   const n = note.data
   const sameCategory = (notes.data ?? []).filter((item) => item.category === n.category)
   const currentIdx = sameCategory.findIndex((item) => item.id === noteId)

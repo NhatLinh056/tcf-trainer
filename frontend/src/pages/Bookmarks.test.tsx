@@ -52,3 +52,17 @@ it('lists bookmarked questions, edits note, deletes bookmark, and starts practic
     expect(calls.some((c) => c.method === 'DELETE' && c.path === '/api/questions/st-b2-1/bookmark')).toBe(true)
   })
 })
+
+it('filters bookmarks by search text across note and prompt', async () => {
+  mockApi({
+    'GET /api/bookmarks': () => ITEMS,
+  })
+  renderWithProviders(<Bookmarks />)
+  expect(await screen.findByText(/Bien qu’il/)).toBeInTheDocument()
+  const search = screen.getByLabelText('Tìm trong câu đã lưu')
+  await userEvent.type(search, 'subjonctif')
+  expect(screen.getByText(/Bien qu’il/)).toBeInTheDocument()
+  await userEvent.clear(search)
+  await userEvent.type(search, 'khong-ton-tai')
+  expect(screen.getByText(/Không tìm thấy câu đã lưu/)).toBeInTheDocument()
+})

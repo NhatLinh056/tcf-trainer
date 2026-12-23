@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { type FormEvent, useRef, useState } from 'react'
 import { api, unwrap } from '../api/client'
 import AccentKeyboard from '../components/AccentKeyboard'
+import PageSkeleton from '../components/Skeleton'
 import { normalizeFr, speak } from '../lib/french'
 import { insertAtCursor } from '../lib/insertAtCursor'
 
@@ -110,8 +111,13 @@ export default function Conjugation() {
         </select>
       </div>
 
-      {drills.isPending && <p className="muted">Đang tải…</p>}
+      {drills.isPending && <PageSkeleton lines={4} />}
       {drills.error && <p role="alert" className="error">{drills.error.message}</p>}
+      {list.length > 0 && !finished && (
+        <span className="session-progress" aria-hidden="true">
+          <span style={{ width: `${Math.min(100, (index / list.length) * 100)}%` }} />
+        </span>
+      )}
 
       {finished && (
         <section className="done-box">

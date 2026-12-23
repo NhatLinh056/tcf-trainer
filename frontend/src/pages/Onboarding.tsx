@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useProfile, useSaveProfile } from '../api/hooks'
 import type { ProfileIn } from '../api/types'
+import PageSkeleton from '../components/Skeleton'
 
 const LEVELS: { value: ProfileIn['target_level']; hint: string }[] = [
   { value: 'A2', hint: 'Giao tiếp cơ bản' },
@@ -17,7 +18,7 @@ export default function Onboarding() {
   const [level, setLevel] = useState<ProfileIn['target_level'] | null>(null)
   const [examDate, setExamDate] = useState('')
 
-  if (!profile.data) return <p className="muted">Đang tải…</p>
+  if (!profile.data) return <PageSkeleton lines={4} />
   const chosen = level ?? (profile.data.target_level as ProfileIn['target_level'])
 
   async function submit(event: FormEvent) {
@@ -34,7 +35,7 @@ export default function Onboarding() {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className="settings-card" onSubmit={submit}>
       <h1>Chào bạn, ta bắt đầu nhé</h1>
       <p className="page-intro">
         Chọn trình độ bạn muốn đạt ở kỳ thi TCF và ngày thi (nếu đã biết). Sau đó làm một bài
@@ -42,8 +43,8 @@ export default function Onboarding() {
         trong Cài đặt.
       </p>
 
-      <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-        <legend style={{ fontWeight: 500, marginBottom: 10 }}>Trình độ mục tiêu</legend>
+      <fieldset className="fieldset-plain">
+        <legend className="legend-label">Trình độ mục tiêu</legend>
         <div className="choice-grid">
           {LEVELS.map((l) => (
             <label key={l.value} className="choice">

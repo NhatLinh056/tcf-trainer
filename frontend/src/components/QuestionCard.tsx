@@ -10,6 +10,7 @@ import ClickableText from './ClickableText'
 import { IconBookmark, IconCheckCircle, IconXCircle } from './Icons'
 import NoteText from './NoteText'
 import type { Reviewed } from './ReviewList'
+import PageSkeleton from './Skeleton'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 /** A click this soon after the previous answer is a stray double-click, not a new answer. */
@@ -250,7 +251,7 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
   }, [qData, result, attempt, deadline, mode, onNext])
 
   if (question.isError) return <p className="error">{question.error.message}</p>
-  if (!qData) return <p className="muted">Đang tải câu hỏi…</p>
+  if (!qData) return <PageSkeleton lines={3} />
   const q = qData
 
   function choose(index: number) {

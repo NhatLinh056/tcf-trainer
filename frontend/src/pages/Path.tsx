@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { usePath } from '../api/hooks'
 import { themeName } from '../api/types'
+import PageSkeleton from '../components/Skeleton'
 
 const STATUS: Record<string, string> = {
   done: 'Đã xong', current: 'Đang học', locked: 'Chưa mở', skippable: 'Có thể bỏ qua',
@@ -13,7 +14,7 @@ export default function Path() {
   const notes = useQuery({ queryKey: ['grammar-notes'], queryFn: () => unwrap(api.GET('/api/grammar-notes')) })
 
   if (path.error) return <p className="error">{path.error.message}</p>
-  if (!path.data) return <p className="muted">Đang tải…</p>
+  if (!path.data) return <PageSkeleton lines={6} />
   const { start_level, target_level, units, pace } = path.data
   const titles = new Map((notes.data ?? []).map((n) => [n.id, n.title]))
   const levels = [...new Set(units.map((u) => u.level))]
@@ -32,7 +33,7 @@ export default function Path() {
       ) : (
         <p className="muted">Còn {pace.units_left} unit. Đặt ngày thi trong Cài đặt để xem nhịp học cần thiết.</p>
       )}
-      {units.length === 0 && <p className="notice">Chưa có lộ trình. Chạy scripts/import.ps1 để nhập bộ đề.</p>}
+      {units.length === 0 && <p className="notice">Chưa có lộ trình học nào được tải.</p>}
 
       {levels.map((level) => (
         <section key={level}>

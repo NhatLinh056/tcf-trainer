@@ -4,7 +4,10 @@ import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import { FORMAT_NAMES, type PlanTask, type Section, SECTION_NAMES, themeName } from '../api/types'
+import { IconCheckCircle, IconRepeat } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
+import type { Reviewed } from '../components/ReviewList'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 const INTRO: Record<Section, string> = {
@@ -58,7 +61,7 @@ export default function Practice() {
   const task = today.data?.tasks.find((t) => t.kind === section)
   if (!Object.hasOwn(INTRO, section)) return <p>Không có phần này.</p>
   if (today.isError) return <p className="error">{today.error.message}</p>
-  if (!task || !today.isFetchedAfterMount) return <p className="muted">Đang tải…</p>
+  if (!task || !today.isFetchedAfterMount) return <PageSkeleton lines={5} />
   return <PracticeSession key={section + today.data?.day} section={section} task={task} />
 }
 
@@ -80,19 +83,25 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
     items: task.remaining_ids ?? task.item_ids, total: task.planned,
   }))
   const [index, setIndex] = useState(0)
+  const [answers, setAnswers] = useState<{ id: string; correct: boolean }[]>([])
   const [exam, setExam] = useState(false)
   const [loadingMore, setLoadingMore] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
 
   const customActive = hasCustomFilter(active)
 
+  function startBatch(items: string[], total: number) {
+    setBatch({ items, total })
+    setIndex(0)
+    setAnswers([])
+  }
+
   async function fetchBatch(nextFilter: FilterState) {
     setLoadError(null)
     if (!hasCustomFilter(nextFilter)) {
       setActive(EMPTY_FILTER)
       setDraft(EMPTY_FILTER)
-      setBatch({ items: task.remaining_ids ?? task.item_ids, total: task.planned })
-      setIndex(0)
+      startBatch(task.remaining_ids ?? task.item_ids, task.planned)
       return
     }
     setLoadingMore(true)
@@ -112,8 +121,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
       }))
       setActive(nextFilter)
       setDraft(nextFilter)
-      setBatch({ items: next.item_ids, total: next.item_ids.length })
-      setIndex(0)
+      startBatch(next.item_ids, next.item_ids.length)
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : 'Không tải được bộ lọc.')
     } finally {
@@ -138,8 +146,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
           },
         },
       }))
-      setBatch({ items: next.item_ids, total: next.item_ids.length })
-      setIndex(0)
+      startBatch(next.item_ids, next.item_ids.length)
       void qc.invalidateQueries({ queryKey: ['today'] })
       void qc.invalidateQueries({ queryKey: ['practice-filters', section] })
     } catch (err) {
@@ -149,19 +156,31 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
     }
   }
 
+  function handleAnswered(a: Reviewed) {
+    setAnswers((prev) => [...prev, { id: a.question.id, correct: a.result.correct }])
+  }
+
   const { items, total } = batch
   const finished = index >= items.length
   const filters = filtersQuery.data
   const formats = filters?.formats ?? []
   const levels = filters?.levels ?? []
   const topics = filters?.topics ?? []
+  const correctCount = answers.filter((a) => a.correct).length
+  const wrongIds = [...new Set(answers.filter((a) => !a.correct).map((a) => a.id))]
+  const sessionPct = answers.length > 0 ? Math.round((correctCount / answers.length) * 100) : 0
 
   return (
     <>
       <header className="page-head">
         <h1>{SECTION_NAMES[section]}</h1>
         {!finished && items.length > 0 && (
-          <span className="counter">Câu {total - items.length + index + 1} / {total}</span>
+          <div className="page-head-meta">
+            {answers.length > 0 && (
+              <span className="score-pill">Đúng {correctCount}/{answers.length}</span>
+            )}
+            <span className="counter">Câu {total - items.length + index + 1} / {total}</span>
+          </div>
         )}
       </header>
       {!finished && total > 0 && (
@@ -256,7 +275,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
               </select>
             </label>
           </div>
-          <div className="actions" style={{ marginTop: 12 }}>
+          <div className="actions">
             <button
               type="button"
               disabled={loadingMore}
@@ -279,7 +298,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
       )}
 
       {customActive && (
-        <p className="hint" style={{ marginTop: 4 }}>
+        <p className="hint">
           Đang lọc: <strong>{filterSummary(active)}</strong> ({active.count} câu/lượt)
         </p>
       )}
@@ -294,8 +313,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
 
       {total === 0 && !customActive && (
         <div className="notice">
-          Hôm nay chưa có bài cho phần này, có thể do bộ đề còn ít. Thử luyện thêm, hoặc nhờ
-          Claude soạn thêm gói đề.
+          Hôm nay chưa có bài cho phần này. Thử bấm Luyện thêm hoặc chọn bộ lọc nâng cao.
         </div>
       )}
       {total === 0 && customActive && (
@@ -310,19 +328,44 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
           questionId={items[index]}
           mode={exam ? 'exam' : 'practice'}
           onNext={() => setIndex((i) => i + 1)}
+          onAnswered={handleAnswered}
         />
       )}
 
       {finished && (
-        <section className="done-box">
+        <section className="done-box summary-card">
           {total > 0 && (
-            <h2>
-              {customActive
-                ? `Xong lượt luyện: ${filterSummary(active)}`
-                : `Xong phần ${SECTION_NAMES[section].toLowerCase()} hôm nay`}
+            <h2 className="feedback-title">
+              <IconCheckCircle size={20} className="task-done-icon" />
+              <span>
+                {customActive
+                  ? `Xong lượt luyện: ${filterSummary(active)}`
+                  : `Xong phần ${SECTION_NAMES[section].toLowerCase()} hôm nay`}
+              </span>
             </h2>
           )}
+          {answers.length > 0 && (
+            <div className="summary-score">
+              <div className="today-overall-meta">
+                <span>Kết quả lượt vừa rồi</span>
+                <strong className="num">{correctCount}/{answers.length} câu đúng ({sessionPct}%)</strong>
+              </div>
+              <span className="meter" aria-hidden="true">
+                <span style={{ width: `${sessionPct}%` }} />
+              </span>
+            </div>
+          )}
           <div className="actions">
+            {wrongIds.length > 0 && (
+              <button
+                type="button"
+                className="secondary button-icon"
+                onClick={() => startBatch(wrongIds, wrongIds.length)}
+              >
+                <IconRepeat size={15} />
+                <span>Làm lại {wrongIds.length} câu vừa sai</span>
+              </button>
+            )}
             <button type="button" onClick={more} disabled={loadingMore}>
               Luyện thêm {active.count} câu
             </button>

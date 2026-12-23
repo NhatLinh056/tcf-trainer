@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import QuestionCard from '../components/QuestionCard'
 import ReviewList, { type Reviewed } from '../components/ReviewList'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 export default function Checkpoint() {
@@ -52,7 +53,7 @@ export default function Checkpoint() {
   }, [ids.length, answeredAll])
 
   if (test.error) return <p className="error">{test.error.message}</p>
-  if (!test.data) return <p className="muted">Đang tải…</p>
+  if (!test.data) return <PageSkeleton lines={5} />
 
   if (ids.length === 0) {
     return (

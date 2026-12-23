@@ -212,7 +212,7 @@ export default function Today() {
         })}
       </ol>
       {visible.length === 0 && (
-        <p className="notice">Chưa có bài nào cho hôm nay. Có thể bộ đề chưa được nhập: chạy scripts/import.ps1.</p>
+        <p className="notice">Chưa có bài nào cho hôm nay. Hãy kiểm tra lại cài đặt hoặc chọn mục Luyện ở thanh bên.</p>
       )}
       {thin_sections.length > 0 && (
         <p className="notice">

@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { FORMAT_NAMES, type Section, SECTION_NAMES, themeName } from '../api/types'
+import { IconCheckCircle } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
+import PageSkeleton from '../components/Skeleton'
 
 const TABS: { id: Section | 'all'; label: string }[] = [
   { id: 'all', label: 'Tất cả' },
@@ -12,10 +14,15 @@ const TABS: { id: Section | 'all'; label: string }[] = [
   { id: 'reading', label: 'Đọc' },
 ]
 
+function fold(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
 export default function Mistakes() {
   const qc = useQueryClient()
   const [section, setSection] = useState<Section | 'all'>('all')
   const [includeFixed, setIncludeFixed] = useState(false)
+  const [search, setSearch] = useState('')
   const [queue, setQueue] = useState<string[] | null>(null)
   const [index, setIndex] = useState(0)
 
@@ -46,6 +53,11 @@ export default function Mistakes() {
           <h1>Ôn câu sai</h1>
           {!done && <span className="counter">Câu {index + 1} / {queue.length}</span>}
         </header>
+        {!done && (
+          <span className="session-progress" aria-hidden="true">
+            <span style={{ width: `${Math.min(100, (index / queue.length) * 100)}%` }} />
+          </span>
+        )}
         {!done ? (
           <QuestionCard
             key={queue[index]}
@@ -54,7 +66,7 @@ export default function Mistakes() {
             onNext={() => setIndex((i) => i + 1)}
           />
         ) : (
-          <div className="done-box">
+          <div className="done-box summary-card">
             <h2>Đã luyện xong lượt câu sai</h2>
             <div className="actions">
               <button type="button" onClick={closeDrill}>Về sổ lỗi sai</button>
@@ -70,7 +82,15 @@ export default function Mistakes() {
     )
   }
 
-  const list = mistakes.data ?? []
+  const allItems = mistakes.data ?? []
+  const needle = fold(search.trim())
+  const list = needle
+    ? allItems.filter((m) =>
+      fold(m.prompt).includes(needle)
+      || fold(themeName(m.topic)).includes(needle)
+      || fold(m.grammar_note_title ?? '').includes(needle),
+    )
+    : allItems
 
   return (
     <>
@@ -93,7 +113,7 @@ export default function Mistakes() {
         ))}
       </div>
       <div className="toolbar">
-        <label className="field inline" style={{ margin: 0 }}>
+        <label className="field inline">
           <input
             type="checkbox"
             checked={includeFixed}
@@ -107,11 +127,35 @@ export default function Mistakes() {
           </button>
         )}
       </div>
+      {allItems.length > 0 && (
+        <div className="filters">
+          <input
+            type="search"
+            className="search-input"
+            aria-label="Tìm trong sổ lỗi sai"
+            placeholder="Tìm theo câu hỏi, bài ngữ pháp hoặc chủ đề…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      )}
 
-      {mistakes.isPending && <p className="muted">Đang tải…</p>}
+      {mistakes.isPending && <PageSkeleton lines={4} />}
       {mistakes.error && <p role="alert" className="error">{mistakes.error.message}</p>}
-      {mistakes.data && list.length === 0 && (
-        <p className="notice">Chưa có câu sai nào trong mục này.</p>
+      {mistakes.data && allItems.length === 0 && (
+        <section className="empty-state">
+          <IconCheckCircle size={28} />
+          <h2>Không có câu sai nào</h2>
+          <p className="muted">Chưa có câu sai nào trong mục này. Tiếp tục luyện tập để kiểm tra kiến thức nhé!</p>
+          <div className="actions">
+            <Link className="button" to="/practice/listening">Luyện nghe</Link>
+            <Link className="button secondary" to="/practice/reading">Luyện đọc</Link>
+            <Link className="button secondary" to="/practice/structures">Luyện ngữ pháp</Link>
+          </div>
+        </section>
+      )}
+      {allItems.length > 0 && list.length === 0 && (
+        <p className="muted">Không tìm thấy câu sai khớp từ khóa « {search} ».</p>
       )}
       {list.length > 0 && (
         <ul className="mistake-list">

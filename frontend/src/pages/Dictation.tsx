@@ -8,6 +8,7 @@ import AudioPlayer from '../components/AudioPlayer'
 import ClickableText from '../components/ClickableText'
 import DiffView from '../components/DiffView'
 import MarksView from '../components/MarksView'
+import PageSkeleton from '../components/Skeleton'
 import { useCtrlTap } from '../lib/ctrlTap'
 import { insertAtCursor } from '../lib/insertAtCursor'
 import { licenceInfo } from '../lib/licence'
@@ -88,7 +89,7 @@ function ClozeExercise({
       </section>
     )
   }
-  if (!detail.data) return <p className="muted">Đang tải…</p>
+  if (!detail.data) return <PageSkeleton lines={4} />
   const d = detail.data
   const ended = result?.expected != null
 
@@ -310,7 +311,7 @@ function Exercise({
       </section>
     )
   }
-  if (!detail.data) return <p className="muted">Đang tải…</p>
+  if (!detail.data) return <PageSkeleton lines={4} />
   const d = detail.data
   const finished = index >= d.sentence_count
   const ended = result?.expected != null
@@ -483,7 +484,7 @@ export default function Dictation() {
           Nghe điền khuyết
         </button>
       </div>
-      {list.length === 0 && all.isSuccess && <p className="notice">Chưa có bài chép chính tả nào. Chạy scripts/import.ps1 để nhập bộ đề.</p>}
+      {list.length === 0 && all.isSuccess && <p className="notice">Chưa có bài chép chính tả nào.</p>}
       {todays.length > 0 && (
         <>
           <h2>Bài hôm nay</h2>

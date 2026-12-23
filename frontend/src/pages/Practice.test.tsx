@@ -115,3 +115,43 @@ it('applies combined custom practice filters (level + status)', async () => {
   expect(nextUrls[0]).toContain('level=B2')
   expect(nextUrls[0]).toContain('status=bookmarked')
 })
+
+it('shows session score recap and lets the learner retry missed questions', async () => {
+  let clock = 10_000_000
+  vi.spyOn(Date, 'now').mockImplementation(() => (clock += 1000))
+  mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', streak: 0, days_left: null, thin_sections: [],
+      tasks: [{ kind: 'structures', title_vi: 'Ngữ pháp', planned: 2, done: 0, item_ids: ['q1', 'q2'] }],
+    }),
+    'GET /api/practice/filters': () => ({
+      levels: [], formats: [], topics: [], unseen_count: 2, mistake_count: 0, bookmarked_count: 0,
+    }),
+    'GET /api/questions/q1': () => ({
+      id: 'q1', section: 'structures', level: 'B1', topic: 't', prompt: 'Câu một',
+      options: ['a', 'b', 'c', 'd'], format: null, audio_url: null, passage: null,
+    }),
+    'GET /api/questions/q2': () => ({
+      id: 'q2', section: 'structures', level: 'B1', topic: 't', prompt: 'Câu hai',
+      options: ['a', 'b', 'c', 'd'], format: null, audio_url: null, passage: null,
+    }),
+    'POST /api/attempts': (_u, { body }) => {
+      const qid = (body as { question_id: string }).question_id
+      return {
+        correct: qid === 'q1', answer: 0, explanation_vi: 'Giải thích.',
+        transcript: null, grammar_note_id: null, section_rating: 300,
+      }
+    },
+  })
+  renderWithProviders(
+    <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/structures',
+  )
+  await userEvent.click(await screen.findByRole('button', { name: /a$/ }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
+  expect(await screen.findByText('Đúng 1/1')).toBeInTheDocument()
+  await userEvent.click(await screen.findByRole('button', { name: /a$/ }))
+  await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
+  expect(await screen.findByText('1/2 câu đúng (50%)')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Làm lại 1 câu vừa sai' }))
+  expect(await screen.findByText('Câu hai')).toBeInTheDocument()
+})

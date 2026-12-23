@@ -4,8 +4,16 @@ import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useProfile, useSaveProfile } from '../api/hooks'
 import { type ProfileIn, SECTION_NAMES } from '../api/types'
+import { IconBook, IconMoon, IconSun } from '../components/Icons'
+import PageSkeleton from '../components/Skeleton'
 import { useTheme } from '../lib/theme'
 import { localDay } from '../lib/today'
+
+const THEME_CHOICES = [
+  { id: 'light', label: 'Sáng', Icon: IconSun },
+  { id: 'sepia', label: 'Giấy ấm', Icon: IconBook },
+  { id: 'dark', label: 'Tối', Icon: IconMoon },
+] as const
 
 export default function Settings() {
   const profile = useProfile()
@@ -15,7 +23,7 @@ export default function Settings() {
   const [restoreMessage, setRestoreMessage] = useState<{ ok: boolean; text: string } | null>(null)
   const [theme, setTheme] = useTheme()
 
-  if (!profile.data) return <p className="muted">Đang tải…</p>
+  if (!profile.data) return <PageSkeleton lines={5} />
   const { placement_done: _p, thin_sections: thin, ...saved } = profile.data
   const form = draft ?? saved
 
@@ -47,85 +55,92 @@ export default function Settings() {
   return (
     <>
       <h1>Cài đặt</h1>
-      <form onSubmit={submit}>
-        <div className="field">
-          <label htmlFor="target">Trình độ mục tiêu</label>
-          <select
-            id="target"
-            value={form.target_level}
-            onChange={(e) => update('target_level', e.target.value as ProfileIn['target_level'])}
-          >
-            {['A2', 'B1', 'B2', 'C1'].map((l) => <option key={l}>{l}</option>)}
-          </select>
-        </div>
-        {form.target_level === saved.target_level && thin.length > 0 && (
-          <p className="notice">
-            Bộ đề ở mức {saved.target_level} còn ít bài cho phần: {thin.map((s) => SECTION_NAMES[s]).join(', ')}.
-            Nhờ Claude soạn thêm gói đề rồi chạy scripts/import.ps1.
-          </p>
-        )}
-        <div className="field">
-          <label htmlFor="exam">Ngày thi</label>
-          <input id="exam" type="date" value={form.exam_date ?? ''}
-            onChange={(e) => update('exam_date', e.target.value || null)} />
-        </div>
-        <div className="field">
-          <label htmlFor="minutes">Số phút học mỗi ngày</label>
-          <input id="minutes" type="number" min={15} max={240} step={5} value={form.daily_minutes}
-            onChange={(e) => update('daily_minutes', Number(e.target.value))} />
-          <span className="hint">Áp dụng cho lịch học từ ngày mai.</span>
-        </div>
-        <h2>Chấm chép chính tả</h2>
-        <label className="field inline">
-          <input type="checkbox" checked={form.ignore_punct}
-            onChange={(e) => update('ignore_punct', e.target.checked)} />
-          Bỏ qua dấu câu
-        </label>
-        <label className="field inline">
-          <input type="checkbox" checked={form.ignore_accents}
-            onChange={(e) => update('ignore_accents', e.target.checked)} />
-          Bỏ qua dấu chữ (é, è, ç…)
-        </label>
-        {save.error && <p className="error">{save.error.message}</p>}
-        <div className="actions">
-          <button type="submit" disabled={save.isPending}>Lưu cài đặt</button>
-          {save.isSuccess && <span className="muted">Đã lưu.</span>}
-        </div>
-      </form>
+      <div className="settings-stack">
+        <section className="settings-card">
+          <h2>Hồ sơ học</h2>
+          <form onSubmit={submit}>
+            <div className="field">
+              <label htmlFor="target">Trình độ mục tiêu</label>
+              <select
+                id="target"
+                value={form.target_level}
+                onChange={(e) => update('target_level', e.target.value as ProfileIn['target_level'])}
+              >
+                {['A2', 'B1', 'B2', 'C1'].map((l) => <option key={l}>{l}</option>)}
+              </select>
+            </div>
+            {form.target_level === saved.target_level && thin.length > 0 && (
+              <p className="notice">
+                Bộ đề ở mức {saved.target_level} còn ít bài cho phần: {thin.map((s) => SECTION_NAMES[s]).join(', ')}.
+                Bạn có thể luyện kết hợp thêm cấp độ lân cận ở mục Lọc nâng cao.
+              </p>
+            )}
+            <div className="field">
+              <label htmlFor="exam">Ngày thi</label>
+              <input id="exam" type="date" value={form.exam_date ?? ''}
+                onChange={(e) => update('exam_date', e.target.value || null)} />
+            </div>
+            <div className="field">
+              <label htmlFor="minutes">Số phút học mỗi ngày</label>
+              <input id="minutes" type="number" min={15} max={240} step={5} value={form.daily_minutes}
+                onChange={(e) => update('daily_minutes', Number(e.target.value))} />
+              <span className="hint">Áp dụng cho lịch học từ ngày mai.</span>
+            </div>
+            <h3>Chấm chép chính tả</h3>
+            <label className="field inline">
+              <input type="checkbox" checked={form.ignore_punct}
+                onChange={(e) => update('ignore_punct', e.target.checked)} />
+              Bỏ qua dấu câu
+            </label>
+            <label className="field inline">
+              <input type="checkbox" checked={form.ignore_accents}
+                onChange={(e) => update('ignore_accents', e.target.checked)} />
+              Bỏ qua dấu chữ (é, è, ç…)
+            </label>
+            {save.error && <p className="error">{save.error.message}</p>}
+            <div className="actions">
+              <button type="submit" disabled={save.isPending}>Lưu cài đặt</button>
+              {save.isSuccess && <span className="muted">Đã lưu.</span>}
+            </div>
+          </form>
+        </section>
 
-      <h2 style={{ marginTop: 40 }}>Giao diện</h2>
-      <div className="format-bar" role="group" aria-label="Chế độ màu">
-        {([
-          { id: 'light', label: 'Sáng' },
-          { id: 'sepia', label: 'Giấy ấm' },
-          { id: 'dark', label: 'Tối' },
-        ] as const).map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            className={theme === t.id ? 'chip active' : 'chip'}
-            aria-pressed={theme === t.id}
-            onClick={() => setTheme(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
+        <section className="settings-card">
+          <h2>Giao diện</h2>
+          <p className="hint">Mặc định tự nhận theo chế độ Sáng/Tối của hệ điều hành khi mở lần đầu.</p>
+          <div className="format-bar" role="group" aria-label="Chế độ màu">
+            {THEME_CHOICES.map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                className={theme === id ? 'chip active button-icon' : 'chip button-icon'}
+                aria-pressed={theme === id}
+                onClick={() => setTheme(id)}
+              >
+                <Icon size={14} />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="settings-card">
+          <h2>Sao lưu & khôi phục</h2>
+          <p className="page-intro">Tiến độ lưu trên máy này. Thỉnh thoảng hãy tải bản sao lưu về để giữ an toàn.</p>
+          <div className="actions">
+            <a className="button secondary" href={`/api/backup?day=${localDay()}`} download>Tải bản sao lưu</a>
+            <label className="button secondary" htmlFor="restore">Khôi phục từ file</label>
+            <input id="restore" type="file" accept="application/json,.json" onChange={restore}
+              className="sr-only" aria-label="Khôi phục từ file" />
+          </div>
+          {restoreMessage && (
+            <p className={restoreMessage.ok ? 'notice' : 'error'}>{restoreMessage.text}</p>
+          )}
+        </section>
+
+        <RetakePlacement />
+        <FlaggedQuestions />
       </div>
-
-      <h2 style={{ marginTop: 40 }}>Sao lưu</h2>
-      <p className="page-intro">Tiến độ lưu trên máy này. Thỉnh thoảng hãy tải bản sao lưu về để giữ an toàn.</p>
-      <div className="actions">
-        <a className="button secondary" href={`/api/backup?day=${localDay()}`} download>Tải bản sao lưu</a>
-        <label className="button secondary" htmlFor="restore">Khôi phục từ file</label>
-        <input id="restore" type="file" accept="application/json,.json" onChange={restore}
-          style={{ position: 'absolute', opacity: 0, width: 1 }} aria-label="Khôi phục từ file" />
-      </div>
-      {restoreMessage && (
-        <p className={restoreMessage.ok ? 'notice' : 'error'}>{restoreMessage.text}</p>
-      )}
-
-      <RetakePlacement />
-      <FlaggedQuestions />
     </>
   )
 }
@@ -149,8 +164,8 @@ function FlaggedQuestions() {
   const list = Array.isArray(flags.data) ? flags.data : []
 
   return (
-    <>
-      <h2 style={{ marginTop: 40 }}>Câu đã báo lỗi</h2>
+    <section className="settings-card">
+      <h2>Câu đã báo lỗi</h2>
       {list.length === 0 ? (
         <p className="muted">Hiện không có câu nào đang bị báo lỗi.</p>
       ) : (
@@ -164,7 +179,7 @@ function FlaggedQuestions() {
                 <span className="muted"> · {q.question_id}</span>
               </div>
               <p className="fr mistake-prompt">{q.prompt}</p>
-              {q.reason && <p className="hint" style={{ margin: '0 0 8px' }}>Lý do: {q.reason}</p>}
+              {q.reason && <p className="hint">Lý do: {q.reason}</p>}
               <button
                 type="button"
                 className="secondary small"
@@ -178,7 +193,7 @@ function FlaggedQuestions() {
         </ul>
       )}
       {unflag.error && <p role="alert" className="error">{unflag.error.message}</p>}
-    </>
+    </section>
   )
 }
 
@@ -196,8 +211,8 @@ function RetakePlacement() {
     },
   })
   return (
-    <>
-      <h2 style={{ marginTop: 40 }}>Kiểm tra lại trình độ</h2>
+    <section className="settings-card">
+      <h2>Kiểm tra lại trình độ</h2>
       <p className="page-intro">
         Làm lại bài kiểm tra đầu vào (20 câu, ưu tiên câu bạn chưa làm) để cập nhật trình độ hiện tại.
         Trước đó app tự lưu một bản sao lưu vào thư mục data/backups. Tiến độ học vẫn được giữ.
@@ -213,6 +228,6 @@ function RetakePlacement() {
         </div>
       )}
       {restart.error && <p className="error">{restart.error.message}</p>}
-    </>
+    </section>
   )
 }

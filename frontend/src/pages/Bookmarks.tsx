@@ -3,7 +3,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { type Bookmark, FORMAT_NAMES, type Section, SECTION_NAMES, themeName } from '../api/types'
+import { IconBookmark } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 const TABS: { id: Section | 'all'; label: string }[] = [
@@ -14,6 +16,10 @@ const TABS: { id: Section | 'all'; label: string }[] = [
 ]
 
 const LEVELS = ['all', 'A2', 'B1', 'B2', 'C1'] as const
+
+function fold(text: string): string {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
 
 function BookmarkRow({
   item,
@@ -73,7 +79,7 @@ function BookmarkRow({
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ghi nhớ bẫy hoặc mẹo giải…"
           />
-          <div className="actions" style={{ marginTop: 8 }}>
+          <div className="actions">
             <button type="submit" className="small" disabled={saveNote.isPending}>Lưu ghi chú</button>
             <button
               type="button"
@@ -122,6 +128,7 @@ export default function Bookmarks() {
   const qc = useQueryClient()
   const [section, setSection] = useState<Section | 'all'>('all')
   const [level, setLevel] = useState<(typeof LEVELS)[number]>('all')
+  const [search, setSearch] = useState('')
   const [queue, setQueue] = useState<string[] | null>(null)
   const [index, setIndex] = useState(0)
 
@@ -157,6 +164,11 @@ export default function Bookmarks() {
           <h1>Ôn câu đã lưu</h1>
           {!done && <span className="counter">Câu {index + 1} / {queue.length}</span>}
         </header>
+        {!done && (
+          <span className="session-progress" aria-hidden="true">
+            <span style={{ width: `${Math.min(100, (index / queue.length) * 100)}%` }} />
+          </span>
+        )}
         {!done ? (
           <QuestionCard
             key={queue[index]}
@@ -165,7 +177,7 @@ export default function Bookmarks() {
             onNext={() => setIndex((i) => i + 1)}
           />
         ) : (
-          <div className="done-box">
+          <div className="done-box summary-card">
             <h2>Đã luyện xong lượt câu đã lưu</h2>
             <div className="actions">
               <button type="button" onClick={closeDrill}>Về danh sách câu đã lưu</button>
@@ -181,7 +193,16 @@ export default function Bookmarks() {
     )
   }
 
-  const list = bookmarks.data ?? []
+  const allItems = bookmarks.data ?? []
+  const needle = fold(search.trim())
+  const list = needle
+    ? allItems.filter((item) =>
+      fold(item.prompt).includes(needle)
+      || fold(item.note).includes(needle)
+      || fold(themeName(item.topic)).includes(needle)
+      || fold(item.grammar_note_title ?? '').includes(needle),
+    )
+    : allItems
 
   return (
     <>
@@ -204,7 +225,7 @@ export default function Bookmarks() {
         ))}
       </div>
       <div className="toolbar">
-        <div className="format-bar" role="group" aria-label="Lọc theo cấp độ" style={{ margin: 0 }}>
+        <div className="format-bar" role="group" aria-label="Lọc theo cấp độ">
           {LEVELS.map((lvl) => (
             <button
               key={lvl}
@@ -222,11 +243,35 @@ export default function Bookmarks() {
           </button>
         )}
       </div>
+      {allItems.length > 0 && (
+        <div className="filters">
+          <input
+            type="search"
+            className="search-input"
+            aria-label="Tìm trong câu đã lưu"
+            placeholder="Tìm theo câu hỏi, ghi chú hoặc chủ đề…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
+      )}
 
-      {bookmarks.isPending && <p className="muted">Đang tải…</p>}
+      {bookmarks.isPending && <PageSkeleton lines={4} />}
       {bookmarks.error && <p role="alert" className="error">{bookmarks.error.message}</p>}
-      {bookmarks.data && list.length === 0 && (
-        <p className="notice">Chưa có câu đã lưu nào. Bấm « ☆ Lưu câu » khi luyện tập để thêm vào đây.</p>
+      {bookmarks.data && allItems.length === 0 && (
+        <section className="empty-state">
+          <IconBookmark size={28} />
+          <h2>Chưa có câu đã lưu nào</h2>
+          <p className="muted">Khi luyện tập, bấm nút « Lưu câu » để ghim các câu hay hoặc dễ nhầm vào đây.</p>
+          <div className="actions">
+            <Link className="button" to="/practice/listening">Luyện nghe</Link>
+            <Link className="button secondary" to="/practice/reading">Luyện đọc</Link>
+            <Link className="button secondary" to="/practice/structures">Luyện ngữ pháp</Link>
+          </div>
+        </section>
+      )}
+      {allItems.length > 0 && list.length === 0 && (
+        <p className="muted">Không tìm thấy câu đã lưu khớp từ khóa « {search} ».</p>
       )}
       {list.length > 0 && (
         <ul className="mistake-list">
