@@ -237,8 +237,8 @@ it('bookmarks a question, saves a personal note, and removes the bookmark', asyn
   renderWithProviders(<QuestionCard questionId="st-b1-0001" mode="practice" onNext={() => {}} />)
   await screen.findByText(question.prompt)
 
-  await userEvent.click(screen.getByRole('button', { name: '☆ Lưu câu' }))
-  expect(await screen.findByRole('button', { name: '★ Đã lưu' })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Lưu câu' }))
+  expect(await screen.findByRole('button', { name: 'Đã lưu' })).toBeInTheDocument()
 
   await userEvent.click(screen.getByRole('button', { name: 'Ghi chú' }))
   await userEvent.type(screen.getByLabelText('Ghi chú cá nhân'), 'Nhớ subjonctif')
@@ -249,7 +249,7 @@ it('bookmarks a question, saves a personal note, and removes the bookmark', asyn
     expect(puts[1].body).toMatchObject({ note: 'Nhớ subjonctif' })
   })
 
-  await userEvent.click(screen.getByRole('button', { name: '★ Đã lưu' }))
-  expect(await screen.findByRole('button', { name: '☆ Lưu câu' })).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Đã lưu' }))
+  expect(await screen.findByRole('button', { name: 'Lưu câu' })).toBeInTheDocument()
   expect(calls.some((c) => c.method === 'DELETE' && c.path.endsWith('/bookmark'))).toBe(true)
 })

@@ -2,6 +2,26 @@ import { useQuery } from '@tanstack/react-query'
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { api, unwrap } from './api/client'
 import { useProfile } from './api/hooks'
+import {
+  IconAlertCircle,
+  IconBook,
+  IconBookmark,
+  IconBookOpen,
+  IconCalendar,
+  IconClipboardCheck,
+  IconFileText,
+  IconHeadphones,
+  IconLayers,
+  IconMap,
+  IconMoon,
+  IconPenLine,
+  IconRepeat,
+  IconSettings,
+  IconSliders,
+  IconSun,
+  IconTrendingUp,
+} from './components/Icons'
+import PageSkeleton from './components/Skeleton'
 import { useTheme } from './lib/theme'
 import Bookmarks from './pages/Bookmarks'
 import Checkpoint from './pages/Checkpoint'
@@ -22,25 +42,31 @@ import Vocab from './pages/Vocab'
 
 const NAV = [
   { group: 'Học', items: [
-    { to: '/', label: 'Hôm nay' },
-    { to: '/path', label: 'Lộ trình' },
-    { to: '/knowledge', label: 'Kiến thức' },
+    { to: '/', label: 'Hôm nay', Icon: IconCalendar },
+    { to: '/path', label: 'Lộ trình', Icon: IconMap },
+    { to: '/knowledge', label: 'Kiến thức', Icon: IconBookOpen },
   ] },
   { group: 'Luyện', items: [
-    { to: '/practice/listening', label: 'Nghe' },
-    { to: '/dictation', label: 'Chép chính tả' },
-    { to: '/practice/structures', label: 'Ngữ pháp' },
-    { to: '/practice/reading', label: 'Đọc' },
-    { to: '/vocab', label: 'Từ vựng' },
-    { to: '/conjugation', label: 'Chia động từ' },
-    { to: '/mistakes', label: 'Sổ lỗi sai' },
-    { to: '/bookmarks', label: 'Câu đã lưu' },
+    { to: '/practice/listening', label: 'Nghe', Icon: IconHeadphones },
+    { to: '/dictation', label: 'Chép chính tả', Icon: IconPenLine },
+    { to: '/practice/structures', label: 'Ngữ pháp', Icon: IconSliders },
+    { to: '/practice/reading', label: 'Đọc', Icon: IconFileText },
+    { to: '/vocab', label: 'Từ vựng', Icon: IconLayers },
+    { to: '/conjugation', label: 'Chia động từ', Icon: IconRepeat },
+    { to: '/mistakes', label: 'Sổ lỗi sai', Icon: IconAlertCircle },
+    { to: '/bookmarks', label: 'Câu đã lưu', Icon: IconBookmark },
   ] },
   { group: 'Thi', items: [
-    { to: '/exam', label: 'Thi thử' },
-    { to: '/progress', label: 'Tiến độ' },
+    { to: '/exam', label: 'Thi thử', Icon: IconClipboardCheck },
+    { to: '/progress', label: 'Tiến độ', Icon: IconTrendingUp },
   ] },
 ]
+
+const THEME_OPTIONS = [
+  { id: 'light', label: 'Sáng', Icon: IconSun },
+  { id: 'sepia', label: 'Ấm', Icon: IconBook },
+  { id: 'dark', label: 'Tối', Icon: IconMoon },
+] as const
 
 const SETUP_ROUTES = ['/onboarding', '/placement']
 
@@ -77,36 +103,40 @@ export default function App() {
 
   if (profile.isError) {
     return (
-      <main className="main">
+      <main id="main-content" className="main" tabIndex={-1}>
         <h1>Không kết nối được với máy chủ</h1>
         <p className="error">{profile.error.message}</p>
         <p>Kiểm tra Docker Desktop đang chạy, rồi mở lại app.</p>
       </main>
     )
   }
-  if (!profile.data) return <main className="main muted">Đang tải…</main>
+  if (!profile.data) {
+    return (
+      <main id="main-content" className="main" tabIndex={-1}>
+        <PageSkeleton lines={5} />
+      </main>
+    )
+  }
 
   if (!profile.data.placement_done && !inSetup) return <Navigate to="/onboarding" replace />
 
   return (
     <div className="shell">
+      <a className="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
       <aside className="sidebar">
         <div className="sidebar-top">
           <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
           <div className="theme-switch" role="group" aria-label="Chế độ màu">
-            {([
-              { id: 'light', label: 'Sáng' },
-              { id: 'sepia', label: 'Ấm' },
-              { id: 'dark', label: 'Tối' },
-            ] as const).map((t) => (
+            {THEME_OPTIONS.map(({ id, label, Icon }) => (
               <button
-                key={t.id}
+                key={id}
                 type="button"
-                className={theme === t.id ? 'active' : undefined}
-                aria-pressed={theme === t.id}
-                onClick={() => setTheme(t.id)}
+                className={theme === id ? 'active' : undefined}
+                aria-pressed={theme === id}
+                onClick={() => setTheme(id)}
               >
-                {t.label}
+                <Icon size={13} />
+                <span>{label}</span>
               </button>
             ))}
           </div>
@@ -116,22 +146,30 @@ export default function App() {
             {NAV.map(({ group, items }) => (
               <div key={group} className="nav-group">
                 <p className="nav-label">{group}</p>
-                {items.map((item) => {
-                  const count = badges[item.to] ?? 0
+                {items.map(({ to, label, Icon }) => {
+                  const count = badges[to] ?? 0
                   return (
-                    <NavLink key={item.to} to={item.to} end={item.to === '/'}>
-                      <span>{item.label}</span>
+                    <NavLink key={to} to={to} end={to === '/'}>
+                      <span className="nav-item-label">
+                        <Icon size={15} />
+                        <span>{label}</span>
+                      </span>
                       {count > 0 && <span className="nav-badge" aria-label={`${count} mục cần ôn`}>{count}</span>}
                     </NavLink>
                   )
                 })}
               </div>
             ))}
-            <NavLink className="nav-settings" to="/settings">Cài đặt</NavLink>
+            <NavLink className="nav-settings" to="/settings">
+              <span className="nav-item-label">
+                <IconSettings size={15} />
+                <span>Cài đặt</span>
+              </span>
+            </NavLink>
           </nav>
         )}
       </aside>
-      <main className="main">
+      <main id="main-content" className="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Today />} />
           <Route path="/path" element={<Path />} />

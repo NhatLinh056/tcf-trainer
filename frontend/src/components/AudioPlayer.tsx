@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { IconPause, IconPlay, IconRotateCcw } from './Icons'
 
 const SPEEDS = [0.75, 0.9, 1, 1.15] as const
 const SPEED_KEY = 'tcf_audio_speed'
@@ -129,7 +130,7 @@ function Player({ src, mode, replay = 0 }: Props) {
   }
 
   return (
-    <div className="audio">
+    <div className="audio audio-bar">
       <audio
         ref={audio}
         src={src}
@@ -145,17 +146,20 @@ function Player({ src, mode, replay = 0 }: Props) {
           setError('Không tải được file âm thanh.')
         }}
       />
-      <button type="button" onClick={play} disabled={locked || state === 'playing'}>
-        {label}
+      <button type="button" className="button-icon" onClick={play} disabled={locked || state === 'playing'}>
+        <IconPlay size={14} />
+        <span>{label}</span>
       </button>
       {mode === 'practice' && state === 'playing' && (
-        <button type="button" className="secondary" onClick={pause}>
-          Tạm dừng
+        <button type="button" className="secondary button-icon" onClick={pause}>
+          <IconPause size={14} />
+          <span>Tạm dừng</span>
         </button>
       )}
       {mode === 'practice' && (state === 'playing' || state === 'paused') && (
-        <button type="button" className="secondary" onClick={rewind}>
-          -5s
+        <button type="button" className="secondary button-icon" onClick={rewind}>
+          <IconRotateCcw size={14} />
+          <span>-5s</span>
         </button>
       )}
       {mode === 'practice' && duration > 0 && (

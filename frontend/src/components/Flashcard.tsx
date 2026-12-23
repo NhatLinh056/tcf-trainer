@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { VocabEntry } from '../api/types'
 import { speak } from '../lib/french'
 import { licenceInfo } from '../lib/licence'
+import { IconVolume2 } from './Icons'
 
 const RATINGS = [
   { value: 1, label: 'Quên', hint: 'ôn lại ngay' },
@@ -49,10 +50,14 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
           {entry.ipa && <p className="ipa">/{entry.ipa}/</p>}
         </div>
         <div className="card-listen">
-          <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.audio_url)}>Nghe phát âm</button>
+          <button type="button" className="secondary button-icon" onClick={() => speak(entry.fr, entry.audio_url)}>
+            <IconVolume2 size={15} />
+            <span>Nghe phát âm</span>
+          </button>
           {entry.human_audio && (
-            <button type="button" className="secondary" onClick={() => speak(entry.fr, entry.human_audio?.url)}>
-              Giọng người thật
+            <button type="button" className="secondary button-icon" onClick={() => speak(entry.fr, entry.human_audio?.url)}>
+              <IconVolume2 size={15} />
+              <span>Giọng người thật</span>
             </button>
           )}
         </div>
@@ -73,8 +78,12 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
           </div>
           <div className="ratings" role="group" aria-label="Bạn nhớ từ này thế nào?">
             {RATINGS.map((r) => (
-              <button key={r.value} type="button" className={r.value === 1 ? 'secondary danger' : 'secondary'}
-                onClick={() => onRate(r.value)}>
+              <button
+                key={r.value}
+                type="button"
+                className={r.value === 1 ? 'secondary danger' : `secondary rate-${r.value}`}
+                onClick={() => onRate(r.value)}
+              >
                 {r.label} <span className="hint">{r.hint ? `${r.hint} (${r.value})` : `(${r.value})`}</span>
               </button>
             ))}

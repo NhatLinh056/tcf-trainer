@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { usePath, useStats, useToday } from '../api/hooks'
 import { type PlanTask, SECTION_NAMES, themeName } from '../api/types'
+import { IconArrowRight, IconCheckCircle, IconFlame } from '../components/Icons'
+import PageSkeleton from '../components/Skeleton'
 import { localDay } from '../lib/today'
 
 const ROUTES: Record<PlanTask['kind'], string> = {
@@ -92,13 +94,20 @@ function Stats() {
     <dl className="stats">
       {(['listening', 'structures', 'reading'] as const).map((s) => {
         const row = stats.data[s]
+        const pct = row.accuracy_14d === null ? 0 : Math.round(row.accuracy_14d * 100)
         return (
           <div key={s}>
-            <dt>{SECTION_NAMES[s]}</dt>
+            <dt>
+              <span>{SECTION_NAMES[s]}</span>
+              <span className="level-tag">{row.level}</span>
+            </dt>
             <dd>
-              <strong>{row.level}</strong>{' '}
+              <strong>{row.accuracy_14d === null ? '—' : `${pct}%`}</strong>
+              <span className="meter" aria-hidden="true">
+                <span style={{ width: `${pct}%` }} />
+              </span>
               <span className="muted">
-                {row.accuracy_14d === null ? 'chưa làm bài' : `${Math.round(row.accuracy_14d * 100)}% đúng, 14 ngày qua`}
+                {row.accuracy_14d === null ? 'chưa làm bài' : 'đúng trong 14 ngày qua'}
               </span>
             </dd>
           </div>
@@ -122,40 +131,77 @@ export default function Today() {
   })
 
   if (today.isError) return <p className="error">{today.error.message}</p>
-  if (!today.data) return <p className="muted">Đang tải…</p>
+  if (!today.data) return <PageSkeleton lines={5} />
   const { days_left, streak, tasks, thin_sections } = today.data
   const visible = tasks.filter((t) => t.planned > 0)
+  const doneTotal = visible.reduce((sum, t) => sum + Math.min(t.done, t.planned), 0)
+  const plannedTotal = visible.reduce((sum, t) => sum + t.planned, 0)
+  const overallPct = plannedTotal > 0 ? Math.round((doneTotal / plannedTotal) * 100) : 0
   const allDone = visible.length > 0 && visible.every((t) => t.done >= t.planned)
+  const nextTask = visible.find((t) => t.done < t.planned)
 
   return (
     <>
-      <h1 className="today-title">{days_left === null ? 'Hôm nay' : `Còn ${days_left} ngày đến kỳ thi`}</h1>
-      <div className="today-sub">
-        <p className="page-intro" style={{ margin: 0 }}>
-          {streak > 0 ? `Bạn đã học ${streak} ngày liên tiếp. ` : ''}
-          {allDone ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần bên dưới.' : 'Bài học hôm nay:'}
+      <section className="today-hero">
+        <div className="today-hero-head">
+          <h1 className="today-title">{days_left === null ? 'Hôm nay' : `Còn ${days_left} ngày đến kỳ thi`}</h1>
+          {streak > 0 && (
+            <span className="streak-pill">
+              <IconFlame size={15} />
+              {streak} ngày liên tiếp
+            </span>
+          )}
+        </div>
+        <p className="page-intro" style={{ marginBottom: plannedTotal > 0 ? 12 : 0 }}>
+          {allDone
+            ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần bên trái.'
+            : 'Mở bài chưa xong bên dưới hoặc bấm tiếp tục để vào học ngay.'}
         </p>
-        {visible.length > 0 && !allDone && (
-          <button
-            type="button"
-            className="secondary small"
-            disabled={regenerate.isPending}
-            onClick={() => regenerate.mutate()}
-          >
-            {regenerate.isPending ? 'Đang đổi…' : 'Đổi bài mới'}
-          </button>
+        {plannedTotal > 0 && (
+          <div className="today-overall">
+            <div className="today-overall-meta">
+              <span>Tiến độ hôm nay</span>
+              <strong className="num">{doneTotal}/{plannedTotal} ({overallPct}%)</strong>
+            </div>
+            <span className="meter" aria-hidden="true">
+              <span style={{ width: `${overallPct}%` }} />
+            </span>
+          </div>
         )}
-      </div>
+        <div className="actions" style={{ marginTop: 16 }}>
+          {nextTask && (
+            <Link className="button button-icon" to={routeFor(nextTask)}>
+              <span>Tiếp tục học ngay</span>
+              <IconArrowRight size={16} />
+            </Link>
+          )}
+          {visible.length > 0 && !allDone && (
+            <button
+              type="button"
+              className="secondary"
+              disabled={regenerate.isPending}
+              onClick={() => regenerate.mutate()}
+            >
+              {regenerate.isPending ? 'Đang đổi…' : 'Đổi bài mới'}
+            </button>
+          )}
+        </div>
+      </section>
+
       {regenerate.error && <p role="alert" className="error">{regenerate.error.message}</p>}
       <CurrentUnit />
 
+      <h2 className="section-gap">Bài học hôm nay</h2>
       <ol className="tasks">
         {visible.map((task) => {
           const complete = task.done >= task.planned
           return (
             <li key={task.kind} className={complete ? 'complete' : undefined}>
               <Link to={routeFor(task)}>
-                <span className="task-title">{task.title_vi}</span>
+                <span className="task-title">
+                  {complete && <IconCheckCircle size={15} className="task-done-icon" />}
+                  {task.title_vi}
+                </span>
                 <span className="task-count">{task.done}/{task.planned}</span>
                 <span className="task-bar" aria-hidden="true">
                   <span style={{ width: `${Math.min(100, (task.done / task.planned) * 100)}%` }} />

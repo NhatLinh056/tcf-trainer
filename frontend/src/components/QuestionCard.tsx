@@ -7,6 +7,7 @@ import { licenceInfo } from '../lib/licence'
 import { localDay } from '../lib/today'
 import AudioPlayer from './AudioPlayer'
 import ClickableText from './ClickableText'
+import { IconBookmark, IconCheckCircle, IconXCircle } from './Icons'
 import NoteText from './NoteText'
 import type { Reviewed } from './ReviewList'
 
@@ -109,7 +110,8 @@ function BookmarkControl({
           disabled={pending}
           onClick={() => (saved ? remove.mutate() : upsert.mutate(note))}
         >
-          {saved ? '★ Đã lưu' : '☆ Lưu câu'}
+          <IconBookmark size={14} filled={saved} />
+          <span>{saved ? 'Đã lưu' : 'Lưu câu'}</span>
         </button>
         {saved && (
           <button
@@ -312,7 +314,10 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
 
       {result && (
         <section className={`feedback ${result.correct ? 'ok' : 'bad'}`} aria-live="polite">
-          <h3>{result.correct ? 'Đúng rồi' : 'Chưa đúng'}</h3>
+          <h3 className="feedback-title">
+            {result.correct ? <IconCheckCircle size={17} /> : <IconXCircle size={17} />}
+            <span>{result.correct ? 'Đúng rồi' : 'Chưa đúng'}</span>
+          </h3>
           <p>{result.explanation_vi}</p>
           {result.evidence && (
             <blockquote className="evidence"><span className="fr">{result.evidence}</span></blockquote>

@@ -215,7 +215,7 @@ function WordBook() {
           <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)}>Trang sau</button>
         </div>
       )}
-      <table className="words">
+      <div className="table-scroll"><table className="words">
         <tbody>
           {entries.data?.items.map((e: VocabEntry) => (
             <tr key={e.id}>
@@ -250,7 +250,7 @@ function WordBook() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </>
   )
 }
