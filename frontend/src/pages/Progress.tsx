@@ -7,9 +7,9 @@ import ReviewList from '../components/ReviewList'
 import { localDay } from '../lib/today'
 
 const SERIES_COLORS: Record<string, string> = {
-  listening: '#1d2b53',
-  structures: '#2e7d5b',
-  reading: '#d8443a',
+  listening: 'var(--chart-listening)',
+  structures: 'var(--ok)',
+  reading: 'var(--margin)',
 }
 
 function Accuracy({ label, correct, total }: { label: string; correct: number; total: number }) {
@@ -54,25 +54,25 @@ function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: nu
   return (
     <figure className="elo-chart" aria-label="Biểu đồ Elo theo thời gian">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Xu hướng điểm Elo 3 kỹ năng">
-        <line x1={padL} x2={width - padR} y1={padT} y2={padT} stroke="#d3daf0" />
-        <line x1={padL} x2={width - padR} y1={padT + innerH} y2={padT + innerH} stroke="#9aa8d8" />
+        <line x1={padL} x2={width - padR} y1={padT} y2={padT} stroke="var(--rule)" />
+        <line x1={padL} x2={width - padR} y1={padT + innerH} y2={padT + innerH} stroke="var(--rule-strong)" />
         <line
           x1={padL}
           x2={width - padR}
           y1={targetY}
           y2={targetY}
-          stroke="#9a5b00"
+          stroke="var(--warn)"
           strokeDasharray="5 4"
         />
-        <text x={padL - 6} y={padT + 4} textAnchor="end" fontSize="10" fill="#56628c">{maxY}</text>
-        <text x={padL - 6} y={padT + innerH + 3} textAnchor="end" fontSize="10" fill="#56628c">{minY}</text>
-        <text x={width - padR} y={targetY - 4} textAnchor="end" fontSize="10" fill="#9a5b00">
+        <text x={padL - 6} y={padT + 4} textAnchor="end" fontSize="10" fill="var(--ink-soft)">{maxY}</text>
+        <text x={padL - 6} y={padT + innerH + 3} textAnchor="end" fontSize="10" fill="var(--ink-soft)">{minY}</text>
+        <text x={width - padR} y={targetY - 4} textAnchor="end" fontSize="10" fill="var(--warn)">
           Mục tiêu {targetScore}
         </text>
-        <text x={padL} y={height - 6} textAnchor="start" fontSize="10" fill="#56628c">
+        <text x={padL} y={height - 6} textAnchor="start" fontSize="10" fill="var(--ink-soft)">
           {shortDate(days[0])}
         </text>
-        <text x={width - padR} y={height - 6} textAnchor="end" fontSize="10" fill="#56628c">
+        <text x={width - padR} y={height - 6} textAnchor="end" fontSize="10" fill="var(--ink-soft)">
           {shortDate(days[days.length - 1])}
         </text>
         {sections.map((sec) => {

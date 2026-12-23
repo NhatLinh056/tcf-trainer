@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useProfile, useSaveProfile } from '../api/hooks'
 import { type ProfileIn, SECTION_NAMES } from '../api/types'
-import { applyTheme, getSavedTheme, type Theme } from '../lib/theme'
+import { useTheme } from '../lib/theme'
 import { localDay } from '../lib/today'
 
 export default function Settings() {
@@ -13,7 +13,7 @@ export default function Settings() {
   const qc = useQueryClient()
   const [draft, setForm] = useState<ProfileIn | null>(null)
   const [restoreMessage, setRestoreMessage] = useState<{ ok: boolean; text: string } | null>(null)
-  const [theme, setTheme] = useState<Theme>(() => getSavedTheme())
+  const [theme, setTheme] = useTheme()
 
   if (!profile.data) return <p className="muted">Đang tải…</p>
   const { placement_done: _p, thin_sections: thin, ...saved } = profile.data
@@ -105,7 +105,7 @@ export default function Settings() {
             type="button"
             className={theme === t.id ? 'chip active' : 'chip'}
             aria-pressed={theme === t.id}
-            onClick={() => { applyTheme(t.id); setTheme(t.id) }}
+            onClick={() => setTheme(t.id)}
           >
             {t.label}
           </button>

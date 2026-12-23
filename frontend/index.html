@@ -3,8 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f6f8fc" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var colors = { light: '#f6f8fc', sepia: '#f7f1e3', dark: '#0f1420' };
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('tcf_theme');
+          if (saved === 'light' || saved === 'sepia' || saved === 'dark') {
+            theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (_) {}
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta && colors[theme]) meta.content = colors[theme];
+      })();
+    </script>
     <title>TCF Trainer</title>
   </head>
   <body>

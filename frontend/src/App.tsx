@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { api, unwrap } from './api/client'
 import { useProfile } from './api/hooks'
-import { applyTheme, getSavedTheme, type Theme } from './lib/theme'
+import { useTheme } from './lib/theme'
 import Bookmarks from './pages/Bookmarks'
 import Checkpoint from './pages/Checkpoint'
 import Conjugation from './pages/Conjugation'
@@ -48,7 +47,7 @@ const SETUP_ROUTES = ['/onboarding', '/placement']
 export default function App() {
   const profile = useProfile()
   const location = useLocation()
-  const [theme, setTheme] = useState<Theme>(() => getSavedTheme())
+  const [theme, setTheme] = useTheme()
   const inSetup = SETUP_ROUTES.includes(location.pathname)
   const ready = Boolean(profile.data?.placement_done) && !inSetup
 
@@ -92,7 +91,26 @@ export default function App() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
+        <div className="sidebar-top">
+          <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
+          <div className="theme-switch" role="group" aria-label="Chế độ màu">
+            {([
+              { id: 'light', label: 'Sáng' },
+              { id: 'sepia', label: 'Ấm' },
+              { id: 'dark', label: 'Tối' },
+            ] as const).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={theme === t.id ? 'active' : undefined}
+                aria-pressed={theme === t.id}
+                onClick={() => setTheme(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </div>
         {!inSetup && (
           <nav className="nav" aria-label="Chính">
             {NAV.map(({ group, items }) => (
@@ -110,23 +128,6 @@ export default function App() {
               </div>
             ))}
             <NavLink className="nav-settings" to="/settings">Cài đặt</NavLink>
-            <div className="theme-switch" role="group" aria-label="Chế độ màu">
-              {([
-                { id: 'light', label: 'Sáng' },
-                { id: 'sepia', label: 'Ấm' },
-                { id: 'dark', label: 'Tối' },
-              ] as const).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={theme === t.id ? 'active' : undefined}
-                  aria-pressed={theme === t.id}
-                  onClick={() => { applyTheme(t.id); setTheme(t.id) }}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
           </nav>
         )}
       </aside>
