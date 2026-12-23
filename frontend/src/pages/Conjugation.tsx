@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { type FormEvent, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import AccentKeyboard from '../components/AccentKeyboard'
 import { IconCheckCircle, IconRepeat } from '../components/Icons'
@@ -28,19 +29,22 @@ const LEVELS = [
 
 type DrillItem = Awaited<ReturnType<typeof fetchDrills>>[number]
 
-function fetchDrills(tense: string, level: string) {
+function fetchDrills(tense: string, level: string, verb: string) {
   return unwrap(api.GET('/api/practice/conjugation', {
     params: {
       query: {
         count: 10,
         ...(tense ? { tense: tense as 'present' } : {}),
         ...(level ? { level: level as 'A2' } : {}),
+        ...(verb ? { verb } : {}),
       },
     },
   }))
 }
 
 export default function Conjugation() {
+  const [params, setParams] = useSearchParams()
+  const verbParam = params.get('verb') ?? ''
   const [tense, setTense] = useState('')
   const [level, setLevel] = useState('')
   const [round, setRound] = useState(0)
@@ -53,8 +57,8 @@ export default function Conjugation() {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const drills = useQuery({
-    queryKey: ['conjugation', tense, level, round],
-    queryFn: () => fetchDrills(tense, level),
+    queryKey: ['conjugation', tense, level, verbParam, round],
+    queryFn: () => fetchDrills(tense, level, verbParam),
     staleTime: Infinity,
   })
 
@@ -122,8 +126,24 @@ export default function Conjugation() {
     <>
       <h1>Chia động từ</h1>
       <p className="page-intro">
-        Luyện nhanh 33 động từ tần suất cao trong TCF (gồm 5 động từ phản thân) qua 8 thì trọng tâm.
+        Luyện nhanh 33 động từ tần suất cao trong TCF (gồm 5 động từ phản thân) qua 8 thì trọng tâm.{' '}
+        <Link to="/knowledge?tab=verbs">Xem bảng chia tra cứu →</Link>
       </p>
+      {verbParam && (
+        <div className="refresher-banner">
+          <span>Đang luyện riêng động từ <strong className="fr">{verbParam}</strong></span>
+          <button
+            type="button"
+            className="secondary small"
+            onClick={() => {
+              setParams({}, { replace: true })
+              reset(tense, level)
+            }}
+          >
+            Luyện tất cả động từ
+          </button>
+        </div>
+      )}
       <div className="filters">
         <select aria-label="Thì" value={tense} onChange={(e) => reset(e.target.value, level)}>
           {TENSES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}

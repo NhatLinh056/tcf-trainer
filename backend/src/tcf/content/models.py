@@ -141,3 +141,14 @@ class QuestionBookmark(Base):
     question_id: Mapped[str] = mapped_column(ForeignKey("questions.id"), primary_key=True)
     note: Mapped[str] = mapped_column(Text, default="")
     day: Mapped[date] = mapped_column(Date)
+
+
+class GrammarNoteBookmark(Base):
+    """A pinned grammar note or personal memory cue for the learner's handbook."""
+
+    __tablename__ = "grammar_note_bookmarks"
+
+    note_id: Mapped[str] = mapped_column(ForeignKey("grammar_notes.id"), primary_key=True)
+    pinned: Mapped[bool] = mapped_column(Boolean, default=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    day: Mapped[date] = mapped_column(Date)

@@ -334,16 +334,64 @@ def _conjugate(verb: VerbSpec, tense: str, idx: int) -> tuple[str, list[str]]:
     return _compound_être(_ETRE_PRE, verb.pp, idx, reflexive=verb.reflexive)
 
 
+@dataclass(frozen=True)
+class VerbForm:
+    pronoun: str
+    form: str
+
+
+@dataclass(frozen=True)
+class VerbTable:
+    infinitive: str
+    meaning_vi: str
+    level: str
+    aux: str
+    pp: str
+    reflexive: bool
+    tenses: dict[str, list[VerbForm]]
+
+
+def all_verb_tables() -> list[VerbTable]:
+    """Return full reference conjugation tables for every curated verb across all tenses."""
+    tables: list[VerbTable] = []
+    for verb in VERBS:
+        tenses: dict[str, list[VerbForm]] = {}
+        for tense in TENSES:
+            if tense == "imperatif" and verb.infinitive in _NO_IMPERATIVE:
+                continue
+            indices = (1, 3, 4) if tense == "imperatif" else tuple(range(len(PRONOUNS)))
+            forms: list[VerbForm] = []
+            for idx in indices:
+                answer, _accepted = _conjugate(verb, tense, idx)
+                pronoun = _format_pronoun(tense, idx, answer, reflexive=verb.reflexive)
+                forms.append(VerbForm(pronoun=pronoun, form=answer))
+            tenses[tense] = forms
+        tables.append(VerbTable(
+            infinitive=verb.infinitive,
+            meaning_vi=verb.meaning_vi,
+            level=verb.level,
+            aux=verb.aux,
+            pp=verb.pp,
+            reflexive=verb.reflexive,
+            tenses=tenses,
+        ))
+    return tables
+
+
 def generate_drills(
     *,
     level: str | None = None,
     tense: str | None = None,
+    verb: str | None = None,
     count: int = 10,
     lexicon: Lexicon | None = None,
     seed: int | None = None,
 ) -> list[ConjugationItem]:
     """Return ``count`` randomized conjugation prompts matching optional filters."""
-    verbs = [v for v in VERBS if level is None or v.level == level]
+    if verb is not None:
+        verbs = [v for v in VERBS if v.infinitive == verb]
+    else:
+        verbs = [v for v in VERBS if level is None or v.level == level]
     tenses = [tense] if tense in TENSES else list(TENSES)
     pool: list[tuple[VerbSpec, str, int]] = []
     for v in verbs:
@@ -361,18 +409,18 @@ def generate_drills(
     rng = random.Random(seed)
     rng.shuffle(pool)
     items: list[ConjugationItem] = []
-    for verb, chosen_tense, idx in pool[:count]:
-        answer, accepted = _conjugate(verb, chosen_tense, idx)
-        pronoun = _format_pronoun(chosen_tense, idx, answer, reflexive=verb.reflexive)
+    for verb_spec, chosen_tense, idx in pool[:count]:
+        answer, accepted = _conjugate(verb_spec, chosen_tense, idx)
+        pronoun = _format_pronoun(chosen_tense, idx, answer, reflexive=verb_spec.reflexive)
         hint = TENSE_HINTS[chosen_tense]
         if chosen_tense in ("passe_compose", "plus_que_parfait") and (
-            verb.aux == "être" or verb.reflexive
+            verb_spec.aux == "être" or verb_spec.reflexive
         ):
             hint = f"{hint} (chấp nhận cả giống đực/cái)"
         items.append(ConjugationItem(
-            verb=verb.infinitive,
-            meaning_vi=verb.meaning_vi,
-            level=verb.level,
+            verb=verb_spec.infinitive,
+            meaning_vi=verb_spec.meaning_vi,
+            level=verb_spec.level,
             tense=chosen_tense,
             tense_label=TENSES[chosen_tense],
             pronoun=pronoun,

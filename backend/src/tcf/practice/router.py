@@ -19,7 +19,7 @@ from tcf.dictation.models import DictationAttempt
 from tcf.exam.models import ExamSession
 from tcf.exam.router import SectionResult
 from tcf.path.models import ExternalListening
-from tcf.practice.conjugation import generate_drills
+from tcf.practice.conjugation import all_verb_tables, generate_drills
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import SECTIONS, Mode, record_attempt, summary
 from tcf.profile.service import get_profile
@@ -322,6 +322,40 @@ def list_mistakes(
     ]
 
 
+class VerbFormOut(BaseModel):
+    pronoun: str
+    form: str
+
+
+class VerbTableOut(BaseModel):
+    infinitive: str
+    meaning_vi: str
+    level: str
+    aux: str
+    pp: str
+    reflexive: bool
+    tenses: dict[str, list[VerbFormOut]]
+
+
+@router.get("/practice/conjugation/reference", response_model=list[VerbTableOut])
+def conjugation_reference() -> list[VerbTableOut]:
+    return [
+        VerbTableOut(
+            infinitive=t.infinitive,
+            meaning_vi=t.meaning_vi,
+            level=t.level,
+            aux=t.aux,
+            pp=t.pp,
+            reflexive=t.reflexive,
+            tenses={
+                tense: [VerbFormOut(pronoun=f.pronoun, form=f.form) for f in forms]
+                for tense, forms in t.tenses.items()
+            },
+        )
+        for t in all_verb_tables()
+    ]
+
+
 @router.get("/practice/conjugation", response_model=list[ConjugationDrillOut])
 def conjugation_drills(
     settings: SettingsDep,
@@ -330,12 +364,13 @@ def conjugation_drills(
         "present", "imparfait", "passe_compose", "plus_que_parfait",
         "futur", "conditionnel", "subjonctif", "imperatif",
     ] | None = None,
+    verb: str | None = None,
     count: Annotated[int, Query(ge=1, le=30)] = 10,
 ) -> list[ConjugationDrillOut]:
     lex = load_optional_lexicon(settings.lexicon_path)
     return [
         ConjugationDrillOut(**asdict(item))
-        for item in generate_drills(level=level, tense=tense, count=count, lexicon=lex)
+        for item in generate_drills(level=level, tense=tense, verb=verb, count=count, lexicon=lex)
     ]
 
 

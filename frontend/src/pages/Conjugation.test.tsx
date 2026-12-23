@@ -57,3 +57,20 @@ it('offers retrying missed conjugation items at the end of a round', async () =>
   expect(await screen.findByText('avoir')).toBeInTheDocument()
   expect(screen.getByText('Câu 1 / 1')).toBeInTheDocument()
 })
+
+it('filters drills by ?verb= query param from the verb reference table', async () => {
+  let seenVerb = ''
+  mockApi({
+    'GET /api/practice/conjugation': (url) => {
+      seenVerb = url.searchParams.get('verb') ?? ''
+      return [{
+        verb: 'prendre', meaning_vi: 'lấy', level: 'A2', tense: 'present',
+        tense_label: 'Présent', pronoun: 'nous', answer: 'prenons',
+        accepted: ['prenons'], ipa: null, hint_vi: 'Bỏ d.',
+      }]
+    },
+  })
+  renderWithProviders(<Conjugation />, '/conjugation?verb=prendre')
+  expect(await screen.findByText(/Đang luyện riêng động từ/)).toBeInTheDocument()
+  expect(seenVerb).toBe('prendre')
+})

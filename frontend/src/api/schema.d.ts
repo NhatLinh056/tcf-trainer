@@ -149,6 +149,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/grammar-notes/refresher": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Grammar Refresher
+         * @description Pick quick-check questions from read grammar notes, prioritizing notes untouched 14+ days.
+         */
+        get: operations["get_grammar_refresher_api_grammar_notes_refresher_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grammar-notes/refresher/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complete Grammar Refresher
+         * @description Record a fresh review date for grammar notes covered in a refresher quiz.
+         */
+        post: operations["complete_grammar_refresher_api_grammar_notes_refresher_complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/grammar-notes/{note_id}/bookmark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Upsert Grammar Note Bookmark */
+        put: operations["upsert_grammar_note_bookmark_api_grammar_notes__note_id__bookmark_put"];
+        post?: never;
+        /** Delete Grammar Note Bookmark */
+        delete: operations["delete_grammar_note_bookmark_api_grammar_notes__note_id__bookmark_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/grammar-notes/{note_id}": {
         parameters: {
             query?: never;
@@ -226,6 +284,23 @@ export interface paths {
         };
         /** List Mistakes */
         get: operations["list_mistakes_api_practice_mistakes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/practice/conjugation/reference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Conjugation Reference */
+        get: operations["conjugation_reference_api_practice_conjugation_reference_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1025,6 +1100,11 @@ export interface components {
              * @default []
              */
             question_bookmarks: components["schemas"]["BookmarkData"][];
+            /**
+             * Grammar Note Bookmarks
+             * @default []
+             */
+            grammar_note_bookmarks: components["schemas"]["GrammarNoteBookmarkData"][];
             /** Vocab Cards */
             vocab_cards: components["schemas"]["CardData"][];
             /** Vocab Reviews */
@@ -1600,6 +1680,44 @@ export interface components {
             /** Count */
             count: number;
         };
+        /** GrammarNoteBookmarkData */
+        GrammarNoteBookmarkData: {
+            /** Note Id */
+            note_id: string;
+            /**
+             * Pinned
+             * @default true
+             */
+            pinned: boolean;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
+        /** GrammarNoteBookmarkIn */
+        GrammarNoteBookmarkIn: {
+            /**
+             * Pinned
+             * @default true
+             */
+            pinned: boolean;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
         /** GrammarNoteOut */
         GrammarNoteOut: {
             /** Id */
@@ -1618,6 +1736,23 @@ export interface components {
             pitfalls_vi: string | null;
             /** Quick Check Ids */
             quick_check_ids: string[];
+            /**
+             * Pinned
+             * @default false
+             */
+            pinned: boolean;
+            /**
+             * Personal Note
+             * @default
+             */
+            personal_note: string;
+            /** Last Reviewed Day */
+            last_reviewed_day?: string | null;
+            /**
+             * Related Questions
+             * @default []
+             */
+            related_questions: components["schemas"]["RelatedQuestionOut"][];
         };
         /** GrammarNoteSummary */
         GrammarNoteSummary: {
@@ -1633,6 +1768,35 @@ export interface components {
             unit_ids: string[];
             /** Read */
             read: boolean;
+            /**
+             * Body Md
+             * @default
+             */
+            body_md: string;
+            /** Pitfalls Vi */
+            pitfalls_vi?: string | null;
+            /**
+             * Examples
+             * @default []
+             */
+            examples: components["schemas"]["ExampleOut"][];
+            /**
+             * Pinned
+             * @default false
+             */
+            pinned: boolean;
+            /**
+             * Personal Note
+             * @default
+             */
+            personal_note: string;
+            /** Last Reviewed Day */
+            last_reviewed_day?: string | null;
+            /**
+             * Quick Check Count
+             * @default 0
+             */
+            quick_check_count: number;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -1958,6 +2122,57 @@ export interface components {
             /** Rating */
             rating: number;
         };
+        /** RefresherCompleteIn */
+        RefresherCompleteIn: {
+            /** Note Ids */
+            note_ids?: string[];
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+        };
+        /** RefresherOut */
+        RefresherOut: {
+            /** Stale Note Ids */
+            stale_note_ids: string[];
+            /** Question Ids */
+            question_ids: string[];
+            /** Question Note Ids */
+            question_note_ids: {
+                [key: string]: string;
+            };
+            /** Note Titles */
+            note_titles: {
+                [key: string]: string;
+            };
+        };
+        /** RelatedQuestionOut */
+        RelatedQuestionOut: {
+            /** Question Id */
+            question_id: string;
+            /** Section */
+            section: string;
+            /** Level */
+            level: string;
+            /** Prompt */
+            prompt: string;
+            /**
+             * Wrong Count
+             * @default 0
+             */
+            wrong_count: number;
+            /**
+             * Bookmarked
+             * @default false
+             */
+            bookmarked: boolean;
+            /**
+             * Bookmark Note
+             * @default
+             */
+            bookmark_note: string;
+        };
         /** ReviewData */
         ReviewData: {
             /** Entry Id */
@@ -2176,6 +2391,32 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VerbFormOut */
+        VerbFormOut: {
+            /** Pronoun */
+            pronoun: string;
+            /** Form */
+            form: string;
+        };
+        /** VerbTableOut */
+        VerbTableOut: {
+            /** Infinitive */
+            infinitive: string;
+            /** Meaning Vi */
+            meaning_vi: string;
+            /** Level */
+            level: string;
+            /** Aux */
+            aux: string;
+            /** Pp */
+            pp: string;
+            /** Reflexive */
+            reflexive: boolean;
+            /** Tenses */
+            tenses: {
+                [key: string]: components["schemas"]["VerbFormOut"][];
+            };
         };
         /** VocabProgress */
         VocabProgress: {
@@ -2509,6 +2750,139 @@ export interface operations {
             };
         };
     };
+    get_grammar_refresher_api_grammar_notes_refresher_get: {
+        parameters: {
+            query: {
+                day: string;
+                count?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefresherOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_grammar_refresher_api_grammar_notes_refresher_complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefresherCompleteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    upsert_grammar_note_bookmark_api_grammar_notes__note_id__bookmark_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GrammarNoteBookmarkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_grammar_note_bookmark_api_grammar_notes__note_id__bookmark_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                note_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_grammar_note_api_grammar_notes__note_id__get: {
         parameters: {
             query?: never;
@@ -2661,11 +3035,32 @@ export interface operations {
             };
         };
     };
+    conjugation_reference_api_practice_conjugation_reference_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VerbTableOut"][];
+                };
+            };
+        };
+    };
     conjugation_drills_api_practice_conjugation_get: {
         parameters: {
             query?: {
                 level?: ("A2" | "B1" | "B2") | null;
                 tense?: ("present" | "imparfait" | "passe_compose" | "plus_que_parfait" | "futur" | "conditionnel" | "subjonctif" | "imperatif") | null;
+                verb?: string | null;
                 count?: number;
             };
             header?: never;

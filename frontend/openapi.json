@@ -427,6 +427,195 @@
         }
       }
     },
+    "/api/grammar-notes/refresher": {
+      "get": {
+        "tags": [
+          "content"
+        ],
+        "summary": "Get Grammar Refresher",
+        "description": "Pick quick-check questions from read grammar notes, prioritizing notes untouched 14+ days.",
+        "operationId": "get_grammar_refresher_api_grammar_notes_refresher_get",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 15,
+              "minimum": 1,
+              "default": 5,
+              "title": "Count"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefresherOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grammar-notes/refresher/complete": {
+      "post": {
+        "tags": [
+          "content"
+        ],
+        "summary": "Complete Grammar Refresher",
+        "description": "Record a fresh review date for grammar notes covered in a refresher quiz.",
+        "operationId": "complete_grammar_refresher_api_grammar_notes_refresher_complete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefresherCompleteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "type": "object",
+                  "title": "Response Complete Grammar Refresher Api Grammar Notes Refresher Complete Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grammar-notes/{note_id}/bookmark": {
+      "put": {
+        "tags": [
+          "content"
+        ],
+        "summary": "Upsert Grammar Note Bookmark",
+        "operationId": "upsert_grammar_note_bookmark_api_grammar_notes__note_id__bookmark_put",
+        "parameters": [
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Note Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrammarNoteBookmarkIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Upsert Grammar Note Bookmark Api Grammar Notes  Note Id  Bookmark Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "content"
+        ],
+        "summary": "Delete Grammar Note Bookmark",
+        "operationId": "delete_grammar_note_bookmark_api_grammar_notes__note_id__bookmark_delete",
+        "parameters": [
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Note Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/grammar-notes/{note_id}": {
       "get": {
         "tags": [
@@ -658,6 +847,31 @@
         }
       }
     },
+    "/api/practice/conjugation/reference": {
+      "get": {
+        "tags": [
+          "practice"
+        ],
+        "summary": "Conjugation Reference",
+        "operationId": "conjugation_reference_api_practice_conjugation_reference_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/VerbTableOut"
+                  },
+                  "type": "array",
+                  "title": "Response Conjugation Reference Api Practice Conjugation Reference Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/practice/conjugation": {
       "get": {
         "tags": [
@@ -711,6 +925,22 @@
                 }
               ],
               "title": "Tense"
+            }
+          },
+          {
+            "name": "verb",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verb"
             }
           },
           {
@@ -3160,6 +3390,14 @@
             "title": "Question Bookmarks",
             "default": []
           },
+          "grammar_note_bookmarks": {
+            "items": {
+              "$ref": "#/components/schemas/GrammarNoteBookmarkData"
+            },
+            "type": "array",
+            "title": "Grammar Note Bookmarks",
+            "default": []
+          },
           "vocab_cards": {
             "items": {
               "$ref": "#/components/schemas/CardData"
@@ -4678,6 +4916,60 @@
         ],
         "title": "FormatCount"
       },
+      "GrammarNoteBookmarkData": {
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "title": "Note Id"
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": true
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "note_id",
+          "day"
+        ],
+        "title": "GrammarNoteBookmarkData"
+      },
+      "GrammarNoteBookmarkIn": {
+        "properties": {
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": true
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Note",
+            "default": ""
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "GrammarNoteBookmarkIn"
+      },
       "GrammarNoteOut": {
         "properties": {
           "id": {
@@ -4724,6 +5016,36 @@
             },
             "type": "array",
             "title": "Quick Check Ids"
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": false
+          },
+          "personal_note": {
+            "type": "string",
+            "title": "Personal Note",
+            "default": ""
+          },
+          "last_reviewed_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reviewed Day"
+          },
+          "related_questions": {
+            "items": {
+              "$ref": "#/components/schemas/RelatedQuestionOut"
+            },
+            "type": "array",
+            "title": "Related Questions",
+            "default": []
           }
         },
         "type": "object",
@@ -4767,6 +5089,57 @@
           "read": {
             "type": "boolean",
             "title": "Read"
+          },
+          "body_md": {
+            "type": "string",
+            "title": "Body Md",
+            "default": ""
+          },
+          "pitfalls_vi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pitfalls Vi"
+          },
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/ExampleOut"
+            },
+            "type": "array",
+            "title": "Examples",
+            "default": []
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": false
+          },
+          "personal_note": {
+            "type": "string",
+            "title": "Personal Note",
+            "default": ""
+          },
+          "last_reviewed_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reviewed Day"
+          },
+          "quick_check_count": {
+            "type": "integer",
+            "title": "Quick Check Count",
+            "default": 0
           }
         },
         "type": "object",
@@ -5781,6 +6154,111 @@
         ],
         "title": "RatingData"
       },
+      "RefresherCompleteIn": {
+        "properties": {
+          "note_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Note Ids"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "RefresherCompleteIn"
+      },
+      "RefresherOut": {
+        "properties": {
+          "stale_note_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stale Note Ids"
+          },
+          "question_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Question Ids"
+          },
+          "question_note_ids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Question Note Ids"
+          },
+          "note_titles": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Note Titles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stale_note_ids",
+          "question_ids",
+          "question_note_ids",
+          "note_titles"
+        ],
+        "title": "RefresherOut"
+      },
+      "RelatedQuestionOut": {
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "title": "Question Id"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "wrong_count": {
+            "type": "integer",
+            "title": "Wrong Count",
+            "default": 0
+          },
+          "bookmarked": {
+            "type": "boolean",
+            "title": "Bookmarked",
+            "default": false
+          },
+          "bookmark_note": {
+            "type": "string",
+            "title": "Bookmark Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "question_id",
+          "section",
+          "level",
+          "prompt"
+        ],
+        "title": "RelatedQuestionOut"
+      },
       "ReviewData": {
         "properties": {
           "entry_id": {
@@ -6413,6 +6891,73 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerbFormOut": {
+        "properties": {
+          "pronoun": {
+            "type": "string",
+            "title": "Pronoun"
+          },
+          "form": {
+            "type": "string",
+            "title": "Form"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pronoun",
+          "form"
+        ],
+        "title": "VerbFormOut"
+      },
+      "VerbTableOut": {
+        "properties": {
+          "infinitive": {
+            "type": "string",
+            "title": "Infinitive"
+          },
+          "meaning_vi": {
+            "type": "string",
+            "title": "Meaning Vi"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "aux": {
+            "type": "string",
+            "title": "Aux"
+          },
+          "pp": {
+            "type": "string",
+            "title": "Pp"
+          },
+          "reflexive": {
+            "type": "boolean",
+            "title": "Reflexive"
+          },
+          "tenses": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/VerbFormOut"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Tenses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "infinitive",
+          "meaning_vi",
+          "level",
+          "aux",
+          "pp",
+          "reflexive",
+          "tenses"
+        ],
+        "title": "VerbTableOut"
       },
       "VocabProgress": {
         "properties": {

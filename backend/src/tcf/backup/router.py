@@ -14,7 +14,15 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from tcf.content.models import Dictation, Question, QuestionBookmark, QuestionFlag, VocabEntry
+from tcf.content.models import (
+    Dictation,
+    GrammarNote,
+    GrammarNoteBookmark,
+    Question,
+    QuestionBookmark,
+    QuestionFlag,
+    VocabEntry,
+)
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
 from tcf.exam.models import ExamRelease, ExamSession
@@ -142,6 +150,13 @@ class BookmarkData(BaseModel):
     day: date
 
 
+class GrammarNoteBookmarkData(BaseModel):
+    note_id: str
+    pinned: bool = True
+    note: str = ""
+    day: date
+
+
 class Backup(BaseModel):
     version: Literal[1]
     exported_at: datetime
@@ -151,6 +166,7 @@ class Backup(BaseModel):
     question_state: dict[str, QuestionState] | None = None
     question_flags: list[FlagData] | None = None
     question_bookmarks: list[BookmarkData] = []
+    grammar_note_bookmarks: list[GrammarNoteBookmarkData] = []
     vocab_cards: list[CardData]
     vocab_reviews: list[ReviewData]
     personal_vocab: list[PersonalWord]
@@ -184,6 +200,12 @@ def export_backup(session: Session) -> Backup:
             BookmarkData(question_id=b.question_id, note=b.note, day=b.day)
             for b in session.scalars(
                 select(QuestionBookmark).order_by(QuestionBookmark.question_id)
+            )
+        ],
+        grammar_note_bookmarks=[
+            GrammarNoteBookmarkData(note_id=b.note_id, pinned=b.pinned, note=b.note, day=b.day)
+            for b in session.scalars(
+                select(GrammarNoteBookmark).order_by(GrammarNoteBookmark.note_id)
             )
         ],
         attempts=[AttemptData(question_id=a.question_id, chosen=a.chosen, correct=a.correct,
@@ -229,6 +251,7 @@ def export_backup(session: Session) -> Backup:
 
 def _missing_references(session: Session, data: Backup) -> list[str]:
     questions = set(session.scalars(select(Question.id)))
+    notes = set(session.scalars(select(GrammarNote.id)))
     dictations = set(session.scalars(select(Dictation.id)))
     entries = set(session.scalars(select(VocabEntry.id).where(VocabEntry.source == "content")))
     entries |= {w.id for w in data.personal_vocab}
@@ -236,6 +259,7 @@ def _missing_references(session: Session, data: Backup) -> list[str]:
     # Ignore state-only entries from retired packs. Answers and reports still require IDs.
     missing |= {f.question_id for f in data.question_flags or []} - questions
     missing |= {b.question_id for b in data.question_bookmarks} - questions
+    missing |= {b.note_id for b in data.grammar_note_bookmarks} - notes
     missing |= {d.dictation_id for d in data.dictation_attempts} - dictations
     missing |= ({c.entry_id for c in data.vocab_cards}
                 | {r.entry_id for r in data.vocab_reviews}) - entries
@@ -272,6 +296,10 @@ def restore_backup(data: Backup, session: SessionDep) -> dict[str, str]:
             session.add_all(QuestionFlag(**f.model_dump()) for f in data.question_flags)
         session.execute(delete(QuestionBookmark))
         session.add_all(QuestionBookmark(**b.model_dump()) for b in data.question_bookmarks)
+        session.execute(delete(GrammarNoteBookmark))
+        session.add_all(
+            GrammarNoteBookmark(**b.model_dump()) for b in data.grammar_note_bookmarks
+        )
         session.execute(delete(VocabEntry).where(VocabEntry.source == "personal"))
         session.execute(delete(Profile))
         session.add(Profile(id=1, **data.profile.model_dump()))

@@ -62,3 +62,32 @@ it('marks a lesson without quick checks done on request', async () => {
   expect(await screen.findByText('Đã học xong bài này.')).toBeInTheDocument()
   expect(calls.find((c) => c.path === '/api/lessons/gn-x/done')?.body).toMatchObject({ day: expect.any(String) })
 })
+
+it('pins a lesson, saves a personal note, and displays related mistakes/bookmarks', async () => {
+  const calls = mockApi({
+    'GET /api/grammar-notes/gn-x': () => ({
+      ...note,
+      quick_check_ids: [],
+      examples: [],
+      pinned: false,
+      personal_note: '',
+      last_reviewed_day: '2026-12-01',
+      related_questions: [{
+        question_id: 'q-rel-1', section: 'structures', level: 'B1',
+        prompt: "Bien qu'il ___ tard", wrong_count: 2, bookmarked: true, bookmark_note: 'Bẫy bien que',
+      }],
+    }),
+    'PUT /api/grammar-notes/gn-x/bookmark': (_u, { body }) => ({
+      status: 'saved', ...(body as object),
+    }),
+  })
+  renderLesson()
+  expect(await screen.findByText(/Bien qu'il ___ tard/)).toBeInTheDocument()
+  expect(screen.getByText('Sai 2 lần')).toBeInTheDocument()
+  expect(screen.getByText('Bẫy bien que')).toBeInTheDocument()
+
+  await userEvent.click(screen.getByRole('button', { name: 'Ghim vào sổ tay' }))
+  expect(await screen.findByRole('button', { name: 'Đã ghim vào sổ tay' })).toBeInTheDocument()
+  expect(calls.find((c) => c.path === '/api/grammar-notes/gn-x/bookmark')?.body)
+    .toMatchObject({ pinned: true, note: '' })
+})

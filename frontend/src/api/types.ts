@@ -42,6 +42,10 @@ export type CheckResult = S['CheckOut']
 export type TokenResult = S['TokenResult']
 export type Mark = S['Mark']
 export type GrammarNote = S['GrammarNoteOut']
+export type GrammarNoteSummary = S['GrammarNoteSummary']
+export type RelatedQuestion = S['RelatedQuestionOut']
+export type Refresher = S['RefresherOut']
+export type VerbTable = S['VerbTableOut']
 
 export type Section = 'listening' | 'structures' | 'reading'
 export type TaskKind = 'lesson' | 'vocab_review' | 'vocab_new' | Section | 'dictation'
