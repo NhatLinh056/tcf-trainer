@@ -58,8 +58,10 @@ function Review() {
           <ListenType key={current.entry.id} entry={current.entry}
             onResult={(ok) => grade(current, ok ? 3 : 1)} />
         ) : (
-          <Flashcard key={current.entry.id} entry={current.entry}
-            onRate={(rating) => grade(current, rating)} />
+          <div className="card-pile" data-under={Math.min(2, queue.data.length - 1)}>
+            <Flashcard key={current.entry.id} entry={current.entry}
+              onRate={(rating) => grade(current, rating)} />
+          </div>
         )
       ) : (
         <div className="done-box">
@@ -102,6 +104,11 @@ function NewWords({ onLearned }: { onLearned: () => void }) {
   const pending = task.remaining_ids ?? task.item_ids
   return (
     <div>
+      {pending.length > 0 && (
+        <div className="new-pile" aria-hidden="true">
+          <span lang="fr">{pending.length} {pending.length > 1 ? 'mots' : 'mot'}</span>
+        </div>
+      )}
       <p className="page-intro">
         Từ mới được chọn theo trình độ của bạn. Bấm học để đưa chúng vào phần ôn tập, rồi lật thẻ
         từng từ.

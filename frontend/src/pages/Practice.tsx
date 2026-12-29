@@ -9,6 +9,7 @@ import QuestionCard from '../components/QuestionCard'
 import type { Reviewed } from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
 import SkillMark from '../components/SkillMark'
+import TeacherMark from '../components/TeacherMark'
 import { useFocusMode } from '../lib/focusMode'
 import { localDay } from '../lib/today'
 
@@ -357,13 +358,11 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
           )}
           {answers.length > 0 && (
             <div className="summary-score">
+              <TeacherMark correct={correctCount} total={answers.length} />
               <div className="today-overall-meta">
                 <span>Kết quả lượt vừa rồi</span>
                 <strong className="num">{correctCount}/{answers.length} câu đúng ({sessionPct}%)</strong>
               </div>
-              <span className="meter" aria-hidden="true">
-                <span style={{ width: `${sessionPct}%` }} />
-              </span>
             </div>
           )}
           <div className="actions">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 export type Theme = 'light' | 'sepia' | 'dark'
 
@@ -48,8 +49,18 @@ export function applyTheme(theme: Theme): void {
   for (const listener of listeners) listener(theme)
 }
 
+/** Swaps the notebook cover: the new theme slides over the old page where the browser can. */
+function changeTheme(theme: Theme): void {
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (still || theme === document.documentElement.dataset.theme || !document.startViewTransition) {
+    applyTheme(theme)
+    return
+  }
+  document.startViewTransition(() => flushSync(() => applyTheme(theme)))
+}
+
 export function useTheme(): [Theme, (next: Theme) => void] {
   const [theme, setTheme] = useState<Theme>(() => getSavedTheme())
   useEffect(() => subscribeTheme(setTheme), [])
-  return [theme, applyTheme]
+  return [theme, changeTheme]
 }

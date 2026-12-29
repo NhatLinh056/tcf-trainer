@@ -243,7 +243,7 @@ function LessonBody({ noteId }: { noteId: string }) {
                   <div className="mistake-meta">
                     <span className="level-tag">{rq.level}</span>{' '}
                     <span>{SECTION_NAMES[rq.section] ?? rq.section}</span>
-                    {rq.wrong_count > 0 && <span className="stale-badge">Sai {rq.wrong_count} lần</span>}
+                    {rq.wrong_count > 0 && <span className="wrong-count">Sai {rq.wrong_count} lần</span>}
                     {rq.bookmarked && <span className="pin-badge">Đã lưu</span>}
                   </div>
                   <p className="fr mistake-prompt">{rq.prompt}</p>

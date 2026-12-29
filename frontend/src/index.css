@@ -322,7 +322,7 @@ input, select, textarea {
 /* The ink that fills the box. */
 .option .letter::before {
   content: ''; position: absolute; inset: -2px; z-index: -1; background: var(--primary);
-  transform: scaleX(0); transform-origin: left; transition: transform var(--dur-med) var(--ease-out);
+  transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out);
 }
 .option:hover:not(:disabled) { background: var(--surface); }
 .option:hover:not(:disabled) .letter { border-color: var(--primary); color: var(--primary); }
@@ -339,7 +339,7 @@ input, select, textarea {
 /* Struck out by the teacher's red pen, line by line. */
 .option.wrong .fr {
   background: linear-gradient(var(--margin), var(--margin)) 0 56% / 100% 2px no-repeat;
-  animation: strike var(--dur-slow) var(--ease-out);
+  animation: strike 220ms var(--ease-out);
 }
 .feedback { margin-top: 24px; padding: 20px 24px; border-radius: var(--sheet); border: 1px solid var(--rule); background: var(--surface); }
 .feedback h3 { font-size: 1.15rem; }
@@ -874,7 +874,7 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
 .settings-card h3 { font-size: var(--step-0); margin: 20px 0 10px; }
 .settings-card .page-intro { margin-bottom: 12px; }
 .fieldset-plain { border: 0; padding: 0; margin: 0 0 18px; }
-.legend-label { font-weight: 500; margin-bottom: 10px; }
+.legend-label { padding: 0; font-weight: 500; margin-bottom: 10px; }
 .page-head-meta { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .score-pill {
   padding: 2px 10px; border-radius: 999px; font-size: var(--step--1); font-weight: 600;
@@ -1517,6 +1517,9 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--seyes-focus);
 }
+.unit.done:not(:last-child)::after {
+  content: ''; position: absolute; left: -20px; top: 34px; bottom: -18px; width: 4px; background: var(--ok);
+}
 .timeline-dot {
   width: 8px;
   height: 8px;
@@ -1596,22 +1599,15 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
 }
 
 .handbook-controls { max-width: var(--col); margin-bottom: 12px; }
-.handbook-list { display: grid; gap: 10px; max-width: var(--col); }
-.handbook-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.handbook-card.pinned {
-  border-color: color-mix(in srgb, var(--warn) 55%, var(--rule-strong));
-}
+.handbook-list { max-width: var(--col); border-top: 2px solid var(--ink); }
+.handbook-card { border-bottom: 1px solid var(--rule-strong); }
+.handbook-card.pinned { background: var(--warn-bg); }
 .handbook-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 8px 6px;
 }
 .handbook-toggle {
   flex: 1;
@@ -1630,8 +1626,7 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
 .handbook-toggle:hover:not(:disabled) { background: transparent; color: var(--primary); }
 .handbook-title { font-size: 1.05rem; font-weight: 500; }
 .handbook-card-body {
-  padding: 12px 16px 16px;
-  border-top: 1px solid var(--rule);
+  padding: 4px 6px 18px;
 }
 .handbook-examples {
   list-style: none;
@@ -1676,30 +1671,20 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
 }
 .verb-list {
   display: grid;
-  gap: 4px;
+  gap: 0;
   max-height: 68vh;
   overflow-y: auto;
   padding-right: 4px;
 }
 .verb-list-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  width: 100%;
-  padding: 8px 10px;
-  text-align: left;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  width: 100%; padding: 8px 10px; text-align: left;
+  background: none; color: var(--ink); border: 0; border-bottom: 1px solid var(--rule); border-radius: 0;
 }
+.verb-list-item:hover:not(:disabled) { background: var(--surface); }
 .verb-list-item span.muted { font-size: 0.8rem; }
-.verb-list-item.active {
-  border-color: var(--primary);
-  background: var(--seyes-focus);
-  box-shadow: inset 3px 0 0 var(--primary);
-}
+.verb-list-item.active, .verb-list-item.active:hover:not(:disabled) { background: var(--primary); color: var(--on-primary); }
+.verb-list-item.active .muted { color: inherit; }
 .verb-detail { display: grid; gap: 14px; min-width: 0; }
 .verb-detail-head {
   display: flex;
@@ -1793,29 +1778,102 @@ button:active:not(:disabled), .button:active { transform: scale(0.99); }
 }
 .onboarding-restore summary { cursor: pointer; font-weight: 500; color: var(--ink-soft); }
 
-/* ---------- Motion: ink, highlighter, red pen, turning pages ----------
-   Each movement shows something being written, marked or turned. All of it stops
-   under prefers-reduced-motion (see the rule near the top). */
-@keyframes write { from { clip-path: inset(-40% 100% -40% 0); } to { clip-path: inset(-40% -4% -40% 0); } }
+/* ---------- Red pen: the mark on a finished piece of work ---------- */
+.teacher-mark { display: flex; align-items: center; gap: 18px; margin: 0 0 14px; color: var(--margin); }
+.teacher-score { position: relative; display: grid; place-items: center; width: 120px; height: 72px; flex-shrink: 0; font-family: var(--hand); font-size: 1.35rem; }
+.teacher-score svg { position: absolute; inset: 0; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.teacher-remark { display: grid; }
+.teacher-remark [lang] { font-family: var(--hand); font-size: 1.35rem; line-height: 2; }
+.today-seen {
+  position: absolute; top: 1.1rem; right: 24px; margin: 0; color: var(--margin);
+  font-family: var(--hand); font-size: 1.2rem; line-height: 2; transform: rotate(-5deg);
+}
+@media (max-width: 760px) { .today-seen { top: 0.3rem; right: 12px; font-size: 0.95rem; } }
+.wrong-count { color: var(--margin); font-size: var(--step--1); }
+
+/* ---------- Vocabulary: fiches Bristol, the ruled index cards French students revise with ---------- */
+.card-pile { position: relative; max-width: var(--col); }
+.card-pile::before, .card-pile::after {
+  content: ''; position: absolute; inset: 0; background: var(--surface);
+  border: 1px solid var(--rule-strong); border-radius: var(--sheet);
+}
+.card-pile::before { transform: rotate(-0.7deg) translateY(5px); }
+.card-pile::after { transform: rotate(0.6deg) translateY(4px); }
+.card-pile[data-under="0"]::before, .card-pile[data-under="0"]::after, .card-pile[data-under="1"]::after { display: none; }
+.card-pile .card { position: relative; z-index: 1; padding-top: 24px; border-color: var(--rule-strong); }
+.card-pile .card-front { padding-bottom: 18px; margin-bottom: 20px; border-bottom: 2px solid var(--margin); }
+.card-pile .card-back { border-top: 0; margin-top: 0; padding-top: 0; }
+.card-pile .card-meaning { font-size: 1.5rem; }
+.new-pile {
+  position: relative; width: 250px; height: 150px; margin: 10px 0 32px 8px;
+  display: grid; place-items: center; font-family: var(--hand); font-size: 1.6rem;
+  background:
+    linear-gradient(var(--margin), var(--margin)) 0 34px / 100% 2px no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 21px, var(--rule) 21px 22px) 0 36px no-repeat,
+    var(--surface);
+  border: 1px solid var(--rule-strong); border-radius: var(--sheet);
+}
+.new-pile::before, .new-pile::after {
+  content: ''; position: absolute; inset: -1px; z-index: -1; background: var(--surface);
+  border: 1px solid var(--rule-strong); border-radius: var(--sheet);
+}
+.new-pile::before { transform: rotate(-4deg); }
+.new-pile::after { transform: rotate(3deg); }
+.new-pile { isolation: isolate; }
+
+/* ---------- Onboarding is the notebook's first page ---------- */
+.first-page form, .first-page details { margin-right: 24px; margin-left: calc(var(--gutter) + 20px); padding-block: 20px; }
+.first-page .today-title { text-wrap: balance; }
+@media (max-width: 760px) {
+  .first-page form, .first-page details { margin-right: 14px; margin-left: calc(var(--gutter) + 14px); }
+}
+
+/* ---------- Motion: ink, highlighter, red pen, cards ----------
+   Two speeds. What the learner meets many times a day stays under 250ms and is skipped for
+   keyboard users; the slower, richer moments are for what happens once: the page opening, a
+   finished set of questions, a new cover. All of it stops under prefers-reduced-motion. */
+@keyframes write { from { clip-path: inset(-40% 100% -40% 0); } to { clip-path: inset(-40% -6% -40% 0); } }
 @keyframes rule-down { from { transform: scaleY(0); } }
 @keyframes highlight { from { background-size: 0 100%; } }
 @keyframes strike { from { background-size: 0 2px; } }
 @keyframes ink-in { from { transform: scaleX(0); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes turn-page { from { opacity: 0; transform: translateX(28px); } }
-@keyframes flip-card { from { transform: perspective(1200px) rotateX(-70deg); opacity: 0; } }
+@keyframes turn-page { from { opacity: 0; transform: translateX(16px); } }
+@keyframes next-card { from { transform: rotate(-0.7deg) translateY(5px); } }
+@keyframes unfold { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -20% 0); } }
 @keyframes sound { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes deal { from { transform: rotate(0); } }
+@keyframes new-cover { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
-/* The page opens once per visit to the app: margin, date, then the highlighter. */
-.today.opening .today-page::before { transform-origin: top; animation: rule-down 700ms var(--ease-out); }
-.today.opening .today-date { animation: write 1100ms 150ms cubic-bezier(0.4, 0, 0.5, 1) both; }
-.today.opening .tasks li.next .task-name { animation: highlight 600ms 1000ms var(--ease-out) backwards; }
+/* Often */
+.question { animation: turn-page 180ms var(--ease-out); }
+.card-pile .card { animation: next-card 180ms var(--ease-out); }
+.card-back, .handbook-card-body, .filter-panel { animation: unfold 220ms var(--ease-out); }
+.draw path, .draw polyline { stroke-dasharray: 1; animation: draw 240ms var(--ease-out) backwards; }
+.meter span, .task-bar span { transform-origin: left; transition: width 400ms var(--ease-out); }
+/* A near-zero duration, not `none`: removing `none` on the next click would replay them all. */
+:root[data-input="keyboard"] :is(.question, .card, .card-back, .feedback, .option.wrong .fr, .draw path) { animation-duration: 1ms; }
+:root[data-input="keyboard"] .option .letter::before { transition: none; }
 
-.meter span, .task-bar span { transform-origin: left; animation: ink-in 700ms var(--ease-out); transition: width var(--dur-slow) var(--ease-out); }
-.draw path, .draw polyline { stroke-dasharray: 1; animation: draw 420ms var(--ease-out) backwards; }
-.question { animation: turn-page 320ms var(--ease-out); }
-.card-back { transform-origin: top; animation: flip-card 500ms var(--ease-out); }
-.path-level[open] .units-timeline::before { transform-origin: top; animation: rule-down 600ms var(--ease-out); }
+/* Once: the page opens on the first visit after the app loads. */
+.opening .today-page::before { transform-origin: top; animation: rule-down 600ms var(--ease-out); }
+.opening .today-date, .first-page .today-date { animation: write 900ms 100ms cubic-bezier(0.4, 0, 0.5, 1) both; }
+.opening .tasks li.next .task-name { animation: highlight 500ms 850ms var(--ease-out) backwards; }
+.opening .meter span, .opening .task-bar span, .progress .meter span { animation: ink-in 500ms var(--ease-out); }
+
+/* Once: the teacher writes the score, circles it, then adds a remark. */
+.teacher-score > span { animation: write 280ms 100ms ease-out both; }
+.teacher-score path { stroke-dasharray: 1; animation: draw 480ms 380ms ease-in-out both; }
+.teacher-remark [lang] { animation: write 520ms 860ms ease-out both; }
+.teacher-remark .hint { animation: write 200ms 1300ms ease-out both; }
+.today-seen { animation: write 600ms 300ms ease-out both; }
+
+.elo-line { stroke-dasharray: 1; animation: draw 900ms var(--ease-out); }
+.new-pile::before, .new-pile::after { animation: deal 360ms var(--ease-out); }
+
+/* A new theme is a new cover, slid over the old page. */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: new-cover 420ms var(--ease-out); }
 
 .sound-bars { display: inline-flex; align-items: center; gap: 3px; height: 22px; color: var(--skill-listening); }
 .sound-bars i { width: 3px; height: 100%; background: currentColor; transform: scaleY(0.25); }

@@ -123,6 +123,8 @@ function Stats() {
 
 /** The page is "written" the first time it opens, not on every return to it. */
 let opened = false
+/** Finished tasks already ticked, so the red tick is drawn only when a task has just been completed. */
+const ticked = new Set<string>()
 
 export default function Today() {
   const [opening] = useState(() => !opened)
@@ -138,7 +140,13 @@ export default function Today() {
     },
   })
 
-  useEffect(() => { if (today.data) opened = true }, [today.data])
+  const [seen] = useState(() => new Set(ticked))
+
+  useEffect(() => {
+    if (!today.data) return
+    opened = true
+    for (const t of today.data.tasks) if (t.done >= t.planned) ticked.add(day + t.kind)
+  }, [today.data, day])
 
   if (today.isError) return <p className="error">{today.error.message}</p>
   if (!today.data) return <PageSkeleton lines={5} />
@@ -155,11 +163,12 @@ export default function Today() {
       <section className="today-page">
         <header className="today-head">
           <p className="today-date" lang="fr">{frenchDate(day)}</p>
+          {allDone && <p className="today-seen" lang="fr" aria-hidden="true">Vu, très bien !</p>}
           <h1 className="today-title">{days_left === null ? 'Hôm nay' : `Còn ${days_left} ngày đến kỳ thi`}</h1>
         </header>
 
         <div className="today-start">
-          {allDone && <p className="mb-0">Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần trong mục Luyện.</p>}
+          {allDone && <p>Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần trong mục Luyện.</p>}
           {plannedTotal > 0 && (
             <div className="today-overall">
               <div className="today-overall-meta">
@@ -210,7 +219,7 @@ export default function Today() {
               >
                 <Link to={routeFor(task)}>
                   <span className="task-margin">
-                    {complete ? <IconCheck size={24} className="task-tick draw" /> : <SkillMark kind={task.kind} />}
+                    {complete ? <IconCheck size={24} className={seen.has(day + task.kind) ? 'task-tick' : 'task-tick draw'} /> : <SkillMark kind={task.kind} />}
                   </span>
                   <span className="task-title"><span className="task-name">{task.title_vi}</span></span>
                   <span className="task-count">{task.done}/{task.planned}</span>

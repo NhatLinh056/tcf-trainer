@@ -151,6 +151,8 @@ function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: nu
                 fill="none"
                 stroke={SERIES_COLORS[sec]}
                 strokeWidth="2.2"
+                pathLength={1}
+                className="elo-line"
                 points={d}
               />
               {pts.map((p) => {
