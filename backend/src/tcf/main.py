@@ -5,8 +5,10 @@ import secrets
 from collections.abc import Awaitable, Callable
 
 from fastapi import APIRouter, FastAPI, Request, Response
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.types import Scope
 
 from tcf.backup.router import router as backup_router
 from tcf.config import Settings, get_settings
@@ -33,6 +35,16 @@ from tcf.vocab.router import router as vocab_router
 _SPACE_SKIP_PATHS = frozenset({"/api/health", "/api/spaces/switch", "/api/spaces/new"})
 
 
+class _HashedAssets(StaticFiles):
+    """Vite puts a content hash in every asset name, so a cached copy never goes stale."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        response = await super().get_response(path, scope)
+        if response.status_code == 200:
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return response
+
+
 def _check_basic_auth(request: Request, password: str) -> bool:
     auth = request.headers.get("authorization", "")
     if not auth.lower().startswith("basic "):
@@ -51,6 +63,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     app = FastAPI(title="TCF Trainer API")
     app.state.engine = engine_for(settings.database_url)
+    app.add_middleware(GZipMiddleware, minimum_size=1024)  # skips audio and byte ranges
 
     if settings.app_password:
         app_password = settings.app_password
@@ -130,7 +143,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         static_root = settings.static_dir.resolve()
         assets_dir = static_root / "assets"
         if assets_dir.is_dir():
-            app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+            app.mount("/assets", _HashedAssets(directory=assets_dir), name="assets")
         index_file = static_root / "index.html"
 
         @app.get("/{full_path:path}", include_in_schema=False)

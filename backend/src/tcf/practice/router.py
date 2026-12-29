@@ -3,16 +3,17 @@
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
 from tcf.config import Settings, get_settings
-from tcf.content.models import GrammarNote, Question, VocabEntry
+from tcf.content.models import GrammarNote, Question, QuestionBookmark, VocabEntry
 from tcf.content.pool import practice_filter
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
@@ -268,7 +269,7 @@ def list_mistakes(
     session: SessionDep,
     section: Literal["listening", "structures", "reading"] | None = None,
     include_fixed: bool = False,
-    limit: Annotated[int, Query(ge=1, le=100)] = 30,
+    limit: Annotated[int, Query(ge=1, le=1000)] = 30,
 ) -> list[MistakeOut]:
     stmt = (
         select(
@@ -320,6 +321,35 @@ def list_mistakes(
         MistakeOut(**{k: v for k, v in rec.items() if k != "last_correct"})
         for rec in filtered[:limit]
     ]
+
+
+class ReviewCountsOut(BaseModel):
+    vocab: int
+    mistakes: int
+    bookmarks: int
+
+
+@router.get("/review-counts", response_model=ReviewCountsOut)
+def review_counts(session: SessionDep) -> ReviewCountsOut:
+    """Sizes of the due-card, mistake and bookmark lists, for the menu badges."""
+    latest = (
+        select(Attempt.correct)
+        .join(Question, Question.id == Attempt.question_id)
+        .where(Attempt.mode == "practice", practice_filter(Question))
+        .ext(distinct_on(Attempt.question_id))
+        .order_by(Attempt.question_id, Attempt.day.desc(), Attempt.id.desc())
+        .subquery()
+    )
+    vocab = session.scalar(
+        select(func.count()).select_from(VocabCard).join(VocabEntry)
+        .where(VocabCard.due <= datetime.now(UTC), VocabEntry.active.is_(True)))
+    mistakes = session.scalar(
+        select(func.count()).select_from(latest).where(latest.c.correct.is_(False)))
+    bookmarks = session.scalar(
+        select(func.count()).select_from(QuestionBookmark)
+        .join(Question, Question.id == QuestionBookmark.question_id)
+        .where(practice_filter(Question)))
+    return ReviewCountsOut(vocab=vocab or 0, mistakes=mistakes or 0, bookmarks=bookmarks or 0)
 
 
 class VerbFormOut(BaseModel):

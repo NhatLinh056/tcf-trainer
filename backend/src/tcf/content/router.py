@@ -218,7 +218,7 @@ def list_bookmarks(
     session: SessionDep,
     section: Literal["listening", "structures", "reading"] | None = None,
     level: str | None = None,
-    limit: Annotated[int, Query(ge=1, le=200)] = 100,
+    limit: Annotated[int, Query(ge=1, le=1000)] = 100,
 ) -> list[BookmarkOut]:
     stmt = (
         select(QuestionBookmark, Question, GrammarNote.title)
