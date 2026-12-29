@@ -1,0 +1,168 @@
+# Written for this project: one more dictation for each theme of the A2 and B1 units.
+kind: dictation
+items:
+  - id: di-a2-0012
+    level: A2
+    topic: alimentation
+    title: "Un gâteau au chocolat"
+    voice: f1
+    sentences:
+      - "Ce soir, je fais un gâteau au chocolat."
+      - "J'ai besoin de trois œufs, de farine et de beurre."
+      - "Je n'ai plus de sucre, alors je vais à l'épicerie."
+      - "Le gâteau reste trente minutes dans le four."
+      - "Mes enfants veulent déjà en manger !"
+  - id: di-a2-0013
+    level: A2
+    topic: logement
+    title: "Une nouvelle maison"
+    voice: m1
+    sentences:
+      - "Nous cherchons une maison avec un petit jardin."
+      - "Celle-ci n'a pas de garage, mais elle est très calme."
+      - "Il y a trois chambres et une grande cuisine."
+      - "Le salon n'est pas grand, mais il est clair."
+      - "Nous allons la visiter encore une fois samedi."
+  - id: di-a2-0014
+    level: A2
+    topic: loisirs
+    title: "Une soirée au théâtre"
+    voice: f2
+    sentences:
+      - "Vendredi soir, nous sommes allés au théâtre."
+      - "Nous avons vu une pièce très drôle."
+      - "Mon ami a ri pendant deux heures."
+      - "Après, nous avons bu un verre près du fleuve."
+      - "Je suis rentrée chez moi à minuit."
+  - id: di-a2-0015
+    level: A2
+    topic: voyage
+    title: "Un voyage en Italie"
+    voice: m2
+    sentences:
+      - "Le mois prochain, je vais partir en Italie."
+      - "Je vais prendre le train de nuit jusqu'à Venise."
+      - "Mon amie viendra avec moi pendant une semaine."
+      - "Nous visiterons des musées et de vieilles églises."
+      - "J'espère qu'il fera beau."
+  - id: di-a2-0016
+    level: A2
+    topic: santé
+    title: "Bien dormir"
+    voice: f1
+    sentences:
+      - "Je me couche toujours avant onze heures."
+      - "Le matin, je me lève tôt et je fais du sport."
+      - "Ne buvez pas de café le soir."
+      - "Éteignez votre téléphone une heure avant de dormir."
+      - "Mon mari dort mal, il est souvent fatigué."
+  - id: di-a2-0017
+    level: A2
+    topic: consommation
+    title: "Un cadeau pour Lucie"
+    voice: m1
+    sentences:
+      - "C'est bientôt l'anniversaire de Lucie."
+      - "Je veux lui offrir une écharpe bleue."
+      - "La vendeuse me montre deux modèles."
+      - "Je les trouve jolis, mais ils sont trop chers."
+      - "Finalement, je lui achète un livre."
+  - id: di-a2-0018
+    level: A2
+    topic: relations
+    title: "Ma sœur et moi"
+    voice: f2
+    sentences:
+      - "Ma sœur est plus jeune que moi."
+      - "Elle est aussi grande que notre mère."
+      - "Moi, je suis moins sportive qu'elle."
+      - "Nous nous téléphonons tous les dimanches."
+      - "C'est ma meilleure amie."
+  - id: di-b1-0016
+    level: B1
+    topic: loisirs
+    title: "Le jour où la lumière s'est éteinte"
+    voice: m1
+    sentences:
+      - "Quand j'étais petit, nous allions au cinéma tous les mercredis."
+      - "Un jour, la lumière s'est éteinte au milieu du film."
+      - "Tout le monde criait, mais ma grand-mère riait."
+      - "Elle a sorti une lampe de son sac et elle a raconté la fin."
+      - "Je n'ai jamais oublié cet après-midi."
+  - id: di-b1-0017
+    level: B1
+    topic: voyage
+    title: "Un passeport oublié"
+    voice: f1
+    sentences:
+      - "Nous étions déjà arrivés à l'aéroport quand j'ai ouvert mon sac."
+      - "J'avais laissé mon passeport sur la table du salon."
+      - "Heureusement, notre voisine n'était pas encore partie au travail."
+      - "Elle a pris un taxi et nous l'a apporté juste à temps."
+      - "Depuis ce jour, je vérifie mes papiers la veille du départ."
+  - id: di-b1-0018
+    level: B1
+    topic: alimentation
+    title: "Le marché du samedi"
+    voice: m2
+    sentences:
+      - "Il y a un marché dans ma rue et j'y vais chaque samedi."
+      - "Les tomates sont excellentes, j'en achète toujours deux kilos."
+      - "Le fromager me connaît bien et me fait goûter ses nouveautés."
+      - "Quand il reste des légumes, je m'en sers pour faire une soupe."
+      - "Je dépense un peu plus, mais je ne jette presque rien."
+  - id: di-b1-0019
+    level: B1
+    topic: consommation
+    title: "Acheter d'occasion"
+    voice: f2
+    sentences:
+      - "Avant d'acheter un meuble neuf, je regarde les annonces d'occasion."
+      - "Ma table coûtait trois cents euros, celle de mon frère seulement quarante."
+      - "La sienne est un peu abîmée, mais elle est très solide."
+      - "Ceux qui vendent leurs objets gagnent aussi de la place."
+      - "Il faut simplement prendre le temps de comparer."
+  - id: di-b1-0020
+    level: B1
+    topic: environnement
+    title: "Moins de voitures en ville"
+    voice: m1
+    sentences:
+      - "Si les bus passaient plus souvent, je laisserais ma voiture au garage."
+      - "Le bruit et la pollution diminueraient dans notre quartier."
+      - "Les enfants pourraient aller à l'école à vélo sans danger."
+      - "Si nous plantions des arbres, les rues seraient plus fraîches en été."
+      - "Ces changements demanderaient du temps, mais ils amélioreraient notre vie."
+  - id: di-b1-0021
+    level: B1
+    topic: santé
+    title: "Travailler devant un écran"
+    voice: f1
+    sentences:
+      - "Il faut que vous fassiez une pause toutes les deux heures."
+      - "Je voudrais que mes collègues prennent l'escalier plus souvent."
+      - "Il est important que l'écran soit à la bonne hauteur."
+      - "Si vous avez mal au dos, il vaut mieux que vous consultiez un médecin."
+      - "Quelques minutes de marche par jour font déjà une grande différence."
+  - id: di-b1-0022
+    level: B1
+    topic: technologie
+    title: "Faut-il répondre tout de suite ?"
+    voice: m2
+    sentences:
+      - "D'abord, les messages nous permettent de gagner beaucoup de temps."
+      - "Cependant, nous nous sentons souvent obligés de répondre immédiatement."
+      - "Par exemple, certains collègues écrivent même le dimanche soir."
+      - "C'est pourquoi j'ai supprimé les notifications de mon téléphone."
+      - "En résumé, c'est à nous de choisir quand nous sommes disponibles."
+  - id: di-b1-0023
+    level: B1
+    topic: administration
+    title: "Une demande de renseignements"
+    voice: f2
+    sentences:
+      - "Je vous écris pour obtenir des renseignements sur mon dossier."
+      - "Pourriez-vous me dire quels documents je dois fournir ?"
+      - "Il me semble que mon justificatif de domicile n'est plus valable."
+      - "J'aimerais également savoir combien de temps il faut attendre."
+      - "Je vous remercie d'avance de votre réponse."

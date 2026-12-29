@@ -1,0 +1,153 @@
+# Written for this project. A second text for the A2 units that had only one.
+kind: reading
+items:
+  - id: re-a2-0030
+    level: A2
+    topic: alimentation
+    format: notice
+    title: "Restaurant Chez Mamie : menu du midi"
+    text: |
+      Du lundi au vendredi, de 12 h à 14 h
+      Plat du jour + dessert : 14 euros
+      Plat du jour + entrée + dessert : 17 euros
+      Le café est offert avec le menu à 17 euros.
+      Il y a toujours un plat sans viande. Le vendredi, nous servons du poisson.
+      Le soir et le week-end, nous proposons seulement la carte.
+    questions:
+      - id: re-a2-0030-q1
+        prompt: "Que reçoit-on en plus avec le menu à 17 euros ?"
+        options: ["Un deuxième dessert", "Un café gratuit", "Un verre de vin", "Un plat à emporter"]
+        answer: 1
+        evidence: "Le café est offert avec le menu à 17 euros."
+        explanation_vi: "« Offert » nghĩa là được tặng: thực đơn 17 euro kèm cà phê miễn phí."
+      - id: re-a2-0030-q2
+        prompt: "Quand peut-on choisir ce menu ?"
+        options: ["Le mardi à 13 h", "Le samedi à 12 h", "Le lundi à 20 h", "Le vendredi soir"]
+        answer: 0
+        evidence: "Du lundi au vendredi, de 12 h à 14 h"
+        explanation_vi: "Thực đơn trưa chỉ có từ thứ Hai đến thứ Sáu, 12–14 giờ. Buổi tối và cuối tuần chỉ gọi theo « la carte »."
+
+  - id: re-a2-0031
+    level: A2
+    topic: transports
+    format: email
+    title: "Objet : Votre voyage du 12 avril"
+    text: |
+      Bonjour Madame Lemoine,
+      Votre train pour Bordeaux du samedi 12 avril partira de la gare Montparnasse à 9 h 40, et non à 8 h 55. Votre place ne change pas : voiture 6, place 42.
+      Votre billet reste valable, vous n'avez rien à faire. Si ce nouvel horaire ne vous convient pas, vous pouvez annuler gratuitement votre voyage sur notre site avant le 10 avril.
+      À bientôt,
+      Le service clients
+    questions:
+      - id: re-a2-0031-q1
+        prompt: "Qu'est-ce qui change pour Madame Lemoine ?"
+        options: ["La gare de départ", "Le numéro de sa place", "L'heure du départ", "La date de son voyage"]
+        answer: 2
+        evidence: "partira de la gare Montparnasse à 9 h 40, et non à 8 h 55"
+        explanation_vi: "Tàu chạy lúc 9 giờ 40 thay vì 8 giờ 55; chỗ ngồi và ngày đi giữ nguyên."
+      - id: re-a2-0031-q2
+        prompt: "Que doit-elle faire si le nouvel horaire lui convient ?"
+        options: ["Acheter un autre billet", "Téléphoner au service clients", "Confirmer sur le site avant le 10 avril", "Rien du tout"]
+        answer: 3
+        evidence: "Votre billet reste valable, vous n'avez rien à faire."
+        explanation_vi: "Vé vẫn dùng được nên không cần làm gì. Hạn ngày 10/4 chỉ dành cho người muốn hủy."
+
+  - id: re-a2-0032
+    level: A2
+    topic: voyage
+    format: ad
+    title: "Week-end à la montagne"
+    text: |
+      Venez découvrir les Pyrénées avec l'association Bon Pied !
+      Du 14 au 16 juin, nous marcherons environ quatre heures par jour. Nous dormirons dans un petit hôtel de village.
+      Prix : 180 euros, avec les repas et l'hôtel. Le voyage en car n'est pas compris (30 euros).
+      Il faut avoir plus de 16 ans et de bonnes chaussures. Les chiens ne sont pas acceptés.
+    questions:
+      - id: re-a2-0032-q1
+        prompt: "Qu'est-ce qu'il faut payer en plus des 180 euros ?"
+        options: ["Le transport", "Les repas du soir", "Les nuits à l'hôtel", "L'inscription à l'association"]
+        answer: 0
+        evidence: "Le voyage en car n'est pas compris (30 euros)."
+        explanation_vi: "Giá 180 euro gồm ăn và khách sạn, chưa gồm tiền xe khách (30 euro)."
+      - id: re-a2-0032-q2
+        prompt: "Qui peut participer à ce week-end ?"
+        options: ["Une étudiante de 19 ans", "Un enfant de 12 ans avec son père", "Un homme avec son chien", "Une fille de 15 ans avec une amie"]
+        answer: 0
+        evidence: "Il faut avoir plus de 16 ans et de bonnes chaussures."
+        explanation_vi: "Phải trên 16 tuổi và không mang chó theo, nên chỉ cô sinh viên 19 tuổi phù hợp."
+
+  - id: re-a2-0033
+    level: A2
+    topic: santé
+    format: notice
+    title: "Centre de santé : vaccin contre la grippe"
+    text: |
+      Vous pouvez vous faire vacciner contre la grippe au centre de santé, du 15 octobre au 30 novembre.
+      Le mardi et le jeudi : sans rendez-vous, de 9 h à 12 h.
+      Les autres jours : prenez rendez-vous à l'accueil.
+      Apportez votre carte Vitale. Le vaccin est gratuit pour les personnes de plus de 65 ans.
+      Si vous avez de la fièvre, attendez d'être guéri avant de venir.
+    questions:
+      - id: re-a2-0033-q1
+        prompt: "Quand peut-on venir sans rendez-vous ?"
+        options: ["Le mardi soir", "Le lundi matin", "Le jeudi matin", "Tous les après-midi"]
+        answer: 2
+        evidence: "Le mardi et le jeudi : sans rendez-vous, de 9 h à 12 h."
+        explanation_vi: "Không cần hẹn vào sáng thứ Ba và sáng thứ Năm, từ 9 đến 12 giờ."
+      - id: re-a2-0033-q2
+        prompt: "Qui doit attendre avant de venir ?"
+        options: ["Les personnes de plus de 65 ans", "Les personnes malades", "Les personnes sans rendez-vous", "Les personnes déjà vaccinées"]
+        answer: 1
+        evidence: "Si vous avez de la fièvre, attendez d'être guéri avant de venir."
+        explanation_vi: "Ai đang sốt phải đợi khỏi bệnh (« guéri ») rồi mới đến tiêm."
+
+  - id: re-a2-0034
+    level: A2
+    topic: consommation
+    format: ad
+    title: "Grand vide-grenier du quartier"
+    text: |
+      Dimanche 18 mai, de 8 h à 17 h, place de l'Église
+      Venez acheter des vêtements, des jouets, des livres et de petits meubles à petits prix !
+      Vous voulez vendre ? Réservez une table à la mairie avant le 10 mai (10 euros la table).
+      L'entrée est gratuite pour les visiteurs. Boissons et sandwichs sur place.
+      S'il pleut, le vide-grenier aura lieu dans la salle des fêtes.
+    questions:
+      - id: re-a2-0034-q1
+        prompt: "Que doivent faire les personnes qui veulent vendre ?"
+        options: ["Réserver une table", "Payer l'entrée 10 euros", "Apporter des sandwichs", "Arriver le 10 mai à la mairie"]
+        answer: 0
+        evidence: "Réservez une table à la mairie avant le 10 mai (10 euros la table)."
+        explanation_vi: "Người bán phải đặt bàn tại tòa thị chính trước ngày 10/5; 10 euro là giá thuê bàn, không phải vé vào."
+      - id: re-a2-0034-q2
+        prompt: "Que se passe-t-il s'il pleut ?"
+        options: ["Le vide-grenier est annulé.", "Le vide-grenier finit plus tôt.", "Le vide-grenier change de date.", "Le vide-grenier change de lieu."]
+        answer: 3
+        evidence: "S'il pleut, le vide-grenier aura lieu dans la salle des fêtes."
+        explanation_vi: "Nếu mưa thì vẫn tổ chức, nhưng chuyển vào hội trường (« salle des fêtes »)."
+
+  - id: re-a2-0035
+    level: A2
+    topic: relations
+    format: letter
+    title: "Une lettre à Mamie"
+    text: |
+      Chère Mamie,
+      Je suis bien arrivée à Toulouse. Ma chambre est plus petite que chez nous, mais la résidence est très agréable. J'ai déjà deux amies, Inès et Clara. Inès est la plus drôle, et Clara cuisine aussi bien que toi !
+      Les cours commencent lundi. Je suis un peu inquiète, parce que je ne connais pas encore l'université.
+      Je reviens à la maison pour les vacances de la Toussaint. Tu me feras ta tarte aux pommes ?
+      Je t'embrasse,
+      Élise
+    questions:
+      - id: re-a2-0035-q1
+        prompt: "Pourquoi Élise est-elle à Toulouse ?"
+        options: ["Pour ses vacances", "Pour voir sa grand-mère", "Pour travailler dans un restaurant", "Pour ses études"]
+        answer: 3
+        evidence: "Les cours commencent lundi."
+        explanation_vi: "Cô ấy ở ký túc xá và thứ Hai bắt đầu học ở trường đại học."
+      - id: re-a2-0035-q2
+        prompt: "Que dit Élise de Clara ?"
+        options: ["Elle fait bien la cuisine.", "Elle est plus drôle qu'Inès.", "Elle a une petite chambre.", "Elle est inquiète pour les cours."]
+        answer: 0
+        evidence: "Clara cuisine aussi bien que toi !"
+        explanation_vi: "Clara nấu ăn ngon như bà. Người vui tính nhất là Inès."
