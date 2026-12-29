@@ -95,41 +95,41 @@
   --shadow: 0 6px 20px rgba(74, 53, 37, 0.18);
 }
 
-/* The classroom board after hours: green slate in an oak frame, written on in chalk.
-   Boxes are wiped darker than the board rather than floating lighter above it, and the main
-   button is plain white chalk, so colour is left to the subjects and the teacher's marks. */
+/* A bordeaux cover around black drawing paper, written on in cream pencil. As in the other themes
+   the cover holds the colour; the pages stay neutral, and hue is left to the subject icons,
+   the charts and the teacher's marks. */
 :root[data-theme="dark"] {
-  --cover: #35261c;
-  --cover-ink: #f3ead9;
-  --cover-soft: #cbb79c;
-  --cover-line: #6a503c;
-  --paper: #24372f;
-  --surface: #1b2a24;
-  --ink: #f1efe4;
-  --ink-soft: #b4c2b6;
-  --primary: #f1efe4;
-  --on-primary: #1b2a24;
-  --btn-hover: #ffffff;
-  --rule: #3a5046;
-  --rule-strong: #6f8a7c;
-  --seyes-sub: #24382f;
-  --seyes-focus: #2f463c;
-  --margin: #f29a8e;
-  --on-status: #1b2a24;
-  --ok: #9ad6a4;
-  --ok-bg: #284a38;
-  --bad-bg: #4a322e;
-  --warn: #f0d27a;
-  --warn-bg: #3a432c;
-  --hl: #e9d06c; /* yellow chalk: drawn under the words, not over them */
+  --cover: #571f2d;
+  --cover-ink: #f7ebdf;
+  --cover-soft: #dcb5ae;
+  --cover-line: #874855;
+  --paper: #232120;
+  --surface: #2d2a28;
+  --ink: #f0e9de;
+  --ink-soft: #b9aea2;
+  --primary: #eedfc6;
+  --on-primary: #2b2422;
+  --btn-hover: #fbf0dc;
+  --rule: #443f3b;
+  --rule-strong: #7d736a;
+  --seyes-sub: #353130;
+  --seyes-focus: #413b37;
+  --margin: #e88576;
+  --on-status: #2b1f1c;
+  --ok: #a5cb95;
+  --ok-bg: #374332;
+  --bad-bg: #4e2c28;
+  --warn: #e8c25f;
+  --warn-bg: #40372a;
+  --hl: #e8c25f; /* yellow pencil: drawn under the words, not over them */
   --hl-top: 86%;
-  --skill-lesson: #d9d6c6;
-  --skill-listening: #5f9bd8;
-  --skill-structures: #cf8434;
-  --skill-reading: #d06aa4;
-  --skill-dictation: #4fb3a2;
-  --skill-vocab: #a9b84f;
-  --on-skill: #1b2a24;
+  --skill-lesson: #eedfc6;
+  --skill-listening: #5f97d3;
+  --skill-structures: #cc8138;
+  --skill-reading: #cd68a0;
+  --skill-dictation: #68ab9c;
+  --skill-vocab: #a5ad5c;
+  --on-skill: #2b2422;
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
   color-scheme: dark;
 }
@@ -202,8 +202,8 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   background: #ffffff; color: #17244a; border-radius: 3px;
   box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #c9312a;
 }
-:root[data-theme="dark"] .cover-label { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
-:root[data-theme="dark"] .cover-goal { border-color: var(--rule-strong); }
+:root[data-theme="dark"] .cover-label { background: #eedfc6; color: #3a1a20; box-shadow: inset 0 0 0 3px #eedfc6, inset 0 0 0 4px #9c3a43; }
+:root[data-theme="dark"] .cover-goal { border-color: #cdb79a; }
 .brand { font-family: var(--hand); font-size: 1rem; line-height: 2; white-space: nowrap; }
 .cover-goal { font-size: 0.8rem; border-top: 1px solid #c4cce6; padding-top: 4px; }
 .nav { display: flex; flex-direction: column; flex: 1; }
@@ -242,11 +242,11 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   background: linear-gradient(90deg, color-mix(in srgb, var(--skill) 72%, #000) 4px, var(--skill) 4px);
 }
 .skill-mark.sm { width: 22px; height: 26px; padding-left: 4px; border-radius: 1px 3px 3px 1px; }
-/* On the board the book is drawn in chalk: outline, spine and icon. */
-:root[data-theme="dark"] .skill-mark {
-  color: var(--skill); border: 1.5px solid var(--skill); padding-left: 3px;
-  background: linear-gradient(90deg, transparent 3px, var(--skill) 3px, var(--skill) 4px, transparent 4px);
-}
+/* On black paper a solid cover would glow, so only the icon is drawn, and progress is plain pencil. */
+:root[data-theme="dark"] .skill-mark { padding: 0; background: none; color: var(--skill); }
+:root[data-theme="dark"] .skill-mark .icon { width: 24px; height: 24px; }
+:root[data-theme="dark"] .skill-mark.sm .icon { width: 18px; height: 18px; }
+:root[data-theme="dark"] :is(.task-bar, .stats dd .meter, .session-progress) span { background: var(--ink-soft); }
 h1:has(> .skill-mark) { display: flex; align-items: center; gap: 12px; }
 
 /* ---------- controls ---------- */
@@ -344,7 +344,6 @@ input[type="range"]::-moz-range-thumb { width: 8px; height: 20px; border: 0; bor
 .choice strong { font-size: var(--step-1); }
 
 .notice { background: var(--warn-bg); padding: 10px 14px; border-radius: var(--sheet); margin: 16px 0; }
-:root[data-theme="dark"] .notice { background: none; border: 1px solid color-mix(in srgb, var(--warn) 60%, transparent); }
 .error { background: var(--bad-bg); padding: 10px 14px; border-radius: var(--sheet); margin: 16px 0; }
 .muted { color: var(--ink-soft); }
 
@@ -536,9 +535,12 @@ button.danger { border-color: var(--margin); color: var(--margin); }
   --line: 2rem;
   padding: var(--line) 20px 0 calc(var(--gutter) + 20px);
   background-image:
-    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--rule-strong) calc(var(--line) - 1px), var(--rule-strong) var(--line)),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--seyes-line, var(--rule-strong)) calc(var(--line) - 1px), var(--seyes-line, var(--rule-strong)) var(--line)),
     repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) / 4 - 1px), var(--seyes-sub) calc(var(--line) / 4 - 1px), var(--seyes-sub) calc(var(--line) / 4));
 }
+:root[data-theme="dark"] .today-page { border-color: transparent; }
+:root[data-theme="dark"] .today-head { --seyes-line: var(--rule); }
+:root[data-theme="dark"] :is(.tasks, .tasks li + li) { border-color: var(--rule); }
 .today-date { font-family: var(--hand); font-size: 1.15rem; line-height: var(--line); margin: 0; width: fit-content; position: relative; top: 5px; /* onto the rule */ }
 .today-title { font-size: 2rem; line-height: var(--line); margin: var(--line) 0 0; padding-bottom: var(--line); }
 .today-start { padding: 20px 20px 24px calc(var(--gutter) + 20px); }
@@ -578,6 +580,7 @@ button.danger { border-color: var(--margin); color: var(--margin); }
 .tasks li.complete .task-margin { grid-row: auto; }
 .today-side { display: grid; gap: 28px; }
 .side-block { border-top: 2px solid var(--ink); padding-top: 12px; }
+:root[data-theme="dark"] .side-block { border-top: 1px solid var(--rule-strong); }
 .side-block h2 { font-size: 1.05rem; margin-bottom: 8px; }
 .side-block p { margin: 0 0 6px; }
 .side-block .notice { margin: 10px 0; font-size: var(--step--1); }
@@ -850,7 +853,7 @@ span.ipa { margin: 0; }
   font-size: 0.72rem; font-weight: 600; line-height: 1; padding: 2px 6px;
   border-radius: 3px; background: #ffffff; color: #b3261e; font-variant-numeric: tabular-nums;
 }
-:root[data-theme="dark"] .nav-badge { background: var(--margin); color: var(--on-status); }
+:root[data-theme="dark"] .nav-badge { background: #eedfc6; color: #571f2d; }
 .nav-badge.quiet, :root[data-theme="dark"] .nav-badge.quiet { background: none; color: inherit; font-weight: 500; }
 .nav a.active .nav-badge:not(.quiet), .mobile-drawer .nav-badge:not(.quiet) { background: var(--margin); color: var(--on-status); }
 .theme-switch { display: inline-flex; align-self: start; margin: 12px 0 0 6px; border: 1px solid var(--cover-line); border-radius: var(--radius); }
