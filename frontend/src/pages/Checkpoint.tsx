@@ -5,6 +5,7 @@ import { api, unwrap } from '../api/client'
 import QuestionCard from '../components/QuestionCard'
 import ReviewList, { type Reviewed } from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
+import TeacherMark from '../components/TeacherMark'
 import { localDay } from '../lib/today'
 
 export default function Checkpoint() {
@@ -74,7 +75,7 @@ export default function Checkpoint() {
           <div className="error">
             <p>{finish.error.message}</p>
             {sessionId && (
-              <button type="button" onClick={() => finish.mutate(sessionId)} disabled={finish.isPending}>
+              <button type="button" onClick={() => finish.mutate(sessionId)} disabled={finish.isPending} aria-busy={finish.isPending}>
                 Thử lại
               </button>
             )}
@@ -82,6 +83,7 @@ export default function Checkpoint() {
         )}
         {!result ? (!finish.error && <p className="muted">Đang chấm…</p>) : (
           <section className={`feedback ${result.passed ? 'ok' : 'bad'}`} aria-live="polite">
+            <TeacherMark correct={Math.round(result.score * ids.length)} total={ids.length} passed={result.passed} />
             <h3>
               {result.passed ? 'Đạt ' : 'Chưa đạt 80%: '}
               {Math.round(result.score * ids.length)}/{ids.length} câu đúng

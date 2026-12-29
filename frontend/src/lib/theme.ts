@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 export type Theme = 'light' | 'sepia' | 'dark'
 
 export const THEME_KEY = 'tcf_theme'
 
 export const THEME_COLORS: Record<Theme, string> = {
-  light: '#f6f8fc',
-  sepia: '#f7f1e3',
-  dark: '#0f1420',
+  light: '#22408f',
+  sepia: '#5d3a2e',
+  dark: '#1d1f20',
 }
 
 const listeners = new Set<(theme: Theme) => void>()
@@ -48,8 +49,18 @@ export function applyTheme(theme: Theme): void {
   for (const listener of listeners) listener(theme)
 }
 
+/** Swaps the notebook cover: the new theme slides over the old page where the browser can. */
+function changeTheme(theme: Theme): void {
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (still || theme === document.documentElement.dataset.theme || !document.startViewTransition) {
+    applyTheme(theme)
+    return
+  }
+  document.startViewTransition(() => flushSync(() => applyTheme(theme)))
+}
+
 export function useTheme(): [Theme, (next: Theme) => void] {
   const [theme, setTheme] = useState<Theme>(() => getSavedTheme())
   useEffect(() => subscribeTheme(setTheme), [])
-  return [theme, applyTheme]
+  return [theme, changeTheme]
 }

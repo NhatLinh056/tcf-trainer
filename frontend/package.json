@@ -15,6 +15,7 @@
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/literata": "^5.3.1",
+    "@fontsource/playwrite-fr-moderne": "^6.0.0",
     "@tanstack/react-query": "^5.108.9",
     "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",

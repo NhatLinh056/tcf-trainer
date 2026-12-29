@@ -5,12 +5,13 @@ import { api, unwrap } from '../api/client'
 import { type EloPoint, SECTION_NAMES, themeName } from '../api/types'
 import ReviewList from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
+import { skillColor } from '../lib/skills'
 import { localDay } from '../lib/today'
 
 const SERIES_COLORS: Record<string, string> = {
-  listening: 'var(--chart-listening)',
-  structures: 'var(--ok)',
-  reading: 'var(--margin)',
+  listening: skillColor('listening'),
+  structures: skillColor('structures'),
+  reading: skillColor('reading'),
 }
 
 const CEFR_BANDS = [
@@ -26,7 +27,9 @@ function ratingPct(val: number): number {
   return Math.max(0, Math.min(100, ((val - 100) / 599) * 100))
 }
 
-function Accuracy({ label, correct, total }: { label: string; correct: number; total: number }) {
+function Accuracy({ label, correct, total, color }: {
+  label: string; correct: number; total: number; color?: string
+}) {
   const pct = total > 0 ? Math.round((100 * correct) / total) : 0
   return (
     <div className="progress-row">
@@ -41,7 +44,7 @@ function Accuracy({ label, correct, total }: { label: string; correct: number; t
             aria-valuemin={0}
             aria-valuemax={total}
           >
-            <span style={{ width: `${pct}%` }} />
+            <span style={{ width: `${pct}%`, background: color }} />
           </span>
           <strong>{correct}/{total} · {pct}%</strong>
         </>
@@ -148,6 +151,8 @@ function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: nu
                 fill="none"
                 stroke={SERIES_COLORS[sec]}
                 strokeWidth="2.2"
+                pathLength={1}
+                className="elo-line"
                 points={d}
               />
               {pts.map((p) => {
@@ -326,6 +331,7 @@ export default function Progress() {
             <Accuracy
               key={s.section}
               label={`${SECTION_NAMES[s.section]} · ${s.level} (${Math.round(s.rating)})`}
+              color={SERIES_COLORS[s.section]}
               correct={s.correct_28d}
               total={s.total_28d}
             />
@@ -349,7 +355,7 @@ export default function Progress() {
       {hasPractice && <>
         <div className="page-head">
           <h2>Chủ đề cần ôn</h2>
-          <Link to="/mistakes">Mở Sổ lỗi sai →</Link>
+          <Link to="/mistakes">Mở Sổ lỗi sai</Link>
         </div>
         <p className="hint">Xếp theo số lần sai trong 28 ngày. Mỗi dòng hiển thị số câu đúng trên tổng số lượt làm.</p>
         {data.topics.length === 0 && <p>Chưa có câu sai trong kỳ này.</p>}

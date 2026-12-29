@@ -75,7 +75,7 @@ function LessonPinControl({
           type="button"
           className={pinned ? 'bookmark-btn active' : 'bookmark-btn'}
           aria-pressed={pinned}
-          disabled={save.isPending}
+          disabled={save.isPending} aria-busy={save.isPending}
           onClick={() => save.mutate({ pinned: !pinned, note })}
         >
           <IconBookmark size={14} filled={pinned} />
@@ -109,7 +109,7 @@ function LessonPinControl({
             placeholder="Mẹo nhớ nhanh, ví dụ tự đặt, lưu ý dễ nhầm…"
           />
           <div className="actions actions-tight-top">
-            <button type="submit" className="secondary small" disabled={save.isPending}>Lưu ghi chú</button>
+            <button type="submit" className="secondary small" disabled={save.isPending} aria-busy={save.isPending}>Lưu ghi chú</button>
           </div>
         </form>
       )}
@@ -243,7 +243,7 @@ function LessonBody({ noteId }: { noteId: string }) {
                   <div className="mistake-meta">
                     <span className="level-tag">{rq.level}</span>{' '}
                     <span>{SECTION_NAMES[rq.section] ?? rq.section}</span>
-                    {rq.wrong_count > 0 && <span className="stale-badge">Sai {rq.wrong_count} lần</span>}
+                    {rq.wrong_count > 0 && <span className="wrong-count">Sai {rq.wrong_count} lần</span>}
                     {rq.bookmarked && <span className="pin-badge">Đã lưu</span>}
                   </div>
                   <p className="fr mistake-prompt">{rq.prompt}</p>
@@ -281,7 +281,7 @@ function LessonBody({ noteId }: { noteId: string }) {
         )
       ) : (
         <div className="actions">
-          <button type="button" onClick={() => done.mutate()} disabled={done.isPending}>Đánh dấu đã học</button>
+          <button type="button" onClick={() => done.mutate()} disabled={done.isPending} aria-busy={done.isPending}>Đánh dấu đã học</button>
         </div>
       )}
       {done.error && <p className="error">{done.error.message}</p>}

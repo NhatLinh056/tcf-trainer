@@ -8,6 +8,8 @@ import { IconCheckCircle, IconMaximize2, IconMinimize2, IconRepeat, IconSliders 
 import QuestionCard from '../components/QuestionCard'
 import type { Reviewed } from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
+import SkillMark from '../components/SkillMark'
+import TeacherMark from '../components/TeacherMark'
 import { useFocusMode } from '../lib/focusMode'
 import { localDay } from '../lib/today'
 
@@ -186,7 +188,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
   return (
     <>
       <header className="page-head practice-head">
-        <h1>{SECTION_NAMES[section]}</h1>
+        <h1><SkillMark kind={section} />{SECTION_NAMES[section]}</h1>
         <div className="page-head-meta">
           {!finished && items.length > 0 && answers.length > 0 && (
             <span className="score-pill">Đúng {correctCount}/{answers.length}</span>
@@ -215,7 +217,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
         </div>
       </header>
       {!finished && total > 0 && (
-        <span className="session-progress" aria-hidden="true">
+        <span className="session-progress" data-skill={section} aria-hidden="true">
           <span style={{ width: `${Math.min(100, ((position - 1) / total) * 100)}%` }} />
         </span>
       )}
@@ -356,13 +358,11 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
           )}
           {answers.length > 0 && (
             <div className="summary-score">
+              <TeacherMark correct={correctCount} total={answers.length} />
               <div className="today-overall-meta">
                 <span>Kết quả lượt vừa rồi</span>
                 <strong className="num">{correctCount}/{answers.length} câu đúng ({sessionPct}%)</strong>
               </div>
-              <span className="meter" aria-hidden="true">
-                <span style={{ width: `${sessionPct}%` }} />
-              </span>
             </div>
           )}
           <div className="actions">
@@ -376,7 +376,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
                 <span>Làm lại {wrongIds.length} câu vừa sai</span>
               </button>
             )}
-            <button type="button" onClick={more} disabled={loadingMore}>
+            <button type="button" onClick={more} disabled={loadingMore} aria-busy={loadingMore}>
               Luyện thêm {active.count} câu
             </button>
             <Link className="button secondary" to="/">Về trang Hôm nay</Link>

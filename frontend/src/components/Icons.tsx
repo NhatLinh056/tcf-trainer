@@ -207,7 +207,7 @@ export function IconCheckCircle(props: IconProps) {
   return (
     <IconBase {...props}>
       <circle cx="12" cy="12" r="10" />
-      <path d="m9 12 2 2 4-4" />
+      <path d="m9 12 2 2 4-4" pathLength={1} />
     </IconBase>
   )
 }
@@ -216,7 +216,7 @@ export function IconXCircle(props: IconProps) {
   return (
     <IconBase {...props}>
       <circle cx="12" cy="12" r="10" />
-      <path d="m15 9-6 6M9 9l6 6" />
+      <path d="m15 9-6 6M9 9l6 6" pathLength={1} />
     </IconBase>
   )
 }
@@ -300,7 +300,7 @@ export function IconX(props: IconProps) {
 export function IconCheck(props: IconProps) {
   return (
     <IconBase {...props}>
-      <polyline points="20 6 9 17 4 12" />
+      <polyline points="4 12 9 17 20 6" pathLength={1} />
     </IconBase>
   )
 }

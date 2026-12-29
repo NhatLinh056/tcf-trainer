@@ -46,7 +46,7 @@ function FlagQuestion({ questionId }: { questionId: string }) {
         Lỗi gì?
         <textarea rows={2} value={reason} maxLength={1000} onChange={(e) => setReason(e.target.value)} />
       </label>
-      <button type="submit" className="secondary" disabled={!reason.trim() || flag.isPending}>Gửi báo lỗi</button>
+      <button type="submit" className="secondary" disabled={!reason.trim() || flag.isPending} aria-busy={flag.isPending}>Gửi báo lỗi</button>
       {flag.error && <p className="error">{flag.error.message}</p>}
     </form>
   )
@@ -309,7 +309,7 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
       {result && (
         <section className={`feedback ${result.correct ? 'ok' : 'bad'}`} aria-live="polite">
           <h3 className="feedback-title">
-            {result.correct ? <IconCheckCircle size={17} /> : <IconXCircle size={17} />}
+            {result.correct ? <IconCheckCircle size={20} className="draw" /> : <IconXCircle size={20} className="draw" />}
             <span>{result.correct ? 'Đúng rồi' : 'Chưa đúng'}</span>
           </h3>
           <p>{result.explanation_vi}</p>

@@ -3,7 +3,7 @@ import { type FormEvent, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import AccentKeyboard from '../components/AccentKeyboard'
-import { IconCheckCircle, IconRepeat } from '../components/Icons'
+import { IconCheckCircle, IconRepeat, IconVolume2 } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
 import { normalizeFr, speak } from '../lib/french'
 import { typeIntoField } from '../lib/insertAtCursor'
@@ -119,7 +119,7 @@ export default function Conjugation() {
       <h1>Chia động từ</h1>
       <p className="page-intro">
         Luyện nhanh 33 động từ tần suất cao trong TCF (gồm 5 động từ phản thân) qua 8 thì trọng tâm.{' '}
-        <Link to="/knowledge?tab=verbs">Xem bảng chia tra cứu →</Link>
+        <Link to="/knowledge?tab=verbs">Xem bảng chia tra cứu</Link>
       </p>
       {verbParam && (
         <div className="refresher-banner">
@@ -195,7 +195,7 @@ export default function Conjugation() {
               <input
                 ref={inputRef}
                 id="conj-input"
-                className="fr"
+                className={checked === null ? 'fr' : checked ? 'fr ok' : 'fr bad'}
                 value={typed}
                 lang="fr"
                 autoComplete="off"
@@ -223,10 +223,11 @@ export default function Conjugation() {
               <div className="actions">
                 <button
                   type="button"
-                  className="secondary"
+                  className="secondary button-icon"
                   onClick={() => speak(fullPhrase(current.pronoun, current.answer))}
                 >
-                  Nghe
+                  <IconVolume2 size={15} />
+                  <span>Nghe</span>
                 </button>
                 <button
                   type="button"

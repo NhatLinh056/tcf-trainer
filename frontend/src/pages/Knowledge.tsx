@@ -325,7 +325,7 @@ function HandbookTab({
                     className={n.pinned ? 'bookmark-btn active print-hide' : 'bookmark-btn print-hide'}
                     aria-pressed={n.pinned}
                     aria-label={n.pinned ? `Bỏ ghim ${n.title}` : `Ghim ${n.title}`}
-                    disabled={pinToggle.isPending}
+                    disabled={pinToggle.isPending} aria-busy={pinToggle.isPending}
                     onClick={() => pinToggle.mutate(n)}
                   >
                     <IconBookmark size={13} filled={n.pinned} />
@@ -361,7 +361,7 @@ function HandbookTab({
                       </div>
                     )}
                     <p className="hint mb-0 print-hide">
-                      <Link to={`/knowledge/${n.id}`}>Mở bài đầy đủ (kèm kiểm tra nhanh) →</Link>
+                      <Link to={`/knowledge/${n.id}`}>Mở bài đầy đủ (kèm kiểm tra nhanh)</Link>
                     </p>
                   </div>
                 )}

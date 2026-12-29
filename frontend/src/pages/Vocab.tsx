@@ -5,10 +5,12 @@ import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import type { VocabCard, VocabEntry } from '../api/types'
 import Flashcard from '../components/Flashcard'
+import SkillMark from '../components/SkillMark'
 import ListenType from '../components/ListenType'
 import PageSkeleton from '../components/Skeleton'
 import { speak } from '../lib/french'
 import { localDay } from '../lib/today'
+import { IconVolume2 } from '../components/Icons'
 
 type Tab = 'review' | 'new' | 'book'
 
@@ -57,8 +59,10 @@ function Review() {
           <ListenType key={current.entry.id} entry={current.entry}
             onResult={(ok) => grade(current, ok ? 3 : 1)} />
         ) : (
-          <Flashcard key={current.entry.id} entry={current.entry}
-            onRate={(rating) => grade(current, rating)} />
+          <div className="card-pile" data-under={Math.min(2, queue.data.length - 1)}>
+            <Flashcard key={current.entry.id} entry={current.entry}
+              onRate={(rating) => grade(current, rating)} />
+          </div>
         )
       ) : (
         <div className="done-box">
@@ -101,17 +105,22 @@ function NewWords({ onLearned }: { onLearned: () => void }) {
   const pending = task.remaining_ids ?? task.item_ids
   return (
     <div>
+      {pending.length > 0 && (
+        <div className="new-pile" aria-hidden="true">
+          <span lang="fr">{pending.length} {pending.length > 1 ? 'mots' : 'mot'}</span>
+        </div>
+      )}
       <p className="page-intro">
         Từ mới được chọn theo trình độ của bạn. Bấm học để đưa chúng vào phần ôn tập, rồi lật thẻ
         từng từ.
       </p>
       <div className="actions">
         {pending.length > 0 && (
-          <button type="button" onClick={() => learn.mutate(pending)} disabled={learn.isPending}>
+          <button type="button" onClick={() => learn.mutate(pending)} disabled={learn.isPending} aria-busy={learn.isPending}>
             Học {pending.length} từ mới hôm nay
           </button>
         )}
-        <button type="button" className="secondary" onClick={() => more.mutate()} disabled={more.isPending}>
+        <button type="button" className="secondary" onClick={() => more.mutate()} disabled={more.isPending} aria-busy={more.isPending}>
           Học thêm 10 từ
         </button>
       </div>
@@ -183,7 +192,7 @@ function WordBook() {
       <form className="add-word" onSubmit={submit}>
         <input aria-label="Từ tiếng Pháp" className="fr" placeholder="Từ tiếng Pháp" value={fr} onChange={(e) => setFr(e.target.value)} lang="fr" />
         <input aria-label="Nghĩa tiếng Việt" placeholder="Nghĩa tiếng Việt" value={vi} onChange={(e) => setVi(e.target.value)} />
-        <button type="submit" disabled={!fr.trim() || add.isPending}>Thêm vào sổ từ</button>
+        <button type="submit" disabled={!fr.trim() || add.isPending} aria-busy={add.isPending}>Thêm vào sổ từ</button>
       </form>
       <div className="filters" onChange={() => setPage(1)}>
         <input aria-label="Tìm từ" placeholder="Tìm từ hoặc nghĩa" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -226,9 +235,9 @@ function WordBook() {
       )}
       {pages && pages > 1 && (
         <div className="actions">
-          <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Trang trước</button>
+          <button type="button" className="secondary" disabled={page === 1} onClick={() => setPage(page - 1)}>Trang trước</button>
           <span aria-live="polite">Trang {page} / {pages}</span>
-          <button type="button" disabled={page >= pages} onClick={() => setPage(page + 1)}>Trang sau</button>
+          <button type="button" className="secondary" disabled={page >= pages} onClick={() => setPage(page + 1)}>Trang sau</button>
         </div>
       )}
       <div className="table-scroll"><table className="words">
@@ -248,18 +257,18 @@ function WordBook() {
               <td className="muted">{e.level}</td>
               <td>
                 <div className="words-actions">
-                  <button type="button" className="secondary small"
+                  <button type="button" className="play" aria-label={`Nghe ${e.fr}`} title="Nghe"
                     onClick={() => speak(e.fr, e.human_audio?.url ?? e.audio_url)}>
-                    Nghe
+                    <IconVolume2 size={15} />
                   </button>
                   {e.source === 'personal' && !e.audio_url && (
-                    <button type="button" className="secondary small" disabled={synthAudio.isPending}
+                    <button type="button" className="secondary small" disabled={synthAudio.isPending} aria-busy={synthAudio.isPending}
                       onClick={() => synthAudio.mutate(e.id)}>
                       Tạo giọng
                     </button>
                   )}
                   {e.source === 'personal' && (
-                    <button type="button" className="link" disabled={remove.isPending} onClick={() => remove.mutate(e.id)}>Xoá</button>
+                    <button type="button" className="link" disabled={remove.isPending} aria-busy={remove.isPending} onClick={() => remove.mutate(e.id)}>Xoá</button>
                   )}
                 </div>
               </td>
@@ -281,7 +290,7 @@ export default function Vocab() {
   ]
   return (
     <>
-      <h1>Từ vựng</h1>
+      <h1><SkillMark kind="vocab" />Từ vựng</h1>
       <div className="tabs" role="tablist">
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}

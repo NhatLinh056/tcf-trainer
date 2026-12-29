@@ -1,12 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { usePath, useStats, useToday } from '../api/hooks'
 import { type PlanTask, SECTION_NAMES, themeName } from '../api/types'
-import { IconArrowRight, IconCheckCircle, IconFlame } from '../components/Icons'
+import { IconArrowRight, IconCheck, IconFlame } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
-import { localDay } from '../lib/today'
+import SkillMark from '../components/SkillMark'
+import { skillOf } from '../lib/skills'
+import { frenchDate, localDay } from '../lib/today'
 
 const ROUTES: Record<PlanTask['kind'], string> = {
   lesson: '/knowledge', vocab_review: '/vocab', vocab_new: '/vocab?tab=new', listening: '/practice/listening',
@@ -25,7 +27,8 @@ function CurrentUnit() {
   const unit = path.data?.units.find((u) => u.status === 'current')
   if (!path.data || !unit) return null
   return (
-    <section className="unit-card">
+    <section className="side-block">
+      <h2>Lộ trình</h2>
       <p className="muted">Unit đang học ({unit.level}, {themeName(unit.theme)})</p>
       <p className="unit-title">{unit.title_vi}</p>
       {path.data.pace.warning && <p className="notice">{path.data.pace.warning}</p>}
@@ -54,7 +57,7 @@ function OutsideListening({ todayMinutes }: { todayMinutes: number }) {
   const valid = Number(minutes) >= 1 && Number(minutes) <= 300
   return (
     <>
-      <h2 className="section-gap">Nghe ngoài</h2>
+      <h2>Nghe ngoài</h2>
       <p className="page-intro">
         Đề TCF có nhiều giọng (Pháp, Canada, Bỉ…). Nghe thêm bản tin và bài học có giọng người thật,
         rồi ghi lại số phút đã nghe:
@@ -79,7 +82,7 @@ function OutsideListening({ todayMinutes }: { todayMinutes: number }) {
             <option value="Khác">Khác</option>
           </select>
         </label>
-        <button type="submit" disabled={!valid || log.isPending}>Ghi lại</button>
+        <button type="submit" disabled={!valid || log.isPending} aria-busy={log.isPending}>Ghi lại</button>
       </form>
       {log.isSuccess && <p className="muted" aria-live="polite">Đã ghi {log.variables} phút nghe.</p>}
       {log.error && <p className="error">{log.error.message}</p>}
@@ -96,8 +99,9 @@ function Stats() {
         const row = stats.data[s]
         const pct = row.accuracy_14d === null ? 0 : Math.round(row.accuracy_14d * 100)
         return (
-          <div key={s}>
+          <div key={s} data-skill={s}>
             <dt>
+              <SkillMark kind={s} size="sm" />
               <span>{SECTION_NAMES[s]}</span>
               <span className="level-tag">{row.level}</span>
             </dt>
@@ -117,7 +121,13 @@ function Stats() {
   )
 }
 
+/** The page is "written" the first time it opens, not on every return to it. */
+let opened = false
+/** Finished tasks already ticked, so the red tick is drawn only when a task has just been completed. */
+const ticked = new Set<string>()
+
 export default function Today() {
+  const [opening] = useState(() => !opened)
   const qc = useQueryClient()
   const day = localDay()
   const today = useToday()
@@ -130,6 +140,14 @@ export default function Today() {
     },
   })
 
+  const [seen] = useState(() => new Set(ticked))
+
+  useEffect(() => {
+    if (!today.data) return
+    opened = true
+    for (const t of today.data.tasks) if (t.done >= t.planned) ticked.add(day + t.kind)
+  }, [today.data, day])
+
   if (today.isError) return <p className="error">{today.error.message}</p>
   if (!today.data) return <PageSkeleton lines={5} />
   const { days_left, streak, tasks, thin_sections } = today.data
@@ -141,89 +159,98 @@ export default function Today() {
   const nextTask = visible.find((t) => t.done < t.planned)
 
   return (
-    <>
-      <section className="today-hero">
-        <div className="today-hero-head">
+    <div className={opening ? 'today opening' : 'today'}>
+      <section className="today-page">
+        <header className="today-head">
+          <p className="today-date" lang="fr">{frenchDate(day)}</p>
+          {allDone && <p className="today-seen" lang="fr" aria-hidden="true">Vu, très bien !</p>}
           <h1 className="today-title">{days_left === null ? 'Hôm nay' : `Còn ${days_left} ngày đến kỳ thi`}</h1>
-          {streak > 0 && (
-            <span className="streak-pill">
-              <IconFlame size={15} />
-              {streak} ngày liên tiếp
-            </span>
-          )}
-        </div>
-        <p className={plannedTotal > 0 ? 'page-intro mb-12' : 'page-intro mb-0'}>
-          {allDone
-            ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần trong mục Luyện.'
-            : 'Mở bài chưa xong bên dưới hoặc bấm tiếp tục để vào học ngay.'}
-        </p>
-        {plannedTotal > 0 && (
-          <div className="today-overall">
-            <div className="today-overall-meta">
-              <span>Tiến độ hôm nay</span>
-              <strong className="num">{doneTotal}/{plannedTotal} ({overallPct}%)</strong>
+        </header>
+
+        <div className="today-start">
+          {allDone && <p>Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần trong mục Luyện.</p>}
+          {plannedTotal > 0 && (
+            <div className="today-overall">
+              <div className="today-overall-meta">
+                <span>Tiến độ hôm nay</span>
+                <strong className="num">{doneTotal}/{plannedTotal} ({overallPct}%)</strong>
+              </div>
+              <span className="meter" aria-hidden="true">
+                <span style={{ width: `${overallPct}%` }} />
+              </span>
             </div>
-            <span className="meter" aria-hidden="true">
-              <span style={{ width: `${overallPct}%` }} />
-            </span>
+          )}
+          <div className="actions">
+            {nextTask && (
+              <Link className="button button-icon" to={routeFor(nextTask)}>
+                <span>Tiếp tục học</span>
+                <IconArrowRight size={16} />
+              </Link>
+            )}
+            {visible.length > 0 && !allDone && (
+              <button
+                type="button"
+                className="secondary"
+                disabled={regenerate.isPending} aria-busy={regenerate.isPending}
+                onClick={() => regenerate.mutate()}
+              >
+                {regenerate.isPending ? 'Đang đổi…' : 'Đổi bài mới'}
+              </button>
+            )}
+            {streak > 0 && (
+              <span className="streak">
+                <IconFlame size={16} />
+                {streak} ngày liên tiếp
+              </span>
+            )}
           </div>
-        )}
-        <div className="actions mt-16">
-          {nextTask && (
-            <Link className="button button-icon" to={routeFor(nextTask)}>
-              <span>Tiếp tục học ngay</span>
-              <IconArrowRight size={16} />
-            </Link>
-          )}
-          {visible.length > 0 && !allDone && (
-            <button
-              type="button"
-              className="secondary"
-              disabled={regenerate.isPending}
-              onClick={() => regenerate.mutate()}
-            >
-              {regenerate.isPending ? 'Đang đổi…' : 'Đổi bài mới'}
-            </button>
-          )}
+          {regenerate.error && <p role="alert" className="error">{regenerate.error.message}</p>}
         </div>
+
+        <h2 className="sr-only">Bài học hôm nay</h2>
+        <ol className="tasks">
+          {visible.map((task) => {
+            const complete = task.done >= task.planned
+            return (
+              <li
+                key={task.kind}
+                data-skill={skillOf(task.kind)}
+                className={complete ? 'complete' : task === nextTask ? 'next' : undefined}
+              >
+                <Link to={routeFor(task)}>
+                  <span className="task-margin">
+                    {complete ? <IconCheck size={24} className={seen.has(day + task.kind) ? 'task-tick' : 'task-tick draw'} /> : <SkillMark kind={task.kind} />}
+                  </span>
+                  <span className="task-title"><span className="task-name">{task.title_vi}</span></span>
+                  <span className="task-count">{task.done}/{task.planned}</span>
+                  <span className="task-bar" aria-hidden="true">
+                    <span style={{ width: `${Math.min(100, (task.done / task.planned) * 100)}%` }} />
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ol>
+        {visible.length === 0 && (
+          <p className="notice">Chưa có bài nào cho hôm nay. Hãy kiểm tra lại cài đặt hoặc chọn một phần trong mục Luyện.</p>
+        )}
+        {thin_sections.length > 0 && (
+          <p className="notice">
+            Bộ đề còn ít bài ở trình độ mục tiêu cho phần: {thin_sections.map((s) => SECTION_NAMES[s]).join(', ')}.
+          </p>
+        )}
       </section>
 
-      {regenerate.error && <p role="alert" className="error">{regenerate.error.message}</p>}
-      <CurrentUnit />
-
-      <h2 className="section-gap">Bài học hôm nay</h2>
-      <ol className="tasks">
-        {visible.map((task) => {
-          const complete = task.done >= task.planned
-          return (
-            <li key={task.kind} className={complete ? 'complete' : task === nextTask ? 'next' : undefined}>
-              <Link to={routeFor(task)}>
-                <span className="task-title">
-                  {complete && <IconCheckCircle size={15} className="task-done-icon" />}
-                  <span className="task-name">{task.title_vi}</span>
-                </span>
-                <span className="task-count">{task.done}/{task.planned}</span>
-                <span className="task-bar" aria-hidden="true">
-                  <span style={{ width: `${Math.min(100, (task.done / task.planned) * 100)}%` }} />
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ol>
-      {visible.length === 0 && (
-        <p className="notice">Chưa có bài nào cho hôm nay. Hãy kiểm tra lại cài đặt hoặc chọn một phần trong mục Luyện.</p>
-      )}
-      {thin_sections.length > 0 && (
-        <p className="notice">
-          Bộ đề còn ít bài ở trình độ mục tiêu cho phần: {thin_sections.map((s) => SECTION_NAMES[s]).join(', ')}.
-        </p>
-      )}
-
-      <h2 className="section-gap">Trình độ ước tính</h2>
-      <Stats />
-
-      <OutsideListening todayMinutes={today.data.external_listening_minutes ?? 0} />
-    </>
+      <div className="today-side">
+        <CurrentUnit />
+        <section className="side-block">
+          <h2>Trình độ ước tính</h2>
+          <Stats />
+        </section>
+        <section className="side-block">
+          <OutsideListening todayMinutes={today.data.external_listening_minutes ?? 0} />
+        </section>
+      </div>
+    </div>
   )
 }

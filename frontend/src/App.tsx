@@ -156,7 +156,15 @@ function AppShell() {
       <main id="main-content" className="main" tabIndex={-1}>
         <h1>Không kết nối được với máy chủ</h1>
         <p className="error">{profile.error.message}</p>
-        <p>Kiểm tra Docker Desktop đang chạy, rồi mở lại app.</p>
+        <p>Kiểm tra Docker Desktop đang chạy, rồi thử lại.</p>
+        <button
+          type="button"
+          disabled={profile.isFetching}
+          aria-busy={profile.isFetching}
+          onClick={() => void profile.refetch()}
+        >
+          Thử lại
+        </button>
       </main>
     )
   }
@@ -178,10 +186,11 @@ function AppShell() {
           type="button"
           className={theme === id ? 'active' : undefined}
           aria-pressed={theme === id}
+          title={label}
           onClick={() => setTheme(id)}
         >
-          <Icon size={13} />
-          <span>{label}</span>
+          <Icon size={15} />
+          <span className="sr-only">{label}</span>
         </button>
       ))}
     </div>
@@ -194,8 +203,10 @@ function AppShell() {
       {!isMobile && !isFocusActive && (
         <aside className="sidebar">
           <div className="sidebar-top">
-            <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
-            {themeSwitch}
+            <div className="cover-label">
+              <span className="brand">TCF Trainer</span>
+              {!inSetup && <span className="cover-goal">Mục tiêu {profile.data.target_level}</span>}
+            </div>
           </div>
           {!inSetup && (
             <nav className="nav" aria-label="Chính">
@@ -234,12 +245,13 @@ function AppShell() {
               </div>
             </nav>
           )}
+          {themeSwitch}
         </aside>
       )}
 
       {isMobile && !isFocusActive && (
         <header className="mobile-header">
-          <div className="brand"><span className="brand-mark">TCF</span> Trainer</div>
+          <span className="brand">TCF Trainer</span>
           {themeSwitch}
         </header>
       )}

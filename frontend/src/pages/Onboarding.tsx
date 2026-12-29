@@ -5,6 +5,7 @@ import { api, unwrap } from '../api/client'
 import { useProfile, useSaveProfile } from '../api/hooks'
 import type { ProfileIn } from '../api/types'
 import PageSkeleton from '../components/Skeleton'
+import { frenchDate, localDay } from '../lib/today'
 
 const LEVELS: { value: ProfileIn['target_level']; hint: string }[] = [
   { value: 'A2', hint: 'Giao tiếp cơ bản' },
@@ -53,9 +54,12 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="settings-card">
+    <div className="today-page first-page">
+      <header className="today-head">
+        <p className="today-date" lang="fr">{frenchDate(localDay())}</p>
+        <h1 className="today-title">Chào bạn, ta bắt đầu nhé</h1>
+      </header>
       <form onSubmit={submit}>
-        <h1>Chào bạn, ta bắt đầu nhé</h1>
         <p className="page-intro">
           Chọn trình độ bạn muốn đạt ở kỳ thi TCF và ngày thi (nếu đã biết). Sau đó làm một bài
           kiểm tra ngắn khoảng 20 câu để app biết bạn đang ở đâu. Đổi lại được bất cứ lúc nào
@@ -95,7 +99,7 @@ export default function Onboarding() {
 
         {save.error && <p className="error">{save.error.message}</p>}
         <div className="actions">
-          <button type="submit" disabled={save.isPending}>
+          <button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
             Làm bài kiểm tra đầu vào
           </button>
         </div>
@@ -118,7 +122,7 @@ export default function Onboarding() {
               value={spaceCode}
               onChange={(e) => setSpaceCode(e.target.value)}
             />
-            <button type="submit" className="secondary" disabled={!spaceCode.trim() || switchSpace.isPending}>
+            <button type="submit" className="secondary" disabled={!spaceCode.trim() || switchSpace.isPending} aria-busy={switchSpace.isPending}>
               Khôi phục hồ sơ
             </button>
           </form>

@@ -4,6 +4,7 @@ import { api, unwrap } from '../api/client'
 import { formatVerbInfo, normalizeFr, speak } from '../lib/french'
 import { localDay } from '../lib/today'
 import { useToast } from './Toast'
+import { IconVolume2, IconX } from './Icons'
 
 const POS_VI: Record<string, string> = {
   noun: 'danh từ', verb: 'động từ', adj: 'tính từ', adv: 'trạng từ',
@@ -136,7 +137,7 @@ export default function WordPopover({ word, onClose }: Props) {
       >
         <div className="popover-head">
           <strong className="fr">{word}</strong>
-          <button type="button" className="link" onClick={onClose}>Đóng</button>
+          <button type="button" className="icon-btn" aria-label="Đóng" onClick={onClose}><IconX size={16} /></button>
         </div>
         {lex && (
           <div className="lex-block">
@@ -164,15 +165,16 @@ export default function WordPopover({ word, onClose }: Props) {
                 </div>
                 {e.example_fr && <div className="hint fr">{e.example_fr}</div>}
                 <div className="popover-actions">
-                  <button type="button" className="secondary small"
+                  <button type="button" className="secondary small button-icon"
                     onClick={() => speak(e.fr, e.human_audio?.url ?? e.audio_url)}>
-                    Nghe
+                    <IconVolume2 size={14} />
+                    <span>Nghe</span>
                   </button>
                   {addedIds.includes(e.id) ? (
                     <span className="hint">Đã thêm vào ôn tập</span>
                   ) : (
                     <button type="button" className="secondary small"
-                      disabled={learn.isPending}
+                      disabled={learn.isPending} aria-busy={learn.isPending}
                       onClick={() => learn.mutate(e.id)}>
                       Thêm vào ôn tập
                     </button>
@@ -205,10 +207,11 @@ export default function WordPopover({ word, onClose }: Props) {
                   }}
                 />
                 <div className="popover-actions">
-                  <button type="button" className="secondary small" onClick={() => speak(word)}>
-                    Nghe
+                  <button type="button" className="secondary small button-icon" onClick={() => speak(word)}>
+                    <IconVolume2 size={14} />
+                    <span>Nghe</span>
                   </button>
-                  <button type="button" className="secondary small" onClick={() => add.mutate()} disabled={add.isPending}>
+                  <button type="button" className="secondary small" onClick={() => add.mutate()} disabled={add.isPending} aria-busy={add.isPending}>
                     {saveWord === word ? 'Thêm vào sổ từ' : `Thêm « ${saveWord} » vào sổ từ`}
                   </button>
                 </div>

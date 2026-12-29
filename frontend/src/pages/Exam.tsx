@@ -4,6 +4,7 @@ import { api, unwrap } from '../api/client'
 import { useProfile } from '../api/hooks'
 import { SECTION_NAMES } from '../api/types'
 import { IconCheck } from '../components/Icons'
+import SkillMark from '../components/SkillMark'
 import QuestionCard from '../components/QuestionCard'
 import ReviewList, { type Reviewed } from '../components/ReviewList'
 import { useFocusMode } from '../lib/focusMode'
@@ -254,7 +255,7 @@ function Sitting({
         {finish.error && (
           <div className="error">
             <p>{finish.error.message}</p>
-            <button type="button" onClick={() => finish.mutate()} disabled={finish.isPending}>Thử lại</button>
+            <button type="button" onClick={() => finish.mutate()} disabled={finish.isPending} aria-busy={finish.isPending}>Thử lại</button>
           </div>
         )}
         {!result ? (!finish.error && <p className="muted">Đang chấm…</p>) : (
@@ -435,7 +436,7 @@ export default function Exam() {
             <button
               type="button"
               className="secondary"
-              disabled={abandon.isPending}
+              disabled={abandon.isPending} aria-busy={abandon.isPending}
               onClick={() => abandon.mutate(resumable.session_id)}
             >
               Huỷ phiên dở
@@ -451,14 +452,16 @@ export default function Exam() {
         {(forms.data ?? []).map((f) => (
           <li key={f.form}>
             <span className="exam-form-name">Đề {f.form}</span>
-            <span className="exam-form-counts">
-              {Object.entries(f.counts).map(([s, n]) => `${sectionName(s)} ${n} câu`).join(', ')}
-              {f.taken ? ' (đã làm)' : ''}
-            </span>
+            <span className="exam-form-state">{f.taken ? 'Đã làm' : 'Chưa làm'}</span>
+            <ul className="exam-form-counts">
+              {Object.entries(f.counts).map(([s, n]) => (
+                <li key={s}><SkillMark kind={s} size="sm" />{sectionName(s)}<span className="num">{n} câu</span></li>
+              ))}
+            </ul>
             <button
               type="button"
               onClick={() => { writeSavedSitting(null); setLocalDraft(null); start.mutate(f.form) }}
-              disabled={start.isPending}
+              disabled={start.isPending} aria-busy={start.isPending}
             >
               {f.taken ? `Làm lại đề ${f.form}` : `Làm đề ${f.form}`}
             </button>
