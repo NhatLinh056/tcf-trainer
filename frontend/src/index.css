@@ -7,25 +7,29 @@
 /* French school cursive: only the date and the cover label. */
 @import '@fontsource/playwrite-fr-moderne/latin-400.css';
 
-/* Palette: a French school notebook. The cover (menu) wraps ruled Seyès pages; blue ink,
-   red margin and teacher's marks, yellow highlighter, and one cover colour per subject. */
-:root {
-  --cover: #22408f;
-  --cover-ink: #ffffff;
-  --cover-soft: #c5cdec;
-  --cover-line: #4a65ad;
-  --paper: #eef2fb;
+/* Three pieces of French school stationery, one for each kind of light. The cover, the paper and
+   the ink are separate choices, so a theme is never one hue poured over everything.
+   Each block lists every colour: the theme picker in Settings nests one theme inside another. */
+
+/* Sáng: a cahier de brouillon. Pale blue card cover, plain white pages, blue ink. */
+:root, [data-theme="light"] {
+  --cover: #c9daee;
+  --cover-ink: #1b2645;
+  --cover-soft: #45536f;
+  --cover-line: #9fb6d2;
+  --paper: #f6f6f4;
   --surface: #ffffff;
-  --ink: #17244a;
-  --ink-soft: #54608a;
-  --primary: #22408f;
+  --ink: #1f2430;
+  --ink-soft: #5b616e;
+  --primary: #24409a;
   --on-primary: #ffffff;
-  --btn-hover: #19316f;
-  --rule: #d5dcf0;
-  --rule-strong: #9aa8d8;
-  --seyes-sub: #e6ebf8;
-  --seyes-focus: #dfe6f9;
-  --margin: #c9312a;
+  --btn-hover: #1a3079;
+  --rule: #dfe0e2;
+  --rule-strong: #a3a8b3;
+  --seyes-line: #b3b4dc; /* Seyès rules are printed in violet */
+  --seyes-sub: #ebebf6;
+  --seyes-focus: #e6eaf6;
+  --margin: #c42d26;
   --ok: #28714f;
   --on-status: #ffffff; /* text on --margin and --ok */
   --ok-bg: #e2f2e9;
@@ -35,19 +39,100 @@
   --hl: #fde76f; /* yellow highlighter: marks the one thing to do next */
   --hl-top: 55%;
   /* Listening, structures and reading share a chart, so that set is checked for colour blindness. */
-  --skill-lesson: #22408f;
+  --skill-lesson: #24409a;
   --skill-listening: #2a62d4;
   --skill-structures: #b85c00;
   --skill-reading: #a8328f;
   --skill-dictation: #00776d;
   --skill-vocab: #5b7310;
   --on-skill: #ffffff;
-  --shadow: 0 6px 20px rgba(23, 36, 74, 0.16);
+  --shadow: 0 6px 20px rgba(31, 36, 48, 0.16);
+  color-scheme: light;
+}
+
+/* Ấm: a clothbound book under a lamp. Bottle-green cloth, recycled paper with little blue in it,
+   black-green ink, and subject colours dulled like cloth dyes so nothing glares off the page. */
+[data-theme="sepia"] {
+  --cover: #2f4b3f;
+  --cover-ink: #f3efe0;
+  --cover-soft: #c2cdbc;
+  --cover-line: #5a7566;
+  --paper: #e6e0cd;
+  --surface: #f1ecdc;
+  --ink: #26291f;
+  --ink-soft: #525341;
+  --primary: #2f4b3f;
+  --on-primary: #f6f2e4;
+  --btn-hover: #213830;
+  --rule: #d0c9b2;
+  --rule-strong: #a19b80;
+  --seyes-line: #c1bb9f;
+  --seyes-sub: #e4deca;
+  --seyes-focus: #dcdac2;
+  --margin: #a5382b;
+  --ok: #2d6844;
+  --on-status: #fbf8ee;
+  --ok-bg: #d5e0c6;
+  --bad-bg: #efd3c4;
+  --warn: #774700;
+  --warn-bg: #ebdba9;
+  --hl: #efd458;
+  --hl-top: 55%;
+  --skill-lesson: #2f4b3f;
+  --skill-listening: #2f5f93;
+  --skill-structures: #a2540f;
+  --skill-reading: #8a3565;
+  --skill-dictation: #1d6b6b;
+  --skill-vocab: #666412;
+  --on-skill: #fbf8ee;
+  --shadow: 0 6px 20px rgba(50, 46, 28, 0.2);
+  color-scheme: light;
+}
+
+/* Tối: a school slate, written on in chalk. True greys in three clear steps (frame, desk, page).
+   The main button is plain chalk, so hue is left to the subjects and the teacher's marks. */
+[data-theme="dark"] {
+  --cover: #161617;
+  --cover-ink: #e6e4de;
+  --cover-soft: #a3a19c;
+  --cover-line: #414142;
+  --paper: #202021;
+  --surface: #2d2d2e;
+  --ink: #e6e4de;
+  --ink-soft: #b1afa9;
+  --primary: #dedbd2;
+  --on-primary: #202021;
+  --btn-hover: #f3f1ea;
+  --rule: #424243;
+  --rule-strong: #7b7a78;
+  --seyes-line: #474749;
+  --seyes-sub: #343435;
+  --seyes-focus: #3b3b3c;
+  --margin: #ec9385;
+  --on-status: #202021;
+  --ok: #9cca9c;
+  --ok-bg: #2c4133;
+  --bad-bg: #4c2e2b;
+  --warn: #e6c973;
+  --warn-bg: #3b3627;
+  --hl: #e6c973; /* yellow chalk: drawn under the words, not over them */
+  --hl-top: 86%;
+  --skill-lesson: #e6e4de;
+  --skill-listening: #6ba3dc;
+  --skill-structures: #d38b3f;
+  --skill-reading: #d573aa;
+  --skill-dictation: #55b5a5;
+  --skill-vocab: #adbb57;
+  --on-skill: #202021;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+}
+
+:root {
   --dur-fast: 140ms;
   --dur-med: 220ms;
   --dur-slow: 520ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
   accent-color: var(--primary);
   --radius: 6px; /* controls */
   --sheet: 2px; /* paper is cut almost square */
@@ -67,71 +152,6 @@
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
-}
-
-/* Kraft-paper cover, cream pages. */
-:root[data-theme="sepia"] {
-  --cover: #5d3a2e;
-  --cover-soft: #e6d6c0;
-  --cover-line: #87604f;
-  --paper: #f5eedd;
-  --surface: #fdfaf2;
-  --ink: #2d241b;
-  --ink-soft: #6b5b49;
-  --primary: #5d3a2e;
-  --btn-hover: #462a20;
-  --rule: #dfd3bc;
-  --rule-strong: #bfb095;
-  --seyes-sub: #f1e9d8;
-  --seyes-focus: #e8dec8;
-  --margin: #ae382c;
-  --ok: #2c6d4f;
-  --ok-bg: #e5efe4;
-  --bad-bg: #f7e4df;
-  --warn: #874e00;
-  --warn-bg: #f7ead0;
-  --hl: #f6e27f;
-  --skill-lesson: #5d3a2e;
-  --shadow: 0 6px 20px rgba(74, 53, 37, 0.18);
-}
-
-/* A school slate: graphite pages in a darker frame, written on in chalk. The greys stay neutral
-   and the main button is plain chalk, so hue is left to the subject icons, the charts and the
-   teacher's marks. */
-:root[data-theme="dark"] {
-  --cover: #1d1f20;
-  --cover-ink: #eeebe2;
-  --cover-soft: #a9a79f;
-  --cover-line: #45474a;
-  --paper: #2a2c2d;
-  --surface: #333637;
-  --ink: #efece3;
-  --ink-soft: #b8b6ad;
-  --primary: #efece3;
-  --on-primary: #26282a;
-  --btn-hover: #ffffff;
-  --rule: #45484a;
-  --rule-strong: #7c7f82;
-  --seyes-sub: #383b3c;
-  --seyes-focus: #414546;
-  --margin: #f0988a;
-  --on-status: #26282a;
-  --ok: #a3d0a2;
-  --ok-bg: #34493c;
-  --bad-bg: #4d3431;
-  --warn: #ecd07a;
-  --warn-bg: #3f3b2e;
-  --hl: #ecd07a; /* yellow chalk: drawn under the words, not over them */
-  --hl-top: 86%;
-  --skill-lesson: #efece3;
-  --skill-listening: #5f9bd8;
-  --skill-structures: #cf8434;
-  --skill-reading: #d06aa4;
-  --skill-dictation: #4fb3a2;
-  --skill-vocab: #a9b84f;
-  --on-skill: #26282a;
-  --shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
-  color-scheme: dark;
 }
 
 [data-skill="lesson"] { --skill: var(--skill-lesson); }
@@ -196,16 +216,15 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   display: flex; flex-direction: column;
 }
 .sidebar :focus-visible, .mobile-header :focus-visible { outline-color: var(--cover-ink); outline-offset: -3px; }
-/* The white name label stuck on every French notebook; it stays white in all themes. */
+/* The white name label stuck on every French notebook; it is paper, so it follows the page. */
 .cover-label {
   display: grid; margin: 0 14px 16px 0; padding: 9px 14px;
-  background: #ffffff; color: #17244a; border-radius: 3px;
-  box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #c9312a;
+  background: var(--surface); color: var(--ink); border-radius: 3px;
+  box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px var(--margin);
 }
 :root[data-theme="dark"] .cover-label { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
-:root[data-theme="dark"] .cover-goal { border-color: var(--rule-strong); }
 .brand { font-family: var(--hand); font-size: 1rem; line-height: 2; white-space: nowrap; }
-.cover-goal { font-size: 0.8rem; border-top: 1px solid #c4cce6; padding-top: 4px; }
+.cover-goal { font-size: 0.8rem; border-top: 1px solid var(--rule-strong); padding-top: 4px; }
 .nav { display: flex; flex-direction: column; flex: 1; }
 .nav-group { display: flex; flex-direction: column; margin-bottom: 10px; }
 .nav-label { margin: 0 10px 2px; font-size: 0.8rem; color: var(--cover-soft); }
@@ -217,6 +236,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .nav a:hover { background: color-mix(in srgb, var(--cover-ink) 12%, transparent); }
 /* The open section is an index tab: it joins the page. */
 .nav a.active { background: var(--paper); color: var(--ink); font-weight: 600; }
+:root[data-theme="dark"] .nav a.active { background: var(--surface); }
 .main { padding: 40px 56px 80px; max-width: 864px; width: 100%; min-width: 0; margin-inline: auto; }
 .page-intro { color: var(--ink-soft); max-width: 62ch; }
 
@@ -535,11 +555,10 @@ button.danger { border-color: var(--margin); color: var(--margin); }
   --line: 2rem;
   padding: var(--line) 20px 0 calc(var(--gutter) + 20px);
   background-image:
-    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--seyes-line, var(--rule-strong)) calc(var(--line) - 1px), var(--seyes-line, var(--rule-strong)) var(--line)),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) - 1px), var(--seyes-line) calc(var(--line) - 1px), var(--seyes-line) var(--line)),
     repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--line) / 4 - 1px), var(--seyes-sub) calc(var(--line) / 4 - 1px), var(--seyes-sub) calc(var(--line) / 4));
 }
 :root[data-theme="dark"] .today-page { border-color: transparent; }
-:root[data-theme="dark"] .today-head { --seyes-line: var(--rule); }
 :root[data-theme="dark"] :is(.tasks, .tasks li + li) { border-color: var(--rule); }
 .today-date { font-family: var(--hand); font-size: 1.15rem; line-height: var(--line); margin: 0; width: fit-content; position: relative; top: 5px; /* onto the rule */ }
 .today-title { font-size: 2rem; line-height: var(--line); margin: var(--line) 0 0; padding-bottom: var(--line); }
@@ -1968,3 +1987,30 @@ span.ipa { margin: 0; }
 .sound-bars.on i:nth-child(3) { animation-duration: 360ms; }
 .sound-bars.on i:nth-child(4) { animation-duration: 640ms; }
 .sound-bars.on i:nth-child(5) { animation-duration: 480ms; }
+
+/* Theme picker: each choice is a small notebook in its own colours. */
+.theme-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.theme-picker button {
+  display: grid; gap: 2px; align-content: start; padding: 8px 8px 12px; text-align: left; box-shadow: none;
+  background: none; color: var(--ink); border: 1px solid var(--rule-strong);
+}
+.theme-picker button:hover:not(:disabled) { border-color: var(--primary); }
+.theme-picker button[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.theme-name { display: flex; align-items: center; gap: 6px; margin: 8px 4px 0; font-weight: 600; }
+.theme-when { margin: 0 4px; color: var(--ink-soft); font-size: var(--step--1); font-weight: 400; line-height: 1.4; }
+.theme-mini {
+  display: grid; grid-template-columns: 24% 1fr; height: 92px; overflow: hidden;
+  background: var(--cover); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 3px;
+}
+.theme-mini-page {
+  grid-column: 2; position: relative; padding: 9px 8px 0 24px; background: var(--surface);
+  font-family: var(--hand); font-size: 0.8rem; line-height: 24px; white-space: nowrap;
+  background-image: linear-gradient(90deg, transparent 15px, var(--margin) 15px 16px, transparent 16px),
+    repeating-linear-gradient(transparent 0 7px, var(--seyes-sub) 7px 8px, transparent 8px 15px, var(--seyes-sub) 15px 16px, transparent 16px 23px, var(--seyes-line) 23px 24px);
+}
+.theme-mini-page i { position: absolute; left: 24px; bottom: 12px; width: 44%; height: 14px; border-radius: 3px; background: var(--primary); }
+@media (max-width: 560px) {
+  .theme-picker { grid-template-columns: 1fr; }
+  .theme-picker button { grid-template-columns: 38% 1fr; column-gap: 8px; padding: 8px; }
+  .theme-mini { grid-row: 1 / 3; }
+}

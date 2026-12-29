@@ -6,9 +6,9 @@ export type Theme = 'light' | 'sepia' | 'dark'
 export const THEME_KEY = 'tcf_theme'
 
 export const THEME_COLORS: Record<Theme, string> = {
-  light: '#22408f',
-  sepia: '#5d3a2e',
-  dark: '#1d1f20',
+  light: '#c9daee',
+  sepia: '#2f4b3f',
+  dark: '#161617',
 }
 
 const listeners = new Set<(theme: Theme) => void>()

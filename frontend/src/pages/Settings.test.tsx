@@ -94,3 +94,13 @@ it('shows multi-user space sync card and switches profile by space code', async 
   expect(calls.find((c) => c.path === '/api/spaces/switch')?.body)
     .toMatchObject({ space_id: 'u_ccccdddd22' })
 })
+
+it('picks a theme by the light it suits and marks the chosen one', async () => {
+  stubFetch(200)
+  renderWithProviders(<Settings />)
+  const warm = await screen.findByRole('button', { name: /^Ấm/ })
+  await userEvent.click(warm)
+  expect(warm).toHaveAttribute('aria-pressed', 'true')
+  expect(document.documentElement.dataset.theme).toBe('sepia')
+  expect(screen.getByRole('button', { name: /^Sáng/ })).toHaveAttribute('aria-pressed', 'false')
+})

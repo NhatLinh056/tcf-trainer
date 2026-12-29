@@ -1,3 +1,4 @@
+import html from '../../index.html?raw'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applyTheme, getSavedTheme, subscribeTheme, THEME_COLORS, THEME_KEY } from './theme'
 
@@ -27,5 +28,11 @@ describe('theme helpers', () => {
     unsubscribe()
     applyTheme('light')
     expect(listener).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the browser bar the same colour in the boot script', () => {
+    for (const [theme, color] of Object.entries(THEME_COLORS)) {
+      expect(html).toContain(`${theme}: '${color}'`)
+    }
   })
 })
