@@ -66,7 +66,7 @@ export default function Flashcard({ entry, onRate }: { entry: VocabEntry; onRate
       {!flipped ? (
         <div className="actions">
           <button type="button" onClick={() => setFlipped(true)} autoFocus>Lật thẻ</button>
-          <span className="hint"><kbd className="kbd">Space</kbd> để lật</span>
+          <span className="hint key-hint"><kbd className="kbd">Space</kbd> để lật</span>
         </div>
       ) : (
         <>

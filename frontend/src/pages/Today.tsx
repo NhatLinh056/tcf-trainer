@@ -154,7 +154,7 @@ export default function Today() {
         </div>
         <p className={plannedTotal > 0 ? 'page-intro mb-12' : 'page-intro mb-0'}>
           {allDone
-            ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần bên trái.'
+            ? 'Xong hết bài hôm nay. Muốn luyện thêm thì chọn một phần trong mục Luyện.'
             : 'Mở bài chưa xong bên dưới hoặc bấm tiếp tục để vào học ngay.'}
         </p>
         {plannedTotal > 0 && (
@@ -196,11 +196,11 @@ export default function Today() {
         {visible.map((task) => {
           const complete = task.done >= task.planned
           return (
-            <li key={task.kind} className={complete ? 'complete' : undefined}>
+            <li key={task.kind} className={complete ? 'complete' : task === nextTask ? 'next' : undefined}>
               <Link to={routeFor(task)}>
                 <span className="task-title">
                   {complete && <IconCheckCircle size={15} className="task-done-icon" />}
-                  {task.title_vi}
+                  <span className="task-name">{task.title_vi}</span>
                 </span>
                 <span className="task-count">{task.done}/{task.planned}</span>
                 <span className="task-bar" aria-hidden="true">
@@ -212,7 +212,7 @@ export default function Today() {
         })}
       </ol>
       {visible.length === 0 && (
-        <p className="notice">Chưa có bài nào cho hôm nay. Hãy kiểm tra lại cài đặt hoặc chọn mục Luyện ở thanh bên.</p>
+        <p className="notice">Chưa có bài nào cho hôm nay. Hãy kiểm tra lại cài đặt hoặc chọn một phần trong mục Luyện.</p>
       )}
       {thin_sections.length > 0 && (
         <p className="notice">

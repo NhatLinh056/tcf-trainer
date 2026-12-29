@@ -80,7 +80,7 @@ uvicorn.Server(uvicorn.Config(app, log_level="error")).run(sockets=[sock])
   await click('Trang sau')
   await page.getByText(/^Trang 2 \//).waitFor()
   await el('nav a[href="/path"]').click()
-  await el('.unit.current a[href$="/checkpoint"]').click()
+  await el('.unit-now a[href$="/checkpoint"]').click()
   for (let i = 0; i < 10; i++) {
     await page.clock.fastForward(500)
     await el('.option').first().click()

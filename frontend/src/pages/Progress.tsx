@@ -102,7 +102,7 @@ function EloChart({ points, targetScore }: { points: EloPoint[]; targetScore: nu
     <figure className="elo-chart" aria-label="Biểu đồ Elo theo thời gian">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        role="img"
+        role="group"
         aria-label="Xu hướng điểm Elo 3 kỹ năng"
         onMouseLeave={() => setActiveDay(null)}
       >
@@ -299,7 +299,7 @@ export default function Progress() {
       {sections.length > 0 && (
         <>
           <h2>Theo từng kỹ năng (28 ngày)</h2>
-          <div className="cefr-gauges cefr-track" aria-label="Vị trí Elo theo khung CEFR">
+          <div className="cefr-gauges cefr-track" role="group" aria-label="Vị trí Elo theo khung CEFR">
             <div className="cefr-scale-labels" aria-hidden="true">
               {CEFR_BANDS.map((b) => <span key={b.label}>{b.label}</span>)}
             </div>

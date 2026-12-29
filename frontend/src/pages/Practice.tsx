@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import { FORMAT_NAMES, type PlanTask, type Section, SECTION_NAMES, themeName } from '../api/types'
-import { IconCheckCircle, IconMaximize2, IconMinimize2, IconRepeat } from '../components/Icons'
+import { IconCheckCircle, IconMaximize2, IconMinimize2, IconRepeat, IconSliders } from '../components/Icons'
 import QuestionCard from '../components/QuestionCard'
 import type { Reviewed } from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
@@ -69,7 +69,6 @@ export default function Practice() {
 function PracticeSession({ section, task }: { section: Section; task: PlanTask }) {
   const qc = useQueryClient()
   const { focused, toggleFocused } = useFocusMode()
-  const hasFormats = section === 'listening' || section === 'reading'
   const filtersQuery = useQuery({
     queryKey: ['practice-filters', section],
     queryFn: () => unwrap(api.GET('/api/practice/filters', {
@@ -87,6 +86,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<{ id: string; correct: boolean }[]>([])
   const [exam, setExam] = useState(false)
+  const [firstBatch, setFirstBatch] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
 
@@ -96,6 +96,8 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
     setBatch({ items, total })
     setIndex(0)
     setAnswers([])
+    setFirstBatch(false)
+    setPanelOpen(false)
   }
 
   async function fetchBatch(nextFilter: FilterState) {
@@ -172,17 +174,35 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
   const wrongIds = [...new Set(answers.filter((a) => !a.correct).map((a) => a.id))]
   const sessionPct = answers.length > 0 ? Math.round((correctCount / answers.length) * 100) : 0
 
+  const position = total - items.length + index + 1
+  const showIntro = firstBatch && !finished && position === 1
+  const examToggle = section === 'listening' && (
+    <label className="field inline">
+      <input type="checkbox" checked={exam} onChange={(e) => setExam(e.target.checked)} />
+      Chế độ thi thật (chỉ nghe một lần)
+    </label>
+  )
+
   return (
     <>
-      <header className="page-head">
+      <header className="page-head practice-head">
         <h1>{SECTION_NAMES[section]}</h1>
         <div className="page-head-meta">
           {!finished && items.length > 0 && answers.length > 0 && (
             <span className="score-pill">Đúng {correctCount}/{answers.length}</span>
           )}
           {!finished && items.length > 0 && (
-            <span className="counter">Câu {total - items.length + index + 1} / {total}</span>
+            <span className="counter">Câu {position} / {total}</span>
           )}
+          <button
+            type="button"
+            className="secondary small button-icon"
+            aria-expanded={panelOpen}
+            onClick={() => setPanelOpen((v) => !v)}
+          >
+            <IconSliders size={14} />
+            <span>Lọc</span>
+          </button>
           <button
             type="button"
             className="secondary small button-icon focus-toggle-btn"
@@ -196,44 +216,37 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
       </header>
       {!finished && total > 0 && (
         <span className="session-progress" aria-hidden="true">
-          <span style={{ width: `${Math.min(100, ((total - items.length + index) / total) * 100)}%` }} />
+          <span style={{ width: `${Math.min(100, ((position - 1) / total) * 100)}%` }} />
         </span>
       )}
-      <p className="page-intro">{INTRO[section]}</p>
+      {showIntro && (
+        <div className="practice-intro">
+          <p className="page-intro">{INTRO[section]}</p>
+          {!panelOpen && examToggle}
+        </div>
+      )}
 
-      <div className="format-bar" role="group" aria-label="Lọc theo dạng bài">
-        <button
-          type="button"
-          className={!customActive ? 'chip active' : 'chip'}
-          disabled={loadingMore}
-          onClick={() => void fetchBatch(EMPTY_FILTER)}
-        >
-          Bài hôm nay
-        </button>
-        {hasFormats && formats.map((f) => (
-          <button
-            key={f.value}
-            type="button"
-            className={active.format === f.value ? 'chip active' : 'chip'}
-            disabled={loadingMore}
-            onClick={() => void fetchBatch({ ...active, format: f.value })}
-          >
-            {FORMAT_NAMES[f.value] ?? f.value} ({f.count})
-          </button>
-        ))}
-        <button
-          type="button"
-          className={panelOpen ? 'chip active' : 'chip'}
-          aria-expanded={panelOpen}
-          onClick={() => setPanelOpen((v) => !v)}
-        >
-          Lọc nâng cao
-        </button>
-      </div>
-
-      {panelOpen && filters && (
-        <section className="filter-panel" aria-label="Bộ lọc luyện tập nâng cao">
-          <div className="filter-row">
+      {panelOpen && (
+        <section className="filter-panel" aria-label="Bộ lọc luyện tập">
+          {filtersQuery.isError && <p className="error">{filtersQuery.error.message}</p>}
+          {formats.length > 0 && (
+            <div className="format-bar" role="group" aria-label="Lọc theo dạng bài">
+              {formats.map((f) => (
+                <button
+                  key={f.value}
+                  type="button"
+                  className={active.format === f.value ? 'chip active' : 'chip'}
+                  aria-pressed={active.format === f.value}
+                  disabled={loadingMore}
+                  onClick={() => void fetchBatch({ ...active, format: f.value })}
+                >
+                  {FORMAT_NAMES[f.value] ?? f.value} ({f.count})
+                </button>
+              ))}
+            </div>
+          )}
+          {examToggle}
+          {filters && <div className="filter-row">
             <label>
               Cấp độ
               <select
@@ -285,46 +298,32 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
                 <option value={20}>20 câu</option>
               </select>
             </label>
-          </div>
+          </div>}
           <div className="actions">
             <button
               type="button"
-              disabled={loadingMore}
+              disabled={loadingMore || !filters}
               onClick={() => void fetchBatch(draft)}
             >
               Áp dụng lọc
             </button>
-            {customActive && (
-              <button
-                type="button"
-                className="secondary"
-                disabled={loadingMore}
-                onClick={() => void fetchBatch(EMPTY_FILTER)}
-              >
-                Về bài hôm nay
-              </button>
-            )}
           </div>
         </section>
       )}
 
       {customActive && (
-        <p className="hint">
-          Đang lọc: <strong>{filterSummary(active)}</strong> ({active.count} câu/lượt)
+        <p className="hint active-filter">
+          <span>Đang lọc: <strong>{filterSummary(active)}</strong> ({active.count} câu/lượt)</span>
+          <button type="button" className="link" disabled={loadingMore} onClick={() => void fetchBatch(EMPTY_FILTER)}>
+            Về bài hôm nay
+          </button>
         </p>
-      )}
-
-      {section === 'listening' && (
-        <label className="field inline">
-          <input type="checkbox" checked={exam} onChange={(e) => setExam(e.target.checked)} />
-          Chế độ thi thật (chỉ nghe một lần)
-        </label>
       )}
       {loadError && <p role="alert" className="error">{loadError}</p>}
 
       {total === 0 && !customActive && (
         <div className="notice">
-          Hôm nay chưa có bài cho phần này. Thử bấm Luyện thêm hoặc chọn bộ lọc nâng cao.
+          Hôm nay chưa có bài cho phần này. Thử bấm Luyện thêm hoặc mở Lọc để chọn bài khác.
         </div>
       )}
       {total === 0 && customActive && (

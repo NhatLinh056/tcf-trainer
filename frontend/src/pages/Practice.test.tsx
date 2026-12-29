@@ -32,6 +32,7 @@ it('resumes at the first unanswered question and skips the one answered in a les
     <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/structures',
   )
   expect(await screen.findByText('Je ___ ici.')).toBeInTheDocument()
+  expect(screen.queryByText(/Chọn từ hoặc cấu trúc đúng/)).not.toBeInTheDocument()
   expect(screen.getByText('Câu 2 / 3')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: /suis$/ }))
   await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
@@ -70,8 +71,13 @@ it('filters listening practice by selected format chip', async () => {
     <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/listening',
   )
   expect(await screen.findByText('Câu gốc')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Thông báo (4)' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Lọc' }))
   await userEvent.click(await screen.findByRole('button', { name: 'Thông báo (4)' }))
   expect(await screen.findByText('Thông báo sân bay')).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Hội thoại (12)' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Về bài hôm nay' }))
+  expect(await screen.findByText('Câu gốc')).toBeInTheDocument()
   expect(calls.some((c) => c.path === '/api/practice/next')).toBe(true)
 })
 
@@ -107,7 +113,7 @@ it('applies combined custom practice filters (level + status)', async () => {
     <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/structures',
   )
   expect(await screen.findByText('Câu ngữ pháp gốc')).toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: 'Lọc nâng cao' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Lọc' }))
   await userEvent.selectOptions(await screen.findByLabelText('Lọc cấp độ'), 'B2')
   await userEvent.selectOptions(screen.getByLabelText('Lọc trạng thái'), 'bookmarked')
   await userEvent.click(screen.getByRole('button', { name: 'Áp dụng lọc' }))
@@ -146,9 +152,11 @@ it('shows session score recap and lets the learner retry missed questions', asyn
   renderWithProviders(
     <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>, '/practice/structures',
   )
+  expect(await screen.findByText(/Chọn từ hoặc cấu trúc đúng/)).toBeInTheDocument()
   await userEvent.click(await screen.findByRole('button', { name: /a$/ }))
   await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
   expect(await screen.findByText('Đúng 1/1')).toBeInTheDocument()
+  expect(screen.queryByText(/Chọn từ hoặc cấu trúc đúng/)).not.toBeInTheDocument()
   await userEvent.click(await screen.findByRole('button', { name: /a$/ }))
   await userEvent.click(await screen.findByRole('button', { name: 'Câu tiếp' }))
   expect(await screen.findByText('1/2 câu đúng (50%)')).toBeInTheDocument()

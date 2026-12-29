@@ -60,7 +60,7 @@ it('renders Elo trend chart and readiness forecast when provided', async () => {
   renderWithProviders(<Progress />)
   expect(await screen.findByText(/Dự báo sẵn sàng thi/)).toBeInTheDocument()
   expect(screen.getByText(/dự kiến đạt sau khoảng 2 tuần/)).toBeInTheDocument()
-  expect(screen.getByRole('img', { name: /Xu hướng điểm Elo/ })).toBeInTheDocument()
+  expect(screen.getByRole('group', { name: /Xu hướng điểm Elo/ })).toBeInTheDocument()
 
   const { default: userEvent } = await import('@testing-library/user-event')
   const toggleListening = screen.getByRole('button', { name: 'Nghe' })

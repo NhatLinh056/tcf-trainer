@@ -277,14 +277,6 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
 
   const workPane = (
     <div className="question-work">
-      {(mode === 'practice' || mode === 'exam') && (
-        <BookmarkControl
-          key={`${q.id}-${q.bookmarked ? '1' : '0'}-${q.bookmark_note ?? ''}`}
-          questionId={q.id}
-          initialBookmarked={Boolean(q.bookmarked)}
-          initialNote={q.bookmark_note ?? ''}
-        />
-      )}
       {q.section === 'listening' && (
         <AudioPlayer key={q.id} src={q.audio_url}
           mode={mode === 'practice' || result ? 'practice' : 'exam'} replay={replay} />
@@ -298,8 +290,16 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
           </button>
         ))}
       </div>
+      {(mode === 'practice' || mode === 'exam') && (
+        <BookmarkControl
+          key={`${q.id}-${q.bookmarked ? '1' : '0'}-${q.bookmark_note ?? ''}`}
+          questionId={q.id}
+          initialBookmarked={Boolean(q.bookmarked)}
+          initialNote={q.bookmark_note ?? ''}
+        />
+      )}
       {mode === 'practice' && !result && (
-        <p className="hint mt-10">
+        <p className="hint key-hint">
           Phím tắt: <kbd className="kbd">1–4</kbd> hoặc <kbd className="kbd">A–D</kbd> chọn đáp án
           {q.section === 'listening' ? <>, <kbd className="kbd">R</kbd> nghe lại</> : null}.
         </p>

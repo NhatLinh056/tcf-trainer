@@ -78,7 +78,7 @@ export default function Settings() {
             {form.target_level === saved.target_level && thin.length > 0 && (
               <p className="notice">
                 Bộ đề ở mức {saved.target_level} còn ít bài cho phần: {thin.map((s) => SECTION_NAMES[s]).join(', ')}.
-                Bạn có thể luyện kết hợp thêm cấp độ lân cận ở mục Lọc nâng cao.
+                Bạn có thể luyện kết hợp thêm cấp độ lân cận bằng nút Lọc trong trang luyện.
               </p>
             )}
             <div className="field">

@@ -50,3 +50,22 @@ it('offers to skip a unit below the start level', async () => {
   expect(await screen.findByRole('link', { name: 'Kiểm tra để bỏ qua' }))
     .toHaveAttribute('href', '/path/a/checkpoint')
 })
+
+it('keeps only the level being studied open and rounds the pace up to whole units', async () => {
+  mockApi({
+    'GET /api/path': () => ({
+      start_level: 'B1', target_level: 'B1',
+      units: [unit('a', 'A2', 1, 'skippable'), unit('c', 'B1', 1, 'current'), unit('d', 'B1', 2, 'locked')],
+      pace: { units_left: 12, weeks_left: 6.7, per_week: 1.79, warning: null },
+    }),
+    'GET /api/grammar-notes': () => [],
+  })
+  renderWithProviders(<Routes><Route path="/path" element={<Path />} /></Routes>, '/path')
+  expect(await screen.findByText(/khoảng 2 unit mỗi tuần/)).toBeInTheDocument()
+  const section = (level: string) => screen.getByRole('heading', { name: level }).closest('details')
+  expect(section('A2')).not.toHaveAttribute('open')
+  expect(section('B1')).toHaveAttribute('open')
+  expect(screen.getByRole('link', { name: 'Làm bài kiểm tra' })).not.toHaveClass('secondary')
+  await userEvent.click(screen.getByRole('heading', { name: 'A2' }))
+  expect(screen.getByRole('link', { name: 'Kiểm tra để bỏ qua' })).toHaveClass('secondary')
+})

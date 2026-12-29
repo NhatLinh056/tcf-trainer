@@ -34,7 +34,7 @@ function CefrGauges({
   targetScore?: number
 }) {
   return (
-    <div className="cefr-gauges" aria-label="Thước điểm TCF 100–699">
+    <div className="cefr-gauges" role="group" aria-label="Thước điểm TCF 100–699">
       <div className="cefr-scale-labels" aria-hidden="true">
         {CEFR_BANDS.map((b) => (
           <span key={b.label}>{b.label}</span>

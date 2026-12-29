@@ -19,32 +19,50 @@ export default function Path() {
   const { start_level, target_level, units, pace } = path.data
   const titles = new Map((notes.data ?? []).map((n) => [n.id, n.title]))
   const levels = [...new Set(units.map((u) => u.level))]
+  const current = units.find((u) => u.status === 'current')
 
   return (
     <>
       <h1>Lộ trình</h1>
+      {current && (
+        <section className="unit-card unit-now">
+          <p className="muted">Unit đang học ({current.level}, {themeName(current.theme)})</p>
+          <h2 className="unit-title">{current.title_vi}</h2>
+          <div className="actions">
+            {current.grammar_note_ids.map((id) => (
+              <Link key={id} className="button secondary" to={`/knowledge/${id}`}>{titles.get(id) ?? id}</Link>
+            ))}
+            <Link className="button" to={`/path/${current.id}/checkpoint`}>Làm bài kiểm tra</Link>
+          </div>
+        </section>
+      )}
+      {pace.warning ? (
+        <p className="notice">{pace.warning}</p>
+      ) : pace.per_week !== null ? (
+        <p className="muted">
+          Còn {pace.units_left} unit, khoảng {Math.ceil(pace.per_week)} unit mỗi tuần trước 4 tuần thi thử.
+        </p>
+      ) : (
+        <p className="muted">Còn {pace.units_left} unit. Đặt ngày thi trong Cài đặt để xem nhịp học cần thiết.</p>
+      )}
       <p className="page-intro">
         Bắt đầu từ {start_level} (theo phần bạn yếu nhất), mục tiêu {target_level}. Mỗi unit gồm bài
         học ngữ pháp, bài luyện theo chủ đề và một bài kiểm tra 10 câu: đạt 80% thì qua unit.
       </p>
-      {pace.warning ? (
-        <p className="notice">{pace.warning}</p>
-      ) : pace.per_week !== null ? (
-        <p className="muted">Còn {pace.units_left} unit, khoảng {pace.per_week} unit mỗi tuần trước 4 tuần thi thử.</p>
-      ) : (
-        <p className="muted">Còn {pace.units_left} unit. Đặt ngày thi trong Cài đặt để xem nhịp học cần thiết.</p>
-      )}
       {units.length === 0 && <p className="notice">Chưa có lộ trình học nào được tải.</p>}
 
       {levels.map((level) => {
         const levelUnits = units.filter((u) => u.level === level)
         const doneCount = levelUnits.filter((u) => u.status === 'done').length
+        const skippable = levelUnits.filter((u) => u.status === 'skippable').length
         return (
-          <section key={level}>
-            <div className="level-heading-row">
+          <details key={level} className="path-level" open={level === current?.level}>
+            <summary>
               <h2 className="level-heading">{level}</h2>
-              <span className="muted num">{doneCount}/{levelUnits.length} unit đã xong</span>
-            </div>
+              <span className="muted num">
+                {doneCount}/{levelUnits.length} unit đã xong{skippable > 0 && `, ${skippable} có thể bỏ qua`}
+              </span>
+            </summary>
             <ol className="units units-timeline">
               {levelUnits.map((u) => (
                 <li key={u.id} className={`unit ${u.status}`}>
@@ -61,22 +79,17 @@ export default function Path() {
                         {u.status === 'done' && u.best_score !== null ? `, ${Math.round(u.best_score * 100)}%` : ''}
                       </span>
                     </div>
-                    <p className="muted">{themeName(u.theme)}</p>
-                    {(u.status === 'current' || u.status === 'skippable') && (
-                      <div className="actions">
-                        {u.status === 'current' && u.grammar_note_ids.map((id) => (
-                          <Link key={id} className="button secondary" to={`/knowledge/${id}`}>{titles.get(id) ?? id}</Link>
-                        ))}
-                        <Link className="button" to={`/path/${u.id}/checkpoint`}>
-                          {u.status === 'current' ? 'Làm bài kiểm tra' : 'Kiểm tra để bỏ qua'}
-                        </Link>
-                      </div>
-                    )}
+                    <div className="unit-foot">
+                      <span className="muted">{themeName(u.theme)}</span>
+                      {u.status === 'skippable' && (
+                        <Link className="button secondary small" to={`/path/${u.id}/checkpoint`}>Kiểm tra để bỏ qua</Link>
+                      )}
+                    </div>
                   </div>
                 </li>
               ))}
             </ol>
-          </section>
+          </details>
         )
       })}
     </>
