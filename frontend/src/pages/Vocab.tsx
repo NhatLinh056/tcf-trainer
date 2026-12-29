@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
-import type { VocabEntry } from '../api/types'
+import type { VocabCard, VocabEntry } from '../api/types'
 import Flashcard from '../components/Flashcard'
 import ListenType from '../components/ListenType'
 import PageSkeleton from '../components/Skeleton'
@@ -15,26 +15,38 @@ type Tab = 'review' | 'new' | 'book'
 function Review() {
   const qc = useQueryClient()
   const [listen, setListen] = useState(false)
-  const [doneIds, setDoneIds] = useState<string[]>([])
-  const queue = useQuery({ queryKey: ['vocab-review'], queryFn: () => unwrap(api.GET('/api/vocab/review')) })
+  const queue = useQuery({
+    queryKey: ['vocab-review'],
+    queryFn: () => unwrap(api.GET('/api/vocab/review', { params: { query: { limit: 1000 } } })),
+  })
+  // A card keeps its due date until it is graded, so this names one showing of one card.
+  const graded = useRef<string | null>(null)
   const rate = useMutation({
     mutationFn: (v: { entry_id: string; rating: number }) =>
       unwrap(api.POST('/api/vocab/review', { body: { ...v, day: localDay() } })),
     onSuccess: (_d, v) => {
-      setDoneIds((ids) => [...ids, v.entry_id])
+      qc.setQueryData<VocabCard[]>(['vocab-review'], (cards) => cards?.filter((c) => c.entry.id !== v.entry_id))
       void qc.invalidateQueries({ queryKey: ['today'] })
     },
+    onError: () => { graded.current = null },
   })
 
   if (queue.error) return <p role="alert" className="error">{queue.error.message}</p>
   if (!queue.data) return <PageSkeleton lines={4} />
-  const remaining = queue.data.filter((c) => !doneIds.includes(c.entry.id))
-  const current = remaining[0]
+  const current = queue.data[0]
+
+  /** Ignore a second key press or click that lands before the next card is on screen. */
+  function grade(card: VocabCard, rating: number) {
+    const showing = `${card.entry.id} ${card.due}`
+    if (graded.current === showing) return
+    graded.current = showing
+    rate.mutate({ entry_id: card.entry.id, rating })
+  }
 
   return (
     <>
       <div className="toolbar">
-        <span className="counter">{remaining.length} thẻ đến hạn</span>
+        <span className="counter">{queue.data.length} thẻ đến hạn</span>
         <label className="field inline m-0">
           <input type="checkbox" checked={listen} onChange={(e) => setListen(e.target.checked)} />
           Nghe rồi gõ
@@ -43,15 +55,18 @@ function Review() {
       {current ? (
         listen ? (
           <ListenType key={current.entry.id} entry={current.entry}
-            onResult={(ok) => rate.mutate({ entry_id: current.entry.id, rating: ok ? 3 : 1 })} />
+            onResult={(ok) => grade(current, ok ? 3 : 1)} />
         ) : (
           <Flashcard key={current.entry.id} entry={current.entry}
-            onRate={(rating) => rate.mutate({ entry_id: current.entry.id, rating })} />
+            onRate={(rating) => grade(current, rating)} />
         )
       ) : (
         <div className="done-box">
           <p>Hết thẻ đến hạn. Thẻ bạn chọn "Quên" sẽ quay lại sau vài phút.</p>
-          <button type="button" className="secondary" onClick={() => { setDoneIds([]); void queue.refetch() }}>
+          <button type="button" className="secondary" onClick={() => {
+            void queue.refetch()
+            void qc.invalidateQueries({ queryKey: ['review-counts'] })
+          }}>
             Kiểm tra lại
           </button>
         </div>

@@ -145,7 +145,7 @@ export default function Bookmarks() {
         query: {
           ...(section === 'all' ? {} : { section }),
           ...(level === 'all' ? {} : { level }),
-          limit: 200,
+          limit: 1000,
         },
       },
     })),

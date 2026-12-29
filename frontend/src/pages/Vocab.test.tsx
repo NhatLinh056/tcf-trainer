@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 import { mockApi, renderWithProviders } from '../test/utils'
@@ -89,4 +89,43 @@ it('shows IPA and lets the learner generate audio for a personal word', async ()
     .toHaveAttribute('href', '/api/vocab/export?format=tsv')
   expect(screen.getByRole('link', { name: 'Xuất CSV' }))
     .toHaveAttribute('href', '/api/vocab/export?format=csv')
+})
+
+const card = (id: string, fr: string) => ({
+  due: '2027-01-10T00:00:00Z',
+  entry: { ...words[0], id, fr, source: 'content', ipa: null },
+})
+
+it('grades a card once when the key is pressed twice', async () => {
+  const calls = mockApi({
+    'GET /api/vocab/review': () => [card('vo-1', 'le stage'), card('vo-2', 'la grève')],
+    'POST /api/vocab/review': () => ({ next_due: '2027-01-14T00:00:00Z' }),
+  })
+  renderWithProviders(<Vocab />, '/vocab')
+  await userEvent.click(await screen.findByRole('button', { name: 'Lật thẻ' }))
+  fireEvent.keyDown(window, { key: '3' })
+  fireEvent.keyDown(window, { key: '3' })
+  expect(await screen.findByText('la grève')).toBeInTheDocument()
+  expect(screen.getByText('1 thẻ đến hạn')).toBeInTheDocument()
+  expect(calls.filter((c) => c.method === 'POST').map((c) => c.body))
+    .toEqual([expect.objectContaining({ entry_id: 'vo-1', rating: 3 })])
+})
+
+it('lets the learner grade again after a failed save', async () => {
+  let fail = true
+  const calls = mockApi({
+    'GET /api/vocab/review': () => [card('vo-1', 'le stage')],
+    'POST /api/vocab/review': () => {
+      if (fail) throw new Error('mất mạng')
+      return { next_due: '2027-01-14T00:00:00Z' }
+    },
+  })
+  renderWithProviders(<Vocab />, '/vocab')
+  await userEvent.click(await screen.findByRole('button', { name: 'Lật thẻ' }))
+  await userEvent.click(screen.getByRole('button', { name: /^Nhớ/ }))
+  expect(await screen.findByText('mất mạng')).toBeInTheDocument()
+  fail = false
+  await userEvent.click(screen.getByRole('button', { name: /^Nhớ/ }))
+  expect(await screen.findByText(/Hết thẻ đến hạn/)).toBeInTheDocument()
+  expect(calls.filter((c) => c.method === 'POST')).toHaveLength(2)
 })

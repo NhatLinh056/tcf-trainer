@@ -61,3 +61,18 @@ it('filters mistakes with quick search input', async () => {
   expect(screen.getByText('Où va le train ?')).toBeInTheDocument()
   expect(screen.queryByText('Il faut que tu ___ ici.')).not.toBeInTheDocument()
 })
+
+it('asks for every mistake instead of silently stopping at 50', async () => {
+  let limit = 0
+  mockApi({
+    'GET /api/practice/mistakes': (url) => {
+      limit = Number(url.searchParams.get('limit'))
+      return Array.from({ length: Math.min(limit, 130) }, (_, i) => ({
+        question_id: `st-${i}`, section: 'structures', level: 'B1', topic: 'temps', format: null,
+        prompt: `Phrase ${i}`, wrong_count: 1, last_day: '2027-01-09', grammar_note_id: null, grammar_note_title: null,
+      }))
+    },
+  })
+  renderWithProviders(<Mistakes />, '/mistakes')
+  expect(await screen.findByRole('button', { name: 'Luyện lại 130 câu sai' })).toBeInTheDocument()
+})

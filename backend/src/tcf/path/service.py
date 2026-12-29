@@ -8,6 +8,7 @@ starting level can be skipped by passing their checkpoint.
 import random
 from dataclasses import dataclass
 from datetime import date
+from math import ceil
 from typing import Literal
 
 from fastapi import HTTPException
@@ -130,7 +131,7 @@ def pace(session: Session, day: date) -> Pace:
     per_week = round(units_left / weeks_left, 2)
     warning = None
     if per_week > MAX_UNITS_PER_WEEK:
-        warning = (f"Cần khoảng {per_week:g} unit mỗi tuần, nhiều hơn mức khuyên dùng "
+        warning = (f"Cần khoảng {ceil(per_week)} unit mỗi tuần, nhiều hơn mức khuyên dùng "
                    f"({MAX_UNITS_PER_WEEK}). Hãy tăng thời gian học mỗi ngày hoặc hạ "
                    "trình độ mục tiêu.")
     return Pace(units_left, weeks_left, per_week, warning)

@@ -276,7 +276,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 200,
+              "maximum": 1000,
               "minimum": 1,
               "default": 100,
               "title": "Limit"
@@ -895,7 +895,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 100,
+              "maximum": 1000,
               "minimum": 1,
               "default": 30,
               "title": "Limit"
@@ -923,6 +923,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/review-counts": {
+      "get": {
+        "tags": [
+          "practice"
+        ],
+        "summary": "Review Counts",
+        "description": "Sizes of the due-card, mistake and bookmark lists, for the menu badges.",
+        "operationId": "review_counts_api_review_counts_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewCountsOut"
                 }
               }
             }
@@ -6341,6 +6363,29 @@
           "prompt"
         ],
         "title": "RelatedQuestionOut"
+      },
+      "ReviewCountsOut": {
+        "properties": {
+          "vocab": {
+            "type": "integer",
+            "title": "Vocab"
+          },
+          "mistakes": {
+            "type": "integer",
+            "title": "Mistakes"
+          },
+          "bookmarks": {
+            "type": "integer",
+            "title": "Bookmarks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vocab",
+          "mistakes",
+          "bookmarks"
+        ],
+        "title": "ReviewCountsOut"
       },
       "ReviewData": {
         "properties": {

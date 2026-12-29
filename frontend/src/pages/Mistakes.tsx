@@ -33,7 +33,7 @@ export default function Mistakes() {
         query: {
           ...(section === 'all' ? {} : { section }),
           include_fixed: includeFixed,
-          limit: 50,
+          limit: 1000,
         },
       },
     })),

@@ -343,6 +343,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/review-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Review Counts
+         * @description Sizes of the due-card, mistake and bookmark lists, for the menu badges.
+         */
+        get: operations["review_counts_api_review_counts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/practice/conjugation/reference": {
         parameters: {
             query?: never;
@@ -2224,6 +2244,15 @@ export interface components {
              */
             bookmark_note: string;
         };
+        /** ReviewCountsOut */
+        ReviewCountsOut: {
+            /** Vocab */
+            vocab: number;
+            /** Mistakes */
+            mistakes: number;
+            /** Bookmarks */
+            bookmarks: number;
+        };
         /** ReviewData */
         ReviewData: {
             /** Entry Id */
@@ -3167,6 +3196,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    review_counts_api_review_counts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReviewCountsOut"];
                 };
             };
         };

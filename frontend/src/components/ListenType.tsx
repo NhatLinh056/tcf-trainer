@@ -2,7 +2,7 @@ import { type FormEvent, useRef, useState } from 'react'
 import type { VocabEntry } from '../api/types'
 import { useCtrlTap } from '../lib/ctrlTap'
 import { sameWord, speak } from '../lib/french'
-import { insertAtCursor } from '../lib/insertAtCursor'
+import { typeIntoField } from '../lib/insertAtCursor'
 import AccentKeyboard from './AccentKeyboard'
 
 /** Hear the word, type it. A wrong spelling counts as "forgotten". */
@@ -17,15 +17,7 @@ export default function ListenType({ entry, onResult }: { entry: VocabEntry; onR
 
   function insert(char: string) {
     if (checked !== null) return
-    const el = input.current
-    const start = el?.selectionStart ?? typed.length
-    const end = el?.selectionEnd ?? typed.length
-    const next = insertAtCursor(typed, start, end, char)
-    setTyped(next.value)
-    requestAnimationFrame(() => {
-      el?.focus()
-      el?.setSelectionRange(next.caret, next.caret)
-    })
+    typeIntoField(input.current, typed, char, setTyped)
   }
 
   function check(event: FormEvent) {
@@ -43,7 +35,7 @@ export default function ListenType({ entry, onResult }: { entry: VocabEntry; onR
               Giọng máy
             </button>
           )}
-          <span className="hint">Ctrl: nghe lại</span>
+          <span className="hint key-hint">Ctrl: nghe lại</span>
         </div>
         <div className="field mt-16">
           <label htmlFor="listen-type">Từ bạn nghe được</label>

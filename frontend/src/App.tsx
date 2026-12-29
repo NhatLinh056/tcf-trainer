@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { api, unwrap } from './api/client'
 import { useProfile } from './api/hooks'
+import type { ReviewCounts } from './api/types'
 import {
   IconAlertCircle,
   IconBook,
@@ -71,6 +72,24 @@ const NAV = [
   ] },
 ]
 
+/** Red means "something to review". Saved questions are only a collection, so theirs is grey. */
+const BADGES: Record<string, { key: keyof ReviewCounts; label: string; quiet?: boolean }> = {
+  '/vocab': { key: 'vocab', label: 'thẻ đến hạn' },
+  '/mistakes': { key: 'mistakes', label: 'câu cần ôn' },
+  '/bookmarks': { key: 'bookmarks', label: 'câu đã lưu', quiet: true },
+}
+
+function NavBadge({ to, counts }: { to: string; counts: ReviewCounts | undefined }) {
+  const badge = BADGES[to]
+  const count = badge && counts ? counts[badge.key] : 0
+  if (!badge || !count) return null
+  return (
+    <span className={badge.quiet ? 'nav-badge quiet' : 'nav-badge'} aria-label={`${count} ${badge.label}`}>
+      {count}
+    </span>
+  )
+}
+
 const THEME_OPTIONS = [
   { id: 'light', label: 'Sáng', Icon: IconSun },
   { id: 'sepia', label: 'Ấm', Icon: IconBook },
@@ -123,30 +142,13 @@ function AppShell() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [drawerOpen])
 
-  const dueVocab = useQuery({
-    queryKey: ['vocab-review'],
-    queryFn: () => unwrap(api.GET('/api/vocab/review')),
+  const counts = useQuery({
+    queryKey: ['review-counts'],
+    queryFn: () => unwrap(api.GET('/api/review-counts')),
     enabled: ready,
     retry: false,
-  })
-  const mistakes = useQuery({
-    queryKey: ['mistakes', 'all', false],
-    queryFn: () => unwrap(api.GET('/api/practice/mistakes', { params: { query: { limit: 100 } } })),
-    enabled: ready,
-    retry: false,
-  })
-  const bookmarks = useQuery({
-    queryKey: ['bookmarks', 'all', 'all'],
-    queryFn: () => unwrap(api.GET('/api/bookmarks', { params: { query: { limit: 200 } } })),
-    enabled: ready,
-    retry: false,
-  })
-  const badges: Record<string, number> = {
-    '/vocab': Array.isArray(dueVocab.data) ? dueVocab.data.length : 0,
-    '/mistakes': Array.isArray(mistakes.data) ? mistakes.data.length : 0,
-    '/bookmarks': Array.isArray(bookmarks.data) ? bookmarks.data.length : 0,
-  }
-  const moreBadge = (badges['/mistakes'] ?? 0) + (badges['/bookmarks'] ?? 0)
+    refetchOnWindowFocus: true, // cards fall due while the app sits in the background
+  }).data
   const inPractice = location.pathname.startsWith('/practice')
 
   if (profile.isError) {
@@ -200,18 +202,15 @@ function AppShell() {
               {NAV.map(({ group, items }) => (
                 <div key={group} className="nav-group">
                   <p className="nav-label">{group}</p>
-                  {items.map(({ to, label, Icon }) => {
-                    const count = badges[to] ?? 0
-                    return (
-                      <NavLink key={to} to={to} end={to === '/'}>
-                        <span className="nav-item-label">
-                          <Icon size={15} />
-                          <span>{label}</span>
-                        </span>
-                        {count > 0 && <span className="nav-badge" aria-label={`${count} mục cần ôn`}>{count}</span>}
-                      </NavLink>
-                    )
-                  })}
+                  {items.map(({ to, label, Icon }) => (
+                    <NavLink key={to} to={to} end={to === '/'}>
+                      <span className="nav-item-label">
+                        <Icon size={15} />
+                        <span>{label}</span>
+                      </span>
+                      <NavBadge to={to} counts={counts} />
+                    </NavLink>
+                  ))}
                 </div>
               ))}
               <div className="nav-footer">
@@ -297,7 +296,7 @@ function AppShell() {
             <NavLink to="/vocab" onClick={() => setDrawerOpen(false)}>
               <span className="mobile-icon-wrap">
                 <IconLayers size={18} />
-                {(badges['/vocab'] ?? 0) > 0 && <span className="mobile-dot" aria-hidden="true" />}
+                {Boolean(counts?.vocab) && <span className="mobile-dot" aria-hidden="true" />}
               </span>
               <span>Từ vựng</span>
             </NavLink>
@@ -314,7 +313,7 @@ function AppShell() {
             >
               <span className="mobile-icon-wrap">
                 <IconMoreHorizontal size={18} />
-                {moreBadge > 0 && <span className="mobile-dot" aria-hidden="true" />}
+                {Boolean(counts?.mistakes) && <span className="mobile-dot" aria-hidden="true" />}
               </span>
               <span>Thêm</span>
             </button>
@@ -346,18 +345,15 @@ function AppShell() {
                     <div key={group} className="drawer-group">
                       <p className="nav-label">{group}</p>
                       <div className="drawer-grid">
-                        {items.map(({ to, label, Icon }) => {
-                          const count = badges[to] ?? 0
-                          return (
-                            <NavLink key={to} to={to} end={to === '/'} onClick={() => setDrawerOpen(false)}>
-                              <span className="nav-item-label">
-                                <Icon size={15} />
-                                <span>{label}</span>
-                              </span>
-                              {count > 0 && <span className="nav-badge">{count}</span>}
-                            </NavLink>
-                          )
-                        })}
+                        {items.map(({ to, label, Icon }) => (
+                          <NavLink key={to} to={to} end={to === '/'} onClick={() => setDrawerOpen(false)}>
+                            <span className="nav-item-label">
+                              <Icon size={15} />
+                              <span>{label}</span>
+                            </span>
+                            <NavBadge to={to} counts={counts} />
+                          </NavLink>
+                        ))}
                       </div>
                     </div>
                   ))}

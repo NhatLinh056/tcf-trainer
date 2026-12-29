@@ -136,6 +136,10 @@ def test_pace_warns_above_two_per_week(session: Session) -> None:
     p = pace(session, DAY)
     assert p.per_week == 4
     assert p.warning is not None and "4" in p.warning
+    profile.exam_date = DAY + timedelta(days=7 * 4 + 9)
+    p = pace(session, DAY)
+    assert p.per_week == 3.1
+    assert p.warning is not None and "khoảng 4 unit mỗi tuần" in p.warning
 
 
 @pytest.mark.usefixtures("course")

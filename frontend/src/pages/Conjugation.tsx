@@ -6,7 +6,7 @@ import AccentKeyboard from '../components/AccentKeyboard'
 import { IconCheckCircle, IconRepeat } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
 import { normalizeFr, speak } from '../lib/french'
-import { insertAtCursor } from '../lib/insertAtCursor'
+import { typeIntoField } from '../lib/insertAtCursor'
 
 const TENSES = [
   { id: '', label: 'Tất cả thì' },
@@ -85,15 +85,7 @@ export default function Conjugation() {
 
   function insert(char: string) {
     if (checked !== null) return
-    const el = inputRef.current
-    const start = el?.selectionStart ?? typed.length
-    const end = el?.selectionEnd ?? typed.length
-    const next = insertAtCursor(typed, start, end, char)
-    setTyped(next.value)
-    requestAnimationFrame(() => {
-      el?.focus()
-      el?.setSelectionRange(next.caret, next.caret)
-    })
+    typeIntoField(inputRef.current, typed, char, setTyped)
   }
 
   const list = retryQueue ?? drills.data ?? []

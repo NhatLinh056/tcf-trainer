@@ -11,7 +11,7 @@ import { IconCheckCircle, IconRepeat } from '../components/Icons'
 import MarksView from '../components/MarksView'
 import PageSkeleton from '../components/Skeleton'
 import { useCtrlTap } from '../lib/ctrlTap'
-import { insertAtCursor } from '../lib/insertAtCursor'
+import { typeIntoField } from '../lib/insertAtCursor'
 import { licenceInfo } from '../lib/licence'
 import { localDay } from '../lib/today'
 
@@ -109,16 +109,7 @@ function ClozeExercise({
   function insert(char: string) {
     if (ended) return
     const i = activeBlank.current
-    const el = inputRefs.current[i]
-    const current = currentAnswers[i] ?? ''
-    const start = el?.selectionStart ?? current.length
-    const end = el?.selectionEnd ?? current.length
-    const next = insertAtCursor(current, start, end, char)
-    setBlank(i, next.value)
-    requestAnimationFrame(() => {
-      el?.focus()
-      el?.setSelectionRange(next.caret, next.caret)
-    })
+    typeIntoField(inputRefs.current[i], currentAnswers[i] ?? '', char, (value) => setBlank(i, value))
   }
 
   function submit() {
@@ -359,15 +350,7 @@ function Exercise({
   const ended = result?.expected != null
 
   function insert(char: string) {
-    const el = box.current
-    const start = el?.selectionStart ?? typed.length
-    const end = el?.selectionEnd ?? typed.length
-    const next = insertAtCursor(typed, start, end, char)
-    setTyped(next.value)
-    requestAnimationFrame(() => {
-      el?.focus()
-      el?.setSelectionRange(next.caret, next.caret)
-    })
+    typeIntoField(box.current, typed, char, setTyped)
   }
 
   function submit() {
