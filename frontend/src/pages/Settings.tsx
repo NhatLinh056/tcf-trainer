@@ -11,9 +11,9 @@ import { useTheme } from '../lib/theme'
 import { localDay } from '../lib/today'
 
 const THEME_CHOICES = [
-  { id: 'light', label: 'Sáng', Icon: IconSun },
-  { id: 'sepia', label: 'Giấy ấm', Icon: IconBook },
-  { id: 'dark', label: 'Tối', Icon: IconMoon },
+  { id: 'light', label: 'Sáng', when: 'Ban ngày, phòng đủ sáng', Icon: IconSun },
+  { id: 'sepia', label: 'Ấm', when: 'Đọc lâu, dưới đèn vàng', Icon: IconBook },
+  { id: 'dark', label: 'Tối', when: 'Học khuya, phòng tối', Icon: IconMoon },
 ] as const
 
 export default function Settings() {
@@ -113,18 +113,15 @@ export default function Settings() {
 
         <section className="settings-card">
           <h2>Giao diện</h2>
-          <p className="hint">Mặc định tự nhận theo chế độ Sáng/Tối của hệ điều hành khi mở lần đầu.</p>
-          <div className="format-bar" role="group" aria-label="Chế độ màu">
-            {THEME_CHOICES.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                className={theme === id ? 'chip active button-icon' : 'chip button-icon'}
-                aria-pressed={theme === id}
-                onClick={() => setTheme(id)}
-              >
-                <Icon size={14} />
-                <span>{label}</span>
+          <p className="hint">Chọn theo ánh sáng chỗ bạn ngồi học.</p>
+          <div className="theme-picker" role="group" aria-label="Chế độ màu">
+            {THEME_CHOICES.map(({ id, label, when, Icon }) => (
+              <button key={id} type="button" aria-pressed={theme === id} onClick={() => setTheme(id)}>
+                <span className="theme-mini" data-theme={id} aria-hidden="true">
+                  <span className="theme-mini-page">Bonjour<i /></span>
+                </span>
+                <span className="theme-name"><Icon size={14} />{label}</span>
+                <span className="theme-when">{when}</span>
               </button>
             ))}
           </div>
