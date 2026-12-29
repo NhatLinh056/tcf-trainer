@@ -24,6 +24,9 @@ its source page, licence and retrieval date:
 
 - `content/reading/service-public-*.yaml`: adapted from Service-Public.gouv.fr / DILA,
   Licence Ouverte 2.0 (Etalab).
+- `content/*/official-sources.yaml`: listening scripts, dictations and texts written from the
+  facts on Service-Public.gouv.fr / DILA and info.gouv.fr (Service d'information du
+  Gouvernement) pages, Licence Ouverte 2.0 (Etalab). Characters and situations are invented.
 - `content/reading/wikinews.yaml`: adapted from French Wikinews articles by Wikinews
   contributors, CC BY-SA 4.0. Each item links the exact article revision. Because of the
   share-alike clause, that file as a whole (texts, questions, explanations) is shared

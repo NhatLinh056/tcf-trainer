@@ -101,9 +101,9 @@ The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
 |---|---|
 | Grammar lessons | 30, each with 3 spoken examples, common mistakes and 3 quick checks, plus 7 TCF tips |
 | Structures questions | about 250, at least 8 per grammar lesson |
-| Listening questions | 260 (A2 65, B1 120, B2 55, C1 20), including 20 extended B1 dialogues using Piper |
-| Reading texts | 135 (A2 20, B1 53, B2 49, C1 13): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
-| Dictations | 60 (A2 23, B1 24, B2 9, C1 4), of which 6 recorded by a real speaker (Tatoeba) |
+| Listening questions | 288 (A2 73, B1 134, B2 61, C1 20), including 20 extended B1 dialogues using Piper |
+| Reading texts | 140 (A2 22, B1 56, B2 49, C1 13): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
+| Dictations | 66 (A2 23, B1 28, B2 11, C1 4), of which 6 recorded by a real speaker (Tatoeba) |
 | Vocabulary | about 600 words by theme; 563 also recorded by real speakers (Lingua Libre) |
 | Mock exams | Forms A, B and C, each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
 

@@ -1,0 +1,135 @@
+# Texts adapted (shortened and reworded) from official French government pages,
+# Licence Ouverte 2.0 (Etalab). Questions and explanations are original.
+kind: reading
+items:
+  - id: re-a2-0036
+    level: A2
+    topic: transports
+    format: notice
+    title: "À vélo, roulez en sécurité"
+    source: {name: "Service-Public.gouv.fr / DILA (page du 10/06/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34169", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Votre vélo doit avoir deux freins, une sonnette et des lumières : blanche ou jaune à l'avant, rouge à l'arrière.
+      Le casque est obligatoire pour les enfants de moins de 12 ans, aussi quand ils sont passagers. Pour les autres, il est conseillé.
+      La nuit, hors de la ville, vous devez porter un gilet de haute visibilité.
+      Un adulte qui accompagne un enfant sans casque peut payer une amende de 135 euros.
+    questions:
+      - id: re-a2-0036-q1
+        prompt: "Pour qui le casque est-il obligatoire ?"
+        options: ["Pour un garçon de 13 ans", "Pour tous les adultes", "Pour un enfant de 8 ans", "Pour les passagers adultes"]
+        answer: 2
+        evidence: "Le casque est obligatoire pour les enfants de moins de 12 ans"
+        explanation_vi: "Mũ bắt buộc với trẻ dưới 12 tuổi; từ 12 tuổi trở lên chỉ là khuyến khích (« conseillé »)."
+      - id: re-a2-0036-q2
+        prompt: "Quand faut-il porter un gilet de haute visibilité ?"
+        options: ["Le jour, en ville", "Toujours, avec un enfant", "Quand il fait froid", "La nuit, à la campagne"]
+        answer: 3
+        evidence: "La nuit, hors de la ville, vous devez porter un gilet de haute visibilité."
+        explanation_vi: "« Hors de la ville » là ngoài khu dân cư, vậy đáp án đúng là ban đêm ở vùng quê."
+
+  - id: re-a2-0037
+    level: A2
+    topic: environnement
+    format: notice
+    title: "Le compost de l'immeuble"
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 03/06/2025)", url: "https://www.info.gouv.fr/actualite/vos-questions-sur-le-tri-des-biodechets-et-le-compost", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Dans le bac à compost, vous pouvez mettre : les épluchures de fruits et de légumes, le marc de café, les sachets de thé, les coquilles d'œufs et les fleurs fanées.
+      Ne mettez pas de sacs en plastique, même « biodégradables ».
+      Coupez les déchets en petits morceaux. Ajoutez ensuite des feuilles mortes ou du carton : le compost ne sentira pas mauvais.
+      Au printemps, vous pourrez utiliser le compost pour vos plantes.
+    questions:
+      - id: re-a2-0037-q1
+        prompt: "Qu'est-ce qu'on ne peut pas mettre dans le bac ?"
+        options: ["Un sachet de thé", "Une fleur fanée", "Un sac biodégradable", "Une coquille d'œuf"]
+        answer: 2
+        evidence: "Ne mettez pas de sacs en plastique, même « biodégradables »."
+        explanation_vi: "Túi nhựa bị cấm, kể cả loại « biodégradable » (phân hủy sinh học)."
+      - id: re-a2-0037-q2
+        prompt: "Pourquoi faut-il ajouter des feuilles mortes ?"
+        options: ["Pour nourrir les animaux", "Pour nettoyer le jardin", "Pour fermer le bac", "Pour éviter les mauvaises odeurs"]
+        answer: 3
+        evidence: "le compost ne sentira pas mauvais"
+        explanation_vi: "Thêm lá khô hoặc bìa cứng để đống ủ không bốc mùi."
+
+  - id: re-b1-0084
+    level: B1
+    topic: technologie
+    format: article
+    title: "Téléphone volé : les bons réflexes"
+    source: {name: "Service-Public.gouv.fr / DILA (page du 27/11/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34123", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      On vient de vous voler votre téléphone ? Commencez par le localiser à l'aide d'une application. Si vous le retrouvez ainsi, n'allez pas le chercher vous-même : prévenez la police ou la gendarmerie.
+      Changez ensuite vos mots de passe et demandez à votre opérateur de suspendre la ligne. Les appels passés par le voleur avant votre déclaration vous seront facturés.
+      Déposez aussi une plainte, au commissariat ou, si vous ne connaissez pas l'auteur du vol, en ligne. Votre assureur vous la demandera. Attention : beaucoup de contrats ne remboursent que les vols avec violence.
+      Enfin, sachez que le vol de l'appareil ne permet pas de mettre fin à votre abonnement avant la date prévue.
+    questions:
+      - id: re-b1-0084-q1
+        prompt: "Que faut-il faire si l'on découvre où se trouve le téléphone ?"
+        options: ["Aller le récupérer rapidement", "Appeler directement le voleur", "Avertir les forces de l'ordre", "Désactiver l'application"]
+        answer: 2
+        evidence: "n'allez pas le chercher vous-même : prévenez la police ou la gendarmerie"
+        explanation_vi: "Không tự đi lấy lại; phải báo cảnh sát hoặc hiến binh (« forces de l'ordre »)."
+      - id: re-b1-0084-q2
+        prompt: "Que dit le texte sur l'assurance ?"
+        options: ["Elle ne couvre pas tous les vols.", "Elle rembourse les appels du voleur.", "Elle remplace la plainte au commissariat.", "Elle est comprise dans l'abonnement."]
+        answer: 0
+        evidence: "beaucoup de contrats ne remboursent que les vols avec violence"
+        explanation_vi: "Nhiều hợp đồng chỉ bồi thường khi bị cướp có bạo lực, tức là không phải vụ trộm nào cũng được trả."
+      - id: re-b1-0084-q3
+        prompt: "Que devient l'abonnement après le vol ?"
+        options: ["Il s'arrête automatiquement.", "Il devient gratuit.", "Il continue normalement.", "Il passe à l'assureur."]
+        answer: 2
+        evidence: "le vol de l'appareil ne permet pas de mettre fin à votre abonnement avant la date prévue"
+        explanation_vi: "Mất máy không phải lý do để chấm dứt hợp đồng thuê bao trước hạn."
+
+  - id: re-b1-0085
+    level: B1
+    topic: santé
+    format: article
+    title: "Donner son sang : comment ça se passe ?"
+    source: {name: "Service-Public.gouv.fr / DILA (page du 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2376", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Toute personne majeure, en bonne santé et pesant au moins 50 kilos peut donner son sang. Après 60 ans, il faut l'accord du médecin pour un premier don.
+      Avant le prélèvement, vous remplissez un questionnaire, puis vous parlez avec un professionnel de santé. Cet entretien est confidentiel.
+      Le prélèvement ne dure que huit à dix minutes, mais comptez entre quarante-cinq minutes et une heure en tout. Une collation vous est ensuite offerte.
+      Il faut attendre au moins huit semaines entre deux dons. Un homme peut donner jusqu'à six fois par an, une femme jusqu'à quatre fois. Le don n'est pas payé.
+      Si vous avez de la fièvre dans les quinze jours qui suivent, contactez l'Établissement français du sang.
+    questions:
+      - id: re-b1-0085-q1
+        prompt: "Que se passe-t-il juste avant le prélèvement ?"
+        options: ["On a un entretien privé.", "On reçoit un repas léger.", "On signe un contrat payé.", "On attend quinze jours."]
+        answer: 0
+        evidence: "vous parlez avec un professionnel de santé. Cet entretien est confidentiel."
+        explanation_vi: "Trước khi lấy máu có buổi trao đổi riêng, bảo mật. Bữa ăn nhẹ là sau đó."
+      - id: re-b1-0085-q2
+        prompt: "Une femme a donné son sang il y a un mois. Que doit-elle faire ?"
+        options: ["Donner à nouveau dès maintenant", "Demander l'accord d'un médecin", "Patienter avant un nouveau don", "Attendre l'année suivante"]
+        answer: 2
+        evidence: "Il faut attendre au moins huit semaines entre deux dons."
+        explanation_vi: "Hai lần hiến phải cách nhau ít nhất tám tuần; mới một tháng nên cần chờ thêm."
+
+  - id: re-b1-0086
+    level: B1
+    topic: consommation
+    format: article
+    title: "Mon colis n'arrive pas"
+    source: {name: "Service-Public.gouv.fr / DILA (page du 18/12/2024)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A17930", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Un vendeur en ligne doit respecter la date de livraison annoncée au moment de la commande. S'il n'en a indiqué aucune, il dispose de trente jours au maximum.
+      En cas de retard, demandez d'abord une nouvelle date. Si elle n'est pas respectée non plus, vous pouvez exiger d'être remboursé sous quatorze jours.
+      Votre colis arrive abîmé ? Notez le problème sur le bon de livraison et prenez des photos. Confirmez ensuite vos remarques au transporteur par lettre recommandée, dans les trois jours, et informez le vendeur.
+      Dans tous les cas, conservez la preuve de votre achat et vos échanges écrits.
+    questions:
+      - id: re-b1-0086-q1
+        prompt: "Quelle est la première chose à faire en cas de retard ?"
+        options: ["Exiger un remboursement immédiat", "Demander une autre date de livraison", "Écrire au transporteur", "Prendre des photos du colis"]
+        answer: 1
+        evidence: "En cas de retard, demandez d'abord une nouvelle date."
+        explanation_vi: "« D'abord » cho biết bước đầu tiên: xin ngày giao mới. Đòi hoàn tiền chỉ là bước sau."
+      - id: re-b1-0086-q2
+        prompt: "À qui faut-il envoyer une lettre recommandée si le colis est abîmé ?"
+        options: ["Au vendeur", "Au bureau de poste", "Au transporteur", "Au fabricant"]
+        answer: 2
+        evidence: "Confirmez ensuite vos remarques au transporteur par lettre recommandée, dans les trois jours"
+        explanation_vi: "Thư bảo đảm gửi cho đơn vị vận chuyển trong ba ngày; người bán chỉ cần được thông báo."

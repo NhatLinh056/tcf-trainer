@@ -1,0 +1,81 @@
+# Written for this project from the facts on official French government pages
+# (Licence Ouverte 2.0, Etalab). Each item names its source page.
+kind: dictation
+items:
+  - id: di-b1-0024
+    level: B1
+    topic: santé
+    title: "Pendant les fortes chaleurs"
+    voice: f1
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 26/05/2026)", url: "https://www.info.gouv.fr/actualite/fortes-vagues-de-chaleurs-les-conseils-pour-vous-proteger", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Quand il fait très chaud, buvez de l'eau avant d'avoir soif."
+      - "Fermez les volets pendant la journée et ouvrez les fenêtres le soir."
+      - "Passez quelques heures dans un endroit frais, comme une bibliothèque."
+      - "Évitez l'alcool et les efforts physiques."
+      - "Prenez aussi des nouvelles de vos proches."
+
+  - id: di-b1-0025
+    level: B1
+    topic: technologie
+    title: "En cas de vol de téléphone"
+    voice: m1
+    source: {name: "Service-Public.gouv.fr / DILA (page du 27/11/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34123", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Si on vous vole votre téléphone, essayez d'abord de le localiser."
+      - "Changez ensuite les mots de passe de vos comptes."
+      - "Demandez à votre opérateur de suspendre la ligne."
+      - "Portez plainte le plus vite possible."
+      - "Enfin, n'oubliez pas de prévenir votre assureur."
+
+  - id: di-b1-0026
+    level: B1
+    topic: santé
+    title: "Donner son sang"
+    voice: f2
+    source: {name: "Service-Public.gouv.fr / DILA (page du 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2376", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Pour donner son sang, il faut être majeur et en bonne santé."
+      - "Le prélèvement dure environ dix minutes."
+      - "Avant le don, vous répondez à un questionnaire confidentiel."
+      - "Il est conseillé de bien manger et de boire beaucoup d'eau."
+      - "Après le don, on vous offre une collation et vous vous reposez un peu."
+
+  - id: di-b1-0027
+    level: B1
+    topic: environnement
+    title: "Réussir son compost"
+    voice: m2
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 03/06/2025)", url: "https://www.info.gouv.fr/actualite/vos-questions-sur-le-tri-des-biodechets-et-le-compost", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Coupez les déchets en petits morceaux avant de les mettre au compost."
+      - "Vous pouvez y ajouter du marc de café et des coquilles d'œufs."
+      - "Mélangez-les avec des feuilles mortes ou du carton."
+      - "Un compost bien géré ne sent pas mauvais."
+      - "Il sera prêt au bout de quatre à six mois."
+
+  - id: di-b2-0010
+    level: B2
+    topic: travail
+    title: "Faire le point sur sa carrière"
+    voice: f1
+    source: {name: "Service-Public.gouv.fr / DILA (page du 02/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F3087", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Le bilan de compétences permet au salarié d'analyser ses aptitudes professionnelles et personnelles."
+      - "Il l'aide à définir un projet et, si nécessaire, une formation adaptée."
+      - "Sa durée ne peut pas dépasser vingt-quatre heures."
+      - "Les résultats appartiennent au salarié et ne peuvent être communiqués sans son accord."
+      - "Refuser un bilan proposé par l'employeur ne constitue pas une faute."
+
+  - id: di-b2-0011
+    level: B2
+    topic: logement
+    title: "Le bruit entre voisins"
+    voice: m1
+    source: {name: "Service-Public.gouv.fr / DILA (page du 24/10/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F612", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Un bruit peut être sanctionné lorsqu'il dépasse les inconvénients ordinaires de la vie en collectivité."
+      - "On tient compte de son intensité, de sa durée et de sa répétition."
+      - "Avant toute démarche officielle, il est préférable de dialoguer avec son voisin."
+      - "Si la gêne persiste, on peut lui adresser un courrier recommandé."
+      - "Un conciliateur de justice peut également intervenir gratuitement."
