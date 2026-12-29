@@ -2,7 +2,9 @@
 
 import base64
 import os
+from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 
@@ -129,8 +131,6 @@ def test_multi_user_schemas_isolate_learners_and_support_switching() -> None:
 
 
 def test_link_existing_audio_and_sync_to_existing_spaces(tmp_path: object) -> None:
-    from pathlib import Path
-
     from sqlalchemy.orm import Session
 
     from tcf.audio.builder import VOCAB_VOICE, audio_key, link_existing_audio, script_key
@@ -216,5 +216,66 @@ def test_link_existing_audio_and_sync_to_existing_spaces(tmp_path: object) -> No
                 ("grammar_notes", "id", "gn-audio-test"),
             ):
                 conn.execute(text(f"DELETE FROM public.{tbl} WHERE {col} = :v"), {"v": val})
+        clear_space_cache()
+        eng.dispose()
+
+
+def test_changed_content_is_imported_once_and_reaches_existing_spaces(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A redeployment with new packs updates the database; a plain restart does not."""
+    from sqlalchemy.orm import Session
+
+    import tcf.models  # noqa: F401
+    from tcf import deploy_boot
+    from tcf.content.importer import ImportReport, Pack
+    from tcf.content.models import Question
+    from tcf.spaces import ensure_space
+
+    clear_space_cache()
+    eng = create_engine(TEST_DATABASE_URL)
+    Base.metadata.create_all(eng)
+    space = "u_deploytest1"
+    content = tmp_path / "content"
+    (content / "listening").mkdir(parents=True)
+    pack = content / "listening" / "a.yaml"
+    pack.write_text("v1")
+    settings = Settings(database_url=TEST_DATABASE_URL, content_dir=content)
+    monkeypatch.delenv("TCF_AUTO_IMPORT", raising=False)
+    monkeypatch.setattr(deploy_boot, "get_settings", lambda: settings)
+    monkeypatch.setattr(deploy_boot, "load_packs", lambda *_: [])
+    imports: list[str] = []
+
+    def fake_import(session: Session, _packs: list[Pack]) -> ImportReport:
+        qid = f"q-deploy-{len(imports)}"
+        imports.append(qid)
+        session.add(Question(
+            id=qid, section="structures", level="A2", topic="t", prompt=qid,
+            options=["a", "b"], answer=0, explanation_vi="E", difficulty=250.0,
+        ))
+        return ImportReport(created=1)
+
+    monkeypatch.setattr(deploy_boot, "import_packs", fake_import)
+    try:
+        deploy_boot._seed_content_if_needed()
+        ensure_space(eng, space, allow_create=True)
+        deploy_boot._seed_content_if_needed()
+        assert imports == ["q-deploy-0"]
+
+        pack.write_text("v2")
+        deploy_boot._seed_content_if_needed()
+        assert imports == ["q-deploy-0", "q-deploy-1"]
+
+        clear_space_cache()  # the restarted server checks each space on its first request
+        ensure_space(eng, space, allow_create=False)
+        with eng.connect() as conn:
+            assert conn.execute(text(
+                f"SELECT count(*) FROM \"{space}\".questions WHERE id LIKE 'q-deploy-%'"
+            )).scalar() == 2
+    finally:
+        with eng.begin() as conn:
+            conn.exec_driver_sql(f'DROP SCHEMA IF EXISTS "{space}" CASCADE')
+            conn.execute(text("DELETE FROM public.questions WHERE id LIKE 'q-deploy-%'"))
+            conn.execute(text("DROP TABLE IF EXISTS public.deploy_state"))
         clear_space_cache()
         eng.dispose()

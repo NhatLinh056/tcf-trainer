@@ -429,3 +429,250 @@ items:
     evidence: "Le juge te demandera d'abord ce que tu as tenté pour régler le conflit à l'amiable."
     explanation_vi: "Trước khi kiện phải thử hòa giải (« à l'amiable »), chẳng hạn qua hòa giải viên miễn phí."
     source: {name: "Service-Public.gouv.fr / DILA (page du 24/10/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F612", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0135
+    level: B1
+    topic: études
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour Samir, ici le service du logement étudiant. Bonne nouvelle : une chambre vous est attribuée à la résidence des Lilas. Attention, vous avez quarante-huit heures pour confirmer votre choix sur le site. Il faudra aussi régler cent euros de réservation. Rassurez-vous, cette somme sera retirée de votre premier loyer. Sans réponse de votre part, la chambre sera proposée à quelqu'un d'autre."}
+    prompt: "Que risque Samir s'il ne répond pas ?"
+    options: ["De payer un loyer plus élevé", "De perdre ses cent euros", "De changer de résidence", "De perdre la chambre"]
+    answer: 3
+    evidence: "Sans réponse de votre part, la chambre sera proposée à quelqu'un d'autre."
+    explanation_vi: "Không xác nhận trong 48 giờ thì phòng sẽ được giao cho người khác. 100 euro chỉ là tiền đặt chỗ, trừ vào tháng thuê đầu."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/03/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31912", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0136
+    level: B1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as demandé une chambre en cité universitaire pour l'année prochaine ?"}
+      - {voice: f2, text: "Pas encore. Je n'ai pas de bourse, alors je dois attendre le mois de juillet."}
+      - {voice: m1, text: "Ce ne sera pas trop tard ?"}
+      - {voice: f2, text: "C'est un risque. Les boursiers passent d'abord, et nous, on choisit parmi ce qui reste. Mais de nouvelles chambres sont proposées pendant tout l'été, donc je regarderai le site chaque matin."}
+    prompt: "Pourquoi la jeune femme doit-elle attendre ?"
+    options: ["Elle n'a pas fini ses examens.", "Elle a rempli son dossier trop tard.", "Elle n'est pas prioritaire.", "Elle préfère louer un studio."]
+    answer: 2
+    evidence: "Les boursiers passent d'abord, et nous, on choisit parmi ce qui reste."
+    explanation_vi: "Sinh viên có học bổng được ưu tiên trước; cô không có học bổng nên phải đợi đến tháng Bảy."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/03/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31912", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0137
+    level: B1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Regarde ces baskets : cinquante euros au lieu de cent quatre-vingts !"}
+      - {voice: m2, text: "C'est trop beau pour être vrai. Tu connais ce site ?"}
+      - {voice: f1, text: "Non, mais l'adresse finit par « point fr », donc c'est une entreprise française."}
+      - {voice: m2, text: "Pas forcément ! Va lire les mentions légales, en bas de la page. C'est là que tu sauras qui vend vraiment."}
+    prompt: "Quelle erreur la femme fait-elle ?"
+    options: ["Elle paie avant de comparer les prix.", "Elle oublie de choisir sa taille.", "Elle croit les avis des clients.", "Elle se fie à l'adresse du site."]
+    answer: 3
+    evidence: "l'adresse finit par « point fr », donc c'est une entreprise française"
+    explanation_vi: "Đuôi « .fr » không bảo đảm đó là công ty Pháp; phải xem « mentions légales » để biết ai bán."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 05/02/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18030", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0138
+    level: B1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Docteur, avec cette grippe, je ne pourrai pas travailler cette semaine. Vous pouvez me faire un arrêt de cinq jours ?"}
+      - {voice: f2, text: "Par vidéo, je ne peux pas dépasser trois jours, car je ne suis pas votre médecin traitant."}
+      - {voice: m2, text: "Et si je ne vais pas mieux jeudi ?"}
+      - {voice: f2, text: "Dans ce cas, allez voir votre médecin à son cabinet. Lui pourra prolonger l'arrêt."}
+    prompt: "Pourquoi la médecin refuse-t-elle de prescrire cinq jours ?"
+    options: ["Le patient n'est pas assez malade.", "La consultation a lieu à distance.", "Le patient a déjà eu trois jours d'arrêt.", "Le cabinet est fermé jusqu'à jeudi."]
+    answer: 1
+    evidence: "Par vidéo, je ne peux pas dépasser trois jours"
+    explanation_vi: "Khám qua video, bác sĩ không phải bác sĩ điều trị chính thì chỉ được cho nghỉ tối đa ba ngày."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 12/03/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18116", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0139
+    level: B1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai demandé à une intelligence artificielle de m'aider pour mon exposé. Elle m'a donné trois dates."}
+      - {voice: m1, text: "Tu les as vérifiées ?"}
+      - {voice: f2, text: "Non, pourquoi ? Elle avait l'air très sûre d'elle."}
+      - {voice: m1, text: "Justement ! Elle peut inventer des informations et les présenter comme vraies. Demande-lui ses sources et va les lire."}
+    prompt: "Que reproche l'homme à son amie ?"
+    options: ["D'avoir utilisé un outil interdit", "D'avoir oublié trois dates importantes", "De ne pas avoir contrôlé les réponses", "De ne pas savoir poser les questions"]
+    answer: 2
+    evidence: "Elle peut inventer des informations et les présenter comme vraies."
+    explanation_vi: "AI có thể bịa thông tin mà nghe rất chắc chắn; bạn trách cô không kiểm tra lại (« Tu les as vérifiées ? »)."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0062
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je compte passer dix jours chez mes parents, en Bretagne, et travailler de là-bas. Personne ne verra la différence."}
+      - {voice: f1, text: "Préviens quand même la direction."}
+      - {voice: m1, text: "Pour quoi faire ? Le règlement n'en parle pas."}
+      - {voice: f1, text: "Justement : rien ne l'interdit, mais l'entreprise peut s'y opposer. Et si tu te blesses pendant tes heures de travail à une adresse que personne ne connaît, bonne chance pour expliquer la situation."}
+    prompt: "Quel argument la femme avance-t-elle ?"
+    options: ["Le règlement interdit cette pratique.", "Un accident serait difficile à justifier.", "Ses collègues remarqueront son absence.", "La connexion sera mauvaise en Bretagne."]
+    answer: 1
+    evidence: "si tu te blesses pendant tes heures de travail à une adresse que personne ne connaît, bonne chance pour expliquer la situation"
+    explanation_vi: "« Bonne chance pour expliquer » là mỉa mai: nếu tai nạn lao động ở nơi công ty không biết, sẽ rất khó giải trình."
+    source: {name: "Entreprendre.Service-Public.gouv.fr / DILA (page du 09/07/2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18995", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0063
+    level: B2
+    topic: consommation
+    format: interview
+    script:
+      - {voice: f2, text: "Peut-on encore se fier aux avis des internautes avant d'acheter ?"}
+      - {voice: m2, text: "Avec prudence. On se méfie des commentaires trop élogieux, souvent rédigés par le vendeur lui-même. On oublie que l'inverse existe : des critiques assassines publiées par un concurrent."}
+      - {voice: f2, text: "Les faux avis sont pourtant interdits."}
+      - {voice: m2, text: "Certes, mais encore faut-il les repérer. Mon conseil : tapez le nom du site suivi du mot « arnaque » dans un moteur de recherche. Deux minutes suffisent souvent à se faire une idée."}
+    prompt: "Que rappelle l'invité à propos des avis négatifs ?"
+    options: ["Ils peuvent venir d'une entreprise rivale.", "Ils sont plus fiables que les avis positifs.", "Ils sont supprimés par les moteurs de recherche.", "Ils sont rarement lus par les acheteurs."]
+    answer: 0
+    evidence: "des critiques assassines publiées par un concurrent"
+    explanation_vi: "Không chỉ lời khen mới bị làm giả: lời chê cũng có thể do đối thủ cạnh tranh viết."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 05/02/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18030", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0064
+    level: B2
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Vous présidez une association de quartier tout en travaillant à plein temps. Comment faites-vous ?"}
+      - {voice: f1, text: "La loi prévoit un congé pour les responsables associatifs, jusqu'à six jours par an. Encore faut-il le savoir : autour de moi, presque personne n'en avait entendu parler."}
+      - {voice: m1, text: "Votre employeur l'a accepté facilement ?"}
+      - {voice: f1, text: "Oui, à condition d'éviter les périodes chargées. Je ne suis pas payée ces jours-là, mais cela m'évite de sacrifier mes vacances."}
+    prompt: "Quel problème cette femme signale-t-elle ?"
+    options: ["Ce congé est souvent refusé.", "Les bénévoles sont trop peu nombreux.", "Ce droit est mal connu.", "Son association manque d'argent."]
+    answer: 2
+    evidence: "Encore faut-il le savoir : autour de moi, presque personne n'en avait entendu parler."
+    explanation_vi: "« Encore faut-il le savoir » hàm ý quyền này tồn tại nhưng ít người biết đến."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 11/05/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F21885", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0021
+    level: C1
+    topic: travail
+    format: news
+    script:
+      - {voice: f1, text: "Un salarié qui consulte de lui-même ses courriels pendant un arrêt maladie peut-il reprocher à son entreprise de ne pas avoir respecté son droit à la déconnexion ? Non, vient de trancher la Cour de cassation. L'intéressé faisait valoir qu'aucun dispositif n'avait été mis en place pour protéger le personnel. Les juges n'en disconviennent pas, mais relèvent que rien ne l'obligeait à répondre : les messages en cause n'étaient que des notifications automatiques. Faute de contrainte, il n'y a donc pas d'atteinte."}
+    prompt: "Sur quoi repose la décision des juges ?"
+    options: ["Le salarié avait agi sans y être contraint.", "L'entreprise avait adopté une charte protectrice.", "Le droit à la déconnexion cesse en cas de maladie.", "Les courriels ne concernaient pas son emploi."]
+    answer: 0
+    evidence: "rien ne l'obligeait à répondre"
+    explanation_vi: "Tòa dựa vào việc không có sự ép buộc (« faute de contrainte »). Công ty đúng là không có quy định bảo vệ, nhưng điều đó không đủ."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 13/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18871", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0022
+    level: C1
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "Maître, cette décision sur la déconnexion ne donne-t-elle pas carte blanche aux employeurs ?"}
+      - {voice: f2, text: "Ce serait aller vite en besogne. Les juges ont statué sur un cas où nul n'exigeait de réponse. Qu'un supérieur relance son équipe à vingt-trois heures, et l'issue serait sans doute tout autre."}
+      - {voice: m2, text: "Que conseillez-vous aux entreprises ?"}
+      - {voice: f2, text: "De ne pas se reposer sur cet arrêt. L'absence de règles écrites n'a pas été sanctionnée cette fois-ci ; elle n'en devient pas pour autant une bonne pratique."}
+    prompt: "Quelle est la position de l'avocate ?"
+    options: ["Cette décision libère les employeurs de toute obligation.", "La portée de cette décision reste limitée.", "Les juges ont commis une erreur d'appréciation.", "Les salariés devraient cesser de lire leurs courriels."]
+    answer: 1
+    evidence: "Les juges ont statué sur un cas où nul n'exigeait de réponse."
+    explanation_vi: "« Aller vite en besogne » = kết luận vội vàng. Bà cho rằng phán quyết chỉ áp dụng cho trường hợp cụ thể này."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 13/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18871", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0023
+    level: C1
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "De plus en plus de salariés souhaitent télétravailler depuis l'étranger. Pourquoi les entreprises se montrent-elles si frileuses ?"}
+      - {voice: m1, text: "On y voit volontiers un manque de confiance, alors que l'obstacle est avant tout juridique. Dès lors que le séjour se prolonge, le droit du pays d'accueil peut s'appliquer, avec ses propres règles sur la durée du travail, les cotisations, voire l'impôt dû par la société elle-même."}
+      - {voice: f1, text: "Faut-il y renoncer ?"}
+      - {voice: m1, text: "Nullement. Mais quinze jours au Portugal et une installation de six mois ne relèvent pas de la même logique."}
+    prompt: "Comment l'invité explique-t-il la réticence des entreprises ?"
+    options: ["Par la crainte d'une baisse de productivité", "Par une méfiance envers leurs salariés", "Par le coût des équipements informatiques", "Par la complexité des règles applicables"]
+    answer: 3
+    evidence: "l'obstacle est avant tout juridique"
+    explanation_vi: "Ông bác bỏ ý « thiếu tin tưởng »: trở ngại chủ yếu là pháp lý (luật lao động, bảo hiểm, thuế của nước sở tại)."
+    source: {name: "Entreprendre.Service-Public.gouv.fr / DILA (page du 09/07/2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18995", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0024
+    level: C1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai soumis à une IA l'hypothèse de mon mémoire et elle l'a trouvée brillante. Me voilà rassurée."}
+      - {voice: m2, text: "Je ne voudrais pas doucher ton enthousiasme, mais ces outils ont tendance à abonder dans ton sens, y compris quand tu pars d'une idée fausse."}
+      - {voice: f2, text: "Autant ne pas s'en servir, alors ?"}
+      - {voice: m2, text: "Si, mais à contre-emploi : demande-lui plutôt de démolir ton raisonnement. S'il résiste, tu auras une bonne raison d'être rassurée."}
+    prompt: "Que suggère l'homme à son amie ?"
+    options: ["De renoncer à l'outil pour son mémoire", "D'utiliser l'outil pour chercher des objections", "De soumettre son travail à un professeur", "De choisir une hypothèse plus originale"]
+    answer: 1
+    evidence: "demande-lui plutôt de démolir ton raisonnement"
+    explanation_vi: "AI hay hùa theo người dùng, nên hãy dùng ngược lại: bảo nó phản bác lập luận của mình."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0025
+    level: C1
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m1, text: "Vous formez des agents publics à l'intelligence artificielle. Quelle est l'erreur la plus répandue ?"}
+      - {voice: f1, text: "On s'attendrait à ce que je parle des réponses fantaisistes de la machine. Elles existent, mais chacun a fini par s'en méfier. Ce qui m'inquiète davantage, c'est ce qu'on lui confie : un contrat, un dossier médical, une liste de noms, collés là sans l'ombre d'une hésitation."}
+      - {voice: m1, text: "Par négligence ?"}
+      - {voice: f1, text: "Plutôt parce que l'échange a toutes les apparences d'une conversation privée. Or, il ne l'est pas."}
+    prompt: "Qu'est-ce qui préoccupe le plus la formatrice ?"
+    options: ["La divulgation de données sensibles", "Les informations inventées par l'outil", "Le manque d'intérêt des agents publics", "La disparition des conversations privées"]
+    answer: 0
+    evidence: "Ce qui m'inquiète davantage, c'est ce qu'on lui confie : un contrat, un dossier médical, une liste de noms"
+    explanation_vi: "Điều bà lo hơn cả là người dùng đưa dữ liệu nhạy cảm cho AI, chứ không phải các câu trả lời bịa."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0026
+    level: C1
+    topic: santé
+    format: news
+    script:
+      - {voice: m2, text: "Le ministère de la Santé a dévoilé sa stratégie contre la désinformation médicale. Loin de se borner à démentir les rumeurs, il entend les repérer dès leur apparition et y répondre dans les formats mêmes où elles prospèrent, à savoir ceux des réseaux sociaux. Un observatoire sera chargé de mesurer le phénomène, tandis que l'école sera mise à contribution pour former l'esprit critique des plus jeunes. Reste une inconnue : la capacité d'une parole officielle à convaincre ceux qui, précisément, s'en défient."}
+    prompt: "Quelle réserve le journaliste émet-il ?"
+    options: ["L'école ne dispose pas des moyens nécessaires.", "Les réseaux sociaux refuseront de coopérer.", "Les plus méfiants pourraient rester sourds au message.", "L'observatoire arrive trop tard pour être utile."]
+    answer: 2
+    evidence: "la capacité d'une parole officielle à convaincre ceux qui, précisément, s'en défient"
+    explanation_vi: "« Se défier de » = không tin tưởng. Nhà báo nghi ngờ liệu tiếng nói chính thức có thuyết phục được chính những người không tin nó."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 14/08/2026)", url: "https://www.info.gouv.fr/actualite/la-gouvernement-lance-une-strategie-nationale-pour-lutter-contre-la-desinformation-en-sante", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0027
+    level: C1
+    topic: santé
+    format: interview
+    script:
+      - {voice: f1, text: "Docteur, vos patients arrivent-ils avec des idées fausses glanées en ligne ?"}
+      - {voice: m1, text: "Tous les jours. Longtemps, je les ai balayées d'un revers de main, persuadé que mon autorité suffirait. C'était contre-productif : ils se taisaient, puis arrêtaient leur traitement sans m'en avertir."}
+      - {voice: f1, text: "Et à présent ?"}
+      - {voice: m1, text: "Je leur demande ce qu'ils ont lu et ce qui les a convaincus. Cela prend cinq minutes de plus, mais on ne combat pas une croyance en l'ignorant."}
+    prompt: "En quoi la pratique du médecin a-t-elle évolué ?"
+    options: ["Il interdit à ses patients de se renseigner.", "Il s'appuie davantage sur son autorité.", "Il raccourcit ses consultations.", "Il prend le temps d'écouter les doutes."]
+    answer: 3
+    evidence: "Je leur demande ce qu'ils ont lu et ce qui les a convaincus."
+    explanation_vi: "Trước đây ông gạt phăng (« balayer d'un revers de main »); nay ông hỏi và lắng nghe điều gì đã thuyết phục bệnh nhân."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 14/08/2026)", url: "https://www.info.gouv.fr/actualite/la-gouvernement-lance-une-strategie-nationale-pour-lutter-contre-la-desinformation-en-sante", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0028
+    level: C1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Limiter à trois jours les arrêts prescrits en téléconsultation, voilà une mesure de bon sens."}
+      - {voice: f2, text: "Sur le papier, sans doute. Mais as-tu songé à ceux qui n'ont plus de médecin à cinquante kilomètres à la ronde ?"}
+      - {voice: m1, text: "Une exception est prévue pour qui ne peut consulter sur place."}
+      - {voice: f2, text: "Encore faudra-t-il le prouver. Je ne conteste pas le principe, je redoute que la charge n'en retombe, une fois de plus, sur les mêmes."}
+    prompt: "Quelle est l'attitude de la femme face à cette mesure ?"
+    options: ["Elle en rejette entièrement le principe.", "Elle la juge trop favorable aux médecins.", "Elle en craint les effets sur certains patients.", "Elle en ignore les exceptions prévues."]
+    answer: 2
+    evidence: "Je ne conteste pas le principe, je redoute que la charge n'en retombe, une fois de plus, sur les mêmes."
+    explanation_vi: "Bà không phản đối nguyên tắc, mà lo gánh nặng rơi vào những người sống ở vùng thiếu bác sĩ."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 12/03/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18116", licence: etalab-2.0, retrieved: 2026-12-29}

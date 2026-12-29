@@ -79,3 +79,55 @@ items:
       - "Avant toute démarche officielle, il est préférable de dialoguer avec son voisin."
       - "Si la gêne persiste, on peut lui adresser un courrier recommandé."
       - "Un conciliateur de justice peut également intervenir gratuitement."
+
+  - id: di-b1-0028
+    level: B1
+    topic: études
+    title: "Une chambre en résidence"
+    voice: m1
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/03/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31912", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Pour obtenir une chambre, il faut d'abord remplir un dossier en ligne."
+      - "Vous pouvez choisir jusqu'à dix logements."
+      - "La réponse arrive par message et par courriel."
+      - "Vous avez ensuite deux jours pour confirmer votre choix."
+      - "N'oubliez pas d'assurer votre logement avant de recevoir les clés."
+
+  - id: di-b2-0012
+    level: B2
+    topic: consommation
+    title: "Acheter en ligne sans se faire piéger"
+    voice: f2
+    source: {name: "Service-Public.gouv.fr / DILA (page du 05/02/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18030", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Avant de commander, renseignez-vous sur l'identité et la réputation du vendeur."
+      - "Méfiez-vous des offres trop attractives et des avis exagérément positifs."
+      - "Vérifiez qu'aucun article n'a été ajouté à votre panier à votre insu."
+      - "En cas de litige, contactez d'abord le service client."
+      - "Conservez une copie de tous les échanges que vous aurez eus avec lui."
+
+  - id: di-c1-0005
+    level: C1
+    topic: travail
+    title: "Le droit à la déconnexion"
+    voice: f1
+    source: {name: "Service-Public.gouv.fr / DILA (page du 13/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18871", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Le salarié n'est pas tenu de se connecter à ses outils professionnels en dehors de son temps de travail."
+      - "Celui qui consulte spontanément ses courriels ne saurait toutefois en faire grief à son employeur."
+      - "Encore faut-il qu'aucune réponse immédiate n'ait été exigée."
+      - "Les juges s'attachent donc à l'existence d'une contrainte."
+      - "L'absence de charte ne suffit pas, à elle seule, à caractériser une faute."
+
+  - id: di-c1-0006
+    level: C1
+    topic: technologie
+    title: "Du bon usage de l'intelligence artificielle"
+    voice: m2
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+    sentences:
+      - "Aussi convaincantes soient-elles, les réponses d'une intelligence artificielle doivent être vérifiées."
+      - "Il arrive que ces outils inventent des faits et les présentent comme avérés."
+      - "Ils tendent en outre à valider les hypothèses erronées qu'on leur soumet."
+      - "Mieux vaut donc leur fournir des sources fiables et des consignes précises."
+      - "On s'abstiendra enfin de leur confier des documents confidentiels."

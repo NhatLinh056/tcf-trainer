@@ -1,5 +1,6 @@
 """Cloud container boot script: fetch media archive, migrate DB, seed content, start API."""
 
+import hashlib
 import os
 import tarfile
 import tempfile
@@ -10,7 +11,7 @@ from pathlib import Path
 
 import uvicorn
 from alembic.config import Config
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from alembic import command
@@ -96,17 +97,42 @@ def _run_migrations() -> None:
     _log(f"Migrations finished in {time.monotonic() - started:.1f}s")
 
 
+def content_fingerprint(content_dir: Path) -> str:
+    """Hash of every content pack, to notice that a deployment ships new content."""
+    digest = hashlib.sha256()
+    for path in sorted(content_dir.glob("*/*.yaml")):
+        digest.update(path.relative_to(content_dir).as_posix().encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
 def _seed_content_if_needed() -> None:
+    """Import the packs on first boot and whenever they changed since the last import.
+
+    The fingerprint lives in the database because the container's disk is wiped on every
+    restart; without it each wake-up of a sleeping free instance would import again.
+    """
     settings = get_settings()
     engine = engine_for(settings.database_url)
     force = os.environ.get("TCF_AUTO_IMPORT", "").lower() in ("1", "true", "yes")
+    fingerprint = content_fingerprint(settings.content_dir)
     with Session(bind=engine) as session:
+        session.execute(text(
+            "CREATE TABLE IF NOT EXISTS public.deploy_state "
+            "(key text PRIMARY KEY, value text NOT NULL)"
+        ))
+        imported = session.scalar(
+            text("SELECT value FROM public.deploy_state WHERE key = 'content'"))
         count = int(session.scalar(select(func.count(Question.id))) or 0)
-        if count == 0 or force:
+        if count == 0 or force or imported != fingerprint:
             started = time.monotonic()
             _log(f"Importing content from {settings.content_dir} (existing={count}) ...")
             packs = load_packs(settings.content_dir, [])
             report = import_packs(session, packs)
+            session.execute(text(
+                "INSERT INTO public.deploy_state (key, value) VALUES ('content', :v) "
+                "ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value"
+            ), {"v": fingerprint})
             session.commit()
             _log(
                 f"Content imported in {time.monotonic() - started:.1f}s: "
@@ -114,7 +140,8 @@ def _seed_content_if_needed() -> None:
                 f"deactivated={report.deactivated}"
             )
         else:
-            _log(f"Content already seeded ({count} questions).")
+            session.commit()
+            _log(f"Content is up to date ({count} questions).")
 
 
 def _link_audio_keys() -> None:

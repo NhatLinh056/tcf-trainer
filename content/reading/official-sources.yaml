@@ -98,8 +98,8 @@ items:
     questions:
       - id: re-b1-0085-q1
         prompt: "Que se passe-t-il juste avant le prélèvement ?"
-        options: ["On a un entretien privé.", "On reçoit un repas léger.", "On signe un contrat payé.", "On attend quinze jours."]
-        answer: 0
+        options: ["On reçoit un repas léger.", "On signe un contrat payé.", "On attend quinze jours.", "On a un entretien privé."]
+        answer: 3
         evidence: "vous parlez avec un professionnel de santé. Cet entretien est confidentiel."
         explanation_vi: "Trước khi lấy máu có buổi trao đổi riêng, bảo mật. Bữa ăn nhẹ là sau đó."
       - id: re-b1-0085-q2
@@ -133,3 +133,77 @@ items:
         answer: 2
         evidence: "Confirmez ensuite vos remarques au transporteur par lettre recommandée, dans les trois jours"
         explanation_vi: "Thư bảo đảm gửi cho đơn vị vận chuyển trong ba ngày; người bán chỉ cần được thông báo."
+
+  - id: re-b1-0087
+    level: B1
+    topic: études
+    format: article
+    title: "Obtenir un logement étudiant au Crous"
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/03/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31912", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Les résidences du Crous proposent des chambres à prix modéré, mais les places sont limitées.
+      La demande commence au printemps. Vous remplissez le dossier social étudiant et vous cochez la case « je demande un logement ». Vous choisissez ensuite jusqu'à dix logements, dans une ou plusieurs villes.
+      Au début, les étudiants boursiers sont prioritaires. À partir de juillet, les logements encore libres sont ouverts à tous. Il n'existe pas de liste d'attente : consultez régulièrement le site, car de nouvelles offres apparaissent durant l'été.
+      Si vous obtenez une chambre, confirmez dans les 48 heures et payez 100 euros de réservation, qui seront déduits du premier loyer. Avant de recevoir les clés, vous devrez présenter une attestation d'assurance.
+    questions:
+      - id: re-b1-0087-q1
+        prompt: "Que doivent faire les étudiants sans logement pendant l'été ?"
+        options: ["Regarder souvent les offres en ligne", "S'inscrire sur une liste d'attente", "Refaire un dossier social étudiant", "Téléphoner à chaque résidence"]
+        answer: 0
+        evidence: "consultez régulièrement le site, car de nouvelles offres apparaissent durant l'été"
+        explanation_vi: "Không có danh sách chờ; phải thường xuyên xem trang web vì mùa hè có thêm chỗ mới."
+      - id: re-b1-0087-q2
+        prompt: "Que deviennent les 100 euros de réservation ?"
+        options: ["Ils sont rendus au départ.", "Ils paient l'assurance.", "Ils réduisent le premier loyer.", "Ils sont gardés par le Crous."]
+        answer: 2
+        evidence: "payez 100 euros de réservation, qui seront déduits du premier loyer"
+        explanation_vi: "« Déduits » nghĩa là được trừ vào tiền thuê tháng đầu."
+
+  - id: re-c1-0014
+    level: C1
+    topic: travail
+    format: article
+    title: "Se connecter de son plein gré : à qui la faute ?"
+    source: {name: "Service-Public.gouv.fr / DILA (page du 13/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18871", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Le droit à la déconnexion autorise tout salarié à ne pas utiliser ses outils numériques professionnels en dehors de ses heures de travail. Mais que se passe-t-il lorsque c'est lui qui choisit de se connecter ?
+      Licencié pour inaptitude, un salarié réclamait des dommages-intérêts à son ancien employeur. Durant son arrêt maladie, il avait traité des courriels et accompli diverses tâches. Il soulignait que l'entreprise n'avait prévu aucun dispositif pour garantir la déconnexion.
+      L'argument n'a pas convaincu. Dans un arrêt du 25 mars 2026, la Cour de cassation a approuvé la cour d'appel : rien n'établissait que l'employeur eût exigé une réponse. Les messages litigieux étaient des notifications automatiques, que l'intéressé avait décidé de traiter de sa propre initiative.
+      L'absence de charte n'a donc pas pesé dans la balance. C'est la contrainte, et non le simple envoi d'un message, qui aurait caractérisé l'atteinte.
+    questions:
+      - id: re-c1-0014-q1
+        prompt: "Quel reproche le salarié adressait-il à l'entreprise ?"
+        options: ["De l'avoir forcé à travailler malade", "D'avoir supprimé son accès aux courriels", "D'avoir ignoré l'avis d'un médecin", "De n'avoir instauré aucune protection"]
+        answer: 3
+        evidence: "l'entreprise n'avait prévu aucun dispositif pour garantir la déconnexion"
+        explanation_vi: "Anh trách công ty không có cơ chế nào bảo đảm quyền ngắt kết nối, chứ không nói mình bị ép làm việc."
+      - id: re-c1-0014-q2
+        prompt: "Selon le texte, qu'est-ce qui aurait pu changer l'issue du procès ?"
+        options: ["La signature d'une charte interne", "La preuve qu'une réponse était exigée", "Un plus grand nombre de messages reçus", "Une demande de réintégration"]
+        answer: 1
+        evidence: "C'est la contrainte, et non le simple envoi d'un message, qui aurait caractérisé l'atteinte."
+        explanation_vi: "Yếu tố quyết định là sự ép buộc: nếu chứng minh được công ty đòi trả lời thì mới là vi phạm."
+
+  - id: re-c1-0015
+    level: C1
+    topic: technologie
+    format: article
+    title: "IA génératives : un interlocuteur trop complaisant"
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+    text: |
+      Rédiger un courrier, résumer un rapport, corriger quelques lignes de code : les intelligences artificielles génératives se sont glissées dans nos habitudes. Pour en tirer parti, mieux vaut soigner sa demande, en précisant le contexte, le public visé et les éléments attendus, puis affiner la réponse plutôt que de se contenter du premier jet.
+      Encore faut-il garder la tête froide. Ces outils peuvent inventer des faits avec un aplomb déconcertant. Plus insidieux encore, ils ont tendance à entériner les présupposés de l'utilisateur : posez une question fondée sur une idée fausse, et la machine risque de broder autour au lieu de vous détromper.
+      Aussi est-il recommandé d'exiger des sources et de les consulter, en particulier sur les sujets de santé, de sécurité ou d'actualité. Quant aux documents confidentiels, ils n'ont pas leur place dans une telle conversation.
+    questions:
+      - id: re-c1-0015-q1
+        prompt: "Quel défaut l'auteur juge-t-il le plus sournois ?"
+        options: ["La machine invente des faits avec assurance.", "La machine conforte les erreurs de l'utilisateur.", "La machine refuse de répondre aux questions vagues.", "La machine conserve les documents confidentiels."]
+        answer: 1
+        evidence: "Plus insidieux encore, ils ont tendance à entériner les présupposés de l'utilisateur"
+        explanation_vi: "« Insidieux » = « sournois ». « Entériner les présupposés » là xác nhận luôn các giả định (sai) của người dùng."
+      - id: re-c1-0015-q2
+        prompt: "Que conseille l'auteur pour obtenir un bon résultat ?"
+        options: ["Garder la première réponse, plus spontanée", "Reprendre et améliorer la réponse obtenue", "Poser des questions aussi courtes que possible", "Joindre des documents confidentiels"]
+        answer: 1
+        evidence: "affiner la réponse plutôt que de se contenter du premier jet"
+        explanation_vi: "« Premier jet » là bản nháp đầu. Nên chỉnh dần câu trả lời chứ không dừng ở bản đầu tiên."
