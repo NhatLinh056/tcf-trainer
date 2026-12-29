@@ -1,0 +1,91 @@
+# Builds the audio archive used by cloud deployments (docs/deploy-free.md).
+# Pull requests only build it, to prove that every new item gets audio; on main the
+# archive of the media-v1 release is replaced and the deployment restarted.
+name: Media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/**
+      - backend/src/tcf/audio/**
+      - scripts/pack_media.py
+      - .github/workflows/media.yml
+  pull_request:
+    paths:
+      - content/**
+      - backend/src/tcf/audio/**
+      - scripts/pack_media.py
+      - .github/workflows/media.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: media-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: tcf
+          POSTGRES_PASSWORD: tcf
+          POSTGRES_DB: tcf
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U tcf" --health-interval 2s --health-timeout 3s --health-retries 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MEDIA_TAG: media-v1
+      TCF_DATABASE_URL: postgresql+psycopg://tcf:tcf@localhost:5433/tcf
+      TCF_CONTENT_DIR: ${{ github.workspace }}/content
+      TCF_DATA_DIR: ${{ github.workspace }}/data
+      TCF_AUDIO_DIR: ${{ github.workspace }}/data/audio
+      TCF_VOICES_DIR: ${{ github.workspace }}/data/voices
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: data/voices
+          key: piper-${{ hashFiles('backend/src/tcf/audio/voices.py') }}
+
+      - name: Start from the published archive (only missing audio is generated)
+        run: |
+          mkdir -p data/audio
+          gh release download "$MEDIA_TAG" -p tcf-media.tar.gz -D "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/tcf-media.tar.gz" -C data
+
+      - name: Generate the missing audio
+        working-directory: backend
+        run: |
+          uv sync --frozen --group tts
+          uv run --group tts alembic upgrade head
+          uv run --group tts tcf import ../content
+          uv run --group tts tcf voices download
+          uv run --group tts tcf audio build
+
+      - run: python3 scripts/pack_media.py
+
+      - name: Publish the archive
+        if: github.ref == 'refs/heads/main'
+        run: gh release upload "$MEDIA_TAG" data/tcf-media.tar.gz --clobber
+
+      - name: Restart the deployment with the new audio
+        if: github.ref == 'refs/heads/main'
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$HOOK" ]; then
+            curl -fsS -X POST "$HOOK" > /dev/null
+          else
+            echo "::notice::RENDER_DEPLOY_HOOK_URL is not set: restart the service by hand to load the new audio."
+          fi

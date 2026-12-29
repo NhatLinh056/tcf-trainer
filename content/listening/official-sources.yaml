@@ -1,0 +1,678 @@
+# Dialogues, messages and announcements written for this project from the facts on official
+# French government pages (Licence Ouverte 2.0, Etalab). The pages contain no audio script:
+# people and situations are invented, the rules and figures come from the source.
+kind: listening
+items:
+  - id: li-a2-0066
+    level: A2
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour papa, c'est Lucie. Il va faire très chaud aujourd'hui. Ferme bien les volets et bois de l'eau, même si tu n'as pas soif. Et ne va pas au jardin cet après-midi ! Je t'appelle ce soir."}
+    prompt: "Qu'est-ce que Lucie demande à son père ?"
+    options: ["De rester à l'intérieur l'après-midi", "D'ouvrir les volets dans la journée", "De boire seulement s'il a soif", "De l'appeler dans la soirée"]
+    answer: 0
+    evidence: "ne va pas au jardin cet après-midi"
+    explanation_vi: "Lucie dặn bố đừng ra vườn buổi chiều vì nóng. Phải đóng cửa chớp và uống nước cả khi không khát; tối nay chính cô ấy sẽ gọi."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 26/05/2026)", url: "https://www.info.gouv.fr/actualite/fortes-vagues-de-chaleurs-les-conseils-pour-vous-proteger", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0067
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour, je voudrais donner mon sang. C'est la première fois."}
+      - {voice: f1, text: "Très bien ! Vous avez mangé ce matin ?"}
+      - {voice: m1, text: "Non, je n'ai rien pris."}
+      - {voice: f1, text: "Ah, il faut manger avant. Allez prendre un petit-déjeuner et revenez dans une heure."}
+    prompt: "Que doit faire l'homme maintenant ?"
+    options: ["Donner son sang", "Voir son médecin", "Aller manger", "Revenir demain"]
+    answer: 2
+    evidence: "Allez prendre un petit-déjeuner et revenez dans une heure."
+    explanation_vi: "Trước khi hiến máu phải ăn uống, nên anh ấy đi ăn sáng rồi quay lại sau một tiếng."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2376", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0068
+    level: A2
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Papa, je peux aller à l'école à vélo sans casque ?"}
+      - {voice: m2, text: "Non, Emma. Tu as dix ans. Avant douze ans, le casque est obligatoire."}
+      - {voice: f1, text: "Mais toi, tu n'en mets pas !"}
+      - {voice: m2, text: "Tu as raison. À partir d'aujourd'hui, j'en mets un aussi."}
+    prompt: "Que va faire le père ?"
+    options: ["Emmener Emma en voiture", "Porter un casque lui aussi", "Acheter un nouveau vélo", "Laisser Emma rouler sans casque"]
+    answer: 1
+    evidence: "À partir d'aujourd'hui, j'en mets un aussi."
+    explanation_vi: "Trẻ dưới 12 tuổi bắt buộc đội mũ. Người bố nhận là con nói đúng và sẽ đội mũ từ hôm nay."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 10/06/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34169", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0069
+    level: A2
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Monte avec moi sur la trottinette, on va être en retard !"}
+      - {voice: f2, text: "À deux ? Non, c'est interdit. On peut avoir une amende de cent trente-cinq euros."}
+      - {voice: m1, text: "Alors, on prend le bus ?"}
+      - {voice: f2, text: "Oui, il arrive dans deux minutes."}
+    prompt: "Pourquoi la femme refuse-t-elle de monter sur la trottinette ?"
+    options: ["Elle a peur de la vitesse.", "La trottinette est en panne.", "Elle a déjà payé son ticket de bus.", "On ne peut pas y être deux."]
+    answer: 3
+    evidence: "À deux ? Non, c'est interdit."
+    explanation_vi: "Xe trượt điện chỉ được chở một người; đi hai người có thể bị phạt 135 euro."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 11/08/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F308", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0070
+    level: A2
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: f1, text: "Bonjour, vous êtes bien au service client de La Poste. Nos bureaux sont fermés pour le moment. Vous pouvez nous appeler du lundi au vendredi de huit heures trente à dix-neuf heures, et le samedi de huit heures trente à treize heures. Merci et à bientôt."}
+    prompt: "Quand peut-on téléphoner à ce service ?"
+    options: ["Le samedi à quinze heures", "Le samedi à dix heures", "Le dimanche à neuf heures", "Le lundi à vingt heures"]
+    answer: 1
+    evidence: "le samedi de huit heures trente à treize heures"
+    explanation_vi: "Thứ Bảy mở từ 8 giờ 30 đến 13 giờ, nên 10 giờ gọi được. Ngày thường chỉ đến 19 giờ, Chủ nhật nghỉ."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 18/12/2024)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A17930", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0071
+    level: A2
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je mets où les épluchures de carottes ? Dans la poubelle ?"}
+      - {voice: f2, text: "Non, dans le petit seau vert. Après, je les porte au compost, dans la cour."}
+      - {voice: m2, text: "Et le sachet de thé ?"}
+      - {voice: f2, text: "Dans le seau aussi."}
+    prompt: "Que doit faire l'homme avec le sachet de thé ?"
+    options: ["Le jeter dans la poubelle", "Le garder pour un autre thé", "Le mettre avec les épluchures", "Le porter tout de suite dans la cour"]
+    answer: 2
+    evidence: "Dans le seau aussi."
+    explanation_vi: "Túi trà cũng bỏ vào xô xanh như vỏ cà rốt để ủ phân."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 03/06/2025)", url: "https://www.info.gouv.fr/actualite/vos-questions-sur-le-tri-des-biodechets-et-le-compost", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0072
+    level: A2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonsoir, je suis votre voisine du dessous. Excusez-moi, mais la musique est très forte."}
+      - {voice: m1, text: "Oh, pardon ! Je ne savais pas. Quelle heure est-il ?"}
+      - {voice: f1, text: "Dix heures et demie, et mon bébé ne dort pas."}
+      - {voice: m1, text: "Je suis désolé. J'arrête tout de suite."}
+    prompt: "Pourquoi la femme vient-elle voir son voisin ?"
+    options: ["Il fait trop de bruit.", "Il a oublié son rendez-vous.", "Elle veut lui présenter son bébé.", "Elle cherche de la musique."]
+    answer: 0
+    evidence: "la musique est très forte"
+    explanation_vi: "Nhạc quá to, lúc 10 giờ rưỡi tối, làm em bé không ngủ được."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 24/10/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F612", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-a2-0073
+    level: A2
+    topic: voyage
+    format: voicemail
+    script:
+      - {voice: m2, text: "Allô Nora, c'est Marc. Samedi, je pars trois semaines au Canada. J'ai prévenu la police, elle va passer devant ma maison. Mais est-ce que tu peux arroser mes plantes ? Je te donne la clé vendredi. Merci !"}
+    prompt: "Quel service Marc demande-t-il à Nora ?"
+    options: ["De téléphoner à la police", "De l'emmener à l'aéroport", "De dormir dans sa maison", "De s'occuper de ses plantes"]
+    answer: 3
+    evidence: "est-ce que tu peux arroser mes plantes ?"
+    explanation_vi: "Marc nhờ Nora tưới cây. Việc báo cảnh sát trông nhà anh đã tự làm rồi."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/07/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34634", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0121
+    level: B1
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour, je pars en vacances après-demain et j'aimerais que la police surveille ma maison."}
+      - {voice: f1, text: "C'est ce qu'on appelle l'opération tranquillité vacances. Mais dans notre commune, il faut s'inscrire au moins trois jours avant le départ."}
+      - {voice: m1, text: "Alors, c'est trop tard ?"}
+      - {voice: f1, text: "Pour cette fois, je le crains. Demandez à un voisin de vider votre boîte aux lettres : une boîte pleine montre que la maison est vide."}
+    prompt: "Quel est le problème de cet homme ?"
+    options: ["Il habite trop loin du commissariat.", "Il a oublié un document chez lui.", "Il a fait sa demande trop tard.", "Il ne connaît pas ses voisins."]
+    answer: 2
+    evidence: "il faut s'inscrire au moins trois jours avant le départ"
+    explanation_vi: "Phải đăng ký ít nhất ba ngày trước khi đi, mà ngày kia ông đã đi rồi."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/07/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34634", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0122
+    level: B1
+    topic: voyage
+    format: interview
+    script:
+      - {voice: f2, text: "Capitaine, comment fonctionne la surveillance des maisons pendant les vacances ?"}
+      - {voice: m2, text: "Nos patrouilles passent devant votre domicile, à des heures différentes. Si tout va bien, vous n'aurez aucune nouvelle de nous."}
+      - {voice: f2, text: "Et si je rentre plus tôt que prévu ?"}
+      - {voice: m2, text: "Alors, passez nous voir. On ne peut ni modifier ni annuler sa demande sur internet, même si on s'est inscrit en ligne."}
+    prompt: "Que doit faire une personne qui change ses dates ?"
+    options: ["Se déplacer en personne", "Modifier sa demande en ligne", "Attendre un appel de la patrouille", "Envoyer un courrier à la mairie"]
+    answer: 0
+    evidence: "Alors, passez nous voir. On ne peut ni modifier ni annuler sa demande sur internet"
+    explanation_vi: "Dù đăng ký trên mạng, muốn đổi hoặc hủy vẫn phải đến tận nơi."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/07/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34634", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0123
+    level: B1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f1, text: "On m'a volé mon téléphone dans le métro ! Je vais tout de suite porter plainte."}
+      - {voice: m1, text: "Attends, appelle d'abord ton opérateur pour qu'il suspende la ligne. Tant que tu ne l'as pas prévenu, c'est toi qui paies les appels du voleur."}
+      - {voice: f1, text: "Je n'y avais pas pensé. Tu me prêtes ton téléphone ?"}
+      - {voice: m1, text: "Tiens. Et change aussi le mot de passe de ta messagerie."}
+    prompt: "Pourquoi faut-il appeler l'opérateur rapidement ?"
+    options: ["Pour recevoir un nouveau téléphone", "Pour retrouver la position du voleur", "Pour changer le mot de passe de sa messagerie", "Pour ne pas payer les appels du voleur"]
+    answer: 3
+    evidence: "Tant que tu ne l'as pas prévenu, c'est toi qui paies les appels du voleur."
+    explanation_vi: "Chừng nào chưa báo nhà mạng, chủ máy vẫn phải trả tiền các cuộc gọi của kẻ trộm."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 27/11/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34123", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0124
+    level: B1
+    topic: technologie
+    format: news
+    script:
+      - {voice: f2, text: "Chronique pratique, ce matin : connaissez-vous le numéro d'identité de votre téléphone ? Il compte quinze chiffres et il suffit de taper étoile, dièse, zéro six, dièse pour l'afficher. Notez-le sur un papier que vous gardez chez vous. En cas de vol, il permettra de bloquer l'appareil lui-même, et pas seulement votre ligne. Le voleur ne pourra donc plus s'en servir, même avec une autre carte."}
+    prompt: "À quoi sert ce numéro en cas de vol ?"
+    options: ["À rendre l'appareil inutilisable", "À récupérer ses photos personnelles", "À garder le même numéro de ligne", "À obtenir un remboursement de l'opérateur"]
+    answer: 0
+    evidence: "il permettra de bloquer l'appareil lui-même, et pas seulement votre ligne"
+    explanation_vi: "Số IMEI giúp khóa chính chiếc máy, nên kẻ trộm thay SIM cũng không dùng được."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 27/11/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34123", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0125
+    level: B1
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Mes voisins font la fête chaque semaine. Je vais appeler la police !"}
+      - {voice: m2, text: "Tu leur en as déjà parlé ?"}
+      - {voice: f2, text: "Non, je n'ose pas."}
+      - {voice: m2, text: "Commence par là. Ils ne se rendent peut-être pas compte. Et si ça continue, écris-leur une lettre. J'ai fait ça l'an dernier et tout s'est arrangé."}
+    prompt: "Que conseille l'homme en premier ?"
+    options: ["De discuter avec les voisins", "D'envoyer une lettre aux voisins", "De prévenir la police", "De participer à la fête"]
+    answer: 0
+    evidence: "Commence par là. Ils ne se rendent peut-être pas compte."
+    explanation_vi: "Bước đầu tiên là nói chuyện trực tiếp (« Commence par là »); viết thư chỉ khi tình hình vẫn tiếp diễn."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 24/10/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F612", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0126
+    level: B1
+    topic: logement
+    format: interview
+    script:
+      - {voice: m1, text: "Beaucoup de gens pensent qu'on peut faire du bruit jusqu'à vingt-deux heures. C'est vrai ?"}
+      - {voice: f1, text: "Non, c'est une idée fausse. Même en pleine journée, un bruit peut être sanctionné s'il est très fort, s'il dure longtemps ou s'il se répète."}
+      - {voice: m1, text: "Un anniversaire, par exemple ?"}
+      - {voice: f1, text: "Une seule fête dans l'année pose rarement problème. Un chien qui aboie tous les jours, c'est différent."}
+    prompt: "Que veut expliquer la spécialiste ?"
+    options: ["Le bruit est toujours permis avant vingt-deux heures.", "Les fêtes d'anniversaire sont interdites.", "Le bruit peut être puni à toute heure.", "Les chiens sont interdits en appartement."]
+    answer: 2
+    evidence: "Même en pleine journée, un bruit peut être sanctionné"
+    explanation_vi: "Quan niệm « được ồn đến 22 giờ » là sai: ban ngày vẫn có thể bị phạt nếu quá to, kéo dài hoặc lặp lại."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 24/10/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F612", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0127
+    level: B1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "J'ai commandé une lampe sur internet il y a trois semaines et je n'ai toujours rien reçu."}
+      - {voice: m1, text: "Le site indiquait une date de livraison ?"}
+      - {voice: f1, text: "Non, aucune."}
+      - {voice: m1, text: "Dans ce cas, le vendeur a trente jours au maximum. Attends encore une semaine et, si rien n'arrive, demande-lui une nouvelle date par écrit."}
+    prompt: "Pourquoi la femme doit-elle encore patienter ?"
+    options: ["Le vendeur a annoncé une nouvelle date.", "La lampe n'est plus en stock.", "Le délai légal n'est pas terminé.", "Le colis est arrivé au bureau de poste."]
+    answer: 2
+    evidence: "le vendeur a trente jours au maximum"
+    explanation_vi: "Khi trang web không ghi ngày giao, người bán có tối đa 30 ngày; mới qua ba tuần nên chưa hết hạn."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 18/12/2024)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A17930", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0128
+    level: B1
+    topic: consommation
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour madame Besson, ici le service client de Maison Claire. Vous nous avez signalé que votre miroir était arrivé cassé. Nous sommes désolés. Vous avez bien fait de l'écrire sur le bon de livraison. Il nous manque toutefois des photos du colis. Dès que nous les aurons, nous vous enverrons un autre miroir, ou nous vous rembourserons, comme vous préférez."}
+    prompt: "Que doit faire madame Besson ?"
+    options: ["Renvoyer le miroir cassé", "Remplir le bon de livraison", "Envoyer des photos", "Payer un nouveau miroir"]
+    answer: 2
+    evidence: "Il nous manque toutefois des photos du colis."
+    explanation_vi: "Bà đã ghi nhận hư hỏng trên phiếu giao hàng; điều còn thiếu là ảnh chụp gói hàng."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 18/12/2024)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A17930", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0129
+    level: B1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour mademoiselle, vous savez pourquoi je vous arrête ?"}
+      - {voice: f2, text: "Je roulais sur la piste cyclable, monsieur l'agent. C'est autorisé en trottinette, non ?"}
+      - {voice: m2, text: "La piste, oui. Mais vous portez des écouteurs, et ça, c'est interdit : vous n'entendez pas les voitures."}
+      - {voice: f2, text: "Je les enlève tout de suite. Je pensais que c'était seulement en voiture."}
+    prompt: "Quelle erreur la jeune femme a-t-elle commise ?"
+    options: ["Elle circulait sur une piste cyclable.", "Elle écoutait quelque chose en roulant.", "Elle roulait trop vite en ville.", "Elle transportait une autre personne."]
+    answer: 1
+    evidence: "vous portez des écouteurs, et ça, c'est interdit"
+    explanation_vi: "Cô được đi trên làn xe đạp, nhưng đeo tai nghe khi đi xe trượt điện là bị cấm."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 11/08/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F308", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0130
+    level: B1
+    topic: transports
+    format: interview
+    script:
+      - {voice: f1, text: "Vous contrôlez les vélos devant les écoles. Quels défauts voyez-vous le plus ?"}
+      - {voice: m1, text: "Les freins sont généralement bons. En revanche, beaucoup de vélos n'ont pas de lumière qui marche. En hiver, à huit heures du matin, c'est dangereux."}
+      - {voice: f1, text: "Vous donnez des amendes ?"}
+      - {voice: m1, text: "Ici, non. Nous offrons des lampes et nous expliquons les règles aux parents."}
+    prompt: "Quel problème est le plus fréquent ?"
+    options: ["Le mauvais état des freins", "Le manque d'éclairage", "L'absence de sonnette", "La taille des vélos"]
+    answer: 1
+    evidence: "beaucoup de vélos n'ont pas de lumière qui marche"
+    explanation_vi: "Phanh thường tốt; lỗi hay gặp nhất là đèn không hoạt động."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 10/06/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F34169", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0131
+    level: B1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu viens donner ton sang avec moi jeudi ?"}
+      - {voice: m2, text: "J'aimerais bien, mais je me suis fait tatouer il y a trois semaines. Il faut attendre deux mois."}
+      - {voice: f1, text: "Ah, je ne savais pas. Alors viens au moins me tenir compagnie !"}
+      - {voice: m2, text: "D'accord. Et je prendrai rendez-vous pour le mois de mars."}
+    prompt: "Pourquoi l'homme ne peut-il pas donner son sang jeudi ?"
+    options: ["Il a donné son sang il y a trois semaines.", "Il a déjà un rendez-vous ce jour-là.", "Il ne pèse pas assez lourd.", "Son tatouage est trop récent."]
+    answer: 3
+    evidence: "je me suis fait tatouer il y a trois semaines. Il faut attendre deux mois."
+    explanation_vi: "Sau khi xăm phải chờ hai tháng mới được hiến máu, mà anh mới xăm ba tuần."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2376", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0132
+    level: B1
+    topic: santé
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers habitants, une collecte de sang aura lieu samedi à la salle des fêtes. Le prélèvement dure une dizaine de minutes, mais prévoyez environ une heure sur place, car vous aurez d'abord un entretien avec un professionnel de santé, puis une collation. Pensez à boire beaucoup d'eau avant de venir et apportez une pièce d'identité. Il faut avoir au moins dix-huit ans et peser au moins cinquante kilos."}
+    prompt: "Pourquoi faut-il prévoir une heure ?"
+    options: ["Le prélèvement dure presque une heure.", "Il y a des étapes avant et après le don.", "Il y a toujours beaucoup d'attente.", "Il faut remplir son dossier à la mairie."]
+    answer: 1
+    evidence: "vous aurez d'abord un entretien avec un professionnel de santé, puis une collation"
+    explanation_vi: "Lấy máu chỉ khoảng 10 phút, nhưng có phỏng vấn sức khỏe trước đó và ăn nhẹ sau đó."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 30/10/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2376", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0133
+    level: B1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Notre compost sent mauvais, les voisins vont se plaindre !"}
+      - {voice: f2, text: "Tu y as mis quoi, ces derniers temps ?"}
+      - {voice: m1, text: "Surtout des restes de légumes et du marc de café."}
+      - {voice: f2, text: "Voilà, c'est trop humide. Ajoute des feuilles mortes ou du carton, et mélange bien. Dans quelques jours, on ne sentira plus rien."}
+    prompt: "D'où vient l'odeur, selon la femme ?"
+    options: ["D'un mélange trop fréquent", "D'un manque de matières sèches", "De la présence de carton", "Du marc de café uniquement"]
+    answer: 1
+    evidence: "c'est trop humide. Ajoute des feuilles mortes ou du carton"
+    explanation_vi: "Đống ủ quá ẩm vì thiếu chất khô như lá khô, bìa cứng, nên phải thêm vào và trộn đều."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 03/06/2025)", url: "https://www.info.gouv.fr/actualite/vos-questions-sur-le-tri-des-biodechets-et-le-compost", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0134
+    level: B1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je voudrais inscrire mon fils à la cantine, mais je ne travaille pas en ce moment. Est-ce possible ?"}
+      - {voice: m2, text: "Bien sûr, madame. La cantine est ouverte à tous les élèves, que leurs parents travaillent ou non."}
+      - {voice: f1, text: "Et le prix ? C'est le même pour tout le monde ?"}
+      - {voice: m2, text: "Non, dans notre commune, il dépend de vos revenus et du nombre d'enfants. Apportez-moi votre avis d'impôt et je vous donnerai le tarif exact."}
+    prompt: "Qu'apprend la mère au sujet de la cantine ?"
+    options: ["Le tarif varie selon les familles.", "Le repas est gratuit pour son fils.", "Les places sont réservées à certains élèves.", "L'inscription est impossible cette année."]
+    answer: 0
+    evidence: "il dépend de vos revenus et du nombre d'enfants"
+    explanation_vi: "Căng tin nhận mọi học sinh; giá tùy theo thu nhập và số con của gia đình."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 20/08/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A17650", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0056
+    level: B2
+    topic: travail
+    format: interview
+    script:
+      - {voice: f2, text: "On confond souvent le bilan de compétences avec une évaluation. Quelle est la différence ?"}
+      - {voice: m1, text: "Dans une évaluation, c'est l'employeur qui juge. Dans un bilan, c'est le salarié qui fait le point sur ce qu'il sait faire et sur ce qu'il souhaite devenir. D'ailleurs, les résultats lui appartiennent : sans son accord, personne ne peut les consulter, pas même son entreprise."}
+      - {voice: f2, text: "Faut-il prévenir son patron ?"}
+      - {voice: m1, text: "Seulement si le bilan a lieu pendant les heures de travail. Sinon, vous êtes libre de n'en parler à personne."}
+    prompt: "Sur quel aspect du bilan l'invité insiste-t-il ?"
+    options: ["Il aide l'employeur à noter son équipe.", "Il se déroule toujours en dehors du travail.", "Il débouche forcément sur un nouveau métier.", "Il reste sous le contrôle du salarié."]
+    answer: 3
+    evidence: "les résultats lui appartiennent : sans son accord, personne ne peut les consulter"
+    explanation_vi: "Khách mời nhấn mạnh người lao động làm chủ quá trình: kết quả thuộc về họ, và không nhất thiết phải báo cho sếp."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 02/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F3087", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0057
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Mon responsable me propose un bilan de compétences. J'ai l'impression qu'il veut se débarrasser de moi."}
+      - {voice: m2, text: "Pas forcément. Et surtout, il ne peut pas te l'imposer : il lui faut ton accord écrit."}
+      - {voice: f1, text: "Et si je ne réponds pas ?"}
+      - {voice: m2, text: "Au bout de dix jours, ton silence vaut refus, et on n'a pas le droit de te le reprocher. Cela dit, à ta place, je saisirais l'occasion : c'est l'entreprise qui paie."}
+    prompt: "Quel est l'avis de l'homme ?"
+    options: ["Elle devrait refuser par écrit.", "Elle risque d'être licenciée.", "Elle devra payer une partie du bilan.", "Elle aurait intérêt à accepter."]
+    answer: 3
+    evidence: "à ta place, je saisirais l'occasion"
+    explanation_vi: "Anh giải thích cô có quyền từ chối, nhưng khuyên nên tận dụng cơ hội vì công ty trả tiền. Chỗ bẫy: « ton silence vaut refus » chỉ là thông tin."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 02/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F3087", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0058
+    level: B2
+    topic: environnement
+    format: news
+    script:
+      - {voice: m2, text: "Faute de pluie, le département passe aujourd'hui du niveau d'alerte au niveau d'alerte renforcée. Concrètement, l'arrosage des jardins et le lavage des voitures, jusqu'ici interdits à certaines heures seulement, seront beaucoup plus limités. Les agriculteurs devront, eux, réduire leurs prélèvements d'au moins la moitié. La préfecture précise que l'eau potable n'est pas menacée à ce stade, mais n'exclut pas de passer en situation de crise si le mois d'août reste sec."}
+    prompt: "Que nous apprend ce bulletin ?"
+    options: ["Les premières restrictions entrent en vigueur.", "L'eau du robinet ne peut plus être consommée.", "Les restrictions existantes deviennent plus strictes.", "Les agriculteurs échappent aux nouvelles mesures."]
+    answer: 2
+    evidence: "jusqu'ici interdits à certaines heures seulement, seront beaucoup plus limités"
+    explanation_vi: "Đã có hạn chế từ trước (« jusqu'ici interdits à certaines heures »), nay siết chặt hơn. Nước uống chưa bị đe dọa."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 22/07/2026)", url: "https://www.info.gouv.fr/grand-dossier/preservons-notre-ressource-en-eau/secheresse", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0059
+    level: B2
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f1, text: "Depuis 2024, chacun doit pouvoir trier ses déchets alimentaires. Est-ce entré dans les habitudes ?"}
+      - {voice: m1, text: "Les gens y sont plutôt favorables, mais la bonne volonté ne suffit pas. Quand le bac de collecte se trouve à dix minutes à pied, on y va une fois, puis on renonce."}
+      - {voice: f1, text: "Que faudrait-il, alors ?"}
+      - {voice: m1, text: "Rapprocher les équipements des immeubles avant de songer à multiplier les campagnes d'affichage. Rappelons que ces déchets représentent un tiers de ce que nous jetons sans le trier."}
+    prompt: "Quelle priorité l'invité défend-il ?"
+    options: ["Sensibiliser le public par des affiches", "Installer des bacs plus proches des habitants", "Sanctionner ceux qui ne trient pas", "Réduire la quantité de nourriture achetée"]
+    answer: 1
+    evidence: "Rapprocher les équipements des immeubles avant de songer à multiplier les campagnes d'affichage."
+    explanation_vi: "Theo ông, dân đã ủng hộ; cái thiếu là thùng thu gom gần nhà, chứ không phải thêm chiến dịch tuyên truyền."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 03/06/2025)", url: "https://www.info.gouv.fr/actualite/vos-questions-sur-le-tri-des-biodechets-et-le-compost", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0060
+    level: B2
+    topic: santé
+    format: interview
+    script:
+      - {voice: m2, text: "Docteur, on répète chaque été les mêmes conseils contre la chaleur. Pourquoi y a-t-il encore des accidents ?"}
+      - {voice: f2, text: "Parce que chacun se croit à l'abri. On pense aux personnes âgées, à juste titre, mais on oublie le jardinier de quarante ans ou la joggeuse qui sort à midi. Or, des crampes, une fatigue inhabituelle ou des maux de tête sont déjà des signaux d'alarme."}
+      - {voice: m2, text: "Et quand faut-il appeler les secours ?"}
+      - {voice: f2, text: "Dès que la personne tient des propos confus ou perd connaissance. Là, on n'attend pas."}
+    prompt: "Que regrette la médecin ?"
+    options: ["Beaucoup de gens sous-estiment leur propre risque.", "Les conseils donnés au public sont trop compliqués.", "Les personnes âgées sont trop souvent oubliées.", "Les secours sont appelés pour des cas sans gravité."]
+    answer: 0
+    evidence: "Parce que chacun se croit à l'abri."
+    explanation_vi: "Ai cũng nghĩ mình an toàn (« se croit à l'abri »), kể cả người trẻ khỏe. Người già thì đã được chú ý đúng mức."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 26/05/2026)", url: "https://www.info.gouv.fr/actualite/fortes-vagues-de-chaleurs-les-conseils-pour-vous-proteger", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0061
+    level: B2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Pour cette histoire de bruit, j'ai envie d'aller directement au tribunal."}
+      - {voice: f1, text: "Le juge te demandera d'abord ce que tu as tenté pour régler le conflit à l'amiable. Adresse-toi plutôt à un conciliateur de justice, c'est gratuit."}
+      - {voice: m1, text: "Et si ça n'aboutit pas ?"}
+      - {voice: f1, text: "Au moins, tu auras un dossier solide. En attendant, garde tes courriers et demande aux autres voisins de témoigner."}
+    prompt: "Pourquoi la femme déconseille-t-elle d'aller tout de suite au tribunal ?"
+    options: ["Le procès lui coûterait trop cher.", "Les voisins refusent de témoigner.", "Le conciliateur a déjà rendu sa décision.", "Une tentative d'accord est attendue avant."]
+    answer: 3
+    evidence: "Le juge te demandera d'abord ce que tu as tenté pour régler le conflit à l'amiable."
+    explanation_vi: "Trước khi kiện phải thử hòa giải (« à l'amiable »), chẳng hạn qua hòa giải viên miễn phí."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 24/10/2025)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F612", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0135
+    level: B1
+    topic: études
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour Samir, ici le service du logement étudiant. Bonne nouvelle : une chambre vous est attribuée à la résidence des Lilas. Attention, vous avez quarante-huit heures pour confirmer votre choix sur le site. Il faudra aussi régler cent euros de réservation. Rassurez-vous, cette somme sera retirée de votre premier loyer. Sans réponse de votre part, la chambre sera proposée à quelqu'un d'autre."}
+    prompt: "Que risque Samir s'il ne répond pas ?"
+    options: ["De payer un loyer plus élevé", "De perdre ses cent euros", "De changer de résidence", "De perdre la chambre"]
+    answer: 3
+    evidence: "Sans réponse de votre part, la chambre sera proposée à quelqu'un d'autre."
+    explanation_vi: "Không xác nhận trong 48 giờ thì phòng sẽ được giao cho người khác. 100 euro chỉ là tiền đặt chỗ, trừ vào tháng thuê đầu."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/03/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31912", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0136
+    level: B1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as demandé une chambre en cité universitaire pour l'année prochaine ?"}
+      - {voice: f2, text: "Pas encore. Je n'ai pas de bourse, alors je dois attendre le mois de juillet."}
+      - {voice: m1, text: "Ce ne sera pas trop tard ?"}
+      - {voice: f2, text: "C'est un risque. Les boursiers passent d'abord, et nous, on choisit parmi ce qui reste. Mais de nouvelles chambres sont proposées pendant tout l'été, donc je regarderai le site chaque matin."}
+    prompt: "Pourquoi la jeune femme doit-elle attendre ?"
+    options: ["Elle n'a pas fini ses examens.", "Elle a rempli son dossier trop tard.", "Elle n'est pas prioritaire.", "Elle préfère louer un studio."]
+    answer: 2
+    evidence: "Les boursiers passent d'abord, et nous, on choisit parmi ce qui reste."
+    explanation_vi: "Sinh viên có học bổng được ưu tiên trước; cô không có học bổng nên phải đợi đến tháng Bảy."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 03/03/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F31912", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0137
+    level: B1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Regarde ces baskets : cinquante euros au lieu de cent quatre-vingts !"}
+      - {voice: m2, text: "C'est trop beau pour être vrai. Tu connais ce site ?"}
+      - {voice: f1, text: "Non, mais l'adresse finit par « point fr », donc c'est une entreprise française."}
+      - {voice: m2, text: "Pas forcément ! Va lire les mentions légales, en bas de la page. C'est là que tu sauras qui vend vraiment."}
+    prompt: "Quelle erreur la femme fait-elle ?"
+    options: ["Elle paie avant de comparer les prix.", "Elle oublie de choisir sa taille.", "Elle croit les avis des clients.", "Elle se fie à l'adresse du site."]
+    answer: 3
+    evidence: "l'adresse finit par « point fr », donc c'est une entreprise française"
+    explanation_vi: "Đuôi « .fr » không bảo đảm đó là công ty Pháp; phải xem « mentions légales » để biết ai bán."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 05/02/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18030", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0138
+    level: B1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Docteur, avec cette grippe, je ne pourrai pas travailler cette semaine. Vous pouvez me faire un arrêt de cinq jours ?"}
+      - {voice: f2, text: "Par vidéo, je ne peux pas dépasser trois jours, car je ne suis pas votre médecin traitant."}
+      - {voice: m2, text: "Et si je ne vais pas mieux jeudi ?"}
+      - {voice: f2, text: "Dans ce cas, allez voir votre médecin à son cabinet. Lui pourra prolonger l'arrêt."}
+    prompt: "Pourquoi la médecin refuse-t-elle de prescrire cinq jours ?"
+    options: ["Le patient n'est pas assez malade.", "La consultation a lieu à distance.", "Le patient a déjà eu trois jours d'arrêt.", "Le cabinet est fermé jusqu'à jeudi."]
+    answer: 1
+    evidence: "Par vidéo, je ne peux pas dépasser trois jours"
+    explanation_vi: "Khám qua video, bác sĩ không phải bác sĩ điều trị chính thì chỉ được cho nghỉ tối đa ba ngày."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 12/03/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18116", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b1-0139
+    level: B1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai demandé à une intelligence artificielle de m'aider pour mon exposé. Elle m'a donné trois dates."}
+      - {voice: m1, text: "Tu les as vérifiées ?"}
+      - {voice: f2, text: "Non, pourquoi ? Elle avait l'air très sûre d'elle."}
+      - {voice: m1, text: "Justement ! Elle peut inventer des informations et les présenter comme vraies. Demande-lui ses sources et va les lire."}
+    prompt: "Que reproche l'homme à son amie ?"
+    options: ["D'avoir utilisé un outil interdit", "D'avoir oublié trois dates importantes", "De ne pas avoir contrôlé les réponses", "De ne pas savoir poser les questions"]
+    answer: 2
+    evidence: "Elle peut inventer des informations et les présenter comme vraies."
+    explanation_vi: "AI có thể bịa thông tin mà nghe rất chắc chắn; bạn trách cô không kiểm tra lại (« Tu les as vérifiées ? »)."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0062
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je compte passer dix jours chez mes parents, en Bretagne, et travailler de là-bas. Personne ne verra la différence."}
+      - {voice: f1, text: "Préviens quand même la direction."}
+      - {voice: m1, text: "Pour quoi faire ? Le règlement n'en parle pas."}
+      - {voice: f1, text: "Justement : rien ne l'interdit, mais l'entreprise peut s'y opposer. Et si tu te blesses pendant tes heures de travail à une adresse que personne ne connaît, bonne chance pour expliquer la situation."}
+    prompt: "Quel argument la femme avance-t-elle ?"
+    options: ["Le règlement interdit cette pratique.", "Un accident serait difficile à justifier.", "Ses collègues remarqueront son absence.", "La connexion sera mauvaise en Bretagne."]
+    answer: 1
+    evidence: "si tu te blesses pendant tes heures de travail à une adresse que personne ne connaît, bonne chance pour expliquer la situation"
+    explanation_vi: "« Bonne chance pour expliquer » là mỉa mai: nếu tai nạn lao động ở nơi công ty không biết, sẽ rất khó giải trình."
+    source: {name: "Entreprendre.Service-Public.gouv.fr / DILA (page du 09/07/2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18995", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0063
+    level: B2
+    topic: consommation
+    format: interview
+    script:
+      - {voice: f2, text: "Peut-on encore se fier aux avis des internautes avant d'acheter ?"}
+      - {voice: m2, text: "Avec prudence. On se méfie des commentaires trop élogieux, souvent rédigés par le vendeur lui-même. On oublie que l'inverse existe : des critiques assassines publiées par un concurrent."}
+      - {voice: f2, text: "Les faux avis sont pourtant interdits."}
+      - {voice: m2, text: "Certes, mais encore faut-il les repérer. Mon conseil : tapez le nom du site suivi du mot « arnaque » dans un moteur de recherche. Deux minutes suffisent souvent à se faire une idée."}
+    prompt: "Que rappelle l'invité à propos des avis négatifs ?"
+    options: ["Ils peuvent venir d'une entreprise rivale.", "Ils sont plus fiables que les avis positifs.", "Ils sont supprimés par les moteurs de recherche.", "Ils sont rarement lus par les acheteurs."]
+    answer: 0
+    evidence: "des critiques assassines publiées par un concurrent"
+    explanation_vi: "Không chỉ lời khen mới bị làm giả: lời chê cũng có thể do đối thủ cạnh tranh viết."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 05/02/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18030", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-b2-0064
+    level: B2
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Vous présidez une association de quartier tout en travaillant à plein temps. Comment faites-vous ?"}
+      - {voice: f1, text: "La loi prévoit un congé pour les responsables associatifs, jusqu'à six jours par an. Encore faut-il le savoir : autour de moi, presque personne n'en avait entendu parler."}
+      - {voice: m1, text: "Votre employeur l'a accepté facilement ?"}
+      - {voice: f1, text: "Oui, à condition d'éviter les périodes chargées. Je ne suis pas payée ces jours-là, mais cela m'évite de sacrifier mes vacances."}
+    prompt: "Quel problème cette femme signale-t-elle ?"
+    options: ["Ce congé est souvent refusé.", "Les bénévoles sont trop peu nombreux.", "Ce droit est mal connu.", "Son association manque d'argent."]
+    answer: 2
+    evidence: "Encore faut-il le savoir : autour de moi, presque personne n'en avait entendu parler."
+    explanation_vi: "« Encore faut-il le savoir » hàm ý quyền này tồn tại nhưng ít người biết đến."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 11/05/2026)", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F21885", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0021
+    level: C1
+    topic: travail
+    format: news
+    script:
+      - {voice: f1, text: "Un salarié qui consulte de lui-même ses courriels pendant un arrêt maladie peut-il reprocher à son entreprise de ne pas avoir respecté son droit à la déconnexion ? Non, vient de trancher la Cour de cassation. L'intéressé faisait valoir qu'aucun dispositif n'avait été mis en place pour protéger le personnel. Les juges n'en disconviennent pas, mais relèvent que rien ne l'obligeait à répondre : les messages en cause n'étaient que des notifications automatiques. Faute de contrainte, il n'y a donc pas d'atteinte."}
+    prompt: "Sur quoi repose la décision des juges ?"
+    options: ["Le salarié avait agi sans y être contraint.", "L'entreprise avait adopté une charte protectrice.", "Le droit à la déconnexion cesse en cas de maladie.", "Les courriels ne concernaient pas son emploi."]
+    answer: 0
+    evidence: "rien ne l'obligeait à répondre"
+    explanation_vi: "Tòa dựa vào việc không có sự ép buộc (« faute de contrainte »). Công ty đúng là không có quy định bảo vệ, nhưng điều đó không đủ."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 13/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18871", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0022
+    level: C1
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "Maître, cette décision sur la déconnexion ne donne-t-elle pas carte blanche aux employeurs ?"}
+      - {voice: f2, text: "Ce serait aller vite en besogne. Les juges ont statué sur un cas où nul n'exigeait de réponse. Qu'un supérieur relance son équipe à vingt-trois heures, et l'issue serait sans doute tout autre."}
+      - {voice: m2, text: "Que conseillez-vous aux entreprises ?"}
+      - {voice: f2, text: "De ne pas se reposer sur cet arrêt. L'absence de règles écrites n'a pas été sanctionnée cette fois-ci ; elle n'en devient pas pour autant une bonne pratique."}
+    prompt: "Quelle est la position de l'avocate ?"
+    options: ["Cette décision libère les employeurs de toute obligation.", "La portée de cette décision reste limitée.", "Les juges ont commis une erreur d'appréciation.", "Les salariés devraient cesser de lire leurs courriels."]
+    answer: 1
+    evidence: "Les juges ont statué sur un cas où nul n'exigeait de réponse."
+    explanation_vi: "« Aller vite en besogne » = kết luận vội vàng. Bà cho rằng phán quyết chỉ áp dụng cho trường hợp cụ thể này."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 13/04/2026)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18871", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0023
+    level: C1
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "De plus en plus de salariés souhaitent télétravailler depuis l'étranger. Pourquoi les entreprises se montrent-elles si frileuses ?"}
+      - {voice: m1, text: "On y voit volontiers un manque de confiance, alors que l'obstacle est avant tout juridique. Dès lors que le séjour se prolonge, le droit du pays d'accueil peut s'appliquer, avec ses propres règles sur la durée du travail, les cotisations, voire l'impôt dû par la société elle-même."}
+      - {voice: f1, text: "Faut-il y renoncer ?"}
+      - {voice: m1, text: "Nullement. Mais quinze jours au Portugal et une installation de six mois ne relèvent pas de la même logique."}
+    prompt: "Comment l'invité explique-t-il la réticence des entreprises ?"
+    options: ["Par la crainte d'une baisse de productivité", "Par une méfiance envers leurs salariés", "Par le coût des équipements informatiques", "Par la complexité des règles applicables"]
+    answer: 3
+    evidence: "l'obstacle est avant tout juridique"
+    explanation_vi: "Ông bác bỏ ý « thiếu tin tưởng »: trở ngại chủ yếu là pháp lý (luật lao động, bảo hiểm, thuế của nước sở tại)."
+    source: {name: "Entreprendre.Service-Public.gouv.fr / DILA (page du 09/07/2026)", url: "https://entreprendre.service-public.gouv.fr/actualites/A18995", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0024
+    level: C1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai soumis à une IA l'hypothèse de mon mémoire et elle l'a trouvée brillante. Me voilà rassurée."}
+      - {voice: m2, text: "Je ne voudrais pas doucher ton enthousiasme, mais ces outils ont tendance à abonder dans ton sens, y compris quand tu pars d'une idée fausse."}
+      - {voice: f2, text: "Autant ne pas s'en servir, alors ?"}
+      - {voice: m2, text: "Si, mais à contre-emploi : demande-lui plutôt de démolir ton raisonnement. S'il résiste, tu auras une bonne raison d'être rassurée."}
+    prompt: "Que suggère l'homme à son amie ?"
+    options: ["De renoncer à l'outil pour son mémoire", "D'utiliser l'outil pour chercher des objections", "De soumettre son travail à un professeur", "De choisir une hypothèse plus originale"]
+    answer: 1
+    evidence: "demande-lui plutôt de démolir ton raisonnement"
+    explanation_vi: "AI hay hùa theo người dùng, nên hãy dùng ngược lại: bảo nó phản bác lập luận của mình."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0025
+    level: C1
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m1, text: "Vous formez des agents publics à l'intelligence artificielle. Quelle est l'erreur la plus répandue ?"}
+      - {voice: f1, text: "On s'attendrait à ce que je parle des réponses fantaisistes de la machine. Elles existent, mais chacun a fini par s'en méfier. Ce qui m'inquiète davantage, c'est ce qu'on lui confie : un contrat, un dossier médical, une liste de noms, collés là sans l'ombre d'une hésitation."}
+      - {voice: m1, text: "Par négligence ?"}
+      - {voice: f1, text: "Plutôt parce que l'échange a toutes les apparences d'une conversation privée. Or, il ne l'est pas."}
+    prompt: "Qu'est-ce qui préoccupe le plus la formatrice ?"
+    options: ["La divulgation de données sensibles", "Les informations inventées par l'outil", "Le manque d'intérêt des agents publics", "La disparition des conversations privées"]
+    answer: 0
+    evidence: "Ce qui m'inquiète davantage, c'est ce qu'on lui confie : un contrat, un dossier médical, une liste de noms"
+    explanation_vi: "Điều bà lo hơn cả là người dùng đưa dữ liệu nhạy cảm cho AI, chứ không phải các câu trả lời bịa."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 04/06/2025)", url: "https://www.info.gouv.fr/actualite/ia-generatives-comment-bien-les-utiliser", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0026
+    level: C1
+    topic: santé
+    format: news
+    script:
+      - {voice: m2, text: "Le ministère de la Santé a dévoilé sa stratégie contre la désinformation médicale. Loin de se borner à démentir les rumeurs, il entend les repérer dès leur apparition et y répondre dans les formats mêmes où elles prospèrent, à savoir ceux des réseaux sociaux. Un observatoire sera chargé de mesurer le phénomène, tandis que l'école sera mise à contribution pour former l'esprit critique des plus jeunes. Reste une inconnue : la capacité d'une parole officielle à convaincre ceux qui, précisément, s'en défient."}
+    prompt: "Quelle réserve le journaliste émet-il ?"
+    options: ["L'école ne dispose pas des moyens nécessaires.", "Les réseaux sociaux refuseront de coopérer.", "Les plus méfiants pourraient rester sourds au message.", "L'observatoire arrive trop tard pour être utile."]
+    answer: 2
+    evidence: "la capacité d'une parole officielle à convaincre ceux qui, précisément, s'en défient"
+    explanation_vi: "« Se défier de » = không tin tưởng. Nhà báo nghi ngờ liệu tiếng nói chính thức có thuyết phục được chính những người không tin nó."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 14/08/2026)", url: "https://www.info.gouv.fr/actualite/la-gouvernement-lance-une-strategie-nationale-pour-lutter-contre-la-desinformation-en-sante", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0027
+    level: C1
+    topic: santé
+    format: interview
+    script:
+      - {voice: f1, text: "Docteur, vos patients arrivent-ils avec des idées fausses glanées en ligne ?"}
+      - {voice: m1, text: "Tous les jours. Longtemps, je les ai balayées d'un revers de main, persuadé que mon autorité suffirait. C'était contre-productif : ils se taisaient, puis arrêtaient leur traitement sans m'en avertir."}
+      - {voice: f1, text: "Et à présent ?"}
+      - {voice: m1, text: "Je leur demande ce qu'ils ont lu et ce qui les a convaincus. Cela prend cinq minutes de plus, mais on ne combat pas une croyance en l'ignorant."}
+    prompt: "En quoi la pratique du médecin a-t-elle évolué ?"
+    options: ["Il interdit à ses patients de se renseigner.", "Il s'appuie davantage sur son autorité.", "Il raccourcit ses consultations.", "Il prend le temps d'écouter les doutes."]
+    answer: 3
+    evidence: "Je leur demande ce qu'ils ont lu et ce qui les a convaincus."
+    explanation_vi: "Trước đây ông gạt phăng (« balayer d'un revers de main »); nay ông hỏi và lắng nghe điều gì đã thuyết phục bệnh nhân."
+    source: {name: "info.gouv.fr / Service d'information du Gouvernement (page du 14/08/2026)", url: "https://www.info.gouv.fr/actualite/la-gouvernement-lance-une-strategie-nationale-pour-lutter-contre-la-desinformation-en-sante", licence: etalab-2.0, retrieved: 2026-12-29}
+
+  - id: li-c1-0028
+    level: C1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Limiter à trois jours les arrêts prescrits en téléconsultation, voilà une mesure de bon sens."}
+      - {voice: f2, text: "Sur le papier, sans doute. Mais as-tu songé à ceux qui n'ont plus de médecin à cinquante kilomètres à la ronde ?"}
+      - {voice: m1, text: "Une exception est prévue pour qui ne peut consulter sur place."}
+      - {voice: f2, text: "Encore faudra-t-il le prouver. Je ne conteste pas le principe, je redoute que la charge n'en retombe, une fois de plus, sur les mêmes."}
+    prompt: "Quelle est l'attitude de la femme face à cette mesure ?"
+    options: ["Elle en rejette entièrement le principe.", "Elle la juge trop favorable aux médecins.", "Elle en craint les effets sur certains patients.", "Elle en ignore les exceptions prévues."]
+    answer: 2
+    evidence: "Je ne conteste pas le principe, je redoute que la charge n'en retombe, une fois de plus, sur les mêmes."
+    explanation_vi: "Bà không phản đối nguyên tắc, mà lo gánh nặng rơi vào những người sống ở vùng thiếu bác sĩ."
+    source: {name: "Service-Public.gouv.fr / DILA (page du 12/03/2025)", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18116", licence: etalab-2.0, retrieved: 2026-12-29}

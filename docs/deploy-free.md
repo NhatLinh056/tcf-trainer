@@ -66,6 +66,20 @@ Lần khởi động đầu tiên (~2–3 phút), `deploy_boot` tự động:
 
 ---
 
+## Cập nhật bài học mới cho bản deploy
+
+Mỗi khi nội dung trong `content/` thay đổi trên nhánh `main`:
+
+1. **Bài học:** Render tự deploy lại. Lúc khởi động, app thấy nội dung khác lần nạp trước nên tự nạp bài mới vào Neon. Hồ sơ người học nhận bài mới ở lần mở app kế tiếp, tiến độ giữ nguyên.
+2. **Âm thanh:** workflow [Media](../.github/workflows/media.yml) trên GitHub tạo giọng đọc cho bài mới, rồi thay file `tcf-media.tar.gz` trong release `media-v1`. Link `TCF_MEDIA_URL` không đổi.
+3. **Khởi động lại để tải âm thanh mới:** khi workflow xong, vào Render → **Manual Deploy** → **Deploy latest commit**.
+
+Để bước 3 cũng tự động: trên Render vào **Settings → Deploy → Deploy Hook**, copy URL. Trên GitHub repo vào **Settings → Secrets and variables → Actions → New repository secret**, đặt tên `RENDER_DEPLOY_HOOK_URL` và dán URL đó. URL này là bí mật, không gửi cho ai.
+
+Lưu ý: bài đã có mà được *sửa* hoặc *gỡ* chỉ thay đổi ở hồ sơ tạo sau đó; hồ sơ cũ giữ bản cũ.
+
+---
+
 ## Bước 4 — Mẹo giữ web thức 24/7 (tuỳ chọn, miễn phí)
 
 Render Free tự ngủ sau 15 phút không truy cập (mở lại đợi ~30s), nhưng gói Free cấp **750 giờ/tháng** (hơn 1 tháng 744 giờ).

@@ -126,3 +126,10 @@ def test_every_unit_checkpoint_is_full(session: Session, packs: list[Pack]) -> N
         if len(ids) < 10 or len(unit_pool(session, unit, "structures")) < 3:
             thin.append(f"{unit.id}: {len(ids)} questions")
     assert not thin, thin
+
+
+def test_no_unit_theme_is_thin(packs: list[Pack]) -> None:
+    """Every unit has enough listening, reading and dictation items on its own theme."""
+    from tcf.sources.gaps import analyze_content_gaps
+
+    assert analyze_content_gaps(packs).unit_gaps == []

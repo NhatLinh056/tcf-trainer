@@ -189,7 +189,7 @@ def build_audio(
     needed: dict[str, list[tuple[str, str]]] = {}  # file key -> clips joined into that file
 
     def plan(key: str, clips: list[tuple[str, str]]) -> str:
-        if (audio_dir / f"{key}.wav").is_file():
+        if audio_url_for(key, audio_dir):  # .wav, or .mp3 from an unpacked media archive
             report.skipped += 1
         else:
             needed.setdefault(key, clips)

@@ -1,0 +1,560 @@
+# Written for this project. Fills the thinnest themes of the A2 and B1 units.
+kind: listening
+items:
+  - id: li-a2-0046
+    level: A2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "C'est toi sur cette photo, avec les deux garçons ?"}
+      - {voice: m1, text: "Oui, à gauche, c'est mon cousin Hugo, et à droite, mon petit frère."}
+      - {voice: f1, text: "Ton petit frère ? Mais il est plus grand que toi !"}
+      - {voice: m1, text: "Je sais, tout le monde me le dit !"}
+    prompt: "Qu'est-ce qui étonne la femme ?"
+    options: ["L'âge du cousin de l'homme", "Le nombre de frères de l'homme", "La taille du petit frère", "Le lieu où la photo a été prise"]
+    answer: 2
+    evidence: "Mais il est plus grand que toi !"
+    explanation_vi: "Cô ấy ngạc nhiên vì em trai lại cao hơn anh (« plus grand que toi »)."
+
+  - id: li-a2-0047
+    level: A2
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: f2, text: "Coucou Karim, c'est Nadia. Merci pour les fleurs, elles sont magnifiques ! Je sors de l'hôpital demain matin. Passe me voir à la maison dimanche après-midi, si tu veux. Ma mère fait un gâteau. Bisous !"}
+    prompt: "Pourquoi Nadia appelle-t-elle Karim ?"
+    options: ["Pour lui commander des fleurs", "Pour lui demander de faire un gâteau", "Pour l'inviter chez elle", "Pour lui dire de venir à l'hôpital"]
+    answer: 2
+    evidence: "Passe me voir à la maison dimanche après-midi"
+    explanation_vi: "Nadia cảm ơn và mời Karim đến nhà chiều Chủ nhật. Sáng mai cô ấy đã ra viện rồi nên không phải đến bệnh viện."
+
+  - id: li-a2-0048
+    level: A2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu connais la nouvelle voisine ?"}
+      - {voice: f1, text: "Oui, je l'ai rencontrée hier dans l'escalier. Elle vient de Lille et elle est infirmière."}
+      - {voice: m2, text: "Elle a des enfants ?"}
+      - {voice: f1, text: "Non, mais elle a un gros chien, très gentil."}
+    prompt: "Que sait-on de la nouvelle voisine ?"
+    options: ["Elle a deux enfants.", "Elle cherche du travail.", "Elle part habiter à Lille.", "Elle a un animal."]
+    answer: 3
+    evidence: "elle a un gros chien, très gentil"
+    explanation_vi: "Cô hàng xóm có một con chó to. Cô ấy đến từ Lille, là y tá và không có con."
+
+  - id: li-a2-0049
+    level: A2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu viens au mariage de Claire samedi ?"}
+      - {voice: m1, text: "Oui, mais seulement le soir, pour le repas. L'après-midi, je travaille."}
+      - {voice: f2, text: "Et ta femme ?"}
+      - {voice: m1, text: "Elle, elle sera là dès quinze heures, avec les enfants."}
+    prompt: "Quand l'homme arrivera-t-il au mariage ?"
+    options: ["Le soir, après son travail", "À quinze heures, avec sa femme", "Le midi, avant la cérémonie", "Le lendemain, avec ses enfants"]
+    answer: 0
+    evidence: "seulement le soir, pour le repas. L'après-midi, je travaille."
+    explanation_vi: "Buổi chiều anh ấy đi làm nên chỉ đến dự bữa tối. Vợ con anh mới là người đến lúc 15 giờ."
+
+  - id: li-a2-0050
+    level: A2
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Pour la soupe, il me faut des carottes, des pommes de terre et des oignons."}
+      - {voice: f1, text: "Il y a encore des carottes et des oignons dans la cuisine."}
+      - {voice: m1, text: "Parfait. Alors j'achète juste ce qui manque."}
+    prompt: "Qu'est-ce que l'homme va acheter ?"
+    options: ["Des pommes de terre", "Des carottes et des oignons", "Une soupe toute prête", "Des oignons seulement"]
+    answer: 0
+    evidence: "Il y a encore des carottes et des oignons dans la cuisine."
+    explanation_vi: "Nhà còn cà rốt và hành, vậy thứ còn thiếu là khoai tây."
+
+  - id: li-a2-0051
+    level: A2
+    topic: alimentation
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers clients, au rayon fruits et légumes, les fraises sont à deux euros la barquette jusqu'à midi. Et n'oubliez pas : demain, jour férié, votre magasin sera fermé toute la journée."}
+    prompt: "Qu'apprend-on sur le magasin ?"
+    options: ["Il ferme aujourd'hui à midi.", "Il ne vend plus de fraises.", "Il baisse les prix demain.", "Il n'ouvre pas demain."]
+    answer: 3
+    evidence: "demain, jour férié, votre magasin sera fermé toute la journée"
+    explanation_vi: "Ngày mai là ngày lễ nên cửa hàng đóng cửa cả ngày. Mốc « midi » chỉ là lúc hết khuyến mãi dâu tây."
+
+  - id: li-a2-0052
+    level: A2
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu ne manges pas de fromage ? Tu n'aimes pas ça ?"}
+      - {voice: m2, text: "Si, j'adore ! Mais le soir, je le digère mal. J'en mange seulement à midi."}
+      - {voice: f1, text: "Alors prends un fruit. Il y a des poires et du raisin."}
+    prompt: "Pourquoi l'homme ne prend-il pas de fromage ?"
+    options: ["Il n'en aime pas le goût.", "Il en a trop mangé à midi.", "Il préfère manger un gâteau.", "Il n'en mange pas le soir."]
+    answer: 3
+    evidence: "le soir, je le digère mal. J'en mange seulement à midi."
+    explanation_vi: "Anh rất thích phô mai nhưng buổi tối ăn khó tiêu, nên chỉ ăn vào buổi trưa."
+
+  - id: li-a2-0053
+    level: A2
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour madame Petit, ici l'agence du Parc. L'appartement de la rue Verte est déjà loué, mais nous en avons un autre, avec un balcon, au même prix. Vous pouvez le visiter jeudi à dix-huit heures. Rappelez-nous !"}
+    prompt: "Que propose l'agence à madame Petit ?"
+    options: ["De louer l'appartement rue Verte", "De payer un loyer moins cher", "De visiter un autre logement", "De passer au bureau jeudi matin"]
+    answer: 2
+    evidence: "nous en avons un autre, avec un balcon, au même prix. Vous pouvez le visiter jeudi"
+    explanation_vi: "Căn hộ ở phố Verte đã có người thuê, nên công ty mời bà đi xem một căn khác cùng giá."
+
+  - id: li-a2-0054
+    level: A2
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "On met la table ici, près de la fenêtre ?"}
+      - {voice: m2, text: "Non, là, je voudrais mettre le bureau. La table, plutôt dans la cuisine."}
+      - {voice: f2, text: "D'accord. Et le canapé reste contre le mur."}
+    prompt: "Où l'homme veut-il mettre la table ?"
+    options: ["Près de la fenêtre", "Contre le mur du salon", "À côté du bureau", "Dans la cuisine"]
+    answer: 3
+    evidence: "La table, plutôt dans la cuisine."
+    explanation_vi: "Bàn ăn đặt trong bếp; chỗ gần cửa sổ dành cho bàn làm việc."
+
+  - id: li-a2-0055
+    level: A2
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Pardon monsieur, ce train s'arrête à Dijon ?"}
+      - {voice: m1, text: "Non, il est direct pour Lyon. Pour Dijon, il faut prendre le suivant, à onze heures dix, sur le même quai."}
+      - {voice: f1, text: "Merci ! J'attends ici, alors."}
+    prompt: "Que va faire la femme ?"
+    options: ["Changer tout de suite de quai", "Monter dans le train pour Lyon", "Acheter un billet au guichet", "Attendre le prochain train"]
+    answer: 3
+    evidence: "il faut prendre le suivant, à onze heures dix, sur le même quai"
+    explanation_vi: "Tàu này đi thẳng Lyon. Cô ấy chờ chuyến sau, trên cùng sân ga."
+
+  - id: li-a2-0056
+    level: A2
+    topic: transports
+    format: announcement
+    script:
+      - {voice: m2, text: "Votre attention, s'il vous plaît. À cause du marathon, il n'y aura pas de tramway dans le centre-ville dimanche matin. Les tramways circuleront de nouveau à partir de quatorze heures. Le métro fonctionnera normalement."}
+    prompt: "Comment peut-on aller au centre-ville dimanche matin ?"
+    options: ["En métro", "En tramway", "En taxi gratuit", "En bus spécial"]
+    answer: 0
+    evidence: "Le métro fonctionnera normalement."
+    explanation_vi: "Sáng Chủ nhật không có tàu điện mặt đất vì có marathon, nhưng métro vẫn chạy bình thường."
+
+  - id: li-a2-0057
+    level: A2
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu viens au bureau en voiture maintenant ?"}
+      - {voice: f2, text: "Non, je l'ai vendue. Je viens à vélo quand il fait beau, et en bus quand il pleut."}
+      - {voice: m1, text: "Aujourd'hui, avec ce soleil, je devine !"}
+    prompt: "Comment la femme est-elle venue aujourd'hui ?"
+    options: ["À vélo", "En bus", "En voiture", "À pied"]
+    answer: 0
+    evidence: "Je viens à vélo quand il fait beau"
+    explanation_vi: "Hôm nay trời nắng, mà trời đẹp thì cô ấy đi xe đạp. Xe hơi đã bán rồi."
+
+  - id: li-a2-0058
+    level: A2
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, c'était comment, le Portugal ?"}
+      - {voice: m2, text: "Très beau, et les gens sont adorables. Mais il a plu presque tous les jours !"}
+      - {voice: f1, text: "Oh, dommage. Vous n'êtes pas allés à la plage ?"}
+      - {voice: m2, text: "Non, on a visité des musées."}
+    prompt: "Quel a été le problème pendant le voyage ?"
+    options: ["Le prix des musées", "L'accueil des habitants", "Le mauvais temps", "La distance jusqu'à la plage"]
+    answer: 2
+    evidence: "il a plu presque tous les jours"
+    explanation_vi: "Trời mưa gần như mỗi ngày, nên họ đi bảo tàng thay vì ra biển."
+
+  - id: li-a2-0059
+    level: A2
+    topic: voyage
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Roux, c'est l'agence Soleil. Vos billets pour Athènes sont prêts. Attention, votre avion part à sept heures et non à neuf heures. Soyez à l'aéroport à cinq heures. Bon voyage !"}
+    prompt: "Quelle est l'information importante du message ?"
+    options: ["Les billets ne sont pas prêts.", "Le voyage à Athènes est annulé.", "L'aéroport de départ est différent.", "L'heure du vol a changé."]
+    answer: 3
+    evidence: "votre avion part à sept heures et non à neuf heures"
+    explanation_vi: "Chuyến bay cất cánh lúc 7 giờ chứ không phải 9 giờ, tức là giờ bay đã thay đổi."
+
+  - id: li-a2-0060
+    level: A2
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m1, text: "L'été prochain, on va chez tes parents ou au bord de la mer ?"}
+      - {voice: f2, text: "Les deux ! Une semaine chez mes parents, puis dix jours au camping, à côté de la plage."}
+      - {voice: m1, text: "Super. Je vais réserver le camping ce soir."}
+    prompt: "Que vont faire ces personnes l'été prochain ?"
+    options: ["Rester dix jours chez les parents", "Aller à deux endroits différents", "Louer une maison près de la mer", "Partir au camping avec les parents"]
+    answer: 1
+    evidence: "Une semaine chez mes parents, puis dix jours au camping"
+    explanation_vi: "Họ đi cả hai nơi: một tuần ở nhà bố mẹ, rồi mười ngày cắm trại gần biển."
+
+  - id: li-a2-0061
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu as l'air fatigué ce matin."}
+      - {voice: m1, text: "Oui, je me suis couché à deux heures. Le bébé des voisins a pleuré toute la nuit."}
+      - {voice: f2, text: "Mon pauvre ! Repose-toi un peu après le déjeuner."}
+    prompt: "Pourquoi l'homme est-il fatigué ?"
+    options: ["Il a travaillé jusqu'à deux heures.", "Il s'est occupé de son bébé.", "Il y a eu du bruit chez les voisins.", "Il s'est levé trop tôt ce matin."]
+    answer: 2
+    evidence: "Le bébé des voisins a pleuré toute la nuit."
+    explanation_vi: "Em bé nhà hàng xóm khóc suốt đêm (không phải con của anh ấy)."
+
+  - id: li-a2-0062
+    level: A2
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour, vous êtes au cabinet dentaire du docteur Blanc. Nous sommes fermés jusqu'au lundi six mai. En cas d'urgence, appelez le quinze. Pour prendre rendez-vous, utilisez notre site internet. Merci."}
+    prompt: "Comment peut-on prendre un rendez-vous ?"
+    options: ["Au numéro 15", "En laissant un message", "En venant au cabinet", "Sur internet"]
+    answer: 3
+    evidence: "Pour prendre rendez-vous, utilisez notre site internet."
+    explanation_vi: "Đặt hẹn qua trang web; số 15 chỉ dành cho trường hợp khẩn cấp."
+
+  - id: li-a2-0063
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Aïe ! Je suis tombée dans l'escalier et j'ai mal au pied."}
+      - {voice: m2, text: "Tu peux marcher ?"}
+      - {voice: f1, text: "Oui, un peu, mais ça me fait mal."}
+      - {voice: m2, text: "Assieds-toi, je vais chercher de la glace."}
+    prompt: "Que va faire l'homme ?"
+    options: ["Appeler un médecin", "Aider la femme à marcher", "Nettoyer l'escalier", "Apporter de la glace"]
+    answer: 3
+    evidence: "Assieds-toi, je vais chercher de la glace."
+    explanation_vi: "Anh ấy đi lấy đá để chườm chân cho cô ấy. Ở đây « glace » là nước đá."
+
+  - id: li-a2-0064
+    level: A2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Cette veste vous va très bien, madame."}
+      - {voice: f1, text: "Elle me plaît beaucoup, mais quatre-vingt-dix euros, c'est trop pour moi."}
+      - {voice: m1, text: "Attendez samedi : les soldes commencent et elle sera à soixante euros."}
+      - {voice: f1, text: "Ah, très bien, je reviendrai !"}
+    prompt: "Pourquoi la femme n'achète-t-elle pas la veste aujourd'hui ?"
+    options: ["Elle la trouve trop chère.", "Elle n'aime pas sa couleur.", "Elle ne trouve pas sa taille.", "Elle préfère un autre modèle."]
+    answer: 0
+    evidence: "quatre-vingt-dix euros, c'est trop pour moi"
+    explanation_vi: "Áo 90 euro là quá đắt với cô ấy, nên cô đợi đến đợt giảm giá thứ Bảy."
+
+  - id: li-a2-0065
+    level: A2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Vous payez comment, monsieur ?"}
+      - {voice: m2, text: "Par carte, s'il vous plaît."}
+      - {voice: f2, text: "Désolée, la machine est en panne ce matin. Nous prenons seulement les espèces."}
+      - {voice: m2, text: "Bon, je vais à la banque et je reviens."}
+    prompt: "Quel est le problème de l'homme ?"
+    options: ["Il a perdu sa carte bancaire.", "Il trouve que c'est trop cher.", "Il ne peut pas payer par carte.", "Il arrive après la fermeture."]
+    answer: 2
+    evidence: "la machine est en panne ce matin. Nous prenons seulement les espèces."
+    explanation_vi: "Máy quẹt thẻ hỏng, cửa hàng chỉ nhận tiền mặt (« espèces »)."
+
+  - id: li-b1-0101
+    level: B1
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: f1, text: "Monsieur Morel, votre cantine scolaire ne jette presque plus de nourriture. Quel est votre secret ?"}
+      - {voice: m1, text: "Au début, on pensait que les enfants n'aimaient pas nos plats. En fait, on leur en donnait trop ! Maintenant, ils choisissent entre une petite et une grande assiette, et ils peuvent en reprendre."}
+      - {voice: f1, text: "Et les recettes ?"}
+      - {voice: m1, text: "On n'a rien changé. Avec l'argent économisé, on achète simplement du pain et des fruits bio."}
+    prompt: "Comment la cantine a-t-elle réduit le gaspillage ?"
+    options: ["En adaptant les quantités servies", "En proposant de nouvelles recettes", "En achetant des produits moins chers", "En interdisant aux enfants de se resservir"]
+    answer: 0
+    evidence: "ils choisissent entre une petite et une grande assiette"
+    explanation_vi: "Vấn đề là khẩu phần quá nhiều. Nay học sinh chọn đĩa nhỏ hoặc lớn; công thức nấu không đổi."
+
+  - id: li-b1-0102
+    level: B1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu ne commandes plus de repas sur internet ?"}
+      - {voice: m2, text: "Non, j'ai arrêté. Ce n'était même pas une question d'argent, mais tous ces emballages dans ma poubelle, ça me gênait."}
+      - {voice: f2, text: "Et tu cuisines tous les soirs ?"}
+      - {voice: m2, text: "Non, le dimanche, je prépare trois ou quatre plats, et je les réchauffe pendant la semaine."}
+    prompt: "Pourquoi l'homme a-t-il cessé de commander ses repas ?"
+    options: ["Cela produisait trop de déchets.", "Cela lui coûtait trop d'argent.", "Il voulait cuisiner chaque soir.", "Les plats arrivaient toujours froids."]
+    answer: 0
+    evidence: "tous ces emballages dans ma poubelle, ça me gênait"
+    explanation_vi: "Lý do là quá nhiều bao bì trong thùng rác, anh nói rõ không phải vì tiền."
+
+  - id: li-b1-0103
+    level: B1
+    topic: alimentation
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Garcia, c'est le restaurant Les Tilleuls. Vous avez réservé une table pour douze personnes samedi soir. Vous nous aviez demandé un menu sans poisson pour deux invités : c'est noté, le chef leur préparera un risotto. En revanche, pour un groupe comme le vôtre, nous avons besoin de connaître le choix des desserts avant jeudi. Vous pouvez nous répondre par mail. Merci et à samedi !"}
+    prompt: "Que doit faire monsieur Garcia avant jeudi ?"
+    options: ["Confirmer le nombre d'invités", "Indiquer les desserts choisis", "Choisir un plat sans poisson", "Payer une partie du repas"]
+    answer: 1
+    evidence: "nous avons besoin de connaître le choix des desserts avant jeudi"
+    explanation_vi: "Món không cá đã được ghi nhận; điều nhà hàng còn cần trước thứ Năm là lựa chọn món tráng miệng."
+
+  - id: li-b1-0104
+    level: B1
+    topic: alimentation
+    format: news
+    script:
+      - {voice: m1, text: "Dans le centre-ville, une épicerie d'un genre nouveau vient d'ouvrir. Ici, pas de patron : les clients sont aussi les propriétaires. Chacun doit y travailler trois heures par mois, à la caisse ou au rangement. En échange, les produits, souvent locaux, y coûtent environ vingt pour cent de moins qu'ailleurs. Sept cents habitants se sont déjà inscrits."}
+    prompt: "Quelle est la particularité de cette épicerie ?"
+    options: ["Les produits y sont tous gratuits.", "Les clients participent au travail.", "Les employés sont payés à l'heure.", "Les achats se font uniquement en ligne."]
+    answer: 1
+    evidence: "Chacun doit y travailler trois heures par mois, à la caisse ou au rangement."
+    explanation_vi: "Khách hàng đồng thời là chủ và phải làm việc ba giờ mỗi tháng tại cửa hàng."
+
+  - id: li-b1-0105
+    level: B1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as reparlé à Sonia depuis votre dispute ?"}
+      - {voice: f1, text: "Oui, je l'ai appelée hier. Je croyais qu'elle était encore fâchée, mais en fait, elle n'osait pas me téléphoner."}
+      - {voice: m1, text: "Et alors ?"}
+      - {voice: f1, text: "On a ri toutes les deux. On déjeune ensemble mardi, comme avant."}
+    prompt: "Quelle est la situation entre les deux amies ?"
+    options: ["Elles évitent encore de se parler.", "Elles se sont disputées hier.", "Elles se sont réconciliées.", "Elles attendent mardi pour s'appeler."]
+    answer: 2
+    evidence: "On a ri toutes les deux. On déjeune ensemble mardi, comme avant."
+    explanation_vi: "Hai người đã làm hòa: cùng cười và hẹn ăn trưa như trước."
+
+  - id: li-b1-0106
+    level: B1
+    topic: relations
+    format: interview
+    script:
+      - {voice: f2, text: "Paul, vous avez soixante-dix ans et vous logez un étudiant chez vous. Pourquoi ?"}
+      - {voice: m2, text: "Après le départ de mes enfants, la maison était trop silencieuse. Lucas ne me paie pas de loyer, mais il dîne avec moi trois soirs par semaine et il m'aide au jardin."}
+      - {voice: f2, text: "Ce n'est pas difficile, à votre âge, de partager sa maison ?"}
+      - {voice: m2, text: "On a fixé les règles dès le début. Et franchement, je me sens plus jeune !"}
+    prompt: "Qu'est-ce que Paul recherchait surtout ?"
+    options: ["Un revenu supplémentaire", "Une aide médicale", "De la compagnie", "Un locataire pour l'été"]
+    answer: 2
+    evidence: "Après le départ de mes enfants, la maison était trop silencieuse."
+    explanation_vi: "Con cái đi xa, nhà quá yên ắng: ông Paul cần có người bầu bạn. Ông không thu tiền nhà."
+
+  - id: li-b1-0107
+    level: B1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Maman veut qu'on fête ses soixante ans au restaurant, avec toute la famille."}
+      - {voice: m2, text: "Trente personnes au restaurant, ça va coûter une fortune. Et si on louait la salle du village ? Chacun apporterait un plat."}
+      - {voice: f1, text: "J'y ai pensé, mais elle finirait par tout organiser elle-même. Je préfère qu'elle se repose ce jour-là."}
+      - {voice: m2, text: "Tu as raison. Alors on partage l'addition entre nous tous."}
+    prompt: "Pourquoi la femme refuse-t-elle l'idée de la salle ?"
+    options: ["La location serait trop chère.", "La salle serait bien trop petite.", "Leur mère n'en profiterait pas.", "Les invités n'aiment pas cuisiner."]
+    answer: 2
+    evidence: "elle finirait par tout organiser elle-même. Je préfère qu'elle se repose ce jour-là."
+    explanation_vi: "Nếu thuê phòng, mẹ sẽ lại tự lo mọi thứ thay vì được nghỉ ngơi trong ngày sinh nhật."
+
+  - id: li-b1-0108
+    level: B1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai reçu un message de ma banque. Je dois cliquer sur un lien et donner mon code."}
+      - {voice: m1, text: "Surtout pas ! Une banque ne demande jamais ça. Regarde l'adresse : ce n'est pas la sienne."}
+      - {voice: f2, text: "Ah oui, il y a une faute dans le nom. Je l'efface ?"}
+      - {voice: m1, text: "Attends, signale-le d'abord à ta vraie banque. Ça aidera d'autres clients."}
+    prompt: "Que conseille l'homme de faire en premier ?"
+    options: ["Supprimer le message", "Changer le code secret", "Prévenir la banque", "Répondre à l'expéditeur"]
+    answer: 2
+    evidence: "signale-le d'abord à ta vraie banque"
+    explanation_vi: "Trước khi xóa, cần báo cho ngân hàng thật. Đây là tin nhắn lừa đảo."
+
+  - id: li-b1-0109
+    level: B1
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m2, text: "Vous donnez des cours d'informatique aux personnes âgées. Que veulent-elles apprendre ?"}
+      - {voice: f1, text: "On imagine qu'elles viennent pour remplir des papiers en ligne. Certaines, oui. Mais la plupart veulent voir leurs petits-enfants en vidéo ou partager des photos."}
+      - {voice: m2, text: "Et le plus difficile pour elles ?"}
+      - {voice: f1, text: "La peur de tout casser ! Une fois qu'elles l'ont dépassée, elles progressent très vite."}
+    prompt: "Pourquoi la plupart des élèves suivent-ils ces cours ?"
+    options: ["Pour faire leurs démarches administratives", "Pour garder le contact avec leur famille", "Pour apprendre à réparer un ordinateur", "Pour rencontrer des gens de leur âge"]
+    answer: 1
+    evidence: "la plupart veulent voir leurs petits-enfants en vidéo ou partager des photos"
+    explanation_vi: "Đa số muốn gọi video với cháu hoặc chia sẻ ảnh; làm giấy tờ trên mạng chỉ là nhu cầu của một số người."
+
+  - id: li-b1-0110
+    level: B1
+    topic: technologie
+    format: news
+    script:
+      - {voice: f2, text: "Depuis septembre, les élèves du collège Jean-Moulin déposent leur téléphone dans un casier en arrivant le matin. Beaucoup de parents craignaient de ne plus pouvoir joindre leurs enfants. Trois mois plus tard, les professeurs remarquent surtout un changement pendant les pauses : les élèves jouent et discutent davantage. Pour les notes, disent-ils, il est encore trop tôt pour juger."}
+    prompt: "Quel effet les professeurs ont-ils observé ?"
+    options: ["Les résultats scolaires ont augmenté.", "Les parents appellent plus souvent.", "Les élèves arrivent plus tôt le matin.", "Les élèves échangent plus entre eux."]
+    answer: 3
+    evidence: "les élèves jouent et discutent davantage"
+    explanation_vi: "Giờ ra chơi học sinh chơi và nói chuyện với nhau nhiều hơn. Về điểm số thì còn quá sớm để kết luận."
+
+  - id: li-b1-0111
+    level: B1
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour, j'ai déménagé le mois dernier. Je dois refaire ma carte d'identité ?"}
+      - {voice: f2, text: "Non, ce n'est pas obligatoire, votre carte reste valable. Par contre, il faut modifier l'adresse sur la carte grise de votre voiture, et vous n'avez qu'un mois pour le faire."}
+      - {voice: m1, text: "Un mois ? Alors je dois me dépêcher !"}
+      - {voice: f2, text: "Oui, et cela se fait uniquement en ligne."}
+    prompt: "Que doit faire l'homme rapidement ?"
+    options: ["Changer l'adresse sur un document", "Demander une nouvelle carte d'identité", "Prendre un rendez-vous à la mairie", "Déclarer la vente de sa voiture"]
+    answer: 0
+    evidence: "il faut modifier l'adresse sur la carte grise de votre voiture, et vous n'avez qu'un mois pour le faire"
+    explanation_vi: "Phải đổi địa chỉ trên giấy đăng ký xe (« carte grise ») trong vòng một tháng, làm trên mạng. Thẻ căn cước vẫn còn giá trị."
+
+  - id: li-b1-0112
+    level: B1
+    topic: administration
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour madame Nguyen, ici le service des inscriptions de la mairie. Nous avons bien reçu le dossier de votre fils pour la cantine. Il est presque complet : le formulaire est signé et nous avons votre justificatif de domicile. Mais la photo que vous avez envoyée est illisible. Pourriez-vous nous en renvoyer une avant le vingt août ? Sinon, sa carte ne sera pas prête pour la rentrée."}
+    prompt: "Que manque-t-il au dossier ?"
+    options: ["Un formulaire signé", "Une photo de bonne qualité", "Une preuve de domicile", "Une copie de la carte de cantine"]
+    answer: 1
+    evidence: "la photo que vous avez envoyée est illisible"
+    explanation_vi: "Đơn đã ký và giấy chứng minh chỗ ở đã có; chỉ bức ảnh bị mờ, cần gửi lại."
+
+  - id: li-b1-0113
+    level: B1
+    topic: administration
+    format: announcement
+    script:
+      - {voice: m2, text: "Mesdames et messieurs, à la suite d'un problème informatique, nous ne pouvons pas traiter les demandes de passeport cet après-midi. Les personnes qui ont un rendez-vous recevront une nouvelle date par message, sans rien avoir à faire. Si vous venez seulement retirer un document déjà prêt, présentez-vous au guichet numéro trois. Merci de votre compréhension."}
+    prompt: "Qui peut encore être servi cet après-midi ?"
+    options: ["Ceux qui ont pris rendez-vous", "Ceux qui viennent chercher un document", "Ceux qui demandent un passeport", "Ceux qui ont reçu un message"]
+    answer: 1
+    evidence: "Si vous venez seulement retirer un document déjà prêt, présentez-vous au guichet numéro trois."
+    explanation_vi: "Chỉ người đến lấy giấy tờ đã làm xong mới được phục vụ, ở quầy số 3."
+
+  - id: li-b1-0114
+    level: B1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu ne regardes plus le journal télévisé ?"}
+      - {voice: m1, text: "Presque plus. J'écoute un podcast de dix minutes en allant au travail. Ils ne traitent qu'un seul sujet, mais ils l'expliquent vraiment."}
+      - {voice: f1, text: "Tu n'as pas peur de manquer des nouvelles ?"}
+      - {voice: m1, text: "Un peu, mais je préfère comprendre une chose que d'en entendre vingt."}
+    prompt: "Qu'est-ce que l'homme apprécie dans ce podcast ?"
+    options: ["La grande variété des sujets", "La présence de vingt journalistes", "Les images qui l'accompagnent", "Les explications approfondies"]
+    answer: 3
+    evidence: "Ils ne traitent qu'un seul sujet, mais ils l'expliquent vraiment."
+    explanation_vi: "Anh thích vì podcast giải thích kỹ một chủ đề, thay vì lướt qua hai mươi tin."
+
+  - id: li-b1-0115
+    level: B1
+    topic: médias
+    format: interview
+    script:
+      - {voice: f2, text: "Vous dirigez un petit journal local. Comment survivez-vous face à internet ?"}
+      - {voice: m2, text: "On a cessé de courir après l'actualité nationale : les lecteurs la trouvent partout. Nous, on parle de la rue qui ferme, de l'école qui ouvre, du club de foot."}
+      - {voice: f2, text: "Et ça marche ?"}
+      - {voice: m2, text: "Nous avons gagné mille abonnés en un an, et beaucoup ont moins de trente-cinq ans."}
+    prompt: "Quel choix a fait ce journal ?"
+    options: ["Suivre l'actualité nationale", "Devenir entièrement gratuit", "Se concentrer sur la vie locale", "Parler seulement de sport"]
+    answer: 2
+    evidence: "Nous, on parle de la rue qui ferme, de l'école qui ouvre, du club de foot."
+    explanation_vi: "Báo bỏ tin quốc gia và tập trung vào đời sống địa phương. Bóng đá chỉ là một ví dụ."
+
+  - id: li-b1-0116
+    level: B1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Si on installait un bac à compost dans la cour de l'immeuble ?"}
+      - {voice: f1, text: "J'aimerais bien, mais les voisins du rez-de-chaussée ont peur des odeurs."}
+      - {voice: m2, text: "Si on le met au fond, près des arbres, ils ne sentiront rien."}
+      - {voice: f1, text: "Alors propose-le à la réunion de mardi. S'ils sont d'accord, je m'en occuperai avec toi."}
+    prompt: "Que pense la femme du projet ?"
+    options: ["Elle est contre, à cause des odeurs.", "Elle préfère planter des arbres.", "Elle est pour, si les voisins acceptent.", "Elle veut s'en occuper toute seule."]
+    answer: 2
+    evidence: "S'ils sont d'accord, je m'en occuperai avec toi."
+    explanation_vi: "Cô ấy ủng hộ, với điều kiện hàng xóm đồng ý. Người lo mùi hôi là hàng xóm tầng trệt."
+
+  - id: li-b1-0117
+    level: B1
+    topic: environnement
+    format: news
+    script:
+      - {voice: f1, text: "Chaque année, notre ville prête des vélos électriques à ses habitants pendant un mois. L'objectif n'est pas de les louer, mais de leur permettre d'essayer avant d'acheter. Si, à la fin du mois, ils décident d'en acheter un, la ville paie une partie du prix. L'an dernier, quatre participants sur dix ont ensuite laissé leur voiture au garage pour aller travailler."}
+    prompt: "Quel est le but de cette opération ?"
+    options: ["Louer des vélos aux touristes", "Vendre d'anciens vélos de la ville", "Réparer gratuitement les vélos", "Donner envie d'acheter un vélo"]
+    answer: 3
+    evidence: "leur permettre d'essayer avant d'acheter"
+    explanation_vi: "Thành phố cho mượn xe một tháng để dân dùng thử trước khi mua, và hỗ trợ một phần giá."
+
+  - id: li-b1-0118
+    level: B1
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Quand nous sommes arrivés à l'hôtel, ils avaient donné notre chambre à quelqu'un d'autre !"}
+      - {voice: m1, text: "Quoi ? Vous aviez pourtant réservé."}
+      - {voice: f2, text: "Oui, mais notre train avait eu trois heures de retard et nous n'avions pas prévenu. Ils ont cru que nous ne viendrions plus."}
+      - {voice: m1, text: "Et vous avez dormi où ?"}
+      - {voice: f2, text: "Dans un autre hôtel, juste en face. Ils nous l'ont trouvé en cinq minutes."}
+    prompt: "Pourquoi la chambre n'était-elle plus libre ?"
+    options: ["Les clients avaient oublié de faire une réservation.", "Les clients n'avaient pas signalé leur retard.", "L'hôtel avait fermé plus tôt que prévu ce soir-là.", "Les clients avaient réservé dans l'hôtel d'en face."]
+    answer: 1
+    evidence: "notre train avait eu trois heures de retard et nous n'avions pas prévenu"
+    explanation_vi: "Tàu trễ ba tiếng mà họ không báo, nên khách sạn tưởng họ không đến nữa."
+
+  - id: li-b1-0119
+    level: B1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, j'ai acheté cette cafetière ici il y a six mois et elle ne chauffe plus."}
+      - {voice: f1, text: "Elle est encore sous garantie. Vous avez la facture ?"}
+      - {voice: m2, text: "Je l'ai jetée, malheureusement."}
+      - {voice: f1, text: "Ce n'est pas grave : avec votre carte de fidélité, je peux retrouver l'achat. Nous allons l'envoyer en réparation, c'est gratuit. Comptez deux semaines."}
+    prompt: "Quelle solution la vendeuse propose-t-elle ?"
+    options: ["Échanger l'appareil immédiatement", "Rembourser l'appareil au client", "Vendre un autre modèle moins cher", "Faire réparer l'appareil sans frais"]
+    answer: 3
+    evidence: "Nous allons l'envoyer en réparation, c'est gratuit."
+    explanation_vi: "Máy còn bảo hành nên được gửi đi sửa miễn phí, mất khoảng hai tuần."
+
+  - id: li-b1-0120
+    level: B1
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, cette colocation dont tu m'avais parlé, tu l'as prise ?"}
+      - {voice: m1, text: "Non. La chambre qu'on m'a montrée était superbe, et le quartier, parfait. Mais les gens qui y habitent font la fête presque tous les soirs."}
+      - {voice: f1, text: "Et toi, tu te lèves à cinq heures…"}
+      - {voice: m1, text: "Exactement. Je continue à chercher, même si je dois payer un peu plus."}
+    prompt: "Pourquoi l'homme a-t-il refusé cette colocation ?"
+    options: ["Le loyer dépasse la somme qu'il peut payer.", "Le quartier est trop éloigné de son lieu de travail.", "La chambre ne ressemblait pas du tout aux photos.", "Le rythme des colocataires ne lui convient pas."]
+    answer: 3
+    evidence: "les gens qui y habitent font la fête presque tous les soirs"
+    explanation_vi: "Bạn cùng nhà tiệc tùng mỗi tối, còn anh phải dậy lúc 5 giờ. Phòng và khu phố thì đều tốt."
