@@ -95,41 +95,41 @@
   --shadow: 0 6px 20px rgba(74, 53, 37, 0.18);
 }
 
-/* A bordeaux cover around black drawing paper, written on in cream pencil. As in the other themes
-   the cover holds the colour; the pages stay neutral, and hue is left to the subject icons,
-   the charts and the teacher's marks. */
+/* A school slate: graphite pages in a darker frame, written on in chalk. The greys stay neutral
+   and the main button is plain chalk, so hue is left to the subject icons, the charts and the
+   teacher's marks. */
 :root[data-theme="dark"] {
-  --cover: #571f2d;
-  --cover-ink: #f7ebdf;
-  --cover-soft: #dcb5ae;
-  --cover-line: #874855;
-  --paper: #232120;
-  --surface: #2d2a28;
-  --ink: #f0e9de;
-  --ink-soft: #b9aea2;
-  --primary: #eedfc6;
-  --on-primary: #2b2422;
-  --btn-hover: #fbf0dc;
-  --rule: #443f3b;
-  --rule-strong: #7d736a;
-  --seyes-sub: #353130;
-  --seyes-focus: #413b37;
-  --margin: #e88576;
-  --on-status: #2b1f1c;
-  --ok: #a5cb95;
-  --ok-bg: #374332;
-  --bad-bg: #4e2c28;
-  --warn: #e8c25f;
-  --warn-bg: #40372a;
-  --hl: #e8c25f; /* yellow pencil: drawn under the words, not over them */
+  --cover: #1d1f20;
+  --cover-ink: #eeebe2;
+  --cover-soft: #a9a79f;
+  --cover-line: #45474a;
+  --paper: #2a2c2d;
+  --surface: #333637;
+  --ink: #efece3;
+  --ink-soft: #b8b6ad;
+  --primary: #efece3;
+  --on-primary: #26282a;
+  --btn-hover: #ffffff;
+  --rule: #45484a;
+  --rule-strong: #7c7f82;
+  --seyes-sub: #383b3c;
+  --seyes-focus: #414546;
+  --margin: #f0988a;
+  --on-status: #26282a;
+  --ok: #a3d0a2;
+  --ok-bg: #34493c;
+  --bad-bg: #4d3431;
+  --warn: #ecd07a;
+  --warn-bg: #3f3b2e;
+  --hl: #ecd07a; /* yellow chalk: drawn under the words, not over them */
   --hl-top: 86%;
-  --skill-lesson: #eedfc6;
-  --skill-listening: #5f97d3;
-  --skill-structures: #cc8138;
-  --skill-reading: #cd68a0;
-  --skill-dictation: #68ab9c;
-  --skill-vocab: #a5ad5c;
-  --on-skill: #2b2422;
+  --skill-lesson: #efece3;
+  --skill-listening: #5f9bd8;
+  --skill-structures: #cf8434;
+  --skill-reading: #d06aa4;
+  --skill-dictation: #4fb3a2;
+  --skill-vocab: #a9b84f;
+  --on-skill: #26282a;
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
   color-scheme: dark;
 }
@@ -202,8 +202,8 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   background: #ffffff; color: #17244a; border-radius: 3px;
   box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #c9312a;
 }
-:root[data-theme="dark"] .cover-label { background: #eedfc6; color: #3a1a20; box-shadow: inset 0 0 0 3px #eedfc6, inset 0 0 0 4px #9c3a43; }
-:root[data-theme="dark"] .cover-goal { border-color: #cdb79a; }
+:root[data-theme="dark"] .cover-label { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+:root[data-theme="dark"] .cover-goal { border-color: var(--rule-strong); }
 .brand { font-family: var(--hand); font-size: 1rem; line-height: 2; white-space: nowrap; }
 .cover-goal { font-size: 0.8rem; border-top: 1px solid #c4cce6; padding-top: 4px; }
 .nav { display: flex; flex-direction: column; flex: 1; }
@@ -242,7 +242,7 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   background: linear-gradient(90deg, color-mix(in srgb, var(--skill) 72%, #000) 4px, var(--skill) 4px);
 }
 .skill-mark.sm { width: 22px; height: 26px; padding-left: 4px; border-radius: 1px 3px 3px 1px; }
-/* On black paper a solid cover would glow, so only the icon is drawn, and progress is plain pencil. */
+/* On slate a solid cover would glow, so only the icon is drawn, and progress is plain chalk. */
 :root[data-theme="dark"] .skill-mark { padding: 0; background: none; color: var(--skill); }
 :root[data-theme="dark"] .skill-mark .icon { width: 24px; height: 24px; }
 :root[data-theme="dark"] .skill-mark.sm .icon { width: 18px; height: 18px; }
@@ -853,7 +853,7 @@ span.ipa { margin: 0; }
   font-size: 0.72rem; font-weight: 600; line-height: 1; padding: 2px 6px;
   border-radius: 3px; background: #ffffff; color: #b3261e; font-variant-numeric: tabular-nums;
 }
-:root[data-theme="dark"] .nav-badge { background: #eedfc6; color: #571f2d; }
+:root[data-theme="dark"] .nav-badge { background: var(--margin); color: var(--on-status); }
 .nav-badge.quiet, :root[data-theme="dark"] .nav-badge.quiet { background: none; color: inherit; font-weight: 500; }
 .nav a.active .nav-badge:not(.quiet), .mobile-drawer .nav-badge:not(.quiet) { background: var(--margin); color: var(--on-status); }
 .theme-switch { display: inline-flex; align-self: start; margin: 12px 0 0 6px; border: 1px solid var(--cover-line); border-radius: var(--radius); }
