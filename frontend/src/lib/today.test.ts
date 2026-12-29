@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { localDay } from './today'
+import { frenchDate, localDay } from './today'
 
 describe('localDay', () => {
   it('uses the local calendar day, not UTC', () => {
@@ -10,4 +10,8 @@ describe('localDay', () => {
   it('pads month and day', () => {
     expect(localDay(new Date('2027-03-04T05:00:00Z'))).toBe('2027-03-04')
   })
+})
+
+it('writes the date the way French pupils head a page', () => {
+  expect(frenchDate('2026-12-29')).toBe('Mardi 29 décembre')
 })

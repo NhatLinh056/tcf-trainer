@@ -309,7 +309,7 @@ export default function QuestionCard({ questionId, sessionId, deadline, mode, on
       {result && (
         <section className={`feedback ${result.correct ? 'ok' : 'bad'}`} aria-live="polite">
           <h3 className="feedback-title">
-            {result.correct ? <IconCheckCircle size={17} /> : <IconXCircle size={17} />}
+            {result.correct ? <IconCheckCircle size={20} className="draw" /> : <IconXCircle size={20} className="draw" />}
             <span>{result.correct ? 'Đúng rồi' : 'Chưa đúng'}</span>
           </h3>
           <p>{result.explanation_vi}</p>

@@ -36,6 +36,7 @@ export const FORMAT_NAMES: Record<string, string> = {
   ad: 'Quảng cáo',
   article: 'Bài báo',
   letter: 'Thư',
+  quick_check: 'Kiểm tra nhanh',
 }
 export type DictationDetail = S['DictationDetail']
 export type DictationSummary = S['DictationSummary']

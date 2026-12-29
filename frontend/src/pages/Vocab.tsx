@@ -5,6 +5,7 @@ import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import type { VocabCard, VocabEntry } from '../api/types'
 import Flashcard from '../components/Flashcard'
+import SkillMark from '../components/SkillMark'
 import ListenType from '../components/ListenType'
 import PageSkeleton from '../components/Skeleton'
 import { speak } from '../lib/french'
@@ -281,7 +282,7 @@ export default function Vocab() {
   ]
   return (
     <>
-      <h1>Từ vựng</h1>
+      <h1><SkillMark kind="vocab" />Từ vựng</h1>
       <div className="tabs" role="tablist">
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}

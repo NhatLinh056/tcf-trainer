@@ -59,6 +59,9 @@ export default function Path() {
           <details key={level} className="path-level" open={level === current?.level}>
             <summary>
               <h2 className="level-heading">{level}</h2>
+              <span className="meter" aria-hidden="true">
+                <span style={{ width: `${(doneCount / levelUnits.length) * 100}%` }} />
+              </span>
               <span className="muted num">
                 {doneCount}/{levelUnits.length} unit đã xong{skippable > 0 && `, ${skippable} có thể bỏ qua`}
               </span>

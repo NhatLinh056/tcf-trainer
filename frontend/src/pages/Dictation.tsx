@@ -4,6 +4,7 @@ import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import type { CheckResult, ClozeCheckResult } from '../api/types'
 import AccentKeyboard from '../components/AccentKeyboard'
+import SkillMark from '../components/SkillMark'
 import AudioPlayer from '../components/AudioPlayer'
 import ClickableText from '../components/ClickableText'
 import DiffView from '../components/DiffView'
@@ -507,7 +508,7 @@ export default function Dictation() {
   if (current) {
     return (
       <>
-        <h1>{mode === 'cloze' ? 'Nghe điền khuyết' : 'Chép chính tả'}</h1>
+        <h1><SkillMark kind="dictation" />{mode === 'cloze' ? 'Nghe điền khuyết' : 'Chép chính tả'}</h1>
         {mode === 'cloze' ? (
           <ClozeExercise dictationId={current} onBack={() => setCurrent(null)} onModeChange={setMode} />
         ) : (
@@ -528,7 +529,7 @@ export default function Dictation() {
 
   return (
     <>
-      <h1>Chép chính tả</h1>
+      <h1><SkillMark kind="dictation" />Chép chính tả</h1>
       <p className="page-intro">
         {mode === 'cloze'
           ? 'Nghe và điền nhanh 2–4 từ mấu chốt trong câu (giới từ, liên từ, số liệu, động từ) — luyện bắt chi tiết cực nhanh.'

@@ -150,6 +150,9 @@ function Player({ src, mode, replay = 0 }: Props) {
         <IconPlay size={14} />
         <span>{label}</span>
       </button>
+      <span className={state === 'playing' ? 'sound-bars on' : 'sound-bars'} aria-hidden="true">
+        <i /><i /><i /><i /><i />
+      </span>
       {mode === 'practice' && state === 'playing' && (
         <button type="button" className="secondary button-icon" onClick={pause}>
           <IconPause size={14} />

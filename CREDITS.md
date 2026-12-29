@@ -13,6 +13,11 @@ Audio is generated on your machine by [Piper](https://github.com/OHF-Voice/piper
 
 Model files come from [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices).
 
+## Interface fonts
+
+Be Vietnam Pro, Literata and Playwrite FR Moderne (the French school handwriting on the
+Today page), all under the SIL Open Font License 1.1, installed from Fontsource.
+
 ## Learning content
 
 Most exercises, texts, word lists and explanations in `content/` were written for this
