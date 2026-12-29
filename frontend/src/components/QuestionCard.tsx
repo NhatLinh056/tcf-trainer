@@ -46,7 +46,7 @@ function FlagQuestion({ questionId }: { questionId: string }) {
         Lỗi gì?
         <textarea rows={2} value={reason} maxLength={1000} onChange={(e) => setReason(e.target.value)} />
       </label>
-      <button type="submit" className="secondary" disabled={!reason.trim() || flag.isPending}>Gửi báo lỗi</button>
+      <button type="submit" className="secondary" disabled={!reason.trim() || flag.isPending} aria-busy={flag.isPending}>Gửi báo lỗi</button>
       {flag.error && <p className="error">{flag.error.message}</p>}
     </form>
   )

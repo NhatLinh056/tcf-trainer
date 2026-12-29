@@ -255,7 +255,7 @@ function Sitting({
         {finish.error && (
           <div className="error">
             <p>{finish.error.message}</p>
-            <button type="button" onClick={() => finish.mutate()} disabled={finish.isPending}>Thử lại</button>
+            <button type="button" onClick={() => finish.mutate()} disabled={finish.isPending} aria-busy={finish.isPending}>Thử lại</button>
           </div>
         )}
         {!result ? (!finish.error && <p className="muted">Đang chấm…</p>) : (
@@ -436,7 +436,7 @@ export default function Exam() {
             <button
               type="button"
               className="secondary"
-              disabled={abandon.isPending}
+              disabled={abandon.isPending} aria-busy={abandon.isPending}
               onClick={() => abandon.mutate(resumable.session_id)}
             >
               Huỷ phiên dở
@@ -461,7 +461,7 @@ export default function Exam() {
             <button
               type="button"
               onClick={() => { writeSavedSitting(null); setLocalDraft(null); start.mutate(f.form) }}
-              disabled={start.isPending}
+              disabled={start.isPending} aria-busy={start.isPending}
             >
               {f.taken ? `Làm lại đề ${f.form}` : `Làm đề ${f.form}`}
             </button>

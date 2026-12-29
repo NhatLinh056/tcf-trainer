@@ -82,7 +82,7 @@ function OutsideListening({ todayMinutes }: { todayMinutes: number }) {
             <option value="Khác">Khác</option>
           </select>
         </label>
-        <button type="submit" disabled={!valid || log.isPending}>Ghi lại</button>
+        <button type="submit" disabled={!valid || log.isPending} aria-busy={log.isPending}>Ghi lại</button>
       </form>
       {log.isSuccess && <p className="muted" aria-live="polite">Đã ghi {log.variables} phút nghe.</p>}
       {log.error && <p className="error">{log.error.message}</p>}
@@ -191,7 +191,7 @@ export default function Today() {
               <button
                 type="button"
                 className="secondary"
-                disabled={regenerate.isPending}
+                disabled={regenerate.isPending} aria-busy={regenerate.isPending}
                 onClick={() => regenerate.mutate()}
               >
                 {regenerate.isPending ? 'Đang đổi…' : 'Đổi bài mới'}

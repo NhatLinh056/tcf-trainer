@@ -93,7 +93,7 @@ export default function Placement() {
       {complete.error && (
         <div className="error">
           <p>{complete.error.message}</p>
-          <button type="button" onClick={() => complete.mutate()} disabled={complete.isPending}>Thử lại</button>
+          <button type="button" onClick={() => complete.mutate()} disabled={complete.isPending} aria-busy={complete.isPending}>Thử lại</button>
         </div>
       )}
     </>

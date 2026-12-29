@@ -355,7 +355,7 @@ export default function Progress() {
       {hasPractice && <>
         <div className="page-head">
           <h2>Chủ đề cần ôn</h2>
-          <Link to="/mistakes">Mở Sổ lỗi sai →</Link>
+          <Link to="/mistakes">Mở Sổ lỗi sai</Link>
         </div>
         <p className="hint">Xếp theo số lần sai trong 28 ngày. Mỗi dòng hiển thị số câu đúng trên tổng số lượt làm.</p>
         {data.topics.length === 0 && <p>Chưa có câu sai trong kỳ này.</p>}

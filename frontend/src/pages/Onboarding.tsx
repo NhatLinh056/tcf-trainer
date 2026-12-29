@@ -99,7 +99,7 @@ export default function Onboarding() {
 
         {save.error && <p className="error">{save.error.message}</p>}
         <div className="actions">
-          <button type="submit" disabled={save.isPending}>
+          <button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
             Làm bài kiểm tra đầu vào
           </button>
         </div>
@@ -122,7 +122,7 @@ export default function Onboarding() {
               value={spaceCode}
               onChange={(e) => setSpaceCode(e.target.value)}
             />
-            <button type="submit" className="secondary" disabled={!spaceCode.trim() || switchSpace.isPending}>
+            <button type="submit" className="secondary" disabled={!spaceCode.trim() || switchSpace.isPending} aria-busy={switchSpace.isPending}>
               Khôi phục hồ sơ
             </button>
           </form>

@@ -75,7 +75,7 @@ export default function Checkpoint() {
           <div className="error">
             <p>{finish.error.message}</p>
             {sessionId && (
-              <button type="button" onClick={() => finish.mutate(sessionId)} disabled={finish.isPending}>
+              <button type="button" onClick={() => finish.mutate(sessionId)} disabled={finish.isPending} aria-busy={finish.isPending}>
                 Thử lại
               </button>
             )}

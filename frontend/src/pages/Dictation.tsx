@@ -249,7 +249,7 @@ function ClozeExercise({
             </button>
           )}
           {result && (
-            <button type="button" className="secondary" disabled={check.isPending} onClick={() => check.mutate(true)}>
+            <button type="button" className="secondary" disabled={check.isPending} aria-busy={check.isPending} onClick={() => check.mutate(true)}>
               Xem đáp án
             </button>
           )}
@@ -457,16 +457,16 @@ function Exercise({
         <>
           {result && <MarksView marks={result.marks} />}
           <div className="actions">
-            <button type="button" onClick={submit} disabled={!typed.trim() || check.isPending}>
+            <button type="button" onClick={submit} disabled={!typed.trim() || check.isPending} aria-busy={check.isPending}>
               Kiểm tra
             </button>
             {result && !hint && (
-              <button type="button" className="secondary" disabled={hintQuery.isPending} onClick={() => hintQuery.mutate()}>
+              <button type="button" className="secondary" disabled={hintQuery.isPending} aria-busy={hintQuery.isPending} onClick={() => hintQuery.mutate()}>
                 Gợi ý chữ đầu
               </button>
             )}
             {result && (
-              <button type="button" className="secondary" disabled={check.isPending} onClick={() => check.mutate(true)}>
+              <button type="button" className="secondary" disabled={check.isPending} aria-busy={check.isPending} onClick={() => check.mutate(true)}>
                 Xem đáp án
               </button>
             )}

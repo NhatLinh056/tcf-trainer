@@ -105,7 +105,7 @@ export default function Settings() {
             </label>
             {save.error && <p className="error">{save.error.message}</p>}
             <div className="actions">
-              <button type="submit" disabled={save.isPending}>Lưu cài đặt</button>
+              <button type="submit" disabled={save.isPending} aria-busy={save.isPending}>Lưu cài đặt</button>
               {save.isSuccess && <span className="muted">Đã lưu.</span>}
             </div>
           </form>
@@ -222,7 +222,7 @@ function SpaceSyncCard() {
           value={code}
           onChange={(e) => setCode(e.target.value)}
         />
-        <button type="submit" disabled={!code.trim() || switchSpace.isPending}>
+        <button type="submit" disabled={!code.trim() || switchSpace.isPending} aria-busy={switchSpace.isPending}>
           Mở hồ sơ
         </button>
       </form>
@@ -233,7 +233,7 @@ function SpaceSyncCard() {
         <button
           type="button"
           className="secondary small"
-          disabled={createSpace.isPending}
+          disabled={createSpace.isPending} aria-busy={createSpace.isPending}
           onClick={() => createSpace.mutate()}
         >
           Tạo hồ sơ mới (cho người khác)
@@ -281,7 +281,7 @@ function FlaggedQuestions() {
               <button
                 type="button"
                 className="secondary small"
-                disabled={unflag.isPending}
+                disabled={unflag.isPending} aria-busy={unflag.isPending}
                 onClick={() => unflag.mutate(q.question_id)}
               >
                 Gỡ báo lỗi
@@ -321,7 +321,7 @@ function RetakePlacement() {
         </div>
       ) : (
         <div className="actions">
-          <button type="button" onClick={() => restart.mutate()} disabled={restart.isPending}>Sao lưu và bắt đầu</button>
+          <button type="button" onClick={() => restart.mutate()} disabled={restart.isPending} aria-busy={restart.isPending}>Sao lưu và bắt đầu</button>
           <button type="button" className="secondary" onClick={() => setAsking(false)}>Thôi</button>
         </div>
       )}

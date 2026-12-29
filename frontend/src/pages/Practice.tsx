@@ -376,7 +376,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
                 <span>Làm lại {wrongIds.length} câu vừa sai</span>
               </button>
             )}
-            <button type="button" onClick={more} disabled={loadingMore}>
+            <button type="button" onClick={more} disabled={loadingMore} aria-busy={loadingMore}>
               Luyện thêm {active.count} câu
             </button>
             <Link className="button secondary" to="/">Về trang Hôm nay</Link>

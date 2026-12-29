@@ -86,7 +86,7 @@ function BookmarkRow({
             placeholder="Ghi nhớ bẫy hoặc mẹo giải…"
           />
           <div className="actions">
-            <button type="submit" className="small" disabled={saveNote.isPending}>Lưu ghi chú</button>
+            <button type="submit" className="small" disabled={saveNote.isPending} aria-busy={saveNote.isPending}>Lưu ghi chú</button>
             <button
               type="button"
               className="secondary small"
@@ -112,7 +112,7 @@ function BookmarkRow({
         <button
           type="button"
           className="link"
-          disabled={remove.isPending}
+          disabled={remove.isPending} aria-busy={remove.isPending}
           onClick={() => remove.mutate()}
         >
           Bỏ lưu

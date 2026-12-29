@@ -156,7 +156,15 @@ function AppShell() {
       <main id="main-content" className="main" tabIndex={-1}>
         <h1>Không kết nối được với máy chủ</h1>
         <p className="error">{profile.error.message}</p>
-        <p>Kiểm tra Docker Desktop đang chạy, rồi mở lại app.</p>
+        <p>Kiểm tra Docker Desktop đang chạy, rồi thử lại.</p>
+        <button
+          type="button"
+          disabled={profile.isFetching}
+          aria-busy={profile.isFetching}
+          onClick={() => void profile.refetch()}
+        >
+          Thử lại
+        </button>
       </main>
     )
   }
