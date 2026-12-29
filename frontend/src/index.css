@@ -33,6 +33,7 @@
   --warn: #8a5000;
   --warn-bg: #fcf0d6;
   --hl: #fde76f; /* yellow highlighter: marks the one thing to do next */
+  --hl-top: 55%;
   /* Listening, structures and reading share a chart, so that set is checked for colour blindness. */
   --skill-lesson: #22408f;
   --skill-listening: #2a62d4;
@@ -94,39 +95,42 @@
   --shadow: 0 6px 20px rgba(74, 53, 37, 0.18);
 }
 
-:root[data-theme="dark"] .cover-label { filter: brightness(0.86); }
+/* The classroom board after hours: green slate in an oak frame, written on in chalk.
+   Boxes are wiped darker than the board rather than floating lighter above it, and the main
+   button is plain white chalk, so colour is left to the subjects and the teacher's marks. */
 :root[data-theme="dark"] {
-  --cover: #131b33;
-  --cover-ink: #eef2fc;
-  --cover-soft: #a9b6d8;
-  --cover-line: #35436c;
-  --paper: #0d1220;
-  --surface: #182036;
-  --ink: #e8eef9;
-  --ink-soft: #9dabcb;
-  --primary: #8fb0ff;
-  --on-primary: #0f1420;
-  --btn-hover: #adc5ff;
-  --rule: #2a3654;
-  --rule-strong: #455680;
-  --seyes-sub: #1f2943;
-  --seyes-focus: #263559;
-  --margin: #f0827a;
-  --on-status: #0f1420;
-  --ok: #4fd193;
-  --ok-bg: #133326;
-  --bad-bg: #3b1c22;
-  --warn: #f5b94d;
-  --warn-bg: #362812;
-  --hl: #6b5613;
-  --skill-lesson: #8fb0ff;
-  --skill-listening: #5b8def;
-  --skill-structures: #d0822a;
-  --skill-reading: #cf5fb5;
-  --skill-dictation: #1fa594;
-  --skill-vocab: #93ad35;
-  --on-skill: #0f1420;
-  --shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
+  --cover: #35261c;
+  --cover-ink: #f3ead9;
+  --cover-soft: #cbb79c;
+  --cover-line: #6a503c;
+  --paper: #24372f;
+  --surface: #1b2a24;
+  --ink: #f1efe4;
+  --ink-soft: #b4c2b6;
+  --primary: #f1efe4;
+  --on-primary: #1b2a24;
+  --btn-hover: #ffffff;
+  --rule: #3a5046;
+  --rule-strong: #6f8a7c;
+  --seyes-sub: #24382f;
+  --seyes-focus: #2f463c;
+  --margin: #f29a8e;
+  --on-status: #1b2a24;
+  --ok: #9ad6a4;
+  --ok-bg: #284a38;
+  --bad-bg: #4a322e;
+  --warn: #f0d27a;
+  --warn-bg: #3a432c;
+  --hl: #e9d06c; /* yellow chalk: drawn under the words, not over them */
+  --hl-top: 86%;
+  --skill-lesson: #d9d6c6;
+  --skill-listening: #5f9bd8;
+  --skill-structures: #cf8434;
+  --skill-reading: #d06aa4;
+  --skill-dictation: #4fb3a2;
+  --skill-vocab: #a9b84f;
+  --on-skill: #1b2a24;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
   color-scheme: dark;
 }
 
@@ -173,6 +177,7 @@ button, .button, a, input, select, summary { touch-action: manipulation; }
 
 a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
 ::selection { background: var(--hl); color: var(--ink); }
+:root[data-theme="dark"] ::selection { color: var(--paper); }
 :root { scrollbar-color: var(--rule-strong) transparent; scrollbar-width: thin; }
 
 :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -197,6 +202,8 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   background: #ffffff; color: #17244a; border-radius: 3px;
   box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #c9312a;
 }
+:root[data-theme="dark"] .cover-label { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+:root[data-theme="dark"] .cover-goal { border-color: var(--rule-strong); }
 .brand { font-family: var(--hand); font-size: 1rem; line-height: 2; white-space: nowrap; }
 .cover-goal { font-size: 0.8rem; border-top: 1px solid #c4cce6; padding-top: 4px; }
 .nav { display: flex; flex-direction: column; flex: 1; }
@@ -235,6 +242,11 @@ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
   background: linear-gradient(90deg, color-mix(in srgb, var(--skill) 72%, #000) 4px, var(--skill) 4px);
 }
 .skill-mark.sm { width: 22px; height: 26px; padding-left: 4px; border-radius: 1px 3px 3px 1px; }
+/* On the board the book is drawn in chalk: outline, spine and icon. */
+:root[data-theme="dark"] .skill-mark {
+  color: var(--skill); border: 1.5px solid var(--skill); padding-left: 3px;
+  background: linear-gradient(90deg, transparent 3px, var(--skill) 3px, var(--skill) 4px, transparent 4px);
+}
 h1:has(> .skill-mark) { display: flex; align-items: center; gap: 12px; }
 
 /* ---------- controls ---------- */
@@ -332,6 +344,7 @@ input[type="range"]::-moz-range-thumb { width: 8px; height: 20px; border: 0; bor
 .choice strong { font-size: var(--step-1); }
 
 .notice { background: var(--warn-bg); padding: 10px 14px; border-radius: var(--sheet); margin: 16px 0; }
+:root[data-theme="dark"] .notice { background: none; border: 1px solid color-mix(in srgb, var(--warn) 60%, transparent); }
 .error { background: var(--bad-bg); padding: 10px 14px; border-radius: var(--sheet); margin: 16px 0; }
 .muted { color: var(--ink-soft); }
 
@@ -412,7 +425,7 @@ input[type="range"]::-moz-range-thumb { width: 8px; height: 20px; border: 0; bor
   margin: 0 0 12px; padding: 6px 12px; border-left: 3px solid var(--rule-strong); color: var(--ink);
 }
 .evidence::before { content: 'Căn cứ trong bài'; display: block; font-size: var(--step--1); color: var(--ink-soft); }
-.evidence .fr { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
+.evidence .fr { background: linear-gradient(transparent var(--hl-top), var(--hl) var(--hl-top), var(--hl) 94%, transparent 94%); }
 .transcript { border-top: 1px dashed var(--rule-strong); padding-top: 10px; margin-top: 10px; }
 .transcript p, .transcript-turn { margin: 0 0 6px; }
 .speaker { font-family: var(--ui); font-size: var(--step--1); color: var(--ink-soft); display: inline-block; width: 2.6em; }
@@ -558,7 +571,7 @@ button.danger { border-color: var(--margin); color: var(--margin); }
 /* Inline, so the highlighter follows each line of a long title. */
 .tasks li.next .task-name {
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  background: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 94%, transparent 94%) 0 0 / 100% 100% no-repeat;
+  background: linear-gradient(transparent var(--hl-top), var(--hl) var(--hl-top), var(--hl) 94%, transparent 94%) 0 0 / 100% 100% no-repeat;
 }
 .tasks li.complete .task-title { color: var(--ink-soft); }
 .tasks li.complete .task-bar { display: none; }
@@ -627,7 +640,7 @@ button.danger { border-color: var(--margin); color: var(--margin); }
 .toc-title { font-size: 1.05rem; }
 .toc-status { font-size: var(--step--1); color: var(--ok); white-space: nowrap; }
 .toc li.read .toc-title { color: var(--ink-soft); }
-.toc li.next .toc-title span { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); }
+.toc li.next .toc-title span { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(transparent var(--hl-top), var(--hl) var(--hl-top), var(--hl) 94%, transparent 94%); }
 .toc li.next .toc-status { color: var(--ink); font-weight: 600; }
 .tips {
   list-style: none; padding: 0; margin: 12px 0 0; max-width: var(--col);
@@ -837,7 +850,8 @@ span.ipa { margin: 0; }
   font-size: 0.72rem; font-weight: 600; line-height: 1; padding: 2px 6px;
   border-radius: 3px; background: #ffffff; color: #b3261e; font-variant-numeric: tabular-nums;
 }
-.nav-badge.quiet { background: none; color: inherit; font-weight: 500; }
+:root[data-theme="dark"] .nav-badge { background: var(--margin); color: var(--on-status); }
+.nav-badge.quiet, :root[data-theme="dark"] .nav-badge.quiet { background: none; color: inherit; font-weight: 500; }
 .nav a.active .nav-badge:not(.quiet), .mobile-drawer .nav-badge:not(.quiet) { background: var(--margin); color: var(--on-status); }
 .theme-switch { display: inline-flex; align-self: start; margin: 12px 0 0 6px; border: 1px solid var(--cover-line); border-radius: var(--radius); }
 .theme-switch button {
