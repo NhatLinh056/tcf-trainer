@@ -3,6 +3,7 @@ import type { components } from './schema'
 type S = components['schemas']
 export type Profile = S['ProfileOut']
 export type ProfileIn = S['ProfileIn']
+export type CurrentLevel = S['LevelIn']['level']
 export type Question = S['QuestionOut']
 export type AttemptResult = S['AttemptOut']
 export type VocabEntry = S['EntryOut']

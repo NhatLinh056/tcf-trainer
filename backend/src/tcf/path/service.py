@@ -28,7 +28,7 @@ CHECKPOINT_SIZE = 10
 CHECKPOINT_QUOTAS: dict["PoolSection", int] = {"structures": 5, "listening": 3, "reading": 2}
 PASS_SCORE = 0.80
 MOCK_WEEKS = 4
-MAX_UNITS_PER_WEEK = 2
+MINUTES_PER_WEEKLY_UNIT = 30  # 60 minutes a day are enough for two units a week
 DONE = ("passed", "skipped")
 
 Status = Literal["done", "current", "locked", "skippable"]
@@ -45,6 +45,7 @@ class UnitView:
 @dataclass
 class Pace:
     units_left: int
+    weeks_needed: int  # at the current minutes a day
     weeks_left: float | None
     per_week: float | None
     warning: str | None
@@ -120,21 +121,25 @@ def current_unit(session: Session) -> Unit | None:
 
 
 def pace(session: Session, day: date) -> Pace:
-    """Units still to study per week before the last four weeks, kept for mock exams."""
+    """Units still to study per week before the last four weeks, kept for mock exams,
+    against what the learner's minutes a day allow."""
     units_left = sum(v.status in ("current", "locked") for v in path_units(session))
-    exam_date = get_profile(session).exam_date
+    profile = get_profile(session)
+    exam_date, minutes = profile.exam_date, profile.daily_minutes
+    capacity = minutes / MINUTES_PER_WEEKLY_UNIT
+    weeks_needed = ceil(units_left / capacity)
     if exam_date is None:
-        return Pace(units_left, None, None, None)
+        return Pace(units_left, weeks_needed, None, None, None)
     weeks_left = round((exam_date - day).days / 7 - MOCK_WEEKS, 2)
     if weeks_left <= 0:
-        return Pace(units_left, weeks_left, None, "Đã vào giai đoạn thi thử")
+        return Pace(units_left, weeks_needed, weeks_left, None, "Đã vào giai đoạn thi thử")
     per_week = round(units_left / weeks_left, 2)
     warning = None
-    if per_week > MAX_UNITS_PER_WEEK:
-        warning = (f"Cần khoảng {ceil(per_week)} unit mỗi tuần, nhiều hơn mức khuyên dùng "
-                   f"({MAX_UNITS_PER_WEEK}). Hãy tăng thời gian học mỗi ngày hoặc hạ "
-                   "trình độ mục tiêu.")
-    return Pace(units_left, weeks_left, per_week, warning)
+    if per_week > capacity:
+        warning = (f"Cần khoảng {ceil(per_week)} unit mỗi tuần để kịp ngày thi, nhưng với "
+                   f"{minutes} phút mỗi ngày thì cần {weeks_needed} tuần mới xong. Hãy tăng "
+                   "thời gian học mỗi ngày hoặc hạ trình độ mục tiêu.")
+    return Pace(units_left, weeks_needed, weeks_left, per_week, warning)
 
 
 def _pool_tiers(session: Session, unit: Unit, section: PoolSection) -> list[tuple[str, int]]:

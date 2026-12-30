@@ -2,8 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type ChangeEvent, type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
-import { useProfile, useSaveProfile } from '../api/hooks'
-import { type ProfileIn, SECTION_NAMES } from '../api/types'
+import { useChooseLevel, useProfile, useSaveProfile } from '../api/hooks'
+import { type CurrentLevel, type ProfileIn, SECTION_NAMES } from '../api/types'
 import { IconBook, IconMoon, IconSun } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
 import { useToast } from '../components/Toast'
@@ -90,7 +90,7 @@ export default function Settings() {
               <label htmlFor="minutes">Số phút học mỗi ngày</label>
               <input id="minutes" type="number" min={15} max={240} step={5} value={form.daily_minutes}
                 onChange={(e) => update('daily_minutes', Number(e.target.value))} />
-              <span className="hint">Áp dụng cho lịch học từ ngày mai.</span>
+              <span className="hint">Lịch hôm nay và các ngày sau đổi theo số phút này. Bài đã làm vẫn được giữ.</span>
             </div>
             <h3>Chấm chép chính tả</h3>
             <label className="field inline">
@@ -292,8 +292,11 @@ function FlaggedQuestions() {
   )
 }
 
-/** Save a backup on this computer, then take the placement test again. */
+/** Change the current level: choose it, or take the placement test again. Both save a backup first. */
 function RetakePlacement() {
+  const { showToast } = useToast()
+  const chooseLevel = useChooseLevel()
+  const [level, setLevel] = useState<CurrentLevel | ''>('')
   const navigate = useNavigate()
   const qc = useQueryClient()
   const [asking, setAsking] = useState(false)
@@ -307,11 +310,29 @@ function RetakePlacement() {
   })
   return (
     <section className="settings-card">
-      <h2>Kiểm tra lại trình độ</h2>
+      <h2>Trình độ hiện tại</h2>
       <p className="page-intro">
-        Làm lại bài kiểm tra đầu vào (20 câu, ưu tiên câu bạn chưa làm) để cập nhật trình độ hiện tại.
-        Trước đó app tự lưu một bản sao lưu vào thư mục data/backups. Tiến độ học vẫn được giữ.
+        Tự chọn trình độ, hoặc làm lại bài kiểm tra đầu vào (20 câu rút ngẫu nhiên, ưu tiên câu bạn
+        chưa làm). Lộ trình và bài hôm nay sẽ đổi theo. Trước đó app tự lưu một bản sao lưu vào thư
+        mục data/backups. Tiến độ học vẫn được giữ.
       </p>
+      <form
+        className="inline-form"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (level) chooseLevel.mutate(level, { onSuccess: () => showToast(`Đã đổi trình độ hiện tại sang ${level}`, 'ok') })
+        }}
+      >
+        <label>
+          Trình độ hiện tại
+          <select value={level} onChange={(e) => setLevel(e.target.value as CurrentLevel | '')}>
+            <option value="">Chọn trình độ</option>
+            {['A1', 'A2', 'B1', 'B2', 'C1'].map((l) => <option key={l}>{l}</option>)}
+          </select>
+        </label>
+        <button type="submit" disabled={!level || chooseLevel.isPending} aria-busy={chooseLevel.isPending}>Đổi trình độ</button>
+      </form>
+      {chooseLevel.error && <p className="error">{chooseLevel.error.message}</p>}
       {!asking ? (
         <div className="actions">
           <button type="button" className="secondary" onClick={() => setAsking(true)}>Làm lại bài kiểm tra trình độ</button>

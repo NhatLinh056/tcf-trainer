@@ -41,9 +41,10 @@ export default function Path() {
       ) : pace.per_week !== null ? (
         <p className="muted">
           Còn {pace.units_left} unit, khoảng {Math.ceil(pace.per_week)} unit mỗi tuần trước 4 tuần thi thử.
+          Với số phút học hiện tại, bạn cần khoảng {pace.weeks_needed} tuần.
         </p>
       ) : (
-        <p className="muted">Còn {pace.units_left} unit. Đặt ngày thi trong Cài đặt để xem nhịp học cần thiết.</p>
+        <p className="muted">Còn {pace.units_left} unit, khoảng {pace.weeks_needed} tuần với số phút học hiện tại. Đặt ngày thi trong Cài đặt để xem nhịp học cần thiết.</p>
       )}
       <p className="page-intro">
         Bắt đầu từ {start_level} (theo phần bạn yếu nhất), mục tiêu {target_level}. Mỗi unit gồm bài

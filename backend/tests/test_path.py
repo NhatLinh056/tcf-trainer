@@ -322,3 +322,17 @@ def test_path_keeps_in_progress_unit_when_elo_rises(session: Session) -> None:
     session.add(UnitProgress(unit_id="u-a2-1", status="learning", started_day=DAY))
     session.flush()
     assert _statuses(session)["u-a2-1"] == "current"
+
+
+@pytest.mark.usefixtures("course")
+def test_pace_follows_minutes_a_day(session: Session) -> None:
+    profile = get_profile(session)
+    profile.exam_date = DAY + timedelta(days=7 * 6)  # needs 2 units a week
+    profile.daily_minutes = 30
+    slow = pace(session, DAY)
+    assert slow.weeks_needed == 4
+    assert slow.warning is not None and "30 phút" in slow.warning
+    profile.daily_minutes = 60
+    assert (pace(session, DAY).weeks_needed, pace(session, DAY).warning) == (2, None)
+    profile.daily_minutes = 120
+    assert pace(session, DAY).weeks_needed == 1

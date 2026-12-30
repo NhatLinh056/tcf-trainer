@@ -104,3 +104,32 @@ it('picks a theme by the light it suits and marks the chosen one', async () => {
   expect(document.documentElement.dataset.theme).toBe('sepia')
   expect(screen.getByRole('button', { name: /^Sáng/ })).toHaveAttribute('aria-pressed', 'false')
 })
+
+it('changes the current level without the test', async () => {
+  const { mockApi } = await import('../test/utils')
+  const calls = mockApi({
+    'GET /api/profile': () => profile,
+    'POST /api/placement/level': () => ({ levels: {}, backup_file: 'b.json' }),
+  })
+  renderWithProviders(<Settings />)
+  const change = await screen.findByRole('button', { name: 'Đổi trình độ' })
+  expect(change).toBeDisabled()
+  await userEvent.selectOptions(screen.getByLabelText('Trình độ hiện tại'), 'B1')
+  await userEvent.click(change)
+  expect(calls.find((c) => c.path === '/api/placement/level')?.body).toMatchObject({ level: 'B1' })
+})
+
+it('sends the local day with the settings, so the plan of the day follows the minutes', async () => {
+  const urls: string[] = []
+  const { mockApi } = await import('../test/utils')
+  mockApi({
+    'GET /api/profile': () => profile,
+    'PUT /api/profile': (url, { body }) => {
+      urls.push(url.search)
+      return { ...profile, ...(body as object) }
+    },
+  })
+  renderWithProviders(<Settings />)
+  await userEvent.click(await screen.findByRole('button', { name: 'Lưu cài đặt' }))
+  expect(urls[0]).toMatch(/^\?day=\d{4}-\d{2}-\d{2}$/)
+})

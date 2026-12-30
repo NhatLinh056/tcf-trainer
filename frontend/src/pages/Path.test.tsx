@@ -16,7 +16,7 @@ it('shows units by level with status, pace warning and opens a checkpoint', asyn
       start_level: 'A2', target_level: 'B1',
       units: [unit('a', 'A2', 1, 'done', 0.9), unit('b', 'A2', 2, 'current'),
         unit('c', 'B1', 1, 'locked')],
-      pace: { units_left: 2, weeks_left: 0.5, per_week: 4, warning: 'Cần khoảng 4 unit mỗi tuần.' },
+      pace: { units_left: 2, weeks_needed: 1, weeks_left: 0.5, per_week: 4, warning: 'Cần khoảng 4 unit mỗi tuần.' },
     }),
     'GET /api/grammar-notes': () => [
       { id: 'gn-a', level: 'A2', title: 'Les articles', category: 'grammar', unit_ids: [], read: false },
@@ -42,7 +42,7 @@ it('offers to skip a unit below the start level', async () => {
     'GET /api/path': () => ({
       start_level: 'B1', target_level: 'B1',
       units: [unit('a', 'A2', 1, 'skippable'), unit('c', 'B1', 1, 'current')],
-      pace: { units_left: 1, weeks_left: null, per_week: null, warning: null },
+      pace: { units_left: 1, weeks_needed: 1, weeks_left: null, per_week: null, warning: null },
     }),
     'GET /api/grammar-notes': () => [],
   })
@@ -56,12 +56,13 @@ it('keeps only the level being studied open and rounds the pace up to whole unit
     'GET /api/path': () => ({
       start_level: 'B1', target_level: 'B1',
       units: [unit('a', 'A2', 1, 'skippable'), unit('c', 'B1', 1, 'current'), unit('d', 'B1', 2, 'locked')],
-      pace: { units_left: 12, weeks_left: 6.7, per_week: 1.79, warning: null },
+      pace: { units_left: 12, weeks_needed: 6, weeks_left: 6.7, per_week: 1.79, warning: null },
     }),
     'GET /api/grammar-notes': () => [],
   })
   renderWithProviders(<Routes><Route path="/path" element={<Path />} /></Routes>, '/path')
   expect(await screen.findByText(/khoảng 2 unit mỗi tuần/)).toBeInTheDocument()
+  expect(screen.getByText(/khoảng 6 tuần/)).toBeInTheDocument()
   const section = (level: string) => screen.getByRole('heading', { name: level }).closest('details')
   expect(section('A2')).not.toHaveAttribute('open')
   expect(section('B1')).toHaveAttribute('open')
