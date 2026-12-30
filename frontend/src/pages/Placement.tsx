@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { SECTION_NAMES } from '../api/types'
 import QuestionCard from '../components/QuestionCard'
@@ -15,7 +15,8 @@ export default function Placement() {
   const [started, setStarted] = useState(false)
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Reviewed[]>([])
-  const ids = useQuery({ queryKey: ['placement'], queryFn: () => unwrap(api.GET('/api/placement')) })
+  const ids = useQuery({ queryKey: ['placement'], queryFn: () => unwrap(api.GET('/api/placement')),
+    staleTime: Infinity, gcTime: 0 }) // a new draw for each visit, never in the middle of a test
   const complete = useMutation({
     mutationFn: async () =>
       (await unwrap(api.POST('/api/placement/complete', { body: { day: localDay() } }))) as Record<
@@ -63,13 +64,14 @@ export default function Placement() {
         {backupFile && <p className="notice">Đã lưu bản sao lưu: data/backups/{backupFile}</p>}
         <p className="page-intro">
           {list.length > 0
-            ? `${list.length} câu trộn cả nghe, ngữ pháp và đọc, từ dễ đến khó. Không có đáp án giữa chừng, và mỗi đoạn nghe chỉ phát một lần như thi thật. Không biết thì cứ chọn câu bạn thấy hợp lý nhất.`
+            ? `${list.length} câu trộn cả nghe, ngữ pháp và đọc, từ dễ đến khó. Không có đáp án giữa chừng, và mỗi đoạn nghe chỉ phát một lần như thi thật. Không biết thì cứ chọn câu bạn thấy hợp lý nhất. Câu hỏi được rút ngẫu nhiên, mỗi lần làm là một đề khác.`
             : 'Chưa có câu hỏi nào trong bộ đề, nên app sẽ bắt đầu ở mức A2. Bạn làm lại được sau khi nhập bộ đề.'}
         </p>
         <div className="actions">
           {list.length > 0
             ? <button type="button" onClick={() => setStarted(true)}>Bắt đầu</button>
             : <button type="button" onClick={() => complete.mutate()}>Tiếp tục</button>}
+          <Link className="button secondary" to="/onboarding">Tự chọn trình độ</Link>
         </div>
       </>
     )

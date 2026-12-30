@@ -2,8 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
-import { useProfile, useSaveProfile } from '../api/hooks'
-import type { ProfileIn } from '../api/types'
+import { useChooseLevel, useProfile, useSaveProfile } from '../api/hooks'
+import type { CurrentLevel, ProfileIn } from '../api/types'
 import PageSkeleton from '../components/Skeleton'
 import { frenchDate, localDay } from '../lib/today'
 
@@ -14,13 +14,25 @@ const LEVELS: { value: ProfileIn['target_level']; hint: string }[] = [
   { value: 'C1', hint: 'Thành thạo' },
 ]
 
+const CURRENT: { value: CurrentLevel | ''; name: string; hint: string }[] = [
+  { value: '', name: 'Chưa rõ', hint: 'Làm bài kiểm tra 20 câu' },
+  { value: 'A1', name: 'A1', hint: 'Mới bắt đầu' },
+  { value: 'A2', name: 'A2', hint: 'Hiểu câu ngắn, quen thuộc' },
+  { value: 'B1', name: 'B1', hint: 'Xoay xở được khi đi lại, làm việc' },
+  { value: 'B2', name: 'B2', hint: 'Theo được tin tức, tranh luận' },
+  { value: 'C1', name: 'C1', hint: 'Đọc, nghe gần như thoải mái' },
+]
+
 export default function Onboarding() {
   const navigate = useNavigate()
   const qc = useQueryClient()
   const profile = useProfile()
   const save = useSaveProfile()
   const [level, setLevel] = useState<ProfileIn['target_level'] | null>(null)
-  const [examDate, setExamDate] = useState('')
+  const chooseLevel = useChooseLevel()
+  const [current, setCurrent] = useState<CurrentLevel | ''>('')
+  const [minutes, setMinutes] = useState<string | null>(null)
+  const [examDate, setExamDate] = useState<string | null>(null)
   const [spaceCode, setSpaceCode] = useState('')
 
   const space = useQuery({
@@ -45,13 +57,16 @@ export default function Onboarding() {
     if (!profile.data) return
     await save.mutateAsync({
       target_level: chosen,
-      exam_date: examDate || null,
-      daily_minutes: profile.data.daily_minutes,
+      exam_date: (examDate ?? profile.data.exam_date) || null,
+      daily_minutes: Number(minutes ?? profile.data.daily_minutes),
       ignore_punct: profile.data.ignore_punct,
       ignore_accents: profile.data.ignore_accents,
     })
-    navigate('/placement')
+    if (current) await chooseLevel.mutateAsync(current)
+    navigate(current ? '/' : '/placement')
   }
+  const pending = save.isPending || chooseLevel.isPending
+  const error = save.error ?? chooseLevel.error
 
   return (
     <div className="today-page first-page">
@@ -61,10 +76,29 @@ export default function Onboarding() {
       </header>
       <form onSubmit={submit}>
         <p className="page-intro">
-          Chọn trình độ bạn muốn đạt ở kỳ thi TCF và ngày thi (nếu đã biết). Sau đó làm một bài
-          kiểm tra ngắn khoảng 20 câu để app biết bạn đang ở đâu. Đổi lại được bất cứ lúc nào
-          trong Cài đặt.
+          Cho app biết bạn đang ở đâu và muốn đến đâu. Nếu chưa chắc trình độ của mình, bạn làm một
+          bài kiểm tra ngắn. Mọi lựa chọn đều đổi lại được trong Cài đặt.
         </p>
+
+        <fieldset className="fieldset-plain">
+          <legend className="legend-label">Trình độ hiện tại</legend>
+          <div className="choice-grid thirds">
+            {CURRENT.map((l) => (
+              <label key={l.name} className="choice">
+                <input
+                  type="radio"
+                  name="current"
+                  value={l.value}
+                  checked={current === l.value}
+                  onChange={() => setCurrent(l.value)}
+                  aria-label={`${l.name} — ${l.hint}`}
+                />
+                <strong>{l.name}</strong>
+                <span className="hint">{l.hint}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <fieldset className="fieldset-plain">
           <legend className="legend-label">Trình độ mục tiêu</legend>
@@ -91,16 +125,30 @@ export default function Onboarding() {
           <input
             id="exam-date"
             type="date"
-            value={examDate}
+            value={examDate ?? profile.data.exam_date ?? ''}
             onChange={(e) => setExamDate(e.target.value)}
           />
           <span className="hint">Để trống nếu chưa đăng ký.</span>
         </div>
 
-        {save.error && <p className="error">{save.error.message}</p>}
+        <div className="field">
+          <label htmlFor="minutes">Số phút học mỗi ngày</label>
+          <input
+            id="minutes"
+            type="number"
+            required
+            min={15}
+            max={240}
+            value={minutes ?? profile.data.daily_minutes}
+            onChange={(e) => setMinutes(e.target.value)}
+          />
+          <span className="hint">Từ 15 đến 240 phút. Bài học mỗi ngày được chia theo số phút này.</span>
+        </div>
+
+        {error && <p className="error">{error.message}</p>}
         <div className="actions">
-          <button type="submit" disabled={save.isPending} aria-busy={save.isPending}>
-            Làm bài kiểm tra đầu vào
+          <button type="submit" disabled={pending} aria-busy={pending}>
+            {current ? 'Bắt đầu học' : 'Làm bài kiểm tra đầu vào'}
           </button>
         </div>
       </form>

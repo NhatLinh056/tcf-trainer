@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { localDay } from '../lib/today'
 import { api, unwrap } from './client'
-import type { ProfileIn, StatsSummary, Today } from './types'
+import type { CurrentLevel, ProfileIn, StatsSummary, Today } from './types'
 
 export function useProfile() {
   return useQuery({ queryKey: ['profile'], queryFn: () => unwrap(api.GET('/api/profile')) })
@@ -10,11 +10,24 @@ export function useProfile() {
 export function useSaveProfile() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: ProfileIn) => unwrap(api.PUT('/api/profile', { body })),
+    mutationFn: (body: ProfileIn) => unwrap(api.PUT('/api/profile', {
+      params: { query: { day: localDay() } }, body, // a new number of minutes also changes today's plan
+    })),
     onSuccess: (profile) => {
       qc.setQueryData(['profile'], profile)
       for (const key of ['today', 'path', 'stats']) void qc.invalidateQueries({ queryKey: [key] })
     },
+  })
+}
+
+/** Start from a level the learner chooses, instead of the placement test. */
+export function useChooseLevel() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (level: CurrentLevel) =>
+      unwrap(api.POST('/api/placement/level', { body: { level, day: localDay() } })),
+    onSuccess: () => Promise.all(['profile', 'today', 'path', 'stats'].map(
+      (key) => qc.invalidateQueries({ queryKey: [key] }))),
   })
 }
 

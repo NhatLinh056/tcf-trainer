@@ -116,3 +116,99 @@ def test_restart_placement_saves_a_backup_and_reopens_the_test(
     assert backup["profile"]["placement_done"] is True and len(backup["attempts"]) == 1
     assert client.get("/api/profile").json()["placement_done"] is False
     assert session.query(Attempt).count() == 1  # progress is kept
+
+
+# --- Random placement test -------------------------------------------------------------
+
+def test_placement_draws_a_different_test_each_time(client: TestClient, session: Session) -> None:
+    for section in ("listening", "structures", "reading"):
+        for level in ("A2", "B1", "B2"):
+            make_questions(session, section, level, 30)
+    drawn = {tuple(client.get("/api/placement").json()["question_ids"]) for _ in range(5)}
+    assert len(drawn) == 5
+    assert {len(ids) for ids in drawn} == {20}
+
+
+def test_placement_keeps_questions_of_one_text_together(
+        client: TestClient, session: Session) -> None:
+    from tcf.content.models import Question
+
+    for level in ("A2", "B1", "B2"):
+        make_questions(session, "reading", level, 30)
+    for _ in range(5):
+        ids = client.get("/api/placement").json()["question_ids"]
+        texts = [session.get_one(Question, qid).passage_id for qid in ids]
+        assert len(set(texts)) == 3  # one text per level, not seven texts to read
+        assert texts == sorted(texts, key=texts.index)
+
+
+# --- Choosing the current level instead of taking the test -------------------------------
+
+def _set_level(client: TestClient, tmp_path: Path, level: str) -> dict:
+    from tcf.config import Settings, get_settings
+
+    client.app.dependency_overrides[get_settings] = lambda: Settings(  # type: ignore[attr-defined]
+        data_dir=tmp_path, audio_dir=tmp_path / "audio")
+    response = client.post("/api/placement/level", json={"level": level, "day": DAY})
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_choosing_a_level_replaces_the_test(
+        client: TestClient, session: Session, tmp_path: Path) -> None:
+    result = _set_level(client, tmp_path, "B1")
+    assert {s: r["level"] for s, r in result["levels"].items()} == {
+        "listening": "B1", "structures": "B1", "reading": "B1"}
+    assert client.get("/api/profile").json()["placement_done"] is True
+    assert client.get("/api/path", params={"day": DAY}).json()["start_level"] == "B1"
+    assert result["backup_file"] is None and not (tmp_path / "backups").exists()
+
+
+def test_unknown_level_is_rejected(client: TestClient) -> None:
+    assert client.post("/api/placement/level",
+                       json={"level": "Z9", "day": DAY}).status_code == 422
+
+
+def test_changing_the_level_later_backs_up_and_keeps_weak_topics(
+        client: TestClient, session: Session, tmp_path: Path) -> None:
+    from tcf.practice.models import SkillRating
+
+    _set_level(client, tmp_path, "A2")
+    session.add(SkillRating(section="reading", topic="santé", rating=210))
+    session.flush()
+    result = _set_level(client, tmp_path, "B1")
+    assert (tmp_path / "backups" / result["backup_file"]).exists()
+    # 40 points under the section before, 40 points under it after.
+    assert session.get_one(SkillRating, ("reading", "santé")).rating == 310
+
+
+def test_changing_the_level_moves_the_path(
+        client: TestClient, session: Session, tmp_path: Path) -> None:
+    from tcf.content.models import Unit
+    from tcf.path.models import UnitProgress
+
+    for level in ("A2", "B1"):
+        session.add(Unit(id=f"u-{level}", level=level, order=1, title_vi=level,
+                         grammar_note_ids=[], theme="t", active=True))
+    session.flush()
+    session.add(UnitProgress(unit_id="u-A2", status="learning"))
+    session.flush()
+    _set_level(client, tmp_path, "B1")
+    units = client.get("/api/path", params={"day": DAY}).json()["units"]
+    assert {u["id"]: u["status"] for u in units} == {"u-A2": "skippable", "u-B1": "current"}
+
+
+def test_changing_the_level_changes_todays_plan(
+        client: TestClient, session: Session, tmp_path: Path) -> None:
+    make_questions(session, "structures", "A2", 40)
+    make_questions(session, "structures", "B2", 40)
+
+    def planned() -> list[str]:
+        tasks = client.get("/api/today", params={"day": DAY}).json()["tasks"]
+        return next(t["item_ids"] for t in tasks if t["kind"] == "structures")
+
+    client.put("/api/profile", json={"target_level": "B2", "exam_date": None, "daily_minutes": 60,
+                                     "ignore_punct": True, "ignore_accents": False})
+    assert all("-a2-" in qid for qid in planned())
+    _set_level(client, tmp_path, "B2")
+    assert all("-b2-" in qid for qid in planned())

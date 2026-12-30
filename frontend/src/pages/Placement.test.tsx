@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { Route, Routes } from 'react-router-dom'
 import { expect, it } from 'vitest'
 import { mockApi, renderWithProviders } from '../test/utils'
 import Placement from './Placement'
@@ -39,4 +40,15 @@ it('runs the questions without feedback, then shows the levels', async () => {
   // Once the levels are set, the answers can be reviewed.
   expect(screen.getByRole('heading', { name: 'Xem lại đáp án' })).toBeInTheDocument()
   expect(screen.getAllByText('GIẢI THÍCH')).toHaveLength(2)
+})
+
+it('lets the learner choose a level instead of taking the test', async () => {
+  mockApi({ 'GET /api/placement': () => ({ question_ids: ['q1'] }) })
+  renderWithProviders(
+    <Routes>
+      <Route path="/placement" element={<Placement />} />
+      <Route path="/onboarding" element={<p>Trang bắt đầu</p>} />
+    </Routes>, '/placement')
+  await userEvent.click(await screen.findByRole('link', { name: 'Tự chọn trình độ' }))
+  expect(await screen.findByText('Trang bắt đầu')).toBeInTheDocument()
 })

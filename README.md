@@ -9,8 +9,8 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
 
 ## Features
 
-- **Placement test and target level** — choose A2, B1, B2 or C1 and an exam date; a short
-  placement test sets your starting level for each part.
+- **Starting level and target level** — choose A2, B1, B2 or C1 and an exam date, then pick your
+  current level or take a short placement test, drawn at random each time.
 - **Learning path** — 28 units from A2 to B2, each one or two grammar points practised on a
   theme. You start at the level of your weakest part; a 10-question checkpoint (80 % to
   pass) finishes a unit or lets you skip it. The pace is checked against your exam date,

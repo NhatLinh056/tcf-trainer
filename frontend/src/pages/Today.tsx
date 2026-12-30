@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
-import { usePath, useStats, useToday } from '../api/hooks'
+import { usePath, useProfile, useStats, useToday } from '../api/hooks'
 import { type PlanTask, SECTION_NAMES, themeName } from '../api/types'
 import { IconArrowRight, IconCheck, IconFlame } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
@@ -131,6 +131,7 @@ export default function Today() {
   const qc = useQueryClient()
   const day = localDay()
   const today = useToday()
+  const minutes = useProfile().data?.daily_minutes
   const regenerate = useMutation({
     mutationFn: async () =>
       (await unwrap(api.POST('/api/today/regenerate', { body: { day } }))) as unknown as typeof today.data,
@@ -204,6 +205,9 @@ export default function Today() {
               </span>
             )}
           </div>
+          {minutes && (
+            <p className="muted today-minutes">Lịch học {minutes} phút mỗi ngày. <Link to="/settings">Đổi số phút</Link></p>
+          )}
           {regenerate.error && <p role="alert" className="error">{regenerate.error.message}</p>}
         </div>
 

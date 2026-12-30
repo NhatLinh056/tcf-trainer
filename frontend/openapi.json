@@ -2111,16 +2111,36 @@
           "profile"
         ],
         "summary": "Update Profile",
+        "description": "Save the settings. With ``day``, a new number of minutes also resizes that day's plan.",
         "operationId": "update_profile_api_profile_put",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ProfileIn"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -2200,6 +2220,48 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Complete Placement Api Placement Complete Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/placement/level": {
+      "post": {
+        "tags": [
+          "profile"
+        ],
+        "summary": "Choose Level",
+        "description": "Start from a level the learner chooses, without the test. A learner who already has\na level gets a backup first, because the current ratings are replaced.",
+        "operationId": "choose_level_api_placement_level_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LevelIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelOut"
                 }
               }
             }
@@ -5349,6 +5411,60 @@
         ],
         "title": "LessonViewData"
       },
+      "LevelIn": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "A2",
+              "B1",
+              "B2",
+              "C1"
+            ],
+            "title": "Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "level"
+        ],
+        "title": "LevelIn"
+      },
+      "LevelOut": {
+        "properties": {
+          "levels": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SectionLevel"
+            },
+            "type": "object",
+            "title": "Levels"
+          },
+          "backup_file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backup File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "levels",
+          "backup_file"
+        ],
+        "title": "LevelOut"
+      },
       "LexiconInfoOut": {
         "properties": {
           "form": {
@@ -5558,6 +5674,10 @@
             "type": "integer",
             "title": "Units Left"
           },
+          "weeks_needed": {
+            "type": "integer",
+            "title": "Weeks Needed"
+          },
           "weeks_left": {
             "anyOf": [
               {
@@ -5595,6 +5715,7 @@
         "type": "object",
         "required": [
           "units_left",
+          "weeks_needed",
           "weeks_left",
           "per_week",
           "warning"
@@ -6505,6 +6626,24 @@
           "section_rating"
         ],
         "title": "ReviewResultOut"
+      },
+      "SectionLevel": {
+        "properties": {
+          "rating": {
+            "type": "number",
+            "title": "Rating"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rating",
+          "level"
+        ],
+        "title": "SectionLevel"
       },
       "SectionProgress": {
         "properties": {

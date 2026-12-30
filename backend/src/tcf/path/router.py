@@ -41,6 +41,7 @@ class UnitOut(BaseModel):
 
 class PaceOut(BaseModel):
     units_left: int
+    weeks_needed: int
     weeks_left: float | None
     per_week: float | None
     warning: str | None

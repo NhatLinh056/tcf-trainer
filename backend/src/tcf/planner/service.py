@@ -91,15 +91,19 @@ def dynamic_shares(
 def plan_counts(
     minutes: int, due: int, shares: dict[str, float] | None = None
 ) -> dict[str, int]:
-    """Number of items per task for ``minutes`` of study with ``due`` vocabulary reviews."""
+    """Number of items per task for ``minutes`` of study with ``due`` vocabulary reviews.
+
+    New words stop at ``MAX_NEW_WORDS``; the minutes left over go to the other skills."""
     active = shares or SHARES
-
-    def n(kind: str, share: str) -> int:
-        return math.floor(minutes * active[share] / COSTS[kind])
-
     budget = minutes * active["vocab"]
     review = min(due, math.floor(budget / COSTS["vocab_review"]))
     rest = budget - review * COSTS["vocab_review"]
+    spare = max(0.0, rest - MAX_NEW_WORDS * COSTS["vocab_new"])
+    others = 1 - active["vocab"]
+
+    def n(kind: str, share: str) -> int:
+        return math.floor((minutes + spare / others) * active[share] / COSTS[kind] + 1e-9)
+
     return {
         "vocab_review": review,
         "vocab_new": min(MAX_NEW_WORDS, math.floor(rest / COSTS["vocab_new"] + 1e-9)),
@@ -439,18 +443,27 @@ def _lesson_task(session: Session, unit: Unit | None) -> dict[str, Any] | None:
             "planned": len(notes), "item_ids": notes}
 
 
-def _new_plan(
-    session: Session, day: date, *, salt: str = "", exclude: set[str] | None = None
-) -> list[dict[str, Any]]:
-    profile = get_profile(session)
-    now = datetime.now(UTC)
-    due_ids = list(session.scalars(
-        select(VocabCard.entry_id).where(VocabCard.due <= now).order_by(VocabCard.due)
+def _due_ids(session: Session) -> list[str]:
+    return list(session.scalars(
+        select(VocabCard.entry_id).where(VocabCard.due <= datetime.now(UTC))
+        .order_by(VocabCard.due)
     ))
+
+
+def _day_counts(session: Session, day: date, due: int) -> dict[str, int]:
+    """Items per task for the learner's minutes, weak skills and days left."""
+    profile = get_profile(session)
     ratings = {s: get_rating(session, s).rating for s in ("listening", "structures", "reading")}
     days_left = max(0, (profile.exam_date - day).days) if profile.exam_date else None
     shares = dynamic_shares(ratings, profile.target_level, days_left)
-    counts = plan_counts(profile.daily_minutes, len(due_ids), shares=shares)
+    return plan_counts(profile.daily_minutes, due, shares=shares)
+
+
+def _new_plan(
+    session: Session, day: date, *, salt: str = "", exclude: set[str] | None = None
+) -> list[dict[str, Any]]:
+    due_ids = _due_ids(session)
+    counts = _day_counts(session, day, len(due_ids))
     unit = current_unit(session)
     new_words = pick_new_entries(session, counts["vocab_new"],
                                  theme=unit.theme if unit else None,
@@ -521,6 +534,77 @@ def regenerate_plan(session: Session, day: date) -> list[dict[str, Any]]:
     stored.plan = merged
     session.commit()
     return merged
+
+
+def refresh_plan(session: Session, day: date) -> None:
+    """After a change of level: new items for a plan already made for ``day``."""
+    if session.get(StudyDay, day) is not None:
+        regenerate_plan(session, day)
+
+
+def _keep(groups: list[list[str]], sizes: dict[str, int], started: set[str],
+          target: int) -> list[str]:
+    """Items kept when a task now has room for ``target``: everything already started, then
+    the others in order. ``groups`` are items that only make sense together (one text)."""
+    kept = {i for group in groups if started & set(group) for i in group}
+    total = sum(sizes.get(i, 1) for i in kept)
+    for group in groups:
+        if total >= target:
+            break
+        if not kept & set(group):
+            kept |= set(group)
+            total += sum(sizes.get(i, 1) for i in group)
+    return [i for group in groups for i in group if i in kept]
+
+
+def resize_plan(session: Session, day: date) -> None:
+    """Fit the plan already made for ``day`` to the learner's new minutes a day.
+
+    Work already started stays, the rest keeps its order: the plan is only cut at the end or
+    made longer. Without a plan there is nothing to do; the next one uses the new minutes."""
+    stored = session.get(StudyDay, day)
+    if stored is None:
+        return
+    tasks = {t["kind"]: _progress(session, t, day) for t in stored.plan}
+    done = {kind: set(t["item_ids"]) - set(t["remaining_ids"]) for kind, t in tasks.items()}
+    done["dictation"] = set(session.scalars(
+        select(DictationAttempt.dictation_id).where(DictationAttempt.day == day)))
+    # Words learned today are due again within minutes; they already count as new words.
+    learned = set(tasks["vocab_new"]["item_ids"])
+    due_ids = [i for i in _due_ids(session) if i not in learned]
+    counts = _day_counts(session, day, len(set(due_ids) | done["vocab_review"]))
+    unit = current_unit(session)
+    dictation_sizes = {did: len(sentences) for did, sentences in session.execute(
+        select(Dictation.id, Dictation.sentences))}
+    passages = dict(session.execute(select(Question.id, Question.passage_id).where(
+        Question.id.in_(tasks["reading"]["item_ids"]))).all())
+
+    plan = []
+    for task in stored.plan:
+        kind = task["kind"]
+        if kind not in counts:  # the lesson does not depend on the minutes
+            plan.append(task)
+            continue
+        by_group: dict[str, list[str]] = {}
+        for item_id in task["item_ids"]:
+            key = (passages.get(item_id) if kind == "reading" else None) or item_id
+            by_group.setdefault(key, []).append(item_id)
+        sizes = dictation_sizes if kind == "dictation" else {}
+        ids = _keep(list(by_group.values()), sizes, done[kind], counts[kind])
+        missing = counts[kind] - sum(sizes.get(i, 1) for i in ids)
+        if missing > 0:
+            if kind == "vocab_review":
+                ids += [i for i in due_ids if i not in ids][:missing]
+            elif kind == "vocab_new":
+                fresh = pick_new_entries(session, missing + len(ids),
+                                         theme=unit.theme if unit else None,
+                                         level=unit.level if unit else None)
+                ids += [e.id for e in fresh if e.id not in ids][:missing]
+            else:
+                ids += select_items(session, kind, missing, day, exclude=set(ids),
+                                    salt="resize", unit=unit)
+        plan.append({**task, "item_ids": ids, "planned": sum(sizes.get(i, 1) for i in ids)})
+    stored.plan = plan
 
 
 def get_plan(session: Session, day: date) -> list[dict[str, Any]]:

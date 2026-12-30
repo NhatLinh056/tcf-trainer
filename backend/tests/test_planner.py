@@ -385,3 +385,86 @@ def test_practice_formats_and_filter(client: TestClient, session: Session) -> No
         "section": "listening", "day": DAY, "count": 5, "format": "news",
     }).json()["item_ids"]
     assert set(filtered) == set(ids[4:])
+
+
+# --- Changing the minutes a day ---------------------------------------------------------
+
+def _set_minutes(client: TestClient, minutes: int, day: str | None = DAY) -> None:
+    response = client.put("/api/profile", params={"day": day} if day else {}, json={
+        "target_level": "B1", "exam_date": None, "daily_minutes": minutes,
+        "ignore_punct": True, "ignore_accents": False})
+    assert response.status_code == 200, response.text
+
+
+def _answer(client: TestClient, ids: list[str]) -> None:
+    for qid in ids:
+        client.post("/api/attempts", json={"question_id": qid, "chosen": 0, "mode": "practice",
+                                           "day": DAY})
+
+
+def test_fewer_minutes_shorten_todays_plan(client: TestClient, session: Session) -> None:
+    _seed_full_pool(session)
+    before = _tasks(client)
+    _set_minutes(client, 30)
+    after = _tasks(client)
+    for kind in ("listening", "structures", "reading", "dictation", "vocab_new"):
+        assert after[kind]["planned"] < before[kind]["planned"], kind
+        assert after[kind]["item_ids"] == before[kind]["item_ids"][:len(after[kind]["item_ids"])]
+
+
+def test_more_minutes_extend_todays_plan(client: TestClient, session: Session) -> None:
+    _seed_full_pool(session)
+    _set_minutes(client, 30)
+    before = _tasks(client)
+    _set_minutes(client, 75)
+    after = _tasks(client)
+    for kind in ("listening", "structures", "reading", "dictation", "vocab_new"):
+        ids = after[kind]["item_ids"]
+        assert after[kind]["planned"] > before[kind]["planned"], kind
+        assert ids[:len(before[kind]["item_ids"])] == before[kind]["item_ids"]
+        assert len(ids) == len(set(ids))
+
+
+def test_fewer_minutes_keep_finished_work(client: TestClient, session: Session) -> None:
+    _seed_full_pool(session)
+    before = _tasks(client)
+    done = before["structures"]["item_ids"][-8:]
+    _answer(client, done)
+    words = before["vocab_new"]["item_ids"][-10:]
+    client.post("/api/vocab/learn", json={"count": 10, "day": DAY, "entry_ids": words})
+    for entry_id in words:
+        client.post("/api/vocab/review", json={"entry_id": entry_id, "rating": 3, "day": DAY})
+    learned = _tasks(client)["vocab_new"]["done"]
+    _set_minutes(client, 15)
+    after = _tasks(client)
+    assert after["structures"]["item_ids"] == done
+    assert after["structures"]["done"] == after["structures"]["planned"] == 8
+    assert after["vocab_new"]["done"] == learned
+
+
+def test_saving_other_settings_leaves_the_plan_alone(
+        client: TestClient, session: Session) -> None:
+    _seed_full_pool(session)
+    _set_minutes(client, 60)
+    before = _tasks(client)
+    _answer(client, before["listening"]["item_ids"][:3])  # moves the shares between skills
+    _set_minutes(client, 60)
+    after = _tasks(client)
+    assert {k: t["item_ids"] for k, t in after.items()} == {
+        k: t["item_ids"] for k, t in before.items()}
+
+
+def test_new_minutes_without_a_plan_yet(client: TestClient, session: Session) -> None:
+    _seed_full_pool(session)
+    _set_minutes(client, 30)
+    assert session.get(StudyDay, date(2027, 1, 10)) is None
+    assert _tasks(client)["listening"]["planned"] == 5
+
+
+def test_long_days_use_all_their_minutes() -> None:
+    """New words stop at 20 a day; the minutes left go to the other skills."""
+    counts = plan_counts(240, due=0)
+    assert counts["vocab_new"] == 20
+    minutes = (20 * 0.75 + counts["listening"] * 1.5 + counts["dictation"]
+               + counts["structures"] * 0.75 + counts["reading"] * 1.5)
+    assert 234 <= minutes <= 240

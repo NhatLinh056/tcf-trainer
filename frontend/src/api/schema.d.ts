@@ -705,7 +705,10 @@ export interface paths {
         };
         /** Read Profile */
         get: operations["read_profile_api_profile_get"];
-        /** Update Profile */
+        /**
+         * Update Profile
+         * @description Save the settings. With ``day``, a new number of minutes also resizes that day's plan.
+         */
         put: operations["update_profile_api_profile_put"];
         post?: never;
         delete?: never;
@@ -742,6 +745,27 @@ export interface paths {
         put?: never;
         /** Complete Placement */
         post: operations["complete_placement_api_placement_complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/placement/level": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Choose Level
+         * @description Start from a level the learner chooses, without the test. A learner who already has
+         *     a level gets a backup first, because the current ratings are replaced.
+         */
+        post: operations["choose_level_api_placement_level_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1908,6 +1932,28 @@ export interface components {
              */
             day: string;
         };
+        /** LevelIn */
+        LevelIn: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "A1" | "A2" | "B1" | "B2" | "C1";
+        };
+        /** LevelOut */
+        LevelOut: {
+            /** Levels */
+            levels: {
+                [key: string]: components["schemas"]["SectionLevel"];
+            };
+            /** Backup File */
+            backup_file: string | null;
+        };
         /** LexiconInfoOut */
         LexiconInfoOut: {
             /** Form */
@@ -1974,6 +2020,8 @@ export interface components {
         PaceOut: {
             /** Units Left */
             units_left: number;
+            /** Weeks Needed */
+            weeks_needed: number;
             /** Weeks Left */
             weeks_left: number | null;
             /** Per Week */
@@ -2295,6 +2343,13 @@ export interface components {
             grammar_note_id: string | null;
             /** Section Rating */
             section_rating: number;
+        };
+        /** SectionLevel */
+        SectionLevel: {
+            /** Rating */
+            rating: number;
+            /** Level */
+            level: string;
         };
         /** SectionProgress */
         SectionProgress: {
@@ -3907,7 +3962,9 @@ export interface operations {
     };
     update_profile_api_profile_put: {
         parameters: {
-            query?: never;
+            query?: {
+                day?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3982,6 +4039,39 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    choose_level_api_placement_level_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LevelIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LevelOut"];
                 };
             };
             /** @description Validation Error */
