@@ -8,7 +8,10 @@ import { localDay } from '../lib/today'
 /** Everything worth seeing again, on one page: due cards, mistakes, old lessons, saved questions. */
 export default function Review() {
   const day = localDay()
-  const counts = useQuery({ queryKey: ['review-counts'], queryFn: () => unwrap(api.GET('/api/review-counts')) })
+  const counts = useQuery({
+    queryKey: ['review-counts'],
+    queryFn: () => unwrap(api.GET('/api/review-counts', { params: { query: { day } } })),
+  })
   const mistakes = useQuery({
     queryKey: ['mistakes', 'overview'],
     queryFn: () => unwrap(api.GET('/api/practice/mistakes')),
@@ -24,7 +27,7 @@ export default function Review() {
   const { vocab, mistakes: wrong, bookmarks } = counts.data
   const stale = refresher.data?.stale_note_ids ?? []
   const titles = refresher.data?.note_titles ?? {}
-  const worst = (mistakes.data ?? []).slice().sort((a, b) => b.wrong_count - a.wrong_count).slice(0, 4)
+  const worst = (mistakes.data ?? []).filter((m) => !m.due_day || m.due_day <= day).sort((a, b) => b.wrong_count - a.wrong_count).slice(0, 4)
   const nothing = vocab === 0 && wrong === 0 && stale.length === 0
 
   return (
@@ -52,8 +55,8 @@ export default function Review() {
         <li className={wrong === 0 ? 'clear' : undefined}>
           <span className="review-count">{wrong}</span>
           <div>
-            <h2>Câu từng làm sai</h2>
-            {wrong === 0 ? <p className="muted">Không còn câu sai nào cần làm lại.</p> : (
+            <h2>Câu sai đến hạn</h2>
+            {wrong === 0 ? <p className="muted">Hôm nay không có câu sai nào đến hạn.</p> : (
               <>
                 <p className="muted">Những câu bạn sai nhiều nhất:</p>
                 <ul className="review-worst">

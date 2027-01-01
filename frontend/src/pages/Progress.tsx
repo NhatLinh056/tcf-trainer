@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
-import { type EloPoint, SECTION_NAMES, themeName } from '../api/types'
+import { type EloPoint, SECTION_NAMES, formName, themeName } from '../api/types'
 import ReviewList from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
 import { skillColor } from '../lib/skills'
@@ -14,8 +14,6 @@ const SERIES_COLORS: Record<string, string> = {
   reading: skillColor('reading'),
 }
 
-/** The forms put together by the app itself; the others are called by their letter. */
-const FORM_NAMES: Record<string, string> = { MIX: 'Đề trộn', MINI: 'Đề ngắn' }
 
 const CEFR_BANDS = [
   { label: 'A1', min: 100 },
@@ -308,7 +306,7 @@ export default function Progress() {
           {data.exams.length === 0 && <p className="muted">Chưa có kết quả thi thử.</p>}
           {data.exams.map((e, i) => (
             <details key={i} open={i === 0}>
-              <summary>{FORM_NAMES[e.form] ?? `Đề ${e.form}`} · {e.day.split('-').reverse().join('/')}</summary>
+              <summary>{formName(e.form)} · {e.day.split('-').reverse().join('/')}</summary>
               {e.sections.map((s) => (
                 <div className="progress-row" key={s.section}>
                   <span>{SECTION_NAMES[s.section]} · {s.level}</span>
