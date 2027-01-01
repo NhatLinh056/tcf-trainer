@@ -1,0 +1,290 @@
+# Written for this project: first A1 pack.
+kind: reading
+items:
+  - id: re-a1-0001
+    level: A1
+    topic: relations
+    format: email
+    title: "Bonjour de Lyon"
+    text: |
+      Bonjour Maria,
+      Je m'appelle Camille. J'ai vingt-deux ans et je suis étudiante. J'habite à Lyon avec ma sœur. J'ai un chat. Il s'appelle Félix.
+      Et toi, tu as un animal ?
+      À bientôt !
+      Camille
+    questions:
+      - id: re-a1-0001-q1
+        prompt: "Que fait Camille ?"
+        options: ["Elle est professeure.", "Elle est vendeuse.", "Elle est étudiante.", "Elle est médecin."]
+        answer: 2
+        evidence: "je suis étudiante"
+        explanation_vi: "Camille là sinh viên."
+      - id: re-a1-0001-q2
+        prompt: "Avec qui habite Camille ?"
+        options: ["Avec ses parents", "Avec sa sœur", "Avec Maria", "Avec une amie"]
+        answer: 1
+        evidence: "J'habite à Lyon avec ma sœur"
+        explanation_vi: "Camille sống với chị/em gái."
+
+  - id: re-a1-0002
+    level: A1
+    topic: relations
+    format: letter
+    title: "Invitation"
+    text: |
+      Cher Nicolas,
+      Samedi, c'est mon anniversaire ! J'ai dix ans. Je fais une fête à la maison, à quatorze heures. Il y a un gâteau et des jeux.
+      Tu viens ?
+      Lucas
+    questions:
+      - id: re-a1-0002-q1
+        prompt: "Pourquoi Lucas fait-il une fête ?"
+        options: ["C'est Noël.", "C'est la fin de l'école.", "Il a une nouvelle maison.", "C'est son anniversaire."]
+        answer: 3
+        evidence: "c'est mon anniversaire"
+        explanation_vi: "Lucas mời Nicolas đến sinh nhật 10 tuổi."
+      - id: re-a1-0002-q2
+        prompt: "Où est la fête ?"
+        options: ["Chez Lucas", "Chez Nicolas", "Au parc", "À l'école"]
+        answer: 0
+        evidence: "Je fais une fête à la maison"
+        explanation_vi: "Tiệc ở nhà Lucas."
+
+  - id: re-a1-0003
+    level: A1
+    topic: relations
+    format: ad
+    title: "Cherche baby-sitter"
+    text: |
+      Nous avons deux enfants : Jade, quatre ans, et Noé, sept ans. Nous cherchons une personne gentille pour le mercredi, de 13 h à 18 h.
+      Vous parlez français et anglais ? Téléphonez à Mme Petit : 06 11 22 33 44.
+    questions:
+      - id: re-a1-0003-q1
+        prompt: "Quel jour est le travail ?"
+        options: ["Le mercredi", "Le samedi", "Le mardi", "Le vendredi"]
+        answer: 0
+        evidence: "pour le mercredi"
+        explanation_vi: "Cần người trông trẻ vào thứ Tư."
+      - id: re-a1-0003-q2
+        prompt: "Quel âge a Noé ?"
+        options: ["Deux ans", "Treize ans", "Quatre ans", "Sept ans"]
+        answer: 3
+        evidence: "Noé, sept ans"
+        explanation_vi: "Noé 7 tuổi, Jade 4 tuổi."
+
+  - id: re-a1-0004
+    level: A1
+    topic: alimentation
+    format: notice
+    title: "Café de la Place"
+    text: |
+      Petit-déjeuner : 7 euros
+      Un café ou un thé, un jus d'orange, deux croissants
+      Servi de 7 h à 11 h
+      Fermé le lundi
+    questions:
+      - id: re-a1-0004-q1
+        prompt: "Quel jour le café est-il fermé ?"
+        options: ["Le samedi", "Le lundi", "Le mardi", "Le dimanche"]
+        answer: 1
+        evidence: "Fermé le lundi"
+        explanation_vi: "Quán đóng cửa thứ Hai."
+      - id: re-a1-0004-q2
+        prompt: "Qu'est-ce qu'il y a dans le petit-déjeuner ?"
+        options: ["Deux cafés", "Une omelette", "Deux croissants", "Du fromage"]
+        answer: 2
+        evidence: "un jus d'orange, deux croissants"
+        explanation_vi: "Bữa sáng gồm cà phê hoặc trà, nước cam và hai bánh sừng bò."
+
+  - id: re-a1-0005
+    level: A1
+    topic: alimentation
+    format: notice
+    title: "Liste de courses"
+    text: |
+      Samir, tu peux aller au supermarché ? Il faut :
+      – une bouteille de lait
+      – six œufs
+      – un kilo de tomates
+      – du pain
+      L'argent est sur la table. Merci ! Maman
+    questions:
+      - id: re-a1-0005-q1
+        prompt: "Qui écrit ce message ?"
+        options: ["Samir", "La mère de Samir", "Le père de Samir", "Une vendeuse"]
+        answer: 1
+        evidence: "Merci ! Maman"
+        explanation_vi: "Người viết ký tên « Maman » (mẹ)."
+      - id: re-a1-0005-q2
+        prompt: "Où est l'argent ?"
+        options: ["Dans la cuisine", "Dans le sac", "Au supermarché", "Sur la table"]
+        answer: 3
+        evidence: "L'argent est sur la table"
+        explanation_vi: "Tiền để trên bàn."
+
+  - id: re-a1-0006
+    level: A1
+    topic: alimentation
+    format: ad
+    title: "Pizza Mario"
+    text: |
+      Ce soir, pas de cuisine ! Pizza Mario arrive chez vous en trente minutes.
+      Grande pizza : 10 euros. Petite pizza : 7 euros.
+      Ouvert tous les soirs de 18 h à 23 h. Téléphone : 01 20 30 40 50.
+    questions:
+      - id: re-a1-0006-q1
+        prompt: "Combien coûte une petite pizza ?"
+        options: ["7 euros", "18 euros", "30 euros", "10 euros"]
+        answer: 0
+        evidence: "Petite pizza : 7 euros"
+        explanation_vi: "Pizza nhỏ giá 7 euro."
+      - id: re-a1-0006-q2
+        prompt: "Quand peut-on téléphoner ?"
+        options: ["À 15 heures", "À 10 heures", "À 20 heures", "À midi"]
+        answer: 2
+        evidence: "Ouvert tous les soirs de 18 h à 23 h"
+        explanation_vi: "Tiệm mở từ 18 đến 23 giờ."
+
+  - id: re-a1-0007
+    level: A1
+    topic: loisirs
+    format: notice
+    title: "Bibliothèque Jules-Verne"
+    text: |
+      Lundi : fermé
+      Mardi, jeudi, vendredi : 14 h – 19 h
+      Mercredi et samedi : 10 h – 18 h
+      L'entrée est gratuite. Les enfants viennent avec un adulte.
+    questions:
+      - id: re-a1-0007-q1
+        prompt: "Quand la bibliothèque est-elle ouverte le matin ?"
+        options: ["Le jeudi", "Le mardi", "Le samedi", "Le lundi"]
+        answer: 2
+        evidence: "Mercredi et samedi : 10 h – 18 h"
+        explanation_vi: "Chỉ thứ Tư và thứ Bảy mở từ 10 giờ sáng."
+      - id: re-a1-0007-q2
+        prompt: "Combien coûte l'entrée ?"
+        options: ["14 euros", "18 euros", "10 euros", "C'est gratuit."]
+        answer: 3
+        evidence: "L'entrée est gratuite"
+        explanation_vi: "Vào cửa miễn phí; các số khác là giờ."
+
+  - id: re-a1-0008
+    level: A1
+    topic: loisirs
+    format: email
+    title: "Ce week-end"
+    text: |
+      Salut Inès,
+      Ce week-end, il fait beau. Je vais à la plage dimanche avec Marie. Nous partons à neuf heures, en voiture. Tu viens avec nous ?
+      Prends un chapeau et de l'eau.
+      Bises,
+      Chloé
+    questions:
+      - id: re-a1-0008-q1
+        prompt: "Où va Chloé ?"
+        options: ["À la plage", "Au cinéma", "À la piscine", "À la montagne"]
+        answer: 0
+        evidence: "Je vais à la plage dimanche"
+        explanation_vi: "Chloé đi biển vào Chủ nhật."
+      - id: re-a1-0008-q2
+        prompt: "Comment partent-elles ?"
+        options: ["En train", "En voiture", "En bus", "À vélo"]
+        answer: 1
+        evidence: "en voiture"
+        explanation_vi: "Họ đi bằng ô tô lúc 9 giờ."
+
+  - id: re-a1-0009
+    level: A1
+    topic: loisirs
+    format: ad
+    title: "Cours de guitare"
+    text: |
+      J'aime la musique et je suis professeur de guitare. Je donne des cours chez moi, le lundi et le jeudi soir. Un cours dure une heure et coûte 20 euros.
+      Enfants et adultes, débutants aussi !
+      Pierre : 06 50 60 70 80
+    questions:
+      - id: re-a1-0009-q1
+        prompt: "Où sont les cours ?"
+        options: ["Chez l'élève", "Chez le professeur", "Dans une école", "En ligne"]
+        answer: 1
+        evidence: "Je donne des cours chez moi"
+        explanation_vi: "Học tại nhà của thầy Pierre."
+      - id: re-a1-0009-q2
+        prompt: "Combien de temps dure un cours ?"
+        options: ["Vingt minutes", "Une soirée", "Deux heures", "Une heure"]
+        answer: 3
+        evidence: "Un cours dure une heure"
+        explanation_vi: "Mỗi buổi một tiếng, giá 20 euro."
+
+  - id: re-a1-0010
+    level: A1
+    topic: transports
+    format: notice
+    title: "Bus numéro 12"
+    text: |
+      Gare – Hôpital – Université
+      Du lundi au vendredi : un bus toutes les 10 minutes
+      Samedi : un bus toutes les 20 minutes
+      Dimanche : pas de bus
+      Ticket : 2 euros dans le bus
+    questions:
+      - id: re-a1-0010-q1
+        prompt: "Quel jour n'y a-t-il pas de bus ?"
+        options: ["Le vendredi", "Le samedi", "Le dimanche", "Le lundi"]
+        answer: 2
+        evidence: "Dimanche : pas de bus"
+        explanation_vi: "Chủ nhật không có xe."
+      - id: re-a1-0010-q2
+        prompt: "Où va ce bus ?"
+        options: ["À l'université", "Au stade", "À la plage", "À l'aéroport"]
+        answer: 0
+        evidence: "Gare – Hôpital – Université"
+        explanation_vi: "Xe chạy từ nhà ga, qua bệnh viện, đến trường đại học."
+
+  - id: re-a1-0011
+    level: A1
+    topic: transports
+    format: email
+    title: "Mon adresse"
+    text: |
+      Bonjour Ana,
+      Mon appartement est au 5, rue du Port. C'est facile : prends le métro et descends à la station Mairie. La rue est en face de la pharmacie. J'habite au deuxième étage.
+      À ce soir !
+      Denis
+    questions:
+      - id: re-a1-0011-q1
+        prompt: "Comment Ana vient-elle ?"
+        options: ["En bus", "À pied", "En métro", "En taxi"]
+        answer: 2
+        evidence: "prends le métro"
+        explanation_vi: "Denis bảo đi métro và xuống ở ga Mairie."
+      - id: re-a1-0011-q2
+        prompt: "Qu'est-ce qu'il y a en face de la rue ?"
+        options: ["Une pharmacie", "Une banque", "Une école", "Un port"]
+        answer: 0
+        evidence: "La rue est en face de la pharmacie"
+        explanation_vi: "Con phố đối diện hiệu thuốc."
+
+  - id: re-a1-0012
+    level: A1
+    topic: transports
+    format: ad
+    title: "Vélo à vendre"
+    text: |
+      Je vends mon vélo. Il est bleu et presque neuf. Prix : 60 euros, avec un casque.
+      Je suis à la maison le soir, après 19 h.
+      Julie, 8, rue Victor-Hugo
+    questions:
+      - id: re-a1-0012-q1
+        prompt: "Comment est le vélo ?"
+        options: ["Petit", "Rouge", "Vieux", "Bleu"]
+        answer: 3
+        evidence: "Il est bleu et presque neuf"
+        explanation_vi: "Xe màu xanh dương, gần như mới."
+      - id: re-a1-0012-q2
+        prompt: "Qu'est-ce qu'il y a avec le vélo ?"
+        options: ["Une clé", "Un casque", "Une lampe", "Un sac"]
+        answer: 1
+        evidence: "60 euros, avec un casque"
+        explanation_vi: "Giá 60 euro, kèm mũ bảo hiểm."

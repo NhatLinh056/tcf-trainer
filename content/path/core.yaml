@@ -3,6 +3,30 @@
 # listening/reading items of the same level and theme.
 kind: path
 items:
+  - id: unit-a1-01
+    level: A1
+    order: 1
+    title_vi: "Giới thiệu bản thân và gia đình"
+    grammar_note_ids: [gn-a1-etre-avoir]
+    theme: relations
+  - id: unit-a1-02
+    level: A1
+    order: 2
+    title_vi: "Gọi món và mua đồ ăn"
+    grammar_note_ids: [gn-a1-articles]
+    theme: alimentation
+  - id: unit-a1-03
+    level: A1
+    order: 3
+    title_vi: "Nói về sở thích và một ngày của mình"
+    grammar_note_ids: [gn-a1-verbes-er]
+    theme: loisirs
+  - id: unit-a1-04
+    level: A1
+    order: 4
+    title_vi: "Hỏi đường và đi lại"
+    grammar_note_ids: [gn-a1-lieu]
+    theme: transports
   - id: unit-a2-01
     level: A2
     order: 1

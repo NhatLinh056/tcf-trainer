@@ -1,0 +1,417 @@
+# Written for this project: first A1 pack.
+kind: listening
+items:
+  - id: li-a1-0001
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour ! Moi, c'est Marc. Et vous ?"}
+      - {voice: f1, text: "Je m'appelle Sonia. Enchantée !"}
+    prompt: "Comment s'appelle la femme ?"
+    options: ["Sandra", "Sonia", "Sarah", "Sophie"]
+    answer: 1
+    evidence: "Je m'appelle Sonia"
+    explanation_vi: "Cô ấy tự giới thiệu: « Je m'appelle Sonia »."
+
+  - id: li-a1-0002
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous avez des enfants ?"}
+      - {voice: f2, text: "Oui, un garçon et une fille. Mon fils s'appelle Tom. Il a six ans. Ma fille a trois ans."}
+    prompt: "Quel âge a le fils de la femme ?"
+    options: ["Six ans", "Dix ans", "Sept ans", "Trois ans"]
+    answer: 0
+    evidence: "Il a six ans"
+    explanation_vi: "Con trai cô ấy 6 tuổi; con gái mới 3 tuổi."
+
+  - id: li-a1-0003
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Lina est française ?"}
+      - {voice: f1, text: "Non, elle est italienne. Mais elle habite en France, à Nice."}
+    prompt: "Quelle est la nationalité de Lina ?"
+    options: ["Française", "Belge", "Italienne", "Espagnole"]
+    answer: 2
+    evidence: "elle est italienne"
+    explanation_vi: "Lina là người Ý nhưng sống ở Pháp."
+
+  - id: li-a1-0004
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "C'est qui, sur la photo ?"}
+      - {voice: m2, text: "Ce sont mes parents : ce sont mon père et ma mère, en vacances."}
+    prompt: "Qui est sur la photo ?"
+    options: ["Les voisins de l'homme", "Les amis de l'homme", "Les enfants de l'homme", "Les parents de l'homme"]
+    answer: 3
+    evidence: "ce sont mon père et ma mère"
+    explanation_vi: "Trên ảnh là bố và mẹ của anh ấy."
+
+  - id: li-a1-0005
+    level: A1
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour, c'est Paul. Mon nouveau numéro est le zéro six, douze, vingt, trente, quarante. Merci, au revoir !"}
+    prompt: "Quel est le numéro de Paul ?"
+    options: ["06 12 20 40 30", "06 12 30 20 40", "06 02 20 30 40", "06 12 20 30 40"]
+    answer: 3
+    evidence: "zéro six, douze, vingt, trente, quarante"
+    explanation_vi: "Số điện thoại: 06 12 20 30 40."
+
+  - id: li-a1-0006
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je suis professeur de français. Et vous, Anna ?"}
+      - {voice: f1, text: "Moi, je suis médecin à l'hôpital."}
+    prompt: "Quel est le travail d'Anna ?"
+    options: ["Elle est étudiante.", "Elle est médecin.", "Elle est professeure.", "Elle est vendeuse."]
+    answer: 1
+    evidence: "je suis médecin"
+    explanation_vi: "Anna là bác sĩ; người đàn ông mới là giáo viên."
+
+  - id: li-a1-0007
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Salut Hugo ! Ça va ?"}
+      - {voice: m1, text: "Oui, mais je suis un peu fatigué. Et toi ?"}
+      - {voice: f2, text: "Moi, ça va très bien !"}
+    prompt: "Comment va l'homme ?"
+    options: ["Il est malade.", "Il a faim.", "Il est fatigué.", "Il va très bien."]
+    answer: 2
+    evidence: "je suis un peu fatigué"
+    explanation_vi: "Anh ấy nói mình hơi mệt."
+
+  - id: li-a1-0008
+    level: A1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Léa, c'est quand, ton anniversaire ?"}
+      - {voice: f1, text: "Mon anniversaire, c'est le cinq mai. Viens à ma fête !"}
+    prompt: "C'est quand, l'anniversaire de Léa ?"
+    options: ["Le 5 mai", "Le 15 mars", "Le 5 mars", "Le 15 mai"]
+    answer: 0
+    evidence: "c'est le cinq mai"
+    explanation_vi: "Sinh nhật Léa là ngày 5 tháng 5."
+
+  - id: li-a1-0009
+    level: A1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, vous désirez ?"}
+      - {voice: m1, text: "Un café pour moi."}
+      - {voice: f1, text: "Et pour moi, un thé, s'il vous plaît."}
+    prompt: "Que boit la femme ?"
+    options: ["Un café", "Un thé", "Un jus d'orange", "De l'eau"]
+    answer: 1
+    evidence: "un thé, s'il vous plaît"
+    explanation_vi: "Cô ấy gọi trà, còn người đàn ông gọi cà phê."
+
+  - id: li-a1-0010
+    level: A1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Bonjour, c'est combien, le sandwich au fromage ?"}
+      - {voice: m1, text: "C'est quatre euros. Et l'eau, deux euros."}
+    prompt: "Combien coûte le sandwich ?"
+    options: ["14 euros", "5 euros", "4 euros", "2 euros"]
+    answer: 2
+    evidence: "quatre euros"
+    explanation_vi: "Bánh mì kẹp giá 4 euro; chai nước 2 euro."
+
+  - id: li-a1-0011
+    level: A1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu manges du poisson ?"}
+      - {voice: m2, text: "Non, je n'aime pas le poisson. Mais j'adore la viande !"}
+    prompt: "Qu'est-ce que l'homme n'aime pas ?"
+    options: ["La viande", "Le riz", "La salade", "Le poisson"]
+    answer: 3
+    evidence: "je n'aime pas le poisson"
+    explanation_vi: "Anh ấy không thích cá nhưng thích thịt."
+
+  - id: li-a1-0012
+    level: A1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Il y a du lait dans le frigo ?"}
+      - {voice: f2, text: "Non, mais il y a des œufs."}
+      - {voice: m1, text: "Très bien, on fait une omelette !"}
+    prompt: "Qu'est-ce qu'il y a dans le frigo ?"
+    options: ["Des œufs", "Du fromage", "Du lait", "Des légumes"]
+    answer: 0
+    evidence: "il y a des œufs"
+    explanation_vi: "Trong tủ lạnh chỉ còn trứng, sữa đã hết."
+
+  - id: li-a1-0013
+    level: A1
+    topic: alimentation
+    format: announcement
+    script:
+      - {voice: f1, text: "Bonjour à tous ! Aujourd'hui, les bananes sont à un euro le kilo. Et les pommes sont à deux euros."}
+    prompt: "Quel fruit est à un euro ?"
+    options: ["L'orange", "La fraise", "La banane", "La pomme"]
+    answer: 2
+    evidence: "les bananes sont à un euro le kilo"
+    explanation_vi: "Chuối giá 1 euro một ký; táo giá 2 euro."
+
+  - id: li-a1-0014
+    level: A1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Maman, on mange à quelle heure ?"}
+      - {voice: f2, text: "On mange à huit heures. Ton père arrive à sept heures."}
+    prompt: "À quelle heure est le dîner ?"
+    options: ["À 9 heures", "À 6 heures", "À 7 heures", "À 8 heures"]
+    answer: 3
+    evidence: "On mange à huit heures"
+    explanation_vi: "Họ ăn tối lúc 8 giờ."
+
+  - id: li-a1-0015
+    level: A1
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour madame !"}
+      - {voice: f1, text: "Bonjour, deux baguettes, s'il vous plaît."}
+      - {voice: m1, text: "Et avec ça ? Un croissant ?"}
+      - {voice: f1, text: "Non merci, c'est tout."}
+    prompt: "Que veut la cliente ?"
+    options: ["Deux baguettes", "Une baguette", "Deux croissants", "Un gâteau"]
+    answer: 0
+    evidence: "deux baguettes, s'il vous plaît"
+    explanation_vi: "Khách mua hai bánh mì baguette."
+
+  - id: li-a1-0016
+    level: A1
+    topic: alimentation
+    format: voicemail
+    script:
+      - {voice: f2, text: "Salut Ben, c'est Julie. On mange ensemble à midi ? Le restaurant est à côté de la gare. Il s'appelle Chez Lulu. À tout à l'heure !"}
+    prompt: "Où est le restaurant ?"
+    options: ["Près du parc", "Près de la gare", "Près de l'école", "Près de la plage"]
+    answer: 1
+    evidence: "le restaurant est à côté de la gare"
+    explanation_vi: "Nhà hàng ở cạnh nhà ga."
+
+  - id: li-a1-0017
+    level: A1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu fais du sport ?"}
+      - {voice: m1, text: "Oui. Je joue au football le samedi. Et toi ?"}
+      - {voice: f1, text: "Moi, je nage."}
+    prompt: "Quel sport fait l'homme ?"
+    options: ["Du football", "De la natation", "Du vélo", "Du tennis"]
+    answer: 0
+    evidence: "Je joue au football"
+    explanation_vi: "Anh ấy chơi bóng đá, còn cô ấy bơi."
+
+  - id: li-a1-0018
+    level: A1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Qu'est-ce que tu fais après le travail ?"}
+      - {voice: f2, text: "Je mange, et le soir, je regarde la télé avec mes enfants."}
+    prompt: "Que fait la femme le soir ?"
+    options: ["Elle lit un livre.", "Elle joue du piano.", "Elle regarde la télé.", "Elle écoute la radio."]
+    answer: 2
+    evidence: "le soir, je regarde la télé"
+    explanation_vi: "Buổi tối cô ấy xem TV."
+
+  - id: li-a1-0019
+    level: A1
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f1, text: "Bonjour. La piscine ouvre à neuf heures et ferme à dix-huit heures. Bonne journée !"}
+    prompt: "À quelle heure ferme la piscine ?"
+    options: ["À 9 heures", "À 16 heures", "À 8 heures", "À 18 heures"]
+    answer: 3
+    evidence: "ferme à dix-huit heures"
+    explanation_vi: "Hồ bơi mở lúc 9 giờ, đóng lúc 18 giờ."
+
+  - id: li-a1-0020
+    level: A1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "On va au cinéma samedi ?"}
+      - {voice: f2, text: "Samedi, je travaille. Alors dimanche ?"}
+      - {voice: m1, text: "D'accord !"}
+    prompt: "Quel jour vont-ils au cinéma ?"
+    options: ["Vendredi", "Dimanche", "Samedi", "Lundi"]
+    answer: 1
+    evidence: "Alors dimanche"
+    explanation_vi: "Thứ Bảy cô ấy đi làm nên họ chọn Chủ nhật."
+
+  - id: li-a1-0021
+    level: A1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Et votre fille, elle aime le sport ?"}
+      - {voice: m2, text: "Non, elle aime beaucoup la musique. Elle joue de la guitare."}
+    prompt: "Qu'est-ce que la fille aime ?"
+    options: ["Le dessin", "La musique", "La danse", "La lecture"]
+    answer: 1
+    evidence: "elle aime beaucoup la musique"
+    explanation_vi: "Con gái anh ấy rất thích âm nhạc và chơi ghi-ta."
+
+  - id: li-a1-0022
+    level: A1
+    topic: loisirs
+    format: voicemail
+    script:
+      - {voice: m1, text: "Allô Nadia ? C'est Karim. Je suis au parc avec les enfants. Il fait beau ! Tu viens ?"}
+    prompt: "Où est Karim ?"
+    options: ["À la plage", "À la maison", "Au bureau", "Au parc"]
+    answer: 3
+    evidence: "Je suis au parc"
+    explanation_vi: "Karim đang ở công viên với lũ trẻ."
+
+  - id: li-a1-0023
+    level: A1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "On sort ?"}
+      - {voice: f1, text: "Non, regarde, il pleut ! On reste à la maison et on joue aux cartes."}
+    prompt: "Quel temps fait-il ?"
+    options: ["Il fait beau.", "Il fait chaud.", "Il pleut.", "Il neige."]
+    answer: 2
+    evidence: "il pleut"
+    explanation_vi: "Trời đang mưa nên họ ở nhà."
+
+  - id: li-a1-0024
+    level: A1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour madame, vous prenez ces livres ?"}
+      - {voice: f2, text: "Oui, je prends trois livres. C'est pour les vacances."}
+    prompt: "Combien de livres la femme achète-t-elle ?"
+    options: ["Trois", "Deux", "Quatre", "Un"]
+    answer: 0
+    evidence: "je prends trois livres"
+    explanation_vi: "Cô ấy mua ba quyển sách."
+
+  - id: li-a1-0025
+    level: A1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu vas au travail en voiture ?"}
+      - {voice: m1, text: "Non, je n'ai pas de voiture. Je prends le bus."}
+    prompt: "Comment l'homme va-t-il au travail ?"
+    options: ["En bus", "En voiture", "À vélo", "À pied"]
+    answer: 0
+    evidence: "Je prends le bus"
+    explanation_vi: "Anh ấy đi làm bằng xe buýt."
+
+  - id: li-a1-0026
+    level: A1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f2, text: "Pardon, monsieur, où est la gare ?"}
+      - {voice: m2, text: "Allez tout droit, et après la banque, la gare est à gauche."}
+    prompt: "Où est la gare ?"
+    options: ["À droite", "À gauche", "Derrière l'hôtel", "Tout droit"]
+    answer: 1
+    evidence: "la gare est à gauche"
+    explanation_vi: "Nhà ga ở bên trái."
+
+  - id: li-a1-0027
+    level: A1
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f1, text: "Le train pour Lille part à dix heures trente, voie deux. Merci."}
+    prompt: "À quelle heure part le train ?"
+    options: ["À 10 h 15", "À 12 h 30", "À 11 h 30", "À 10 h 30"]
+    answer: 3
+    evidence: "part à dix heures trente"
+    explanation_vi: "Tàu đi Lille khởi hành lúc 10 giờ 30."
+
+  - id: li-a1-0028
+    level: A1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour. Deux tickets, s'il vous plaît."}
+      - {voice: f1, text: "Voilà, trois euros."}
+    prompt: "Combien de tickets l'homme veut-il ?"
+    options: ["Dix", "Trois", "Deux", "Un"]
+    answer: 2
+    evidence: "Deux tickets, s'il vous plaît"
+    explanation_vi: "Anh ấy mua hai vé."
+
+  - id: li-a1-0029
+    level: A1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous habitez loin ?"}
+      - {voice: f2, text: "Non, j'habite à côté du métro. C'est pratique !"}
+    prompt: "Où habite la femme ?"
+    options: ["Dans un village", "À côté du métro", "Loin de la ville", "À côté de l'école"]
+    answer: 1
+    evidence: "J'habite à côté du métro"
+    explanation_vi: "Cô ấy ở cạnh ga métro nên rất tiện."
+
+  - id: li-a1-0030
+    level: A1
+    topic: transports
+    format: voicemail
+    script:
+      - {voice: f1, text: "Coucou Papa, c'est Claire. Ça y est, je suis dans le train. J'arrive à quinze heures. Bisous !"}
+    prompt: "Où est Claire ?"
+    options: ["Dans le taxi", "Dans le bus", "Dans le train", "Dans l'avion"]
+    answer: 2
+    evidence: "je suis dans le train"
+    explanation_vi: "Claire đang trên tàu và đến lúc 15 giờ."
+
+  - id: li-a1-0031
+    level: A1
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f2, text: "Elle est où, ta voiture ?"}
+      - {voice: m1, text: "Là, devant la poste. Elle est rouge."}
+    prompt: "De quelle couleur est la voiture ?"
+    options: ["Rouge", "Noire", "Bleue", "Blanche"]
+    answer: 0
+    evidence: "Elle est rouge"
+    explanation_vi: "Xe của anh ấy màu đỏ."
+
+  - id: li-a1-0032
+    level: A1
+    topic: transports
+    format: announcement
+    script:
+      - {voice: m2, text: "Mesdames, messieurs, c'est le dernier arrêt. Tout le monde descend, descendez, s'il vous plaît. Merci et bonne soirée."}
+    prompt: "Que doivent faire les voyageurs ?"
+    options: ["Acheter un ticket", "Changer de place", "Fermer la porte", "Descendre du bus"]
+    answer: 3
+    evidence: "descendez, s'il vous plaît"
+    explanation_vi: "Xe đã đến bến cuối nên mọi người phải xuống."

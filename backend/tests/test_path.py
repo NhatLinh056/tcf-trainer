@@ -106,7 +106,8 @@ def test_current_unit_exists_when_start_is_above_target(session: Session) -> Non
     _ratings(session, listening=460, structures=460, reading=460)  # B2, target B1
     session.flush()
     statuses = _statuses(session)
-    assert statuses["u-a2-1"] == "current"
+    # The highest level on the path comes first, not the beginners' units.
+    assert statuses["u-b1-1"] == "current"
     assert list(statuses.values()).count("current") == 1
 
 

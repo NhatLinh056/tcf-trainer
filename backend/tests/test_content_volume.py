@@ -40,7 +40,7 @@ def test_grammar_notes(packs: list[Pack]) -> None:
 
 
 def test_structures(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "structures"), {"A2": 90, "B1": 95, "B2": 55})
+    _at_least(_by_level(packs, "structures"), {"A1": 40, "A2": 90, "B1": 95, "B2": 55})
 
 
 def test_every_grammar_note_has_eight_questions(packs: list[Pack]) -> None:
@@ -51,7 +51,7 @@ def test_every_grammar_note_has_eight_questions(packs: list[Pack]) -> None:
     assert not short, short
 
 
-@pytest.mark.parametrize("form", ["A", "B", "C"])
+@pytest.mark.parametrize("form", ["A", "B", "C", "D"])
 def test_exam_form(packs: list[Pack], form: str) -> None:
     """Each form mirrors the TCF: 29 listening, 18 structures, 29 reading questions."""
     counts: Counter[str] = Counter()
@@ -67,11 +67,11 @@ def test_exam_form(packs: list[Pack], form: str) -> None:
 
 
 def test_vocab(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "vocab"), {"A2": 200, "B1": 300, "B2": 100})
+    _at_least(_by_level(packs, "vocab"), {"A1": 60, "A2": 200, "B1": 300, "B2": 100})
 
 
 def test_listening(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "listening"), {"A2": 45, "B1": 75, "B2": 40})
+    _at_least(_by_level(packs, "listening"), {"A1": 30, "A2": 45, "B1": 75, "B2": 40})
     practice = [i for p in packs if p.kind == "listening" for i in p.items
                 if i.split == "practice" and i.level == "B1"]
     assert len(practice) >= 95
@@ -80,7 +80,7 @@ def test_listening(packs: list[Pack]) -> None:
 
 
 def test_reading(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "reading"), {"A2": 14, "B1": 18, "B2": 13})
+    _at_least(_by_level(packs, "reading"), {"A1": 12, "A2": 14, "B1": 18, "B2": 13})
     for p in packs:
         if p.kind == "reading":
             for item in p.items:
@@ -90,7 +90,7 @@ def test_reading(packs: list[Pack]) -> None:
 
 
 def test_dictation(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "dictation"), {"A2": 15, "B1": 16, "B2": 5})
+    _at_least(_by_level(packs, "dictation"), {"A1": 8, "A2": 15, "B1": 16, "B2": 5})
     for p in packs:
         if p.kind == "dictation":
             assert all(4 <= len(item.sentences) <= 8 for item in p.items)
@@ -111,7 +111,7 @@ def test_answer_positions_are_spread(packs: list[Pack]) -> None:
 
 
 def test_path_units_per_level(packs: list[Pack]) -> None:
-    _at_least(_by_level(packs, "path"), {"A2": 8, "B1": 12, "B2": 8})
+    _at_least(_by_level(packs, "path"), {"A1": 4, "A2": 8, "B1": 12, "B2": 8})
 
 
 def test_every_unit_checkpoint_is_full(session: Session, packs: list[Pack]) -> None:
