@@ -28,6 +28,7 @@ const GROUPS = [
   {
     title: 'Chung',
     items: [
+      { keys: '/ hoặc Ctrl K', desc: 'Tìm nhanh trang, bài ngữ pháp, từ vựng' },
       { keys: '?', desc: 'Mở / đóng bảng phím tắt này' },
       { keys: 'Esc', desc: 'Đóng hộp thoại hoặc menu thêm' },
     ],

@@ -163,3 +163,22 @@ it('shows session score recap and lets the learner retry missed questions', asyn
   await userEvent.click(screen.getByRole('button', { name: 'Làm lại 1 câu vừa sai' }))
   expect(await screen.findByText('Câu hai')).toBeInTheDocument()
 })
+
+it('opens the exact topic and level that a link names', async () => {
+  const urls: string[] = []
+  mockApi({
+    'GET /api/today': () => ({ day: '2027-01-10', streak: 0, days_left: null, thin_sections: [], tasks: [] }),
+    'GET /api/practice/next': (url) => { urls.push(url.search); return { item_ids: ['q9'] } },
+    'GET /api/questions/q9': () => ({
+      id: 'q9', section: 'reading', level: 'B1', topic: 'logement', options: ['a', 'b', 'c', 'd'],
+      format: null, audio_url: null, passage: null, prompt: 'Combien coûte le loyer ?',
+    }),
+  })
+  renderWithProviders(
+    <Routes><Route path="/practice/:section" element={<Practice />} /></Routes>,
+    '/practice/reading?topic=logement&level=B1',
+  )
+  expect(await screen.findByText('Combien coûte le loyer ?')).toBeInTheDocument()
+  expect(urls).toEqual([expect.stringContaining('level=B1&topic=logement')])
+  expect(screen.getByRole('list', { name: 'Phiếu trả lời' })).toBeInTheDocument()
+})

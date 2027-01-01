@@ -1,10 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useToday } from '../api/hooks'
 import { FORMAT_NAMES, type PlanTask, type Section, SECTION_NAMES, themeName } from '../api/types'
 import { IconCheckCircle, IconMaximize2, IconMinimize2, IconRepeat, IconSliders } from '../components/Icons'
+import AnswerSheet from '../components/AnswerSheet'
 import QuestionCard from '../components/QuestionCard'
 import type { Reviewed } from '../components/ReviewList'
 import PageSkeleton from '../components/Skeleton'
@@ -58,17 +59,42 @@ function filterSummary(f: FilterState): string {
   return parts.join(' · ')
 }
 
-export default function Practice() {
-  const section = (useParams().section ?? 'listening') as Section
-  const today = useToday()
-  const task = today.data?.tasks.find((t) => t.kind === section)
-  if (!Object.hasOwn(INTRO, section)) return <p>Không có phần này.</p>
-  if (today.isError) return <p className="error">{today.error.message}</p>
-  if (!task || !today.isFetchedAfterMount) return <PageSkeleton lines={5} />
-  return <PracticeSession key={section + today.data?.day} section={section} task={task} />
+const LEVELS: readonly string[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+
+/** Links such as /practice/reading?topic=logement open with that filter already applied. */
+function filterFrom(params: URLSearchParams): FilterState {
+  const level = params.get('level')
+  const status = params.get('status')
+  return {
+    ...EMPTY_FILTER,
+    format: params.get('format'),
+    topic: params.get('topic'),
+    level: level && LEVELS.includes(level) ? (level as Level) : null,
+    status: status && Object.hasOwn(STATUS_LABELS, status) ? (status as PracticeStatus) : 'all',
+  }
 }
 
-function PracticeSession({ section, task }: { section: Section; task: PlanTask }) {
+export default function Practice() {
+  const [params] = useSearchParams()
+  const section = (useParams().section ?? 'listening') as Section
+  const today = useToday()
+  if (!Object.hasOwn(INTRO, section)) return <p>Không có phần này.</p>
+  if (today.isError) return <p className="error">{today.error.message}</p>
+  if (!today.data || !today.isFetchedAfterMount) return <PageSkeleton lines={5} />
+  // A short study day can leave a part out of the plan; it can still be practised from here.
+  const task: PlanTask = today.data.tasks.find((t) => t.kind === section)
+    ?? { kind: section, title_vi: SECTION_NAMES[section] ?? section, planned: 0, done: 0, item_ids: [], remaining_ids: [] }
+  return (
+    <PracticeSession key={section + today.data.day + params.toString()} section={section} task={task}
+      preset={filterFrom(params)} />
+  )
+}
+
+function PracticeSession({ section, task, preset }: {
+  section: Section; task: PlanTask; preset: FilterState
+}) {
+  const [, setParams] = useSearchParams()
+  const [opening, setOpening] = useState(hasCustomFilter(preset))
   const qc = useQueryClient()
   const { focused, toggleFocused } = useFocusMode()
   const filtersQuery = useQuery({
@@ -86,7 +112,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
     items: task.remaining_ids ?? task.item_ids, total: task.planned,
   }))
   const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<{ id: string; correct: boolean }[]>([])
+  const [answers, setAnswers] = useState<{ id: string; chosen: number; correct: boolean }[]>([])
   const [exam, setExam] = useState(false)
   const [firstBatch, setFirstBatch] = useState(true)
   const [loadingMore, setLoadingMore] = useState(false)
@@ -135,6 +161,18 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
     }
   }
 
+  useEffect(() => {
+    // Only once: a new link remounts this component through its key.
+    // oxlint-disable-next-line react/set-state-in-effect
+    if (opening) void fetchBatch(preset).finally(() => setOpening(false))
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function backToToday() {
+    if (hasCustomFilter(preset)) setParams({}, { replace: true })
+    else void fetchBatch(EMPTY_FILTER)
+  }
+
   async function more() {
     setLoadError(null)
     setLoadingMore(true)
@@ -163,8 +201,10 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
   }
 
   function handleAnswered(a: Reviewed) {
-    setAnswers((prev) => [...prev, { id: a.question.id, correct: a.result.correct }])
+    setAnswers((prev) => [...prev, { id: a.question.id, chosen: a.chosen, correct: a.result.correct }])
   }
+
+  if (opening) return <PageSkeleton lines={5} />
 
   const { items, total } = batch
   const finished = index >= items.length
@@ -216,11 +256,6 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
           </button>
         </div>
       </header>
-      {!finished && total > 0 && (
-        <span className="session-progress" data-skill={section} aria-hidden="true">
-          <span style={{ width: `${Math.min(100, ((position - 1) / total) * 100)}%` }} />
-        </span>
-      )}
       {showIntro && (
         <div className="practice-intro">
           <p className="page-intro">{INTRO[section]}</p>
@@ -316,7 +351,7 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
       {customActive && (
         <p className="hint active-filter">
           <span>Đang lọc: <strong>{filterSummary(active)}</strong> ({active.count} câu/lượt)</span>
-          <button type="button" className="link" disabled={loadingMore} onClick={() => void fetchBatch(EMPTY_FILTER)}>
+          <button type="button" className="link" disabled={loadingMore} onClick={backToToday}>
             Về bài hôm nay
           </button>
         </p>
@@ -335,13 +370,16 @@ function PracticeSession({ section, task }: { section: Section; task: PlanTask }
       )}
 
       {!finished && (
-        <QuestionCard
-          key={items[index]}
-          questionId={items[index]}
-          mode={exam ? 'exam' : 'practice'}
-          onNext={() => setIndex((i) => i + 1)}
-          onAnswered={handleAnswered}
-        />
+        <div className="session">
+          <AnswerSheet total={total} skipped={total - items.length} at={position - 1} answers={answers} />
+          <QuestionCard
+            key={items[index]}
+            questionId={items[index]}
+            mode={exam ? 'exam' : 'practice'}
+            onNext={() => setIndex((i) => i + 1)}
+            onAnswered={handleAnswered}
+          />
+        </div>
       )}
 
       {finished && (

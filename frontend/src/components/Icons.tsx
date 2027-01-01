@@ -288,6 +288,15 @@ export function IconMoreHorizontal(props: IconProps) {
   )
 }
 
+export function IconSearch(props: IconProps) {
+  return (
+    <IconBase {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <line x1="20" y1="20" x2="16" y2="16" />
+    </IconBase>
+  )
+}
+
 export function IconX(props: IconProps) {
   return (
     <IconBase {...props}>

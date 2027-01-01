@@ -14,6 +14,9 @@ const SERIES_COLORS: Record<string, string> = {
   reading: skillColor('reading'),
 }
 
+/** The forms put together by the app itself; the others are called by their letter. */
+const FORM_NAMES: Record<string, string> = { MIX: 'Đề trộn', MINI: 'Đề ngắn' }
+
 const CEFR_BANDS = [
   { label: 'A1', min: 100 },
   { label: 'A2', min: 200 },
@@ -256,131 +259,124 @@ export default function Progress() {
   const readiness = data.readiness
 
   return (
-    <section className="progress">
+    <section className="progress wide">
       <h1>Tiến độ</h1>
-      <p className="page-intro">Mục tiêu {data.target_level} · từ {data.target_score} điểm mỗi phần</p>
-
-      {readiness && (
-        <div className={`readiness-card ${readiness.status}`}>
-          <strong>Dự báo sẵn sàng thi</strong>
-          <p>{readiness.summary_vi}</p>
-        </div>
-      )}
-
-      {(dictation || vocab || extMinutes > 0) && (
-        <dl className="stats stats-spaced">
-          {dictation && (
-            <div>
-              <dt>Chép chính tả (28 ngày)</dt>
-              <dd>
-                <strong>{dictation.sentences_28d} câu</strong>
-                <span className="muted">
-                  {dictation.avg_accuracy_28d === null
-                    ? 'chưa có bài xong'
-                    : `trung bình ${Math.round(dictation.avg_accuracy_28d * 100)}%`}
-                </span>
-              </dd>
-            </div>
+      <p className="page-intro">Mục tiêu {data.target_level}, từ {data.target_score} điểm mỗi phần</p>
+      <div className="progress-layout">
+        <div>
+          {sections.length > 0 && (
+            <>
+              <h2>Theo từng kỹ năng (28 ngày)</h2>
+              <div className="skill-scale" role="group" aria-label="Vị trí điểm ước tính theo khung CEFR">
+                <div className="skill-scale-row skill-scale-head" aria-hidden="true">
+                  <span />
+                  <span className="skill-track-labels">{CEFR_BANDS.map((b) => <span key={b.label}>{b.label}</span>)}</span>
+                  <span>Đúng</span>
+                </div>
+                {sections.map((s) => (
+                  <div key={s.section} className="skill-scale-row">
+                    <span className="skill-name"><strong>{SECTION_NAMES[s.section]}</strong> <span className="muted">{s.level}, {Math.round(s.rating)} điểm</span></span>
+                    <span className="skill-track" aria-hidden="true">
+                      <span className="skill-reach" style={{ width: `${ratingPct(s.rating)}%`, background: SERIES_COLORS[s.section] }} />
+                      <span className="skill-target" style={{ left: `${ratingPct(data.target_score)}%` }} />
+                    </span>
+                    <strong className="num">{s.total_28d > 0
+                      ? `${s.correct_28d}/${s.total_28d} · ${Math.round((100 * s.correct_28d) / s.total_28d)}%`
+                      : 'Chưa luyện'}</strong>
+                  </div>
+                ))}
+                <p className="hint">Vạch đứng là mục tiêu {data.target_level}, {data.target_score} điểm.</p>
+              </div>
+            </>
           )}
-          {vocab && (
-            <div>
-              <dt>Từ vựng</dt>
-              <dd>
-                <strong>{vocab.known}/{vocab.total} chắc</strong>
-                <span className="muted">{vocab.learned} đã học · {vocab.reviews_28d} lượt ôn</span>
-              </dd>
-            </div>
-          )}
-          <div>
-            <dt>Nghe ngoài (28 ngày)</dt>
-            <dd>
-              <strong>{extMinutes} phút</strong>
-              <span className="muted">RFI, TV5Monde…</span>
-            </dd>
-          </div>
-        </dl>
-      )}
 
-      {sections.length > 0 && (
-        <>
-          <h2>Theo từng kỹ năng (28 ngày)</h2>
-          <div className="cefr-gauges cefr-track" role="group" aria-label="Vị trí Elo theo khung CEFR">
-            <div className="cefr-scale-labels" aria-hidden="true">
-              {CEFR_BANDS.map((b) => <span key={b.label}>{b.label}</span>)}
-            </div>
-            <div className="cefr-bar">
-              {CEFR_BANDS.map((b) => <span key={b.label} className="cefr-band" />)}
-              <span
-                className="cefr-target-line"
-                style={{ left: `${ratingPct(data.target_score)}%` }}
-                title={`Mục tiêu ${data.target_score}`}
-                aria-hidden="true"
-              />
-              {sections.map((s) => (
-                <span
-                  key={s.section}
-                  className="cefr-marker"
-                  style={{ left: `${ratingPct(s.rating)}%`, background: SERIES_COLORS[s.section] }}
-                  title={`${SECTION_NAMES[s.section]}: ${Math.round(s.rating)}`}
-                  aria-hidden="true"
-                />
+          {eloHistory.length >= 2 && (
+            <>
+              <h2>Điểm ước tính trong 8 tuần</h2>
+              <EloChart points={eloHistory} targetScore={data.target_score} />
+            </>
+          )}
+
+          <h2>Độ chính xác trong 4 tuần</h2>
+          <p className="hint">Chỉ tính các lượt luyện nghe, ngữ pháp và đọc. Khi làm ít câu, tỉ lệ đúng dễ thay đổi.</p>
+          {hasPractice ? data.weeks.map((w) => (
+            <Accuracy key={w.start} label={shortDate(w.start) + ' – ' + shortDate(w.end)} {...w} />
+          )) : <p className="muted">Chưa có lượt luyện tập trong 28 ngày qua.</p>}
+
+          <h2>Lịch sử thi thử</h2>
+          <p className="hint">Điểm ước tính kèm sai số, so với mục tiêu hiện tại.</p>
+          {data.exams.length === 0 && <p className="muted">Chưa có kết quả thi thử.</p>}
+          {data.exams.map((e, i) => (
+            <details key={i} open={i === 0}>
+              <summary>{FORM_NAMES[e.form] ?? `Đề ${e.form}`} · {e.day.split('-').reverse().join('/')}</summary>
+              {e.sections.map((s) => (
+                <div className="progress-row" key={s.section}>
+                  <span>{SECTION_NAMES[s.section]} · {s.level}</span>
+                  <span>{s.score} ± {s.se}</span>
+                  <strong>{s.score >= data.target_score ? 'Đạt mục tiêu' : 'Còn ' + (data.target_score - s.score) + ' điểm'}</strong>
+                </div>
               ))}
-            </div>
-          </div>
-          {sections.map((s) => (
-            <Accuracy
-              key={s.section}
-              label={`${SECTION_NAMES[s.section]} · ${s.level} (${Math.round(s.rating)})`}
-              color={SERIES_COLORS[s.section]}
-              correct={s.correct_28d}
-              total={s.total_28d}
-            />
+              {e.session_id != null && <ExamReviewPanel sessionId={e.session_id} />}
+            </details>
           ))}
-        </>
-      )}
-
-      {eloHistory.length >= 2 && (
-        <>
-          <h2>Xu hướng Elo (8 tuần)</h2>
-          <EloChart points={eloHistory} targetScore={data.target_score} />
-        </>
-      )}
-
-      <h2>Độ chính xác trong 4 tuần</h2>
-      <p className="hint">Chỉ tính các lượt luyện nghe, ngữ pháp và đọc. Khi làm ít câu, tỉ lệ đúng dễ thay đổi.</p>
-      {hasPractice ? data.weeks.map((w) => (
-        <Accuracy key={w.start} label={shortDate(w.start) + ' – ' + shortDate(w.end)} {...w} />
-      )) : <p className="muted">Chưa có lượt luyện tập trong 28 ngày qua.</p>}
-
-      {hasPractice && <>
-        <div className="page-head">
-          <h2>Chủ đề cần ôn</h2>
-          <Link to="/mistakes">Mở Sổ lỗi sai</Link>
         </div>
-        <p className="hint">Xếp theo số lần sai trong 28 ngày. Mỗi dòng hiển thị số câu đúng trên tổng số lượt làm.</p>
-        {data.topics.length === 0 && <p>Chưa có câu sai trong kỳ này.</p>}
-        {data.topics.map((t) => (
-          <Accuracy key={t.section + '/' + t.topic}
-            label={SECTION_NAMES[t.section] + ' · ' + themeName(t.topic)} {...t} />
-        ))}
-      </>}
-
-      <h2>Lịch sử thi thử</h2>
-      <p className="hint">Điểm ước tính kèm sai số, so với mục tiêu hiện tại.</p>
-      {data.exams.length === 0 && <p className="muted">Chưa có kết quả thi thử.</p>}
-      {data.exams.map((e, i) => (
-        <details key={i} open={i === 0}>
-          <summary>Đề {e.form} · {e.day.split('-').reverse().join('/')}</summary>
-          {e.sections.map((s) => (
-            <div className="progress-row" key={s.section}>
-              <span>{SECTION_NAMES[s.section]} · {s.level}</span>
-              <span>{s.score} ± {s.se}</span>
-              <strong>{s.score >= data.target_score ? 'Đạt mục tiêu' : 'Còn ' + (data.target_score - s.score) + ' điểm'}</strong>
+        <div className="progress-side">
+          {readiness && (
+            <div className={`readiness-card ${readiness.status}`}>
+              <strong>Dự báo sẵn sàng thi</strong>
+              <p>{readiness.summary_vi}</p>
             </div>
-          ))}
-          {e.session_id != null && <ExamReviewPanel sessionId={e.session_id} />}
-        </details>
-      ))}
+          )}
+
+          {(dictation || vocab || extMinutes > 0) && (
+            <dl className="stats stats-spaced">
+              {dictation && (
+                <div>
+                  <dt>Chép chính tả (28 ngày)</dt>
+                  <dd>
+                    <strong>{dictation.sentences_28d} câu</strong>
+                    <span className="muted">
+                      {dictation.avg_accuracy_28d === null
+                        ? 'chưa có bài xong'
+                        : `trung bình ${Math.round(dictation.avg_accuracy_28d * 100)}%`}
+                    </span>
+                  </dd>
+                </div>
+              )}
+              {vocab && (
+                <div>
+                  <dt>Từ vựng</dt>
+                  <dd>
+                    <strong>{vocab.known}/{vocab.total} chắc</strong>
+                    <span className="muted">{vocab.learned} đã học · {vocab.reviews_28d} lượt ôn</span>
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt>Nghe ngoài (28 ngày)</dt>
+                <dd>
+                  <strong>{extMinutes} phút</strong>
+                  <span className="muted">RFI, TV5Monde…</span>
+                </dd>
+              </div>
+            </dl>
+          )}
+
+          {hasPractice && <>
+            <div className="page-head">
+              <h2>Chủ đề cần ôn</h2>
+              <Link to="/mistakes">Mở Sổ lỗi sai</Link>
+            </div>
+            <p className="hint">Xếp theo số lần sai trong 28 ngày. Mỗi dòng hiển thị số câu đúng trên tổng số lượt làm.</p>
+            {data.topics.length === 0 && <p>Chưa có câu sai trong kỳ này.</p>}
+            {data.topics.map((t) => (
+              <Accuracy key={t.section + '/' + t.topic}
+                label={SECTION_NAMES[t.section] + ' · ' + themeName(t.topic)} {...t} />
+            ))}
+          </>}
+
+        </div>
+      </div>
     </section>
   )
 }
