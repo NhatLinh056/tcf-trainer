@@ -1,0 +1,262 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: reading
+items:
+  - id: re-c1-0016
+    level: C1
+    topic: travail
+    format: article
+    title: "La tyrannie du « sens »"
+    text: |
+      Il n'est plus guère d'offre d'emploi qui ne promette une « mission ». On ne vend plus d'assurances, on « protège des vies » ; on ne livre plus de repas, on « réinvente la ville ». L'époque réclame du sens, et les services de communication, jamais à court, en fournissent au mètre.
+      Que l'on ne s'y trompe pas : il est heureux qu'un salarié refuse d'être un simple rouage. Mais cette quête, à force d'être encouragée par ceux-là mêmes qui devraient y répondre, change insidieusement de nature. Le sens devient une exigence adressée au travailleur, sommé de s'enthousiasmer, et non plus une qualité du travail lui-même. Celui qui vient gagner sa vie, honnêtement et sans lyrisme, fait désormais figure de traître.
+      On aimerait réhabiliter ce personnage discret. Il accomplit sa tâche avec soin, rentre à l'heure et place l'essentiel ailleurs : dans un potager, une chorale, des enfants. Nul ne songerait à lui consacrer une conférence. Il se pourrait pourtant qu'il ait, du sens, une idée plus juste que bien des consultants.
+    questions:
+      - id: re-c1-0016-q1
+        prompt: "Que dénonce l'auteur dans le premier paragraphe ?"
+        options: ["La complexité des offres d'emploi", "La disparition progressive des métiers utiles", "Le manque d'ambition des entreprises", "Un vocabulaire grandiloquent et creux"]
+        answer: 3
+        evidence: "en fournissent au mètre"
+        explanation_vi: "« Au mètre » (bán theo mét) mỉa mai: \"ý nghĩa\" bị sản xuất hàng loạt, sáo rỗng."
+      - id: re-c1-0016-q2
+        prompt: "Quel renversement l'auteur observe-t-il ?"
+        options: ["Les entreprises renoncent à communiquer.", "Le salaire compte plus qu'autrefois.", "L'enthousiasme est devenu une obligation du salarié.", "Les salariés imposent désormais leurs conditions aux employeurs."]
+        answer: 2
+        evidence: "Le sens devient une exigence adressée au travailleur, sommé de s'enthousiasmer"
+        explanation_vi: "Công việc phải có ý nghĩa lại thành người lao động phải tỏ ra hào hứng."
+      - id: re-c1-0016-q3
+        prompt: "Quel regard l'auteur porte-t-il sur le salarié « discret » ?"
+        options: ["Il le plaint.", "Il l'estime.", "Il s'en moque.", "Il le juge paresseux."]
+        answer: 1
+        evidence: "On aimerait réhabiliter ce personnage discret"
+        explanation_vi: "« Réhabiliter » = trả lại danh dự: tác giả đứng về phía người này."
+
+  - id: re-c1-0017
+    level: C1
+    topic: technologie
+    format: article
+    title: "Ce que le GPS nous a pris"
+    text: |
+      On ne se perd plus. La chose est si commode qu'on hésite à s'en plaindre. Le voyageur d'aujourd'hui traverse une ville inconnue l'œil rivé sur un point bleu, arrive à l'heure, et serait bien en peine de refaire le chemin sans aide.
+      Des chercheurs ont suivi pendant trois ans des conducteurs équipés d'un système de guidage. Plus ils s'en remettaient à l'appareil, plus leur capacité à se représenter l'espace déclinait, sans qu'ils en eussent conscience. Le résultat n'a rien de dramatique, et il serait malhonnête d'agiter le spectre d'une humanité désorientée : la faculté revient dès qu'on la sollicite.
+      Le regret est d'un autre ordre. Se tromper de rue, c'était aussi tomber sur une cour, un café, quelqu'un à qui demander. L'itinéraire optimal élimine les erreurs, et avec elles ce qu'elles avaient de fécond. On nous a rendu du temps ; reste à savoir ce que nous avions trouvé, jadis, en le perdant.
+    questions:
+      - id: re-c1-0017-q1
+        prompt: "Quel constat les chercheurs ont-ils établi ?"
+        options: ["Les conducteurs se plaignent de leur appareil.", "Le guidage améliore nettement la mémoire des lieux traversés.", "Le sens de l'orientation s'affaiblit, mais pas définitivement.", "Les conducteurs guidés ont plus d'accidents."]
+        answer: 2
+        evidence: "la faculté revient dès qu'on la sollicite"
+        explanation_vi: "Khả năng định hướng suy giảm nhưng phục hồi khi được dùng lại."
+      - id: re-c1-0017-q2
+        prompt: "Que regrette surtout l'auteur ?"
+        options: ["Les rencontres et découvertes dues au hasard", "Le temps considérable gagné chaque jour sur les trajets", "La précision des cartes en papier", "Le danger des villes inconnues"]
+        answer: 0
+        evidence: "L'itinéraire optimal élimine les erreurs, et avec elles ce qu'elles avaient de fécond"
+        explanation_vi: "Đi lạc từng mang lại những gặp gỡ bất ngờ."
+
+  - id: re-c1-0018
+    level: C1
+    topic: études
+    format: article
+    title: "Faut-il encore apprendre par cœur ?"
+    text: |
+      Le « par cœur » a mauvaise presse. Associé aux blouses grises et aux récitations ânonnées, il incarne une école qui dressait plus qu'elle n'instruisait. La pédagogie contemporaine lui a préféré la compréhension, et l'on ne saurait lui donner tort : réciter un théorème n'a jamais dispensé de savoir s'en servir.
+      L'opposition est toutefois plus commode qu'exacte. Comprendre suppose de mettre en relation des éléments, encore faut-il les avoir sous la main. L'élève qui doit retrouver à chaque ligne le sens d'un mot ou le résultat d'une multiplication y épuise l'attention qu'il lui faudrait pour raisonner. La mémoire n'est pas l'ennemie de l'intelligence ; elle en est la table de travail.
+      Il y a plus. Ceux qui connaissent un poème savent qu'il ne se livre pas à la première lecture, mais parfois vingt ans plus tard, au détour d'un deuil ou d'une gare. Ce texte-là, aucun moteur de recherche ne nous l'aurait proposé, puisque nous ne savions pas que nous le cherchions.
+    questions:
+      - id: re-c1-0018-q1
+        prompt: "Quelle est la position de l'auteur ?"
+        options: ["Mémoire et compréhension se complètent.", "Il faut revenir à l'école d'autrefois.", "La mémorisation est devenue inutile.", "Seule la compréhension importe."]
+        answer: 0
+        evidence: "La mémoire n'est pas l'ennemie de l'intelligence ; elle en est la table de travail"
+        explanation_vi: "Trí nhớ là \"mặt bàn làm việc\" của trí tuệ: hai thứ bổ trợ nhau."
+      - id: re-c1-0018-q2
+        prompt: "Pourquoi l'auteur évoque-t-il le moteur de recherche ?"
+        options: ["Pour critiquer la qualité de ses résultats", "Pour en recommander l'usage en classe", "Pour comparer deux méthodes d'enseignement très différentes", "Pour montrer qu'il ne remplace pas ce que l'on porte en soi"]
+        answer: 3
+        evidence: "aucun moteur de recherche ne nous l'aurait proposé, puisque nous ne savions pas que nous le cherchions"
+        explanation_vi: "Bài thơ thuộc lòng tự trở lại đúng lúc, điều công cụ tìm kiếm không làm được."
+
+  - id: re-c1-0019
+    level: C1
+    topic: consommation
+    format: article
+    title: "Le luxe de ne rien posséder"
+    text: |
+      Une valise, deux chemises, des murs blancs : le minimalisme a ses gourous, ses applications et, ironie du sort, ses boutiques. On y vend fort cher l'art d'acheter peu.
+      Soyons justes. Désencombrer soulage, chacun en a fait l'expérience, et l'on ne peut qu'approuver qui résiste aux sirènes de la promotion permanente. Mais observons qui pratique cette ascèse. Celui qui jette sa deuxième poêle sait qu'il pourra, au besoin, en racheter une. Dans les foyers modestes, on garde : le vieux chargeur, le manteau trop petit, les pots de confiture. Ce que le magazine nomme encombrement, d'autres l'appellent prévoyance.
+      Le dépouillement choisi n'a donc pas grand-chose à voir avec le manque. Il en emprunte l'esthétique, sans l'inquiétude. Il n'y a là rien de criminel ; il serait seulement élégant de ne pas le présenter comme une supériorité morale.
+    questions:
+      - id: re-c1-0019-q1
+        prompt: "Quelle contradiction l'auteur relève-t-il d'abord ?"
+        options: ["Les minimalistes vivent à l'étroit.", "Les magasins manquent de clients.", "Les applications encombrent les téléphones.", "Le minimalisme est devenu un commerce."]
+        answer: 3
+        evidence: "On y vend fort cher l'art d'acheter peu"
+        explanation_vi: "Bán giá đắt nghệ thuật mua ít: mâu thuẫn mỉa mai."
+      - id: re-c1-0019-q2
+        prompt: "Pourquoi les foyers modestes conservent-ils leurs objets ?"
+        options: ["Par goût de la collection", "Par précaution", "Par attachement sentimental", "Par négligence"]
+        answer: 1
+        evidence: "d'autres l'appellent prévoyance"
+        explanation_vi: "« Prévoyance » = lo xa; họ không chắc mua lại được."
+      - id: re-c1-0019-q3
+        prompt: "Que demande l'auteur aux adeptes du minimalisme ?"
+        options: ["De gagner moins d'argent", "De renoncer à leur mode de vie", "De donner leurs objets", "De ne pas donner de leçons"]
+        answer: 3
+        evidence: "il serait seulement élégant de ne pas le présenter comme une supériorité morale"
+        explanation_vi: "Ông không phản đối lối sống, chỉ xin đừng coi đó là cao quý hơn."
+
+  - id: re-c1-0020
+    level: C1
+    topic: société
+    format: article
+    title: "Éloge du voisin médiocre"
+    text: |
+      Les municipalités rêvent de quartiers « conviviaux ». On y organise des fêtes, des trocs de plantes, des ateliers participatifs. Et l'on s'étonne que la moitié des habitants n'y paraisse jamais.
+      Une ethnologue a passé quatre ans dans une tour de la banlieue lyonnaise pour comprendre ces absents. Elle n'y a trouvé ni hostilité ni solitude. Les gens se saluent, tiennent la porte, baissent la musique à vingt-deux heures ; ils savent que la dame du sixième reçoit son fils le dimanche et s'inquiéteraient de ne pas le voir. Ils n'ont simplement aucune envie de dîner ensemble. « Cette distance n'est pas l'échec du lien, écrit-elle, elle en est la condition. »
+      On peut voir dans cette réserve une forme de politesse urbaine, mise au point par des gens qui n'ont pas choisi de vivre les uns au-dessus des autres. À vouloir à tout prix transformer des voisins en amis, on risque de leur rendre pesant ce qui, justement, tenait parce qu'il ne pesait rien.
+    questions:
+      - id: re-c1-0020-q1
+        prompt: "Qu'a découvert l'ethnologue au sujet des habitants absents des fêtes ?"
+        options: ["Ils entretiennent des rapports discrets mais attentifs.", "Ils souffrent d'un grand isolement.", "Ils sont depuis longtemps en conflit avec leurs voisins.", "Ils ignorent tout des autres habitants."]
+        answer: 0
+        evidence: "Elle n'y a trouvé ni hostilité ni solitude"
+        explanation_vi: "Họ vẫn chào hỏi, để ý nhau, chỉ không muốn thân thiết."
+      - id: re-c1-0020-q2
+        prompt: "Contre quoi l'auteur met-il en garde ?"
+        options: ["Une convivialité forcée", "Le bruit dans les immeubles", "La disparition des fêtes de quartier", "L'indifférence des citadins"]
+        answer: 0
+        evidence: "À vouloir à tout prix transformer des voisins en amis, on risque de leur rendre pesant"
+        explanation_vi: "Ép hàng xóm thành bạn bè sẽ làm mối quan hệ nhẹ nhàng trở thành gánh nặng."
+
+  - id: re-c1-0021
+    level: C1
+    topic: médias
+    format: article
+    title: "Le temps de cerveau"
+    text: |
+      Il faut parfois relire les documents commerciaux pour prendre la mesure d'une époque. Dans une brochure destinée aux annonceurs, une plateforme vidéo se félicite de ce que ses usagers « perdent la notion du temps ». L'aveu est placé dans la colonne des points forts.
+      On objectera que chacun est libre de fermer l'application. Certes. Mais que vaut cette liberté face à des centaines d'ingénieurs dont le métier consiste à faire en sorte qu'on ne l'exerce pas ? La vidéo suivante démarre seule ; le bouton pour l'en empêcher existe, au troisième sous-menu. Rien n'est imposé, tout est incliné.
+      La réponse habituelle est pédagogique : apprenons aux jeunes à se maîtriser. Le conseil est sage, et curieusement asymétrique. Lorsqu'un escalier fait trébucher un passant sur deux, on ne se borne pas à organiser des cours de marche. On finit par examiner l'escalier.
+    questions:
+      - id: re-c1-0021-q1
+        prompt: "Pourquoi la brochure choque-t-elle l'auteur ?"
+        options: ["Elle ment sur le nombre d'usagers.", "Elle s'adresse directement aux enfants.", "Elle présente un effet inquiétant comme un atout.", "Elle révèle des données confidentielles."]
+        answer: 2
+        evidence: "L'aveu est placé dans la colonne des points forts"
+        explanation_vi: "Việc người dùng quên cả thời gian được khoe như ưu điểm."
+      - id: re-c1-0021-q2
+        prompt: "Que signifie « Rien n'est imposé, tout est incliné » ?"
+        options: ["L'application fonctionne mal.", "Les usagers prennent leurs décisions en toute indépendance.", "La conception oriente discrètement nos choix.", "Les règles sont expliquées clairement."]
+        answer: 2
+        evidence: "le bouton pour l'en empêcher existe, au troisième sous-menu"
+        explanation_vi: "Không cấm, nhưng thiết kế \"nghiêng\" người dùng theo hướng có lợi cho nền tảng."
+      - id: re-c1-0021-q3
+        prompt: "Quelle solution la métaphore de l'escalier suggère-t-elle ?"
+        options: ["Former davantage les jeunes", "Agir sur les plateformes elles-mêmes", "Interdire toutes les vidéos", "Limiter l'accès aux adultes"]
+        answer: 1
+        evidence: "On finit par examiner l'escalier"
+        explanation_vi: "Phải xem lại \"cầu thang\" (nền tảng) thay vì chỉ dạy người dùng."
+
+  - id: re-c1-0022
+    level: C1
+    topic: environnement
+    format: article
+    title: "Nommer les vagues de chaleur ?"
+    text: |
+      Les tempêtes ont des prénoms depuis longtemps ; pourquoi pas les canicules ? À Séville, on a franchi le pas : la première, Zoe, fut baptisée à l'été 2022. L'idée est que l'on se protège mieux d'un danger qui a un nom. Une tempête arrache des toits, on la filme. La chaleur tue à huis clos, des personnes âgées, derrière des volets fermés.
+      Les premières enquêtes semblent donner raison aux partisans du procédé : les habitants qui avaient retenu le nom déclaraient avoir bu davantage et pris des nouvelles de leurs proches. Encore convient-il de rester prudent, car rien ne dit que les plus attentifs ne l'auraient pas été sans cela.
+      Des météorologues redoutent par ailleurs un effet de banalisation, chaque institut risquant d'y aller de son baptême. Et puis un prénom suggère un événement, quelque chose qui vient et s'en va. Or, à mesure que les étés se ressemblent, c'est peut-être l'exception qu'il faudra bientôt nommer.
+    questions:
+      - id: re-c1-0022-q1
+        prompt: "Quel est l'objectif de cette pratique ?"
+        options: ["Rendre le danger plus perceptible", "Rendre hommage aux victimes", "Attirer l'attention des touristes", "Améliorer les prévisions"]
+        answer: 0
+        evidence: "l'on se protège mieux d'un danger qui a un nom"
+        explanation_vi: "Đặt tên để người dân ý thức rõ hơn mối nguy vô hình."
+      - id: re-c1-0022-q2
+        prompt: "Quelle réserve l'auteur émet-il sur les enquêtes ?"
+        options: ["L'effet du nom n'est pas démontré.", "Les enquêteurs étaient trop peu nombreux.", "Les habitants ont menti.", "Les résultats sont défavorables."]
+        answer: 0
+        evidence: "rien ne dit que les plus attentifs ne l'auraient pas été sans cela"
+        explanation_vi: "Có thể những người nhớ tên vốn đã cẩn thận sẵn: tương quan chưa phải nhân quả."
+      - id: re-c1-0022-q3
+        prompt: "Que laisse entendre la dernière phrase ?"
+        options: ["Les tempêtes vont disparaître.", "La canicule pourrait devenir la norme.", "Les prénoms seront bientôt épuisés.", "Les étés seront moins chauds."]
+        answer: 1
+        evidence: "à mesure que les étés se ressemblent, c'est peut-être l'exception qu'il faudra bientôt nommer"
+        explanation_vi: "Nóng sẽ thành bình thường, mùa hè mát mới là ngoại lệ đáng đặt tên."
+
+  - id: re-c1-0023
+    level: C1
+    topic: santé
+    format: article
+    title: "Le patient est-il un client ?"
+    text: |
+      Dans le hall de la clinique, une borne invite à noter son séjour de une à cinq étoiles. On y évalue l'accueil, le repas, la courtoisie. Le geste est devenu si banal qu'on ne songe plus à s'en étonner.
+      Qu'un malade puisse se plaindre est un progrès considérable, et il ne manque pas de vieux professeurs pour regretter, bien à tort, le temps où il se taisait. La difficulté commence lorsque l'étoile prétend mesurer le soin. Une étude américaine, souvent citée, a trouvé une mortalité plus élevée chez les patients les plus satisfaits. On en a proposé une explication : il est plus facile de contenter en prescrivant qu'en refusant.
+      Le client, dit l'adage, a toujours raison. Le patient, lui, attend précisément de son médecin qu'il ose lui donner tort. Il y a dans cette relation une part de désaccord qu'aucun questionnaire ne sait récompenser, et qui est peut-être ce que l'on vient y chercher.
+    questions:
+      - id: re-c1-0023-q1
+        prompt: "Que pense l'auteur de la possibilité de se plaindre ?"
+        options: ["C'est une mode passagère.", "C'est une perte de temps.", "C'est une menace pour les médecins.", "C'est une avancée importante."]
+        answer: 3
+        evidence: "Qu'un malade puisse se plaindre est un progrès considérable"
+        explanation_vi: "Ông ủng hộ quyền phàn nàn; chỉ nghi ngờ việc lấy sao để đo chất lượng chữa trị."
+      - id: re-c1-0023-q2
+        prompt: "Comment explique-t-on le résultat de l'étude américaine ?"
+        options: ["Les patients satisfaits sont plus âgés.", "Les cliniques truquent les notes.", "Les questionnaires sont mal traduits.", "Les médecins cèdent pour plaire aux patients."]
+        answer: 3
+        evidence: "il est plus facile de contenter en prescrivant qu'en refusant"
+        explanation_vi: "Bác sĩ kê theo ý bệnh nhân để được hài lòng, dù có khi không tốt."
+      - id: re-c1-0023-q3
+        prompt: "Qu'est-ce qui distingue un patient d'un client ?"
+        options: ["Il ne paie pas le service reçu.", "Il a besoin qu'on puisse le contredire.", "Il ne peut pas choisir son médecin.", "Il accepte tout sans discuter."]
+        answer: 1
+        evidence: "attend précisément de son médecin qu'il ose lui donner tort"
+        explanation_vi: "Bệnh nhân cần bác sĩ dám nói mình sai."
+
+  - id: re-c1-0024
+    level: C1
+    topic: études
+    format: article
+    title: "L'université et ses fantômes"
+    text: |
+      Chaque automne, les amphithéâtres débordent ; en février, on y choisit sa place. Où sont passés les autres ? L'institution les nomme « décrocheurs », mot qui les rend coupables d'une chute, et les compte avec un mélange d'embarras et de fatalisme.
+      Un laboratoire a entrepris de les retrouver. Surprise : deux ans plus tard, la majorité d'entre eux étudient ailleurs, travaillent, ou font les deux. L'année prétendument perdue leur a servi à découvrir une ville, à renoncer à un rêve qui était celui de leurs parents, à apprendre ce que signifie travailler sans qu'on vous le demande. Bref, ils ont fait ce que des établissements plus coûteux facturent sous le nom d'année de découverte.
+      Il ne s'agit pas d'enjoliver : pour un quart d'entre eux, l'échec a laissé des dettes et une honte durable, et ceux-là viennent, sans surprise, des milieux les moins favorisés. Mais c'est précisément parce que tous les départs ne se valent pas qu'il faudrait cesser de les ranger sous la même étiquette.
+    questions:
+      - id: re-c1-0024-q1
+        prompt: "Que reproche l'auteur au mot « décrocheurs » ?"
+        options: ["Il minimise la gravité du phénomène.", "Il est réservé aux étudiants étrangers.", "Il attribue la faute aux étudiants.", "Il est incompréhensible pour le public."]
+        answer: 2
+        evidence: "mot qui les rend coupables d'une chute"
+        explanation_vi: "Từ này ngầm đổ lỗi cho sinh viên."
+      - id: re-c1-0024-q2
+        prompt: "Quelle conclusion l'auteur tire-t-il ?"
+        options: ["Il faut faire payer l'université.", "Il faut limiter les inscriptions.", "Il faut distinguer les situations.", "Il faut supprimer la première année."]
+        answer: 2
+        evidence: "il faudrait cesser de les ranger sous la même étiquette"
+        explanation_vi: "Không phải ai bỏ học cũng giống nhau, cần phân biệt từng hoàn cảnh."
+
+  - id: re-c1-0025
+    level: C1
+    topic: consommation
+    format: article
+    title: "Le café à quatre euros"
+    text: |
+      Il fut un temps où l'on achetait un café pour s'asseoir. On l'achète aujourd'hui pour marcher avec. Le gobelet, orné du prénom du client, traverse la ville comme un laissez-passer ; il signale que l'on est attendu quelque part.
+      Les économistes s'étonnent qu'une boisson dont la matière première vaut quelques centimes puisse se vendre quatre euros. C'est mal poser le problème. Nul n'ignore ce que coûtent les grains. Ce que l'on paie, c'est un moment à soi entre deux contraintes, un petit luxe d'autant plus nécessaire que les grands sont hors de portée. Une génération qui a renoncé à devenir propriétaire peut bien s'offrir un peu de mousse.
+      On lui en fait pourtant reproche, calculs à l'appui : sans ces cafés, dit-on, elle aurait de quoi acheter un appartement. À raison de quatre euros par jour, il lui faudrait, dans la capitale, un peu plus de deux siècles.
+    questions:
+      - id: re-c1-0025-q1
+        prompt: "Selon l'auteur, qu'achète-t-on réellement avec ce café ?"
+        options: ["Un signe de richesse véritable", "Une matière première rare", "Une place assise", "Une parenthèse agréable"]
+        answer: 3
+        evidence: "un moment à soi entre deux contraintes"
+        explanation_vi: "Người ta mua một khoảng nghỉ cho riêng mình."
+      - id: re-c1-0025-q2
+        prompt: "Quel est le but de la dernière phrase ?"
+        options: ["Dénoncer le prix excessif du café", "Encourager les jeunes à épargner", "Ridiculiser un reproche fait aux jeunes", "Comparer plusieurs villes françaises"]
+        answer: 2
+        evidence: "À raison de quatre euros par jour, il lui faudrait, dans la capitale, un peu plus de deux siècles"
+        explanation_vi: "Con số hai thế kỷ cho thấy lời trách \"bớt cà phê để mua nhà\" là vô lý."

@@ -1,0 +1,321 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: listening
+items:
+  - id: li-b2-0093
+    level: B2
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "Dans beaucoup de bureaux, partir à dix-sept heures est encore mal vu. Pourquoi ?"}
+      - {voice: m1, text: "Parce que la durée se voit, alors que la qualité demande qu'on l'examine. On confond la chaise occupée et le travail accompli. J'ai suivi une équipe pendant un an : ceux qui partaient les derniers n'étaient pas ceux qui produisaient le plus, mais c'étaient ceux qu'on félicitait."}
+    prompt: "Que reproche le sociologue au « présentéisme » ?"
+    options: ["Il masque un manque d'efficacité", "Il décourage le télétravail", "Il augmente les salaires trop vite", "Il favorise les jeunes employés"]
+    answer: 0
+    evidence: "On confond la chaise occupée et le travail accompli"
+    explanation_vi: "Theo ông, ngồi lại muộn chỉ tạo vẻ chăm chỉ chứ không có nghĩa là làm được việc."
+
+  - id: li-b2-0094
+    level: B2
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Deux mois dans ce cabinet d'avocats... Je me suis ennuyé du matin au soir. Quel temps perdu !"}
+      - {voice: f2, text: "Perdu, je n'en suis pas si sûre. Tu comptais t'engager dans cinq ans de droit. Au moins, tu sais ce que tu ne veux pas faire, et ça n'a pas de prix."}
+      - {voice: m2, text: "Dit comme ça..."}
+    prompt: "Que pense la mère du stage de son fils ?"
+    options: ["Il était trop court pour juger", "Il lui a été utile malgré tout", "Il aurait dû être mieux payé", "Il l'a dégoûté des études"]
+    answer: 1
+    evidence: "Au moins, tu sais ce que tu ne veux pas faire, et ça n'a pas de prix"
+    explanation_vi: "Bà cho rằng biết mình không muốn làm gì cũng là điều quý giá."
+
+  - id: li-b2-0095
+    level: B2
+    topic: santé
+    format: news
+    script:
+      - {voice: f2, text: "Faut-il courir une heure pour compenser une journée assise ? Une équipe de chercheurs a comparé plusieurs groupes de volontaires. À sa grande surprise, deux minutes de marche toutes les demi-heures suffisent à faire baisser nettement le taux de sucre dans le sang après le repas. En revanche, rester debout sans bouger n'apporte presque rien."}
+    prompt: "Qu'est-ce qui a surpris les chercheurs ?"
+    options: ["Le succès des salles de sport", "Le bénéfice de pauses très brèves", "La fatigue liée au travail debout", "L'inefficacité de la marche rapide"]
+    answer: 1
+    evidence: "deux minutes de marche toutes les demi-heures suffisent"
+    explanation_vi: "Điều bất ngờ là đi bộ hai phút mỗi nửa giờ đã có tác dụng."
+
+  - id: li-b2-0096
+    level: B2
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m1, text: "On s'attendait à ce que vous vous réjouissiez de voir des ruches sur tous les toits de la ville !"}
+      - {voice: f1, text: "Le miel est bon, là n'est pas la question. Mais les fleurs ne se multiplient pas parce qu'on installe des ruches. À partir d'un certain nombre, les abeilles domestiques prennent la place des sauvages, qui, elles, disparaissent vraiment. Plantez d'abord des fleurs, on reparlera des ruches ensuite."}
+    prompt: "Pourquoi l'apicultrice s'oppose-t-elle aux ruches sur les toits ?"
+    options: ["Elles sont dangereuses pour les passants", "Elles produisent un miel pollué", "Elles privent d'autres insectes de nourriture", "Elles coûtent trop cher aux mairies"]
+    answer: 2
+    evidence: "les abeilles domestiques prennent la place des sauvages"
+    explanation_vi: "Quá nhiều ong nuôi tranh hoa với ong hoang dã, trong khi hoa trong thành phố có hạn."
+
+  - id: li-b2-0097
+    level: B2
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as lu ça ? Il faut absolument le faire circuler !"}
+      - {voice: f2, text: "Sur le fond, j'aimerais bien que ce soit vrai. Mais regarde : Aucun nom, aucune date, et la photo a dix ans. Je ne mets pas ma réputation en jeu pour ça."}
+      - {voice: m1, text: "Tout le monde l'a partagé !"}
+      - {voice: f2, text: "Justement, c'est comme ça que ça commence."}
+    prompt: "Pourquoi la femme refuse-t-elle de partager l'article ?"
+    options: ["Elle n'est pas d'accord avec lui", "Elle le trouve mal écrit", "Elle n'en connaît pas l'origine", "Elle l'a déjà envoyé à ses amis"]
+    answer: 2
+    evidence: "Aucun nom, aucune date, et la photo a dix ans"
+    explanation_vi: "Bài không có tên tác giả, không ngày tháng, ảnh cũ mười năm nên cô không tin nguồn."
+
+  - id: li-b2-0098
+    level: B2
+    topic: société
+    format: interview
+    script:
+      - {voice: m2, text: "Comment savez-vous qu'une place fonctionne ?"}
+      - {voice: f1, text: "Je viens un mardi ordinaire, à quinze heures. Pas un jour de marché ni de concert, ce serait trop facile. Et je regarde si les gens s'y attardent sans avoir rien à y faire. Si l'on ne peut s'asseoir qu'en commandant un café, ce n'est plus une place, c'est une terrasse."}
+    prompt: "Selon l'urbaniste, à quoi reconnaît-on une place réussie ?"
+    options: ["On y trouve beaucoup de commerces", "On y organise de grands événements", "On la traverse rapidement", "On y reste sans rien acheter"]
+    answer: 3
+    evidence: "si les gens s'y attardent sans avoir rien à y faire"
+    explanation_vi: "Tiêu chí của bà: người ta nán lại dù không có việc gì, không cần tiêu tiền."
+
+  - id: li-b2-0099
+    level: B2
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "Ton père porte toujours la montre qu'on lui a offerte ?"}
+      - {voice: m1, text: "Jour et nuit, c'est bien le problème. Il regarde son cœur toutes les dix minutes. Dès que ça monte un peu, il s'affole, donc ça monte encore. En somme, il finit par s'inquiéter d'être inquiet."}
+      - {voice: f2, text: "Le médecin disait pourtant que tout allait bien."}
+      - {voice: m1, text: "Oui, mais le médecin n'est pas à son poignet."}
+    prompt: "Que craint l'homme à propos de la montre connectée de son père ?"
+    options: ["Qu'elle transmette de fausses données", "Qu'elle coûte trop cher", "Qu'elle le rende anxieux", "Qu'elle tombe en panne"]
+    answer: 2
+    evidence: "il finit par s'inquiéter d'être inquiet"
+    explanation_vi: "Cha anh xem nhịp tim suốt ngày, chính việc đó khiến ông lo lắng."
+
+  - id: li-b2-0100
+    level: B2
+    topic: relations
+    format: interview
+    script:
+      - {voice: m1, text: "Une maison de famille à partager, et voilà des frères qui ne se parlent plus. Comment l'éviter ?"}
+      - {voice: f2, text: "On croit se disputer pour des murs, alors qu'on règle de vieux comptes. Ma règle est simple : dites ce que vous espérez avant de dire ce que vous reprochez. Souvent, l'un veut garder un souvenir, l'autre a besoin d'argent, et ces deux souhaits sont conciliables. Le tribunal, lui, ne fait que couper en deux."}
+    prompt: "Que conseille la médiatrice aux frères et sœurs en conflit ?"
+    options: ["D'éviter le sujet en famille", "De vendre la maison au plus vite", "De confier la décision à un juge", "D'exposer clairement leurs attentes"]
+    answer: 3
+    evidence: "dites ce que vous espérez avant de dire ce que vous reprochez"
+    explanation_vi: "Nên nói điều mình mong muốn trước khi trách móc."
+
+  - id: li-b2-0101
+    level: B2
+    topic: consommation
+    format: news
+    script:
+      - {voice: m2, text: "Une enseigne de meubles vient d'être condamnée à une amende de deux cent mille euros. Elle annonçait jusqu'à soixante pour cent de remise. Or, selon les enquêteurs, les prix de départ avaient été augmentés quelques jours plus tôt. Le client payait donc, à peu de chose près, le tarif habituel. L'entreprise évoque une erreur informatique et fait appel."}
+    prompt: "Pourquoi l'entreprise a-t-elle été sanctionnée ?"
+    options: ["Elle refusait les remboursements", "Elle vendait des produits dangereux", "Elle affichait de fausses réductions", "Elle utilisait les données des clients"]
+    answer: 2
+    evidence: "les prix de départ avaient été augmentés quelques jours plus tôt"
+    explanation_vi: "Giá gốc bị nâng lên trước rồi mới \"giảm\", nên khuyến mãi là giả."
+
+  - id: li-b2-0102
+    level: B2
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: m1, text: "On me réclame la taxe sur un logement vide, mais il est occupé depuis janvier !"}
+      - {voice: f1, text: "Vous avez une preuve ?"}
+      - {voice: m1, text: "Le certificat de mon locataire, tenez."}
+      - {voice: f1, text: "Alors ne laissez pas passer le délai. Écrivez-nous dans les deux mois, en joignant ce certificat. Inutile de prendre un avocat à ce stade, et surtout ne comptez pas sur un simple appel : au téléphone, il ne reste aucune trace."}
+    prompt: "Que conseille l'employée à l'homme ?"
+    options: ["De contester la décision par écrit", "De payer puis de se plaindre", "D'attendre un second courrier", "De prendre un avocat immédiatement"]
+    answer: 0
+    evidence: "Écrivez-nous dans les deux mois, en joignant ce certificat"
+    explanation_vi: "Ông nên khiếu nại bằng văn bản trong hai tháng, kèm giấy chứng nhận."
+
+  - id: li-b2-0103
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "Alors, ce poste à Strasbourg ? La direction attend ta réponse."}
+      - {voice: f2, text: "Sur le papier, c'est tentant. Mais mon mari ne peut pas bouger, et on m'a déjà promis des choses oralement. En revanche, si c'est écrit noir sur blanc qu'au bout d'un an je peux revenir, je signe demain."}
+      - {voice: m2, text: "Je transmets."}
+    prompt: "Quelle est la réaction de la femme à la proposition ?"
+    options: ["Elle l'accepterait sous condition", "Elle la refuse catégoriquement", "Elle n'en voit pas l'intérêt", "Elle l'accepte avec enthousiasme"]
+    answer: 0
+    evidence: "si c'est écrit noir sur blanc qu'au bout d'un an je peux revenir, je signe demain"
+    explanation_vi: "Chị đồng ý với điều kiện: văn bản ghi rõ được quay về sau một năm."
+
+  - id: li-b2-0104
+    level: B2
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: m1, text: "Vous remplissez encore des cahiers. C'est par nostalgie ?"}
+      - {voice: f2, text: "Pas du tout, je réponds à mes messages sur ordinateur comme tout le monde. Mais pour un roman... La main va moins vite que l'idée, et c'est tant mieux. J'ai le temps de refuser une phrase avant de l'écrire. À l'écran, j'accepte tout et je passe des mois à supprimer."}
+    prompt: "Pourquoi l'auteure écrit-elle ses romans à la main ?"
+    options: ["Son éditeur le lui demande", "Elle veut vendre ses manuscrits", "Elle maîtrise mal l'ordinateur", "Cela l'oblige à ralentir"]
+    answer: 3
+    evidence: "La main va moins vite que l'idée, et c'est tant mieux"
+    explanation_vi: "Viết tay chậm hơn ý nghĩ, buộc bà chọn từ cẩn thận."
+
+  - id: li-b2-0105
+    level: B2
+    topic: transports
+    format: news
+    script:
+      - {voice: f1, text: "Deux ans après son ouverture, la ligne C du tramway transporte plus de monde que prévu et les commerçants s'en félicitent. Seule ombre au tableau, que personne n'avait vraiment anticipée : les loyers ont augmenté de dix-huit pour cent à proximité des stations. Certains habitants, pour qui la ligne avait été pensée, doivent désormais partir plus loin."}
+    prompt: "Quel est l'effet inattendu de la nouvelle ligne de tram ?"
+    options: ["Une baisse du nombre de voyageurs", "Des loyers en hausse", "Davantage d'accidents", "La fermeture de commerces"]
+    answer: 1
+    evidence: "les loyers ont augmenté de dix-huit pour cent à proximité des stations"
+    explanation_vi: "Tàu điện đông khách nhưng khiến tiền thuê nhà gần ga tăng 18 %."
+
+  - id: li-b2-0106
+    level: B2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Docteur, avec ces comprimés, mon dos ira mieux, n'est-ce pas ?"}
+      - {voice: f1, text: "Quelques jours, sans doute. Les comprimés feront taire la douleur, ils ne changeront pas votre chaise. Vous passez neuf heures assis, penché sur un portable. Tant que ce sera le cas, nous nous reverrons tous les mois."}
+      - {voice: m1, text: "Vous me prescrivez un bureau, en somme ?"}
+      - {voice: f1, text: "Si je pouvais !"}
+    prompt: "Que veut dire le médecin ?"
+    options: ["Le patient est déjà guéri", "Le traitement seul ne suffira pas", "Le traitement est inutile", "Le patient doit être opéré"]
+    answer: 1
+    evidence: "Les comprimés feront taire la douleur, ils ne changeront pas votre chaise"
+    explanation_vi: "Thuốc chỉ giảm đau; phải thay đổi cách ngồi làm việc thì mới hết."
+
+  - id: li-b2-0107
+    level: B2
+    topic: études
+    format: interview
+    script:
+      - {voice: m2, text: "Chaque jeudi, vous emmenez vos élèves en forêt. Certains parents parlent de récréation prolongée."}
+      - {voice: f2, text: "Je les invite à venir ! On mesure, on écrit, on compte, avec ce qu'on trouve. Je n'ai pas l'ambition d'en faire des botanistes. Ce que je cherche, c'est de la concentration. Après une matinée au bois, ils écoutent mieux, même en mathématiques, et c'est là que je gagne du temps."}
+    prompt: "Quel est l'objectif principal de la « classe dehors » ?"
+    options: ["Former de futurs agriculteurs", "Réduire les dépenses de l'école", "Améliorer l'attention des élèves", "Remplacer les cours de sport"]
+    answer: 2
+    evidence: "Après une matinée au bois, ils écoutent mieux, même en mathématiques"
+    explanation_vi: "Mục tiêu là sự tập trung: sau buổi học ngoài rừng, học sinh nghe giảng tốt hơn."
+
+  - id: li-b2-0108
+    level: B2
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f1, text: "J'ai signé trois pétitions ce matin. Et toi, toujours rien ?"}
+      - {voice: m2, text: "Non. On clique, on se sent généreux, et on passe à autre chose. Samedi, on était douze à nettoyer la rivière. Sur la pétition, ils étaient quatre mille."}
+      - {voice: f1, text: "L'un n'empêche pas l'autre."}
+      - {voice: m2, text: "En théorie."}
+    prompt: "Que reproche l'homme aux pétitions en ligne ?"
+    options: ["Elles n'intéressent que les jeunes", "Elles donnent bonne conscience à peu de frais", "Elles sont souvent illégales", "Elles contiennent des erreurs"]
+    answer: 1
+    evidence: "On clique, on se sent généreux, et on passe à autre chose"
+    explanation_vi: "Ký bằng một cú nhấp làm người ta thấy mình tốt mà không thực sự hành động."
+
+  - id: li-b2-0109
+    level: B2
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: f2, text: "On vous présente comme un militant végétarien. Cela vous convient ?"}
+      - {voice: m1, text: "Ça me fait sourire, j'adore le gigot de ma mère. J'ai fait mes comptes, voilà tout. Sans viande, je peux servir un déjeuner complet à quatorze euros, et les gens du quartier reviennent. Si c'est bon pour la planète, j'en suis ravi, mais ce serait malhonnête de dire que j'ai commencé par là."}
+    prompt: "Pourquoi le chef a-t-il retiré la viande de ses menus du midi ?"
+    options: ["Pour des raisons religieuses", "Pour respecter une nouvelle loi", "Pour plaire aux touristes", "Pour proposer des prix accessibles"]
+    answer: 3
+    evidence: "Sans viande, je peux servir un déjeuner complet à quatorze euros"
+    explanation_vi: "Ông không bỏ thịt vì lý tưởng mà để giữ giá bữa trưa ở mức 14 euro."
+
+  - id: li-b2-0110
+    level: B2
+    topic: voyage
+    format: announcement
+    script:
+      - {voice: m2, text: "Mesdames et messieurs, le vol 2208 à destination de Porto, retardé par les orages, ne pourra pas décoller ce soir. Le départ est reporté à demain, six heures quarante. Des bons pour le dîner et l'hébergement vous seront remis au comptoir douze. Les passagers ayant une correspondance à Porto sont priés de se signaler en priorité. Merci de votre patience."}
+    prompt: "Que peuvent demander les passagers ?"
+    options: ["Une visite guidée de la ville", "Un repas et une nuit d'hôtel", "Un remboursement en espèces", "Une place sur un vol de ce soir"]
+    answer: 1
+    evidence: "Des bons pour le dîner et l'hébergement vous seront remis au comptoir douze"
+    explanation_vi: "Chuyến bay dời sang sáng mai; hành khách nhận phiếu ăn tối và khách sạn."
+
+  - id: li-b2-0111
+    level: B2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu savais depuis le début que cette association allait mal tourner ?"}
+      - {voice: f1, text: "J'avais des doutes, oui. Son associé changeait de version à chaque fois. Mais je la voyais si heureuse que je n'ai pas osé. Maintenant elle a perdu ses économies et elle me demande pourquoi je me suis tue."}
+      - {voice: m1, text: "Tu n'es pas responsable."}
+      - {voice: f1, text: "Non, mais j'aurais préféré une dispute à ce silence."}
+    prompt: "Pourquoi Sophie n'a-t-elle rien dit à son amie ?"
+    options: ["Elle avait promis le secret", "Elle n'avait pas le temps", "Elle redoutait de la blesser", "Elle pensait que c'était évident"]
+    answer: 2
+    evidence: "je la voyais si heureuse que je n'ai pas osé"
+    explanation_vi: "Thấy bạn quá vui, Sophie không dám nói ra nghi ngờ của mình."
+
+  - id: li-b2-0112
+    level: B2
+    topic: technologie
+    format: news
+    script:
+      - {voice: f2, text: "Ni le plus rapide, ni le plus fin : le fabricant néerlandais assume de ne battre aucun record. Son argument est ailleurs. Écran, batterie, appareil photo, chaque pièce se remplace avec un simple tournevis, et les pièces détachées seront disponibles pendant huit ans. Reste un obstacle : à performances égales, l'appareil coûte un tiers de plus que ses concurrents."}
+    prompt: "Quelle est la particularité de ce nouveau téléphone ?"
+    options: ["On peut le réparer soi-même", "Il fonctionne sans batterie", "Il reconnaît la voix de son propriétaire", "Il est gratuit la première année"]
+    answer: 0
+    evidence: "chaque pièce se remplace avec un simple tournevis"
+    explanation_vi: "Mỗi bộ phận tháo thay được bằng tua vít, người dùng tự sửa được."
+
+  - id: li-b2-0113
+    level: B2
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "Vous recevez des dizaines de candidatures. Comment choisissez-vous ?"}
+      - {voice: m2, text: "Le bulletin scolaire, je le regarde à peine. Le geste, ça s'apprend, j'ai deux ans pour ça. Mais un jeune qui me demande pourquoi, je le garde. Celui qui attend l'heure sans poser de question, même très adroit, il s'arrêtera en route."}
+    prompt: "Qu'est-ce que l'artisan recherche chez un apprenti ?"
+    options: ["La curiosité", "L'expérience", "De bonnes notes", "La force physique"]
+    answer: 0
+    evidence: "un jeune qui me demande pourquoi, je le garde"
+    explanation_vi: "Kỹ thuật dạy được; điều ông cần là người hay hỏi \"vì sao\"."
+
+  - id: li-b2-0114
+    level: B2
+    topic: administration
+    format: interview
+    script:
+      - {voice: f1, text: "Votre commune a réécrit deux cents lettres types. Était-ce vraiment une priorité ?"}
+      - {voice: m2, text: "Nos agents du standard vous le confirmeront : un appel sur trois servait à demander ce que voulait dire la lettre ! Nous avons donc invité des habitants à souligner tout ce qui les bloquait. Le résultat était embarrassant. Depuis, les phrases sont courtes, et les appels ont baissé de moitié."}
+    prompt: "Pourquoi les courriers de la mairie ont-ils été réécrits ?"
+    options: ["Ils coûtaient trop cher à envoyer", "La loi venait de changer", "Les habitants ne les comprenaient pas", "Ils contenaient des informations fausses"]
+    answer: 2
+    evidence: "un appel sur trois servait à demander ce que voulait dire la lettre"
+    explanation_vi: "Cứ ba cuộc gọi thì một cuộc hỏi thư nghĩa là gì → phải viết lại cho dễ hiểu."
+
+  - id: li-b2-0115
+    level: B2
+    topic: administration
+    format: news
+    script:
+      - {voice: f2, text: "Jusqu'à présent, il fallait patienter six semaines pour obtenir un rendez-vous, quel que soit le motif. La préfecture revoit son organisation. Pour un simple changement d'adresse, il suffira désormais de se présenter le matin, avant onze heures. Les premières demandes de titre de séjour, plus complexes, resteront en revanche soumises à une réservation, sur internet ou par téléphone."}
+    prompt: "Quel changement la préfecture annonce-t-elle ?"
+    options: ["Les bureaux fermeront le samedi", "Certains dossiers seront traités sans rendez-vous", "Les démarches deviendront payantes", "Les demandes se feront uniquement en ligne"]
+    answer: 1
+    evidence: "Pour un simple changement d'adresse, il suffira désormais de se présenter le matin"
+    explanation_vi: "Đổi địa chỉ thì chỉ cần đến vào buổi sáng, không cần hẹn."
+
+  - id: li-b2-0116
+    level: B2
+    topic: administration
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Lambert, service de l'urbanisme. J'ai bien votre demande pour la véranda, mais le plan que vous avez joint est illisible. Il me faudrait une version plus nette avant le trente. Je vous avais écrit le mois dernier, votre messagerie était pleine. Sans nouvelles de votre part d'ici là, nous serons obligés de classer la demande, et il faudrait tout recommencer. Ce serait dommage !"}
+    prompt: "Que risque monsieur Lambert s'il ne répond pas ?"
+    options: ["Il recevra un autre agent chez lui", "Son dossier sera classé sans suite", "Il devra payer une amende", "Il perdra son logement"]
+    answer: 1
+    evidence: "Sans nouvelles de votre part d'ici là, nous serons obligés de classer la demande"
+    explanation_vi: "Không trả lời trước ngày 30 thì hồ sơ bị đóng."

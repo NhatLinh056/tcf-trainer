@@ -1,0 +1,196 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: reading
+items:
+  - id: re-a2-0054
+    level: A2
+    topic: logement
+    format: notice
+    title: "Coupure d'eau"
+    text: |
+      Chers habitants,
+      Mardi 14 mars, il n'y aura pas d'eau dans l'immeuble de 9 h à 15 h. Une entreprise va changer les tuyaux de la cave.
+      Nous vous conseillons de préparer quelques bouteilles la veille. L'ascenseur fonctionnera normalement.
+      En cas de problème, appelez le gardien, monsieur Petit, au rez-de-chaussée.
+    questions:
+      - id: re-a2-0054-q1
+        prompt: "Pourquoi n'y aura-t-il pas d'eau ?"
+        options: ["Le gardien est absent.", "L'ascenseur est en panne.", "On va changer des tuyaux.", "Des habitants déménagent."]
+        answer: 2
+        evidence: "Une entreprise va changer les tuyaux de la cave"
+        explanation_vi: "Nước bị cắt vì công ty đến thay ống nước ở tầng hầm."
+      - id: re-a2-0054-q2
+        prompt: "Que doivent faire les habitants lundi ?"
+        options: ["Téléphoner à l'entreprise", "Rester chez eux", "Prévoir des bouteilles d'eau", "Descendre à la cave"]
+        answer: 2
+        evidence: "préparer quelques bouteilles la veille"
+        explanation_vi: "« La veille » = ngày hôm trước thứ Ba, tức thứ Hai."
+
+  - id: re-a2-0055
+    level: A2
+    topic: loisirs
+    format: email
+    title: "Objet : Tournoi de ping-pong"
+    text: |
+      Bonjour à tous,
+      Notre club organise un tournoi le dimanche 8 juin dans la salle des sports. Il commence à 10 h, mais venez une demi-heure avant pour l'inscription.
+      La participation coûte 4 euros pour les adultes ; c'est gratuit pour les moins de 12 ans. N'oubliez pas vos chaussures de sport : sans elles, on ne peut pas entrer dans la salle. Le club prête les raquettes.
+      À bientôt,
+      Hugo
+    questions:
+      - id: re-a2-0055-q1
+        prompt: "À quelle heure faut-il arriver ?"
+        options: ["À 9 h 30", "À 10 h", "À 10 h 30", "À 12 h"]
+        answer: 0
+        evidence: "venez une demi-heure avant pour l'inscription"
+        explanation_vi: "Giải bắt đầu 10 giờ, phải đến trước nửa tiếng: 9 giờ 30."
+      - id: re-a2-0055-q2
+        prompt: "Qu'est-ce qu'il faut apporter ?"
+        options: ["Des chaussures de sport", "Une raquette", "Une photo", "Un repas"]
+        answer: 0
+        evidence: "N'oubliez pas vos chaussures de sport"
+        explanation_vi: "Vợt do câu lạc bộ cho mượn, còn giày thể thao phải tự mang."
+
+  - id: re-a2-0056
+    level: A2
+    topic: travail
+    format: ad
+    title: "Restaurant Le Petit Port"
+    text: |
+      Nous cherchons un serveur ou une serveuse pour juillet et août.
+      Vous travaillerez du mercredi au dimanche, seulement le soir. Il faut parler un peu anglais, car nous avons beaucoup de touristes. L'expérience n'est pas nécessaire : nous vous formons pendant trois jours.
+      Le repas est offert. Pas de logement possible.
+      Passez au restaurant avec votre CV, avant 18 h.
+    questions:
+      - id: re-a2-0056-q1
+        prompt: "Quelle condition est demandée ?"
+        options: ["Avoir déjà été serveur", "Être libre le matin", "Habiter loin", "Connaître un peu l'anglais"]
+        answer: 3
+        evidence: "Il faut parler un peu anglais"
+        explanation_vi: "Không cần kinh nghiệm, nhưng cần biết chút tiếng Anh."
+      - id: re-a2-0056-q2
+        prompt: "Qu'est-ce que le restaurant offre ?"
+        options: ["Une chambre", "Le repas", "Un uniforme", "Le transport"]
+        answer: 1
+        evidence: "Le repas est offert"
+        explanation_vi: "Bữa ăn miễn phí; không có chỗ ở."
+
+  - id: re-a2-0057
+    level: A2
+    topic: voyage
+    format: email
+    title: "Objet : Ton arrivée samedi"
+    text: |
+      Salut Ana,
+      Je suis très contente de te voir samedi ! Malheureusement, je travaille jusqu'à 17 h et ton train arrive à 15 h 20. Mon frère Lucas viendra te chercher à la gare. Il est grand, avec une barbe, et il aura une veste jaune.
+      Le soir, on mangera des crêpes chez mes parents. Dimanche, s'il fait beau, on ira à la plage. Prends un pull, il y a toujours du vent ici.
+      Bises,
+      Manon
+    questions:
+      - id: re-a2-0057-q1
+        prompt: "Qui va attendre Ana à la gare ?"
+        options: ["Manon", "Un collègue de Manon", "Les parents de Manon", "Le frère de Manon"]
+        answer: 3
+        evidence: "Mon frère Lucas viendra te chercher à la gare"
+        explanation_vi: "Manon bận làm việc nên anh trai Lucas đi đón."
+      - id: re-a2-0057-q2
+        prompt: "Pourquoi Ana doit-elle prendre un pull ?"
+        options: ["Parce que la maison est froide", "Parce qu'il y a du vent", "Parce qu'il va neiger", "Parce qu'elles vont en montagne"]
+        answer: 1
+        evidence: "Prends un pull, il y a toujours du vent ici"
+        explanation_vi: "Ở đó luôn có gió."
+
+  - id: re-a2-0058
+    level: A2
+    topic: santé
+    format: notice
+    title: "Cabinet du docteur Meunier"
+    text: |
+      Le docteur Meunier sera en vacances du 2 au 16 août.
+      Pendant cette période, le docteur Haddad reçoit les patients au 12, rue des Écoles, sans rendez-vous, le matin seulement.
+      Pour renouveler une ordonnance, demandez-la avant le 1er août à l'accueil.
+      En cas d'urgence, appelez le 15.
+    questions:
+      - id: re-a2-0058-q1
+        prompt: "Que peut-on faire le 5 août au matin ?"
+        options: ["Renouveler une ordonnance à l'accueil", "Prendre rendez-vous à l'accueil", "Voir le docteur Meunier", "Aller chez le docteur Haddad"]
+        answer: 3
+        evidence: "le docteur Haddad reçoit les patients au 12, rue des Écoles, sans rendez-vous, le matin seulement"
+        explanation_vi: "Từ 2 đến 16/8 bác sĩ Haddad khám thay, buổi sáng, không cần hẹn."
+      - id: re-a2-0058-q2
+        prompt: "Quand faut-il demander une ordonnance ?"
+        options: ["Le 16 août", "Le 2 août", "Avant le 1er août", "Après les vacances"]
+        answer: 2
+        evidence: "demandez-la avant le 1er août à l'accueil"
+        explanation_vi: "Phải xin gia hạn đơn thuốc trước ngày 1/8."
+
+  - id: re-a2-0059
+    level: A2
+    topic: études
+    format: notice
+    title: "Bibliothèque universitaire : examens"
+    text: |
+      Pendant les examens, du 5 au 23 janvier, la bibliothèque reste ouverte jusqu'à 22 h au lieu de 19 h. Elle ouvre aussi le dimanche, de 10 h à 18 h.
+      Les salles de groupe doivent être réservées sur le site, deux heures au maximum par jour.
+      On peut boire de l'eau dans les salles, mais il est interdit d'y manger.
+    questions:
+      - id: re-a2-0059-q1
+        prompt: "Qu'est-ce qui change en janvier ?"
+        options: ["Les horaires d'ouverture", "Le prix des cartes", "Le nombre de livres prêtés", "L'adresse de la bibliothèque"]
+        answer: 0
+        evidence: "reste ouverte jusqu'à 22 h au lieu de 19 h"
+        explanation_vi: "Giờ mở cửa kéo dài đến 22 giờ."
+      - id: re-a2-0059-q2
+        prompt: "Qu'est-ce qui est interdit dans les salles ?"
+        options: ["Boire de l'eau", "Venir le dimanche", "Manger", "Travailler en groupe"]
+        answer: 2
+        evidence: "il est interdit d'y manger"
+        explanation_vi: "Được uống nước nhưng không được ăn."
+
+  - id: re-a2-0060
+    level: A2
+    topic: environnement
+    format: notice
+    title: "Nettoyons la rivière !"
+    text: |
+      Samedi 20 avril, venez nettoyer la rivière avec nous. Rendez-vous à 9 h au vieux pont.
+      Nous donnons les gants et les sacs. Mettez des bottes, car le chemin est plein de boue.
+      Les enfants peuvent venir avec un adulte. Après le travail, vers midi, un pique-nique est offert à tous les participants.
+      S'il pleut beaucoup, la journée sera reportée au samedi suivant.
+    questions:
+      - id: re-a2-0060-q1
+        prompt: "Que doivent apporter les participants ?"
+        options: ["Des sacs", "Un pique-nique", "Des gants", "Des bottes"]
+        answer: 3
+        evidence: "Mettez des bottes, car le chemin est plein de boue"
+        explanation_vi: "Găng, túi và đồ ăn có sẵn; ủng thì phải tự mang."
+      - id: re-a2-0060-q2
+        prompt: "Que se passera-t-il en cas de forte pluie ?"
+        options: ["On changera de date.", "On annulera le repas.", "On partira plus tôt.", "On ira dans une salle."]
+        answer: 0
+        evidence: "la journée sera reportée au samedi suivant"
+        explanation_vi: "« Reportée » = dời sang thứ Bảy tuần sau."
+
+  - id: re-a2-0061
+    level: A2
+    topic: consommation
+    format: email
+    title: "Objet : Votre colis"
+    text: |
+      Bonjour Madame Diop,
+      Votre colis est arrivé hier, mais vous étiez absente. Il vous attend au magasin Fleurs & Co, 3, place du Marché.
+      Vous avez dix jours pour venir le chercher. Apportez une pièce d'identité et le numéro de ce message : 5527.
+      Une autre personne peut venir à votre place avec une lettre signée de votre main.
+      Le service des livraisons
+    questions:
+      - id: re-a2-0061-q1
+        prompt: "Où est le colis ?"
+        options: ["Devant la porte", "Dans un magasin", "À la poste", "Chez une voisine"]
+        answer: 1
+        evidence: "Il vous attend au magasin Fleurs & Co"
+        explanation_vi: "Gói hàng được gửi ở cửa hàng hoa."
+      - id: re-a2-0061-q2
+        prompt: "Que faut-il si un ami va chercher le colis ?"
+        options: ["Un nouveau rendez-vous", "Une lettre signée par madame Diop", "Dix euros", "Une photo du colis"]
+        answer: 1
+        evidence: "avec une lettre signée de votre main"
+        explanation_vi: "Người đi thay cần thư có chữ ký của bà Diop."

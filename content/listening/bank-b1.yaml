@@ -1,0 +1,223 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: listening
+items:
+  - id: li-b1-0140
+    level: B1
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Est-ce que je pourrais arriver à neuf heures au lieu de huit ? Je resterais une heure de plus le soir."}
+      - {voice: f2, text: "C'est à cause des bouchons ?"}
+      - {voice: m1, text: "Non, j'habite à côté. Ma femme commence à sept heures maintenant, et c'est moi qui dois déposer les enfants à l'école."}
+      - {voice: f2, text: "Je comprends. On essaie pendant un mois et on en reparle."}
+    prompt: "Pourquoi l'homme veut-il changer d'horaires ?"
+    options: ["Pour s'occuper de ses enfants", "Pour éviter les embouteillages", "Pour travailler moins", "Pour suivre une formation"]
+    answer: 0
+    evidence: "Ma femme commence à sept heures maintenant, et c'est moi qui dois déposer les enfants à l'école"
+    explanation_vi: "Vợ anh đi làm sớm nên anh phải đưa con đến trường; tổng số giờ làm không đổi."
+
+  - id: li-b1-0141
+    level: B1
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Monsieur Garnier, il y a de l'eau par terre dans la salle de bains. J'ai cru que ça venait de ma machine, mais c'est le tuyau sous le lavabo."}
+      - {voice: m2, text: "Ah, ce vieux tuyau... La dernière fois, j'ai voulu le réparer moi-même et c'était pire après ! J'appelle un plombier tout de suite, il passera demain."}
+      - {voice: f1, text: "Et c'est à moi de payer ?"}
+      - {voice: m2, text: "Non, non, c'est à ma charge."}
+    prompt: "Que va faire le propriétaire ?"
+    options: ["Remplacer la machine à laver de la locataire", "Envoyer un plombier", "Baisser le loyer", "Réparer lui-même la fuite"]
+    answer: 1
+    evidence: "J'appelle un plombier tout de suite, il passera demain"
+    explanation_vi: "Chủ nhà thừa nhận không biết sửa và sẽ gọi thợ ống nước."
+
+  - id: li-b1-0142
+    level: B1
+    topic: santé
+    format: interview
+    script:
+      - {voice: m1, text: "Beaucoup de gens se blessent en septembre. C'est une question de chaussures ?"}
+      - {voice: f2, text: "Les chaussures comptent, l'eau aussi, mais le vrai problème, c'est qu'on veut retrouver son niveau en une semaine. Après deux mois d'arrêt, il faut recommencer doucement : vingt minutes, deux fois par semaine, puis augmenter petit à petit."}
+    prompt: "D'après la spécialiste, quelle est l'erreur la plus fréquente ?"
+    options: ["Courir avec de vieilles chaussures", "Boire trop peu d'eau", "Reprendre le sport trop vite", "S'entraîner seul"]
+    answer: 2
+    evidence: "le vrai problème, c'est qu'on veut retrouver son niveau en une semaine"
+    explanation_vi: "Giày và nước có quan trọng, nhưng lỗi chính là muốn lấy lại phong độ quá nhanh."
+
+  - id: li-b1-0143
+    level: B1
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f2, text: "Votre attention, s'il vous plaît. À la suite d'un incident technique, notre train sera terminus Lyon Part-Dieu. Les voyageurs à destination de Dijon sont invités à descendre à Lyon Part-Dieu et à prendre le train régional de quatorze heures dix, voie H. Votre billet reste valable. Nous vous prions de nous excuser pour ce changement."}
+    prompt: "Que doivent faire les voyageurs pour Dijon ?"
+    options: ["Acheter un nouveau billet", "Prendre un bus à Mâcon", "Rester dans ce train", "Changer de train à Lyon"]
+    answer: 3
+    evidence: "Les voyageurs à destination de Dijon sont invités à descendre à Lyon Part-Dieu et à prendre le train régional"
+    explanation_vi: "Tàu sẽ không đến Dijon; khách phải xuống Lyon đổi sang tàu vùng, vé cũ vẫn dùng được."
+
+  - id: li-b1-0144
+    level: B1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Félicitations pour ton année ! L'an dernier, tu voulais tout abandonner. Tu as quitté ton travail au café ?"}
+      - {voice: m1, text: "Non, j'en ai besoin pour payer mon loyer. C'est le groupe de travail qui a tout changé. On était cinq, on se retrouvait tous les mardis et chacun expliquait un chapitre aux autres."}
+      - {voice: f1, text: "Moins cher que des cours particuliers !"}
+    prompt: "Qu'est-ce qui a aidé Thomas à réussir ?"
+    options: ["Changer d'université", "Prendre des cours particuliers chaque semaine", "Travailler avec d'autres étudiants", "Arrêter son petit boulot"]
+    answer: 2
+    evidence: "C'est le groupe de travail qui a tout changé"
+    explanation_vi: "Thomas vẫn đi làm thêm và không học thêm; nhóm học chung mới là điều quyết định."
+
+  - id: li-b1-0145
+    level: B1
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Alors, cette pièce ? Tout le monde en parle !"}
+      - {voice: f2, text: "Mitigée. Les comédiens étaient formidables, mais l'histoire, franchement, je n'y ai pas cru. Et puis deux heures et demie sans pause..."}
+      - {voice: m2, text: "Tu me la conseilles quand même ?"}
+      - {voice: f2, text: "Pour eux, oui."}
+    prompt: "Qu'est-ce que la femme a pensé du spectacle ?"
+    options: ["Le texte était meilleur que les acteurs", "Les acteurs étaient meilleurs que le texte", "La salle était trop grande", "La pièce était trop courte"]
+    answer: 1
+    evidence: "Les comédiens étaient formidables, mais l'histoire, franchement, je n'y ai pas cru"
+    explanation_vi: "Chị khen diễn viên nhưng chê cốt truyện không thuyết phục."
+
+  - id: li-b1-0146
+    level: B1
+    topic: environnement
+    format: news
+    script:
+      - {voice: m1, text: "Après deux étés très secs, la mairie de Nérac veut changer les habitudes. La ville remboursera la moitié du prix d'un récupérateur d'eau de pluie, dans la limite de soixante euros. Cette eau pourra servir à arroser le jardin ou à laver la voiture. Les demandes se font en mairie à partir du premier avril."}
+    prompt: "Que propose la ville aux habitants ?"
+    options: ["Des cours de jardinage", "Une aide pour récupérer l'eau de pluie", "Des arbres gratuits pour leur jardin", "Une réduction exceptionnelle sur leur facture d'eau"]
+    answer: 1
+    evidence: "La ville remboursera la moitié du prix d'un récupérateur d'eau de pluie"
+    explanation_vi: "Thành phố hoàn lại một nửa giá bồn hứng nước mưa."
+
+  - id: li-b1-0147
+    level: B1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je voudrais me faire rembourser cette cafetière. Elle marche, mais on m'en a offert une autre."}
+      - {voice: f1, text: "Vous l'avez achetée il y a trois semaines. Pour un remboursement, c'est quinze jours maximum."}
+      - {voice: m1, text: "Je ne savais pas... Il n'y a rien à faire ?"}
+      - {voice: f1, text: "Je peux vous faire un bon d'achat du même montant, valable un an."}
+      - {voice: m1, text: "Ça me va très bien."}
+    prompt: "Qu'obtient finalement le client ?"
+    options: ["Une réparation gratuite", "Un appareil neuf", "Un bon d'achat", "Un remboursement"]
+    answer: 2
+    evidence: "Je peux vous faire un bon d'achat du même montant"
+    explanation_vi: "Quá hạn 15 ngày nên không hoàn tiền; cửa hàng đổi thành phiếu mua hàng."
+
+  - id: li-b1-0148
+    level: B1
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu ne réponds plus aux messages de ton frère ?"}
+      - {voice: f1, text: "Il exagère ! Pour mon travail au Canada, je lui avais demandé de ne rien dire aux parents avant d'avoir signé. Le soir même, maman m'appelait en pleurant."}
+      - {voice: m2, text: "Il était sans doute trop content pour toi."}
+      - {voice: f1, text: "Peut-être, mais c'était à moi de l'annoncer."}
+    prompt: "Pourquoi Inès est-elle fâchée contre son frère ?"
+    options: ["Il ne lui a pas rendu son argent", "Il a oublié son anniversaire", "Il est arrivé en retard", "Il a raconté un secret"]
+    answer: 3
+    evidence: "je lui avais demandé de ne rien dire aux parents avant d'avoir signé"
+    explanation_vi: "Inès nhờ anh giữ kín chuyện công việc ở Canada nhưng anh đã kể cho bố mẹ."
+
+  - id: li-b1-0149
+    level: B1
+    topic: médias
+    format: interview
+    script:
+      - {voice: f2, text: "Vous avez quitté une grande chaîne nationale pour une radio de campagne. Pourquoi ?"}
+      - {voice: m1, text: "Pas pour le salaire, je vous rassure ! À Paris, je parlais à deux millions d'inconnus. Ici, je croise le lendemain les personnes dont j'ai parlé la veille. Elles me corrigent, elles me remercient, parfois elles se fâchent. Ça vous oblige à bien faire votre travail."}
+    prompt: "Pourquoi le journaliste a-t-il choisi la radio locale ?"
+    options: ["Pour gagner plus d'argent", "Pour avoir des horaires réguliers", "Pour rester proche des gens", "Pour devenir célèbre"]
+    answer: 2
+    evidence: "Ici, je croise le lendemain les personnes dont j'ai parlé la veille"
+    explanation_vi: "Ông thích gặp lại chính những người mình đã nói tới, dù lương thấp hơn."
+
+  - id: li-b1-0150
+    level: B1
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f1, text: "J'ai regardé pour la Corse en août. Rien que le bateau, c'est six cents euros !"}
+      - {voice: m2, text: "Autant aller en Espagne, alors."}
+      - {voice: f1, text: "Oh non, j'ai vraiment envie de la Corse. En septembre, c'est deux fois moins cher et l'eau est encore chaude."}
+      - {voice: m2, text: "Les enfants sont grands, on n'est plus obligés de suivre les vacances scolaires. Alors on attend septembre."}
+    prompt: "Que décident-ils pour leurs vacances ?"
+    options: ["De changer de destination", "De rester à la maison", "De partir au mois d'août", "De partir en septembre"]
+    answer: 3
+    evidence: "Alors on attend septembre"
+    explanation_vi: "Cùng điểm đến đảo Corse, nhưng tháng Tám quá đắt nên họ dời sang tháng Chín."
+
+  - id: li-b1-0151
+    level: B1
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: m1, text: "Vous dites que votre poubelle est presque vide à la fin du service. Quel est votre secret ?"}
+      - {voice: f2, text: "Une carte très courte. Trois entrées, trois plats, trois desserts, pas un de plus. Quand on propose quarante plats, soit on congèle, soit on jette. Moi, je fais le marché le matin et le soir, il ne reste rien."}
+    prompt: "Comment la restauratrice évite-t-elle de jeter de la nourriture ?"
+    options: ["Elle propose peu de plats", "Elle achète des produits surgelés", "Elle donne les restes aux clients", "Elle ferme deux jours par semaine"]
+    answer: 0
+    evidence: "Trois entrées, trois plats, trois desserts, pas un de plus"
+    explanation_vi: "Cách của bà là thực đơn ngắn: mỗi loại chỉ ba món."
+
+  - id: li-b1-0152
+    level: B1
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je viens pour refaire ma carte d'identité. Voilà mes photos, mon ancienne carte et ma facture d'électricité."}
+      - {voice: m2, text: "Les photos sont bonnes. La facture, en revanche... celle-ci date de l'année dernière. Il faut un document de moins de trois mois."}
+      - {voice: f1, text: "J'en ai un plus récent sur mon téléphone !"}
+      - {voice: m2, text: "Il me le faut imprimé, mais vous pouvez le faire à la machine, dans le hall."}
+    prompt: "Quel document manque-t-il à la femme ?"
+    options: ["Un justificatif de domicile récent", "Son ancienne carte", "Une photo d'identité", "Son acte de naissance"]
+    answer: 0
+    evidence: "celle-ci date de l'année dernière. Il faut un document de moins de trois mois"
+    explanation_vi: "Hóa đơn điện của cô đã quá cũ; cần giấy chứng minh chỗ ở dưới ba tháng."
+
+  - id: li-b1-0153
+    level: B1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m1, text: "Mamie, tu n'as pas vu mes photos ? Je te montre encore une fois comment ça marche ?"}
+      - {voice: f2, text: "Je sais très bien m'en servir, mais un message, ça n'a pas de voix. Quand tu m'appelles, j'entends tout de suite si tu vas bien."}
+      - {voice: m1, text: "D'accord, d'accord, je t'appellerai dimanche !"}
+    prompt: "Pourquoi la grand-mère utilise-t-elle peu sa tablette ?"
+    options: ["Elle ne sait pas s'en servir", "Elle préfère entendre la voix des gens", "Elle la trouve trop lourde", "Elle n'a pas internet"]
+    answer: 1
+    evidence: "Je sais très bien m'en servir, mais un message, ça n'a pas de voix"
+    explanation_vi: "Bà biết dùng, chỉ là bà thích nghe giọng nói hơn đọc tin nhắn."
+
+  - id: li-b1-0154
+    level: B1
+    topic: société
+    format: news
+    script:
+      - {voice: f1, text: "Fermée depuis six ans, l'école de Saint-Marsal va reprendre vie. Les habitants avaient le choix entre des logements et un lieu commun. Ils ont voté pour la deuxième solution : un cabinet médical, une petite épicerie et une salle pour les associations ouvriront en janvier. Les travaux seront faits en partie par des bénévoles."}
+    prompt: "À quoi servira l'ancienne école ?"
+    options: ["À accueillir plusieurs services", "À former des enseignants", "À loger des familles", "À exposer des œuvres d'art"]
+    answer: 0
+    evidence: "un cabinet médical, une petite épicerie et une salle pour les associations"
+    explanation_vi: "Trường cũ thành nơi gộp phòng khám, tiệm tạp hóa và phòng hội họp."
+
+  - id: li-b1-0155
+    level: B1
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour Nadia, Philippe Morel, du service formation. Vous êtes retenue pour le stage de trois jours à Bordeaux. L'entreprise prend en charge le voyage et l'hôtel, vous n'avez rien à réserver. En revanche, dites-moi simplement si vous venez, avant vendredi, parce que quelqu'un attend votre place. Merci !"}
+    prompt: "Que doit faire Nadia avant vendredi ?"
+    options: ["Envoyer son CV", "Choisir un hôtel", "Payer la formation", "Confirmer sa présence"]
+    answer: 3
+    evidence: "dites-moi simplement si vous venez, avant vendredi"
+    explanation_vi: "Công ty lo chi phí và khách sạn; Nadia chỉ cần báo có tham dự hay không."

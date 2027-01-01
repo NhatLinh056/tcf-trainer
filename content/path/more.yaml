@@ -1,0 +1,51 @@
+# Units added after the core path.
+kind: path
+items:
+  - id: unit-b1-13
+    level: B1
+    order: 13
+    title_vi: "Hai đại từ trong một câu: le lui, me le, y en"
+    grammar_note_ids: [gn-doubles-pronoms]
+    theme: relations
+  - id: unit-b1-14
+    level: B1
+    order: 14
+    title_vi: "Nguyên nhân, hệ quả, mục đích"
+    grammar_note_ids: [gn-cause-but]
+    theme: médias
+  - id: unit-b2-09
+    level: B2
+    order: 9
+    title_vi: "Thời gian: futur antérieur, avant que, après que"
+    grammar_note_ids: [gn-b2-temps-anteriorite]
+    theme: administration
+  - id: unit-b2-10
+    level: B2
+    order: 10
+    title_vi: "Nêu ý kiến: indicatif hay subjonctif"
+    grammar_note_ids: [gn-b2-opinion-mode]
+    theme: consommation
+  - id: unit-c1-05
+    level: C1
+    order: 5
+    title_vi: "Subjonctif trong mệnh đề quan hệ"
+    grammar_note_ids: [gn-c1-subjonctif-relative]
+    theme: travail
+  - id: unit-c1-06
+    level: C1
+    order: 6
+    title_vi: "Nhượng bộ và giả thiết: quel que, pour peu que"
+    grammar_note_ids: [gn-c1-concession-hypothese]
+    theme: technologie
+  - id: unit-c1-07
+    level: C1
+    order: 7
+    title_vi: "Đọc các thì văn học: passé simple, passé antérieur"
+    grammar_note_ids: [gn-c1-temps-litteraires]
+    theme: études
+  - id: unit-c1-08
+    level: C1
+    order: 8
+    title_vi: "Nhấn mạnh và so sánh: ce dont, plus… moins…"
+    grammar_note_ids: [gn-c1-mise-en-relief]
+    theme: consommation

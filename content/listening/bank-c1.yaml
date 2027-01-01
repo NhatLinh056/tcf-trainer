@@ -1,0 +1,303 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: listening
+items:
+  - id: li-c1-0051
+    level: C1
+    topic: travail
+    format: interview
+    script:
+      - {voice: m1, text: "« Trouvez un travail que vous aimez. » Vous voyez dans ce conseil quelque chose de suspect ?"}
+      - {voice: f2, text: "Qu'on aime son travail, je ne trouve rien à y redire, j'ai cette chance. Ce qui m'alerte, c'est l'usage qu'on en fait. Aux infirmières, aux artistes, aux enseignants, on répond volontiers que leur vocation n'a pas de prix. C'est commode : l'amour du métier devient alors une monnaie dont on paie les gens, et quiconque réclame son dû passe pour tiède."}
+    prompt: "Quelle thèse la philosophe défend-elle ?"
+    options: ["Il faudrait renoncer à aimer son travail", "Les salariés passionnés sont mieux rémunérés", "La passion garantit la réussite professionnelle", "Le goût du métier peut servir à exploiter"]
+    answer: 3
+    evidence: "l'amour du métier devient alors une monnaie dont on paie les gens"
+    explanation_vi: "Bà không chống việc yêu nghề; bà phê phán việc dùng tình yêu nghề thay cho lương."
+
+  - id: li-c1-0052
+    level: C1
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m2, text: "La reconnaissance faciale à l'aéroport ? Je ne vois pas où est le mal : personne n'y est obligé, et les images sont effacées le soir même."}
+      - {voice: f1, text: "Admettons pour les images. Mais l'autre file, tu l'as vue ? Un seul guichet ouvert sur huit. Un refus qui vous condamne à une heure de queue, tu appelles ça un choix ?"}
+      - {voice: m2, text: "Vu sous cet angle..."}
+    prompt: "Quelle objection la femme formule-t-elle ?"
+    options: ["Le dispositif est trop coûteux", "Les données sont mal protégées", "La technologie manque de précision", "Le consentement n'est qu'apparent"]
+    answer: 3
+    evidence: "Un refus qui vous condamne à une heure de queue, tu appelles ça un choix ?"
+    explanation_vi: "Từ chối thì phải xếp hàng cả giờ, nên \"tự nguyện\" chỉ là hình thức."
+
+  - id: li-c1-0053
+    level: C1
+    topic: études
+    format: interview
+    script:
+      - {voice: f2, text: "Vous lisez chaque année des centaines de lettres de motivation de lycéens. Que vous apprennent-elles ?"}
+      - {voice: m1, text: "Qu'ils ont tous rêvé de la même filière depuis l'enfance, ce qui est statistiquement peu plausible ! Je ne leur en veux pas, ils nous servent ce que nous réclamons. On exige d'eux un projet à l'âge où l'on devrait pouvoir se tromper. J'ai moi-même changé trois fois de voie ; avec les procédures actuelles, mon dossier serait écarté."}
+    prompt: "Que regrette l'universitaire ?"
+    options: ["L'augmentation des frais d'inscription", "Le niveau insuffisant des bacheliers", "Le désintérêt pour les sciences", "La disparition du droit à l'hésitation"]
+    answer: 3
+    evidence: "On exige d'eux un projet à l'âge où l'on devrait pouvoir se tromper"
+    explanation_vi: "Ông tiếc rằng sinh viên phải có kế hoạch rõ ràng, không còn được phép thử và sai."
+
+  - id: li-c1-0054
+    level: C1
+    topic: société
+    format: interview
+    script:
+      - {voice: f1, text: "Votre livre a froissé quelques amateurs de folklore."}
+      - {voice: m2, text: "Ce n'était pas mon intention, j'assiste moi-même à ces fêtes avec plaisir. Seulement, quand on ouvre les archives, on découvre que telle coutume « immémoriale » remonte à un syndicat d'initiative des années trente, soucieux de remplir les hôtels. Cela ne la rend pas méprisable. Mais l'invoquer pour interdire tout changement, voilà qui ne manque pas de sel."}
+    prompt: "Pourquoi l'historien se méfie-t-il du mot « tradition » ?"
+    options: ["On la croit souvent plus ancienne qu'elle n'est", "Elle est ignorée des jeunes", "Elle freine l'activité économique", "Elle divise les générations"]
+    answer: 0
+    evidence: "telle coutume « immémoriale » remonte à un syndicat d'initiative des années trente"
+    explanation_vi: "Nhiều \"truyền thống lâu đời\" thực ra được đặt ra gần đây để hút khách du lịch."
+
+  - id: li-c1-0055
+    level: C1
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m1, text: "Éteindre la lumière, refuser un sac en plastique... Vous n'y croyez plus ?"}
+      - {voice: f1, text: "Je le fais, et je vous encourage à le faire. Ce que je conteste, c'est la place que ces gestes occupent dans le débat. Ils ont l'immense mérite, pour certains industriels, de transformer une question politique en affaire de savoir-vivre. À force de compter nos gobelets, on oublie de demander qui les fabrique."}
+    prompt: "Que pense l'économiste des petits gestes écologiques ?"
+    options: ["Ils sont totalement inutiles", "Ils détournent des vraies responsabilités", "Ils devraient être rendus obligatoires", "Ils coûtent trop cher aux ménages"]
+    answer: 1
+    evidence: "À force de compter nos gobelets, on oublie de demander qui les fabrique"
+    explanation_vi: "Bà vẫn làm những việc nhỏ, nhưng chúng khiến ta quên trách nhiệm của nhà sản xuất."
+
+  - id: li-c1-0056
+    level: C1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Enfin un documentaire honnête ! On y entend même les adversaires du projet."}
+      - {voice: m1, text: "On les entend, oui. As-tu chronométré ? Le promoteur parle vingt minutes, dans un fauteuil, avec vue sur la mer. Ceux qui le contredisent ont droit à quarante secondes, et à contre-jour."}
+      - {voice: f2, text: "Tu vois le mal partout."}
+      - {voice: m1, text: "Non, je regarde le montage."}
+    prompt: "Que sous-entend l'homme à propos du documentaire ?"
+    options: ["Le sujet n'intéresse personne", "Les images sont de mauvaise qualité", "Le réalisateur a orienté le propos", "Les témoins ont été payés"]
+    answer: 2
+    evidence: "Ceux qui le contredisent ont droit à quarante secondes, et à contre-jour"
+    explanation_vi: "Người phản đối chỉ được 40 giây và bị quay ngược sáng: cách dựng phim thiên vị."
+
+  - id: li-c1-0057
+    level: C1
+    topic: santé
+    format: interview
+    script:
+      - {voice: m2, text: "On parle enfin librement de santé mentale. Vous devez vous en réjouir ?"}
+      - {voice: f2, text: "Sans réserve, j'ai connu l'époque où l'on venait me voir en cachette. Cela dit, nous avons tant lutté contre la honte que nous voilà tentés de tout nommer. Un chagrin d'amour devient un traumatisme, un trac une phobie. Or un deuil ne se soigne pas, il se traverse. Et pendant ce temps, mes patients les plus atteints attendent six mois un rendez-vous."}
+    prompt: "Quelle nuance la psychiatre apporte-t-elle ?"
+    options: ["Toute tristesse n'est pas une maladie", "Les jeunes consultent trop tard", "Les traitements sont souvent dangereux", "La souffrance psychique est exagérée"]
+    answer: 0
+    evidence: "nous avons tant lutté contre la honte que nous voilà tentés de tout nommer"
+    explanation_vi: "Bà mừng vì người ta dám nói ra, nhưng cảnh báo đừng gọi mọi nỗi buồn là bệnh."
+
+  - id: li-c1-0058
+    level: C1
+    topic: ville
+    format: news
+    script:
+      - {voice: f1, text: "Retirés au fil des rénovations, parfois pour décourager les attroupements, les bancs se font rares. L'économie paraît dérisoire ; ses effets le sont moins. D'après une étude menée dans six agglomérations, au-delà de trois cents mètres sans pause possible, un octogénaire sur trois renonce à sortir. Les auteurs invitent les élus à considérer le banc non comme un ornement, mais comme un équipement de santé."}
+    prompt: "Que révèle l'étude sur les bancs publics ?"
+    options: ["Leur nombre a doublé en vingt ans", "Leur absence pénalise surtout les plus âgés", "Ils favorisent les incivilités", "Ils sont trop chers à entretenir"]
+    answer: 1
+    evidence: "au-delà de trois cents mètres sans pause possible, un octogénaire sur trois renonce à sortir"
+    explanation_vi: "Thiếu ghế nghỉ khiến một phần ba người trên 80 tuổi không ra khỏi nhà nữa."
+
+  - id: li-c1-0059
+    level: C1
+    topic: sciences
+    format: interview
+    script:
+      - {voice: m1, text: "Dix ans à étudier le chant d'un grillon. Comprenez-vous que le contribuable s'interroge ?"}
+      - {voice: f1, text: "Il en a parfaitement le droit, et je lui dois une réponse. Je pourrais lui promettre des applications, mais ce serait inventer. Je préfère lui rappeler un précédent : Personne n'a financé l'étude des méduses en songeant à l'imagerie médicale. Elle leur doit pourtant une de ses plus belles avancées. Je ne dis pas que mon grillon en fera autant ; je dis qu'on ne peut pas le savoir d'avance."}
+    prompt: "Que répond la chercheuse à ceux qui jugent ses travaux inutiles ?"
+    options: ["La science n'a de comptes à rendre à personne", "Ses collègues font des travaux plus futiles", "L'utilité se révèle parfois après coup", "Ses travaux rapporteront bientôt de l'argent"]
+    answer: 2
+    evidence: "Personne n'a financé l'étude des méduses en songeant à l'imagerie médicale"
+    explanation_vi: "Nghiên cứu sứa từng bị coi là vô ích nhưng về sau giúp ích cho y học."
+
+  - id: li-c1-0060
+    level: C1
+    topic: consommation
+    format: interview
+    script:
+      - {voice: f2, text: "L'occasion, c'était la nécessité. C'est devenu un style. Que s'est-il passé ?"}
+      - {voice: m2, text: "Pour beaucoup, rassurez-vous, cela reste une nécessité. Mais dans les milieux aisés, où tout le monde peut s'offrir la même veste neuve, la trouvaille unique vous classe mieux que la marque. On y met du temps, du flair, une anecdote. Quant à la sobriété, nos chiffres sont cruels : ceux qui revendent le plus sont aussi ceux qui rachètent le plus de neuf."}
+    prompt: "Comment le sociologue explique-t-il le succès des objets d'occasion ?"
+    options: ["Ils distinguent ceux qui les achètent", "Ils réduisent vraiment la consommation", "Ils sont imposés par la crise", "Ils sont de meilleure qualité"]
+    answer: 0
+    evidence: "la trouvaille unique vous classe mieux que la marque"
+    explanation_vi: "Với giới khá giả, món đồ cũ độc nhất thể hiện đẳng cấp hơn cả thương hiệu."
+
+  - id: li-c1-0061
+    level: C1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, tu regrettes le redoublement, maintenant ?"}
+      - {voice: f2, text: "Jamais de la vie. Refaire la même année avec les mêmes difficultés, toutes les études montrent que ça ne mène nulle part. Mais on nous avait annoncé du soutien en petits groupes. On a retiré la béquille sans soigner la jambe. Résultat, mes élèves passent, et leurs lacunes avec eux."}
+    prompt: "Que pense la femme de la suppression des redoublements ?"
+    options: ["Les élèves n'en veulent pas", "C'est une réforme déjà ancienne", "Le principe est bon, les moyens manquent", "C'est une erreur de principe"]
+    answer: 2
+    evidence: "On a retiré la béquille sans soigner la jambe"
+    explanation_vi: "Hình ảnh \"bỏ nạng mà không chữa chân\": bỏ lưu ban là đúng nhưng thiếu hỗ trợ đi kèm."
+
+  - id: li-c1-0062
+    level: C1
+    topic: travail
+    format: news
+    script:
+      - {voice: m2, text: "Plus courtes, plus nombreuses, plus peuplées : tel est le portrait que dresse un cabinet indépendant des réunions en visioconférence. En cinq ans, leur nombre a presque triplé dans les entreprises étudiées. On aurait pu espérer des choix plus rapides ; le délai moyen pour trancher, lui, n'a pas bougé d'un jour. Les auteurs y voient moins un défaut de l'outil que le signe d'une responsabilité diluée."}
+    prompt: "Que montre le rapport sur les réunions à distance ?"
+    options: ["Elles multiplient les échanges sans accélérer les décisions", "Elles réduisent la fatigue des équipes", "Elles ont entièrement remplacé les réunions en salle", "Elles favorisent la prise de parole des femmes"]
+    answer: 0
+    evidence: "le délai moyen pour trancher, lui, n'a pas bougé d'un jour"
+    explanation_vi: "Số cuộc họp tăng mạnh nhưng thời gian để ra quyết định không hề giảm."
+
+  - id: li-c1-0063
+    level: C1
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f1, text: "Votre métier est annoncé mort tous les six mois. Cela finit par vous atteindre ?"}
+      - {voice: m1, text: "Mes tarifs, oui, hélas. Mais pour le reste, je vais vous surprendre, ces logiciels me rendent service. Depuis qu'une machine fournit le correct, on voit mieux ce qui sépare le correct du juste. Une plaisanterie, un silence, une politesse un peu froide : là, mes clients m'appellent. Ils m'appellent parfois trop tard, j'en conviens."}
+    prompt: "Pourquoi le traducteur n'est-il pas hostile aux logiciels de traduction ?"
+    options: ["Ils sont réservés aux textes techniques", "Ils révèlent la valeur de son travail", "Ils lui font gagner de l'argent", "Ils traduisent désormais parfaitement"]
+    answer: 1
+    evidence: "Depuis qu'une machine fournit le correct, on voit mieux ce qui sépare le correct du juste"
+    explanation_vi: "Máy dịch \"đúng\", nhờ đó người ta thấy rõ giá trị của bản dịch \"trúng\"."
+
+  - id: li-c1-0064
+    level: C1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f2, text: "Ce milliardaire qui inaugure son foyer pour sans-abri devant douze caméras... C'est indécent !"}
+      - {voice: m2, text: "Ça me hérisse autant que toi. Cela étant, il y a soixante lits de plus cet hiver. Je préfère un toit donné par vanité à une indifférence de bon goût. Ce qui me gêne davantage, c'est qu'on en soit réduit à espérer les lubies d'un seul homme."}
+    prompt: "Quelle est l'attitude de l'homme envers la charité médiatisée ?"
+    options: ["Il en fait lui-même la promotion", "Il la condamne sans appel", "Il la juge sans importance", "Il l'admet malgré ses réserves"]
+    answer: 3
+    evidence: "Je préfère un toit donné par vanité à une indifférence de bon goût"
+    explanation_vi: "Ông khó chịu với việc khoe khoang nhưng vẫn cho rằng có giúp còn hơn không."
+
+  - id: li-c1-0065
+    level: C1
+    topic: environnement
+    format: news
+    script:
+      - {voice: f2, text: "Classée l'an dernier parmi les dernières rivières sauvages du pays, la Vèbre n'a jamais reçu autant de visiteurs. Ses rives se creusent, les oiseaux désertent les bancs de sable. C'est tout le paradoxe : le label censé la préserver l'expose désormais à la foule. La commune songe à instaurer un quota, au risque de réserver à quelques-uns ce qu'elle voulait sauver pour tous."}
+    prompt: "Quel paradoxe l'article sur la rivière souligne-t-il ?"
+    options: ["Les habitants refusent la protection", "La protection du site attire trop de monde", "Le poisson a disparu malgré les travaux", "La rivière est plus polluée qu'avant"]
+    answer: 1
+    evidence: "le label censé la préserver l'expose désormais à la foule"
+    explanation_vi: "Nhãn bảo vệ khiến dòng sông nổi tiếng và bị đám đông làm hại."
+
+  - id: li-c1-0066
+    level: C1
+    topic: culture
+    format: interview
+    script:
+      - {voice: f1, text: "Extraits courts, présentateur, écrans géants : vous refusez ces formules. Par élitisme ?"}
+      - {voice: m1, text: "C'est tout le contraire. On abrège, on commente, on s'excuse presque de la musique avant de la jouer, comme si les gens n'étaient pas de taille. L'hiver dernier, nous avons donné une symphonie entière dans un gymnase, sans un mot d'explication. Un silence pareil, je ne l'ai jamais obtenu dans les salles dorées. Baissez le prix des places, pas la musique."}
+    prompt: "Que reproche le chef d'orchestre aux concerts « accessibles » ?"
+    options: ["Ils coûtent trop cher", "Ils durent trop longtemps", "Ils sous-estiment le public", "Ils fatiguent les musiciens"]
+    answer: 2
+    evidence: "on s'excuse presque de la musique avant de la jouer"
+    explanation_vi: "Người ta rút ngắn, giải thích quá nhiều như thể khán giả không đủ sức nghe."
+
+  - id: li-c1-0067
+    level: C1
+    topic: administration
+    format: interview
+    script:
+      - {voice: m2, text: "Moins de formulaires, tout en ligne en dix minutes : l'administration se simplifie, non ?"}
+      - {voice: f2, text: "Elle se simplifie la vie, assurément. Mais regardez qui accomplit les tâches d'autrefois. C'est vous qui scannez, qui saisissez, qui corrigez, et qui portez la responsabilité de l'erreur. La complexité n'a pas disparu, elle a changé de côté du guichet. Pour un cadre à l'aise avec l'écrit, c'est un progrès. Pour d'autres, c'est un droit auquel on finit par renoncer."}
+    prompt: "Quel effet pervers de la simplification la juriste dénonce-t-elle ?"
+    options: ["Les lois deviennent contradictoires", "Les délais s'allongent", "Les agents perdent leur emploi", "Le travail est reporté sur l'usager"]
+    answer: 3
+    evidence: "C'est vous qui scannez, qui saisissez, qui corrigez"
+    explanation_vi: "Hành chính \"đơn giản hóa\" bằng cách chuyển việc nhập liệu sang người dân."
+
+  - id: li-c1-0068
+    level: C1
+    topic: consommation
+    format: news
+    script:
+      - {voice: f1, text: "Bio, local, équitable, sans ceci, riche en cela : jamais un paquet de biscuits n'a été aussi bavard. Une équipe de chercheurs a filmé le regard de trois cents clients devant un rayon. Verdict : au-delà de quatre logos, le client cesse de les regarder, et se rabat sur le prix ou la couleur de l'emballage. Les industriels réclament un label supplémentaire pour y voir plus clair."}
+    prompt: "Quelle conclusion l'étude sur les étiquettes tire-t-elle ?"
+    options: ["Les produits étiquetés se vendent moins bien", "Les étiquettes contiennent souvent des erreurs", "Les consommateurs lisent tout attentivement", "Trop d'informations nuit au choix"]
+    answer: 3
+    evidence: "au-delà de quatre logos, le client cesse de les regarder"
+    explanation_vi: "Nhiều hơn bốn biểu tượng thì người mua không nhìn nữa: quá tải thông tin."
+
+  - id: li-c1-0069
+    level: C1
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Regarde, grâce à mes points, j'ai eu six euros de remise !"}
+      - {voice: f2, text: "Félicitations. Et ce troisième flacon de lessive, c'est pour quoi faire ?"}
+      - {voice: m2, text: "Il m'en fallait un de plus pour atteindre le palier."}
+      - {voice: f2, text: "C'est bien ce que je pensais. Pour économiser six euros, tu en as dépensé quarante. Ce n'est pas ta fidélité qu'on récompense, c'est ton goût du jeu."}
+    prompt: "Que reproche la femme au programme de fidélité ?"
+    options: ["Il pousse à dépenser davantage", "Il est réservé aux clients aisés", "Il change constamment de règles", "Il ne fonctionne pas dans tous les magasins"]
+    answer: 0
+    evidence: "Pour économiser six euros, tu en as dépensé quarante"
+    explanation_vi: "Muốn được giảm 6 euro, anh đã mua thêm 40 euro không cần thiết."
+
+  - id: li-c1-0070
+    level: C1
+    topic: consommation
+    format: interview
+    script:
+      - {voice: m1, text: "« J'ai lu et j'accepte. » Serait-ce le plus grand mensonge de notre époque ?"}
+      - {voice: f1, text: "Le plus répandu, à coup sûr. Tout le monde sait que personne ne lit, et chacun fait semblant du contraire, y compris le juge. Je ne plaide pas pour qu'on abolisse ces textes, il faut bien fixer des règles. Mais qu'on cesse d'y glisser, à la page trente, ce qu'on n'oserait pas annoncer à la caisse."}
+    prompt: "Comment l'avocate juge-t-elle les conditions générales de vente ?"
+    options: ["Elles protègent efficacement les acheteurs", "Elles devraient être supprimées", "Elles sont rédigées par des amateurs", "Leur acceptation est une fiction commode"]
+    answer: 3
+    evidence: "Tout le monde sait que personne ne lit, et chacun fait semblant du contraire"
+    explanation_vi: "Việc \"đã đọc và đồng ý\" chỉ là hình thức mà ai cũng giả vờ tin."
+
+  - id: li-c1-0071
+    level: C1
+    topic: études
+    format: interview
+    script:
+      - {voice: f2, text: "Votre université a gagné vingt places cette année. Vous débouchez le champagne ?"}
+      - {voice: f1, text: "J'ai fait bonne figure devant la presse. Entre nous, nous n'avons pas mieux enseigné : deux laboratoires ont fusionné, voilà tout le miracle. Je n'y crois guère, et je les consulte tous les ans. Que voulez-vous, les étudiants étrangers les lisent, les mécènes aussi. On peut contester le thermomètre ; encore faut-il avoir les moyens de s'en passer."}
+    prompt: "Que répond la directrice à ceux qui dénoncent les classements d'universités ?"
+    options: ["Ils sont totalement objectifs", "Ils sont imparfaits mais difficiles à ignorer", "Ils améliorent l'enseignement", "Ils ne concernent pas son établissement"]
+    answer: 1
+    evidence: "Je n'y crois guère, et je les consulte tous les ans"
+    explanation_vi: "Bà không tin lắm nhưng vẫn phải xem vì sinh viên và nhà tài trợ quan tâm."
+
+  - id: li-c1-0072
+    level: C1
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, mon article ? Franchement."}
+      - {voice: m2, text: "Sur le fond, rien à redire, c'est solide. Mais « l'épistémè de la médiation scolaire »... Tu parles de profs qui expliquent, non ?"}
+      - {voice: m1, text: "Il faut bien se faire prendre au sérieux."}
+      - {voice: m2, text: "Par qui ? Si c'est pour n'être compris que de nous deux, autant te téléphoner."}
+    prompt: "Quel reproche l'homme adresse-t-il à son collègue ?"
+    options: ["De publier trop rarement", "De copier d'autres auteurs", "D'écrire pour impressionner", "De manquer de connaissances"]
+    answer: 2
+    evidence: "Si c'est pour n'être compris que de nous deux, autant te téléphoner"
+    explanation_vi: "Bài viết quá khó hiểu, chỉ để khoe; ông mỉa: thà gọi điện còn hơn."
+
+  - id: li-c1-0073
+    level: C1
+    topic: études
+    format: news
+    script:
+      - {voice: m1, text: "Faire travailler des collégiens par des lycéens : l'idée n'a rien de neuf, mais on en mesure enfin les effets. Dans les quarante établissements suivis, les plus jeunes ont progressé, comme on l'espérait. Plus inattendu, les tuteurs eux-mêmes ont vu leurs résultats grimper, en particulier les moins brillants d'entre eux. Expliquer une règle à autrui obligerait, selon les auteurs, à découvrir qu'on ne l'avait pas comprise."}
+    prompt: "Quel est l'effet du dispositif de tutorat ?"
+    options: ["Il profite aussi aux tuteurs", "Il creuse les écarts entre élèves", "Il est abandonné faute de volontaires", "Il remplace peu à peu les professeurs"]
+    answer: 0
+    evidence: "les tuteurs eux-mêmes ont vu leurs résultats grimper"
+    explanation_vi: "Bất ngờ là chính người kèm cũng tiến bộ."

@@ -1,0 +1,182 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: dictation
+items:
+  - id: di-b1-0029
+    level: B1
+    topic: logement
+    title: "Une fuite dans la cuisine"
+    voice: f1
+    sentences:
+      - "Hier soir, j'ai trouvé de l'eau sous l'évier de la cuisine."
+      - "J'ai tout de suite fermé le robinet principal."
+      - "Le plombier est venu ce matin et il a changé un vieux tuyau."
+      - "Heureusement, l'assurance paiera une partie des réparations."
+      - "La prochaine fois, je vérifierai les tuyaux avant l'hiver."
+
+  - id: di-b1-0030
+    level: B1
+    topic: travail
+    title: "Mon premier jour"
+    voice: m2
+    sentences:
+      - "Je suis arrivé un quart d'heure en avance parce que j'étais nerveux."
+      - "Ma responsable m'a présenté à toute l'équipe."
+      - "J'ai oublié la moitié des prénoms, mais tout le monde a été patient."
+      - "À midi, mes collègues m'ont invité à déjeuner avec eux."
+      - "Le soir, j'étais fatigué mais vraiment content."
+
+  - id: di-b1-0031
+    level: B1
+    topic: santé
+    title: "Arrêter de fumer"
+    voice: f2
+    sentences:
+      - "Mon oncle a fumé pendant plus de vingt ans."
+      - "Un jour, il n'a pas réussi à monter trois étages sans s'arrêter."
+      - "Il a demandé de l'aide à son médecin et à sa famille."
+      - "Les premières semaines ont été les plus difficiles."
+      - "Aujourd'hui, il court cinq kilomètres tous les dimanches."
+
+  - id: di-b1-0032
+    level: B1
+    topic: transports
+    title: "Le covoiturage"
+    voice: m1
+    sentences:
+      - "Chaque matin, je partage ma voiture avec deux voisins."
+      - "Nous conduisons chacun notre tour, une semaine sur trois."
+      - "Cela nous permet de dépenser moins d'argent en essence."
+      - "Il faut seulement que tout le monde soit à l'heure."
+      - "Depuis que nous voyageons ensemble, nous sommes devenus amis."
+
+  - id: di-b1-0033
+    level: B1
+    topic: études
+    title: "Un mois à Montréal"
+    voice: f1
+    sentences:
+      - "L'été dernier, je suis partie un mois à Montréal pour étudier."
+      - "Je logeais chez une dame qui ne parlait que français."
+      - "Au début, je ne comprenais pas bien son accent."
+      - "Après deux semaines, nous riions ensemble au petit-déjeuner."
+      - "Je voudrais y retourner quand j'aurai fini mes études."
+
+  - id: di-b1-0034
+    level: B1
+    topic: environnement
+    title: "Le jardin du quartier"
+    voice: m2
+    sentences:
+      - "Derrière notre immeuble, il y avait un terrain abandonné."
+      - "Les habitants ont demandé à la mairie la permission d'y planter des légumes."
+      - "Chaque famille s'occupe maintenant d'une petite parcelle."
+      - "Ceux qui ont trop de tomates les donnent aux autres."
+      - "C'est devenu l'endroit où l'on se rencontre le soir."
+
+  - id: di-b1-0035
+    level: B1
+    topic: médias
+    title: "Une semaine sans écran"
+    voice: f2
+    sentences:
+      - "La semaine dernière, j'ai décidé de ne pas regarder mon téléphone le soir."
+      - "Le premier jour, je ne savais pas quoi faire de mes mains."
+      - "Ensuite, j'ai lu deux romans que j'avais achetés il y a longtemps."
+      - "Je me suis aussi endormie beaucoup plus facilement."
+      - "Je ne veux pas tout arrêter, mais je vais continuer le dimanche."
+
+  - id: di-b1-0036
+    level: B1
+    topic: administration
+    title: "Refaire son passeport"
+    voice: m1
+    sentences:
+      - "Mon passeport sera périmé dans deux mois."
+      - "Pour le renouveler, il faut d'abord remplir une demande en ligne."
+      - "Ensuite, on prend rendez-vous dans une mairie équipée."
+      - "J'ai dû apporter une photo récente et un justificatif de domicile."
+      - "On m'a dit que je recevrais un message quand il serait prêt."
+
+  - id: di-b1-0037
+    level: B1
+    topic: consommation
+    title: "Le marché aux puces"
+    voice: f1
+    sentences:
+      - "Le premier dimanche du mois, il y a un marché aux puces près de chez moi."
+      - "On y trouve des meubles, des livres et des vêtements anciens."
+      - "Il vaut mieux arriver tôt si l'on cherche quelque chose de précis."
+      - "J'y ai acheté une lampe que je n'aurais jamais trouvée en magasin."
+      - "Le vendeur a accepté de baisser un peu le prix."
+
+  - id: di-b1-0038
+    level: B1
+    topic: relations
+    title: "Une vieille amie"
+    voice: f2
+    sentences:
+      - "J'ai rencontré Claire à l'école quand nous avions six ans."
+      - "Nous nous sommes perdues de vue après le lycée."
+      - "L'année dernière, elle m'a écrit un message sans prévenir."
+      - "Nous nous sommes retrouvées dans un café et nous avons parlé pendant quatre heures."
+      - "C'était comme si nous nous étions vues la veille."
+
+  - id: di-b1-0039
+    level: B1
+    topic: alimentation
+    title: "La soupe de ma grand-mère"
+    voice: m2
+    sentences:
+      - "Ma grand-mère prépare une soupe que personne ne sait refaire."
+      - "Je lui ai demandé la recette plusieurs fois."
+      - "Elle répond toujours qu'elle met un peu de tout, selon les saisons."
+      - "Alors, samedi, je l'ai filmée pendant qu'elle cuisinait."
+      - "Son secret, c'est une pomme de terre écrasée à la fin."
+
+  - id: di-b1-0040
+    level: B1
+    topic: voyage
+    title: "La valise perdue"
+    voice: m1
+    sentences:
+      - "En arrivant à Lisbonne, j'ai attendu ma valise pendant une heure."
+      - "Toutes les autres étaient passées, sauf la mienne."
+      - "L'employée m'a demandé de décrire sa couleur et sa taille."
+      - "J'ai dû acheter une chemise et une brosse à dents."
+      - "Deux jours plus tard, on me l'a livrée à l'hôtel."
+
+  - id: di-b1-0041
+    level: B1
+    topic: loisirs
+    title: "La chorale"
+    voice: f1
+    sentences:
+      - "Tous les jeudis soir, je chante dans une chorale."
+      - "Nous sommes une trentaine et nous avons entre vingt et quatre-vingts ans."
+      - "Il n'est pas nécessaire de savoir lire la musique."
+      - "Le chef nous apprend les chansons en les répétant phrase par phrase."
+      - "Au mois de juin, nous donnerons un concert dans l'église."
+
+  - id: di-b1-0042
+    level: B1
+    topic: société
+    title: "Un coup de main"
+    voice: m2
+    sentences:
+      - "Madame Lopez habite seule au quatrième étage sans ascenseur."
+      - "Depuis son opération, elle ne peut plus porter ses courses."
+      - "Les voisins se sont organisés pour l'aider à tour de rôle."
+      - "En échange, elle garde parfois les enfants après l'école."
+      - "Tout le monde y gagne, et l'immeuble est plus vivant."
+
+  - id: di-b1-0043
+    level: B1
+    topic: technologie
+    title: "Un mot de passe oublié"
+    voice: f2
+    sentences:
+      - "Ce matin, je n'ai pas réussi à ouvrir ma boîte mail."
+      - "J'avais changé mon mot de passe la veille et je ne l'avais pas noté."
+      - "Après trois essais, mon compte a été bloqué."
+      - "J'ai reçu un code sur mon téléphone pour en créer un nouveau."
+      - "Cette fois, je l'ai enregistré dans un endroit sûr."
