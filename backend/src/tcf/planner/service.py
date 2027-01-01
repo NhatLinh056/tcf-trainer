@@ -4,7 +4,8 @@ The plan for a day is generated on first request and stored, so it stays the
 same all day. Progress (``done``) is recomputed from activity rows whose ``day``
 equals the plan's day — the client's local date, never the server clock.
 
-About 70 % of each section comes from the current unit of the learning path;
+About 70 % of each section comes from the current unit of the learning path (its
+grammar points and theme, at the learner's own level in that skill);
 the rest is adaptive: items the learner should get right about 70 % of the
 time, weak and little-practised topics first, failed items again after 2 and
 then 7 days.
@@ -12,6 +13,7 @@ then 7 days.
 
 import math
 import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, Literal
@@ -29,7 +31,7 @@ from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import get_rating
 from tcf.profile.service import get_profile
-from tcf.rating import LEVEL_RATING, START_RATING, expected
+from tcf.rating import LEVEL_RATING, START_RATING, expected, level_for
 from tcf.sources.lexicon import LEVELS
 from tcf.vocab.models import VocabCard, VocabReview
 from tcf.vocab.router import pick_new_entries
@@ -50,6 +52,7 @@ WINDOW_BELOW, WINDOW_ABOVE, WIDEN_STEP, MAX_WIDEN = 75, 100, 100, 3
 UNIT_SHARE = 0.70
 TARGET_SUCCESS = 0.70
 EXPLORE_BELOW = 5  # topic attempts under which a topic gets an exploration bonus
+REVIEW_DAYS = 7  # an item answered right may come back after a week, once new ones run out
 RETRY_DAYS = (2, 7)  # a failed item comes back after 2 days, then 7 after a second failure
 
 
@@ -124,6 +127,7 @@ class Pick:
     item_ids: list[str] = field(default_factory=list)
     size: int = 1
     topic: str = ""
+    last_seen: date | None = None
 
 
 def _size(picks: list[Pick]) -> int:
@@ -131,29 +135,39 @@ def _size(picks: list[Pick]) -> int:
 
 
 def _choose(picks: list[Pick], needed: int, lo: float, hi: float,
-            key: dict[str, float]) -> list[Pick]:
-    """Fill ``needed`` items: near the level first, widening the window, then anything left.
-    Inside each step, picks are taken by (tier, key)."""
+            key: dict[str, float], day: date) -> list[Pick]:
+    """Fill ``needed`` items: new ones and due retries near the level, then items not seen for
+    a week, then new ones further from the level, then anything left, longest unseen first."""
     chosen: list[Pick] = []
     taken: set[str] = set()
 
-    def take(pool: list[Pick]) -> bool:
-        for pick in sorted(pool, key=lambda p: (p.tier, key[p.id])):
+    def near(pick: Pick, widen: int) -> bool:
+        return (lo - widen * WIDEN_STEP <= pick.difficulty <= hi + widen * WIDEN_STEP)
+
+    def take(pool: list[Pick], order: Callable[[Pick], Any]) -> None:
+        for pick in sorted(pool, key=order):
             if _size(chosen) >= needed:
-                return True
+                return
             if pick.id not in taken:
                 chosen.append(pick)
                 taken.add(pick.id)
-        return _size(chosen) >= needed
 
-    if needed <= 0:
-        return []
-    for widen in range(MAX_WIDEN + 1):
-        low, high = lo - widen * WIDEN_STEP, hi + widen * WIDEN_STEP
-        if take([p for p in picks if p.tier < 2 and low <= p.difficulty <= high]):
-            return chosen
-    take([p for p in picks if p.tier < 2])
-    take(picks)
+    def by_tier(pick: Pick) -> Any:
+        return pick.tier, key[pick.id]
+
+    def by_age(pick: Pick) -> Any:
+        return pick.last_seen or date.min, key[pick.id]
+
+    fresh = [p for p in picks if p.tier < 2]
+    rested = [p for p in picks if p.tier == 2 and p.last_seen is not None
+              and (day - p.last_seen).days >= REVIEW_DAYS]
+    for widen in range(2):
+        take([p for p in fresh if near(p, widen)], by_tier)
+    take([p for p in rested if near(p, 1)], by_age)
+    for widen in range(2, MAX_WIDEN + 1):
+        take([p for p in fresh if near(p, widen)], by_tier)
+    take(fresh, by_tier)
+    take(picks, by_age)
     return chosen
 
 
@@ -164,6 +178,13 @@ def _window(session: Session, section: str) -> tuple[float, float]:
     if hi < lo:
         lo = hi - (WINDOW_BELOW + WINDOW_ABOVE)
     return lo, hi
+
+
+def _practice_level(session: Session, section: str) -> str:
+    """The learner's level in a skill, between A2 (the lowest with content) and the target."""
+    top = LEVELS.index(get_profile(session).target_level)
+    own = LEVELS.index(level_for(get_rating(session, section).rating))
+    return LEVELS[max(LEVELS.index("A2"), min(own, top))]
 
 
 def _question_history(session: Session, day: date) -> dict[str, list[tuple[bool, date]]]:
@@ -205,8 +226,9 @@ def _picks(
 ) -> list[Pick]:
     if section == "dictation":
         seen = {
-            did: float(acc) for did, acc in session.execute(
-                select(DictationAttempt.dictation_id, func.avg(DictationAttempt.accuracy))
+            did: (float(acc), last) for did, acc, last in session.execute(
+                select(DictationAttempt.dictation_id, func.avg(DictationAttempt.accuracy),
+                       func.max(DictationAttempt.day))
                 .where(DictationAttempt.day <= day).group_by(DictationAttempt.dictation_id)
             )
         }
@@ -218,11 +240,13 @@ def _picks(
         picks = []
         for d in session.scalars(d_stmt):
             difficulty = float(LEVEL_RATING[d.level])
+            tier, last_seen = 0, None
             if d.id in seen:
-                difficulty += 100 * (0.9 - seen[d.id])
-            picks.append(Pick(id=d.id, difficulty=difficulty,
-                              tier=0 if d.id not in seen else (1 if seen[d.id] < 0.9 else 2),
-                              item_ids=[d.id], size=len(d.sentences)))
+                accuracy, last_seen = seen[d.id]
+                difficulty += 100 * (0.9 - accuracy)
+                tier = 1 if accuracy < 0.9 and (day - last_seen).days >= RETRY_DAYS[0] else 2
+            picks.append(Pick(id=d.id, difficulty=difficulty, tier=tier, item_ids=[d.id],
+                              size=len(d.sentences), last_seen=last_seen))
         return picks
     history = _question_history(session, day)
     bookmarked_ids = (
@@ -261,7 +285,9 @@ def _picks(
                 difficulty = sum(q.difficulty for q in questions) / len(questions)
                 picks.append(Pick(id=p.id, difficulty=difficulty, tier=tier,
                                   item_ids=[q.id for q in questions], size=len(questions),
-                                  topic=questions[0].topic))
+                                  topic=questions[0].topic,
+                                  last_seen=max((history[q.id][-1][1] for q in questions
+                                                 if q.id in history), default=None)))
         return picks
     q_stmt = select(Question).where(practice_filter(Question), Question.section == section)
     if fmt is not None and section == "listening":
@@ -272,7 +298,8 @@ def _picks(
         q_stmt = q_stmt.where(Question.topic == topic)
     return [
         Pick(id=q.id, difficulty=q.difficulty, tier=retry_tier(history.get(q.id, []), day),
-             item_ids=[q.id], topic=q.topic)
+             item_ids=[q.id], topic=q.topic,
+             last_seen=history[q.id][-1][1] if q.id in history else None)
         for q in session.scalars(q_stmt)
         if matches_status(q.id)
     ]
@@ -392,8 +419,9 @@ def select_items(
 ) -> list[str]:
     """Item ids for a section (question ids; dictation ids for dictation).
 
-    With a ``unit``, about 70 % come from the unit's pool (unseen first); the adaptive
-    selection fills the rest, and the whole gap when the unit pool is short."""
+    With a ``unit``, about 70 % come from the unit's pool, as long as it has new items or
+    retries due; the adaptive selection fills the rest. Listening, reading and dictation use
+    the learner's level in that skill, not the unit's, which follows the weakest skill."""
     exclude = exclude or set()
     picks = [
         p
@@ -409,14 +437,20 @@ def select_items(
 
     chosen: list[Pick] = []
     if unit is not None and needed > 0:
-        tiers = unit_pool_tiers(session, unit, section)  # type: ignore[arg-type]
+        level_now = _practice_level(session, window_section)
+        tiers = unit_pool_tiers(session, unit, section, level=level_now)  # type: ignore[arg-type]
+        if LEVELS.index(unit.level) > LEVELS.index(level_now):
+            # The unit is ahead of this skill: its own level comes after the learner's.
+            ahead = unit_pool_tiers(session, unit, section)  # type: ignore[arg-type]
+            tiers = {i: t + 2 for i, t in ahead.items()} | tiers
 
         def unit_tier(pick: Pick) -> int | None:
             matched = [tiers[key] for key in (pick.id, *pick.item_ids) if key in tiers]
             return min(matched) if matched else None
 
         in_unit = sorted(
-            ((p, u_tier) for p in picks if (u_tier := unit_tier(p)) is not None),
+            ((p, u_tier) for p in picks
+             if p.tier < 2 and (u_tier := unit_tier(p)) is not None),
             key=lambda pair: (pair[0].tier, pair[1], keys[pair[0].id]),
         )
         share = math.ceil(UNIT_SHARE * needed)
@@ -426,7 +460,7 @@ def select_items(
             chosen.append(pick)
     taken = {p.id for p in chosen}
     rest = [p for p in picks if p.id not in taken]
-    chosen += _choose(rest, needed - _size(chosen), lo, hi, keys)
+    chosen += _choose(rest, needed - _size(chosen), lo, hi, keys, day)
     return [i for p in chosen for i in p.item_ids]
 
 

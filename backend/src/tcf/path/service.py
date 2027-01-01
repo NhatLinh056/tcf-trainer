@@ -142,8 +142,11 @@ def pace(session: Session, day: date) -> Pace:
     return Pace(units_left, weeks_needed, weeks_left, per_week, warning)
 
 
-def _pool_tiers(session: Session, unit: Unit, section: PoolSection) -> list[tuple[str, int]]:
-    """(id, tier) for the unit's items; tier 0 is a close match, tier 1 a fallback."""
+def _pool_tiers(session: Session, unit: Unit, section: PoolSection,
+                level: str | None = None) -> list[tuple[str, int]]:
+    """(id, tier) for the unit's items; tier 0 is a close match, tier 1 a fallback.
+
+    ``level`` replaces the unit's level for listening, reading and dictation."""
     if section == "structures":
         rows = session.execute(
             select(Question.id, Question.level).where(
@@ -154,7 +157,7 @@ def _pool_tiers(session: Session, unit: Unit, section: PoolSection) -> list[tupl
                       key=lambda r: (r[1], r[0]))
     model = Dictation if section == "dictation" else Question
     query = select(model.id, model.topic).where(practice_filter(model),
-                                                model.level == unit.level)
+                                                model.level == (level or unit.level))
     if model is Question:
         query = query.where(Question.section == section)
     rows = session.execute(query).all()
@@ -162,9 +165,10 @@ def _pool_tiers(session: Session, unit: Unit, section: PoolSection) -> list[tupl
                   key=lambda r: (r[1], r[0]))
 
 
-def unit_pool_tiers(session: Session, unit: Unit, section: PoolSection) -> dict[str, int]:
+def unit_pool_tiers(session: Session, unit: Unit, section: PoolSection,
+                    level: str | None = None) -> dict[str, int]:
     """Map item id -> tier (0 close match, 1 fallback) for a unit's practice pool."""
-    return dict(_pool_tiers(session, unit, section))
+    return dict(_pool_tiers(session, unit, section, level))
 
 
 def unit_pool(session: Session, unit: Unit, section: PoolSection) -> list[str]:
