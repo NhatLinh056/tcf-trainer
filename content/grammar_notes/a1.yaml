@@ -1,0 +1,141 @@
+# Written for this project: the four grammar points of the A1 units.
+kind: grammar_notes
+items:
+  - id: gn-a1-etre-avoir
+    level: A1
+    title: "Être et avoir"
+    body_md: |
+      Hai động từ quan trọng nhất, phải thuộc lòng:
+      • être (thì, là, ở): je suis, tu es, il / elle est, nous sommes, vous êtes, ils / elles sont
+      • avoir (có): j'ai, tu as, il / elle a, nous avons, vous avez, ils / elles ont
+      Dùng être để nói tên nghề, quốc tịch, tính chất, nơi chốn: Je suis étudiant. Elle est à Paris.
+      Dùng avoir để nói mình có gì, và để nói tuổi, đói, khát, nóng, lạnh: J'ai vingt ans. J'ai faim.
+    examples:
+      - {fr: "Je suis vietnamienne et j'habite à Lyon.", vi: "Tôi là người Việt và sống ở Lyon."}
+      - {fr: "Nous avons un petit appartement.", vi: "Chúng tôi có một căn hộ nhỏ."}
+      - {fr: "Il a trente ans et il est cuisinier.", vi: "Anh ấy 30 tuổi và là đầu bếp."}
+    pitfalls_vi: |
+      • Nói tuổi bằng avoir, không dùng être: « J'ai vingt ans », không nói « Je suis vingt ans ».
+      • Nghề nghiệp sau être không có mạo từ: « Je suis médecin ».
+      • « ils sont » đọc với âm [s], « ils ont » đọc nối với âm [z].
+    quick_check:
+      - id: gn-a1-etre-avoir-qc1
+        prompt: "Ma fille ___ cinq ans."
+        options: ["est", "a", "as", "es"]
+        answer: 1
+        explanation_vi: "Nói tuổi dùng avoir: elle a cinq ans."
+      - id: gn-a1-etre-avoir-qc2
+        prompt: "Nous ___ contents d'être ici."
+        options: ["avons", "êtes", "sont", "sommes"]
+        answer: 3
+        explanation_vi: "Contents là tính từ → être: nous sommes."
+      - id: gn-a1-etre-avoir-qc3
+        prompt: "Vous ___ une question ?"
+        options: ["avez", "êtes", "avons", "ont"]
+        answer: 0
+        explanation_vi: "Có câu hỏi → avoir: vous avez."
+
+  - id: gn-a1-articles
+    level: A1
+    title: "Un, une, des / le, la, les"
+    body_md: |
+      Danh từ tiếng Pháp luôn có giống (đực hoặc cái) và thường đi với mạo từ.
+      • Chưa xác định: un (giống đực), une (giống cái), des (số nhiều). C'est un livre.
+      • Đã xác định: le (giống đực), la (giống cái), les (số nhiều). C'est le livre de Paul.
+      • Trước nguyên âm hoặc h câm, le và la thành l': l'ami, l'école, l'hôtel.
+      Sau aimer, adorer, détester luôn dùng le / la / les: J'aime la musique.
+    examples:
+      - {fr: "Il y a une banque dans la rue.", vi: "Trong phố có một ngân hàng."}
+      - {fr: "Les enfants aiment les gâteaux.", vi: "Trẻ con thích bánh ngọt."}
+      - {fr: "Je n'ai pas de stylo.", vi: "Tôi không có bút."}
+    pitfalls_vi: |
+      • Học danh từ cùng mạo từ: la table, le livre. Giống của từ không đoán theo nghĩa được.
+      • Trong câu phủ định, un / une / des thành de: « Je n'ai pas de voiture ».
+      • Với être thì giữ nguyên: « Ce n'est pas une table ».
+    quick_check:
+      - id: gn-a1-articles-qc1
+        prompt: "Je cherche ___ hôtel près de la gare."
+        options: ["une", "un", "des", "la"]
+        answer: 1
+        explanation_vi: "Hôtel là giống đực, chưa xác định → un."
+      - id: gn-a1-articles-qc2
+        prompt: "Nous adorons ___ musique."
+        options: ["une", "le", "la", "des"]
+        answer: 2
+        explanation_vi: "Sau adorer dùng mạo từ xác định; musique giống cái → la."
+      - id: gn-a1-articles-qc3
+        prompt: "Il n'y a pas ___ lait dans le café."
+        options: ["un", "le", "les", "de"]
+        answer: 3
+        explanation_vi: "Sau phủ định il n'y a pas → de."
+
+  - id: gn-a1-verbes-er
+    level: A1
+    title: "Les verbes en -er au présent"
+    body_md: |
+      Phần lớn động từ tiếng Pháp kết thúc bằng -er. Bỏ -er rồi thêm đuôi:
+      • je parle, tu parles, il / elle / on parle
+      • nous parlons, vous parlez, ils / elles parlent
+      Các đuôi -e, -es, -ent đều câm: parle, parles, parlent đọc giống nhau.
+      Phủ định: đặt ne … pas quanh động từ. Je ne parle pas italien. Trước nguyên âm, ne thành n': Je n'aime pas.
+    examples:
+      - {fr: "Nous habitons en France depuis deux ans.", vi: "Chúng tôi sống ở Pháp được hai năm."}
+      - {fr: "Tu aimes le café ?", vi: "Bạn có thích cà phê không?"}
+      - {fr: "Elle ne travaille pas le lundi.", vi: "Cô ấy không làm việc vào thứ Hai."}
+    pitfalls_vi: |
+      • Aller kết thúc bằng -er nhưng bất quy tắc: je vais, tu vas, il va.
+      • « On » chia như il / elle dù nghĩa là « chúng ta »: on mange.
+      • Nous mangeons, nous commençons: đổi chính tả để giữ cách đọc.
+    quick_check:
+      - id: gn-a1-verbes-er-qc1
+        prompt: "Tu ___ où ?"
+        options: ["habites", "habite", "habitez", "habitent"]
+        answer: 0
+        explanation_vi: "Với tu, đuôi -es: tu habites."
+      - id: gn-a1-verbes-er-qc2
+        prompt: "Mes parents ___ le train."
+        options: ["préfère", "préférez", "préfèrent", "préfères"]
+        answer: 2
+        explanation_vi: "Mes parents = ils → đuôi -ent: préfèrent."
+      - id: gn-a1-verbes-er-qc3
+        prompt: "Nous ___ le travail à huit heures."
+        options: ["commencent", "commencez", "commence", "commençons"]
+        answer: 3
+        explanation_vi: "Với nous đuôi -ons, c đổi thành ç: nous commençons."
+
+  - id: gn-a1-lieu
+    level: A1
+    title: "Dire où : à, au, en, chez"
+    body_md: |
+      Nói mình ở đâu hoặc đi đâu:
+      • Thành phố: à Paris, à Hanoï
+      • Nước giống cái (thường kết thúc bằng -e): en France, en Italie
+      • Nước giống đực: au Vietnam, au Canada; số nhiều: aux États-Unis
+      • Nơi chốn: à + le = au (au cinéma), à la banque, à l'école, à + les = aux (aux toilettes)
+      • Nhà của ai: chez Paul, chez moi, chez le médecin
+      Vị trí: sur (trên), sous (dưới), dans (trong), devant (trước), derrière (sau), à côté de (bên cạnh), entre (giữa).
+      Hỏi: Où est la gare ? Où sont les toilettes ?
+    examples:
+      - {fr: "Je vais au travail en bus.", vi: "Tôi đi làm bằng xe buýt."}
+      - {fr: "Le livre est sur la table, à côté du téléphone.", vi: "Quyển sách ở trên bàn, cạnh điện thoại."}
+      - {fr: "Ce week-end, nous sommes chez mes parents.", vi: "Cuối tuần này chúng tôi ở nhà bố mẹ tôi."}
+    pitfalls_vi: |
+      • Không nói « à le cinéma » mà nói « au cinéma ».
+      • De + le = du: « à côté du parc », nhưng « à côté de la gare ».
+      • Đi gặp người thì dùng chez: « chez le médecin », không phải « au médecin ».
+    quick_check:
+      - id: gn-a1-lieu-qc1
+        prompt: "Demain, nous allons ___ Canada."
+        options: ["en", "au", "à", "chez"]
+        answer: 1
+        explanation_vi: "Canada là tên nước giống đực → au Canada."
+      - id: gn-a1-lieu-qc2
+        prompt: "L'hôtel est à côté ___ parc."
+        options: ["de", "de la", "du", "des"]
+        answer: 2
+        explanation_vi: "De + le parc = du parc."
+      - id: gn-a1-lieu-qc3
+        prompt: "J'ai mal aux dents, je vais ___ le dentiste."
+        options: ["à", "au", "dans", "chez"]
+        answer: 3
+        explanation_vi: "Đi đến chỗ một người → chez le dentiste."

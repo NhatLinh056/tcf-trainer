@@ -181,10 +181,10 @@ def _window(session: Session, section: str) -> tuple[float, float]:
 
 
 def _practice_level(session: Session, section: str) -> str:
-    """The learner's level in a skill, between A2 (the lowest with content) and the target."""
+    """The learner's level in a skill, at most the target."""
     top = LEVELS.index(get_profile(session).target_level)
     own = LEVELS.index(level_for(get_rating(session, section).rating))
-    return LEVELS[max(LEVELS.index("A2"), min(own, top))]
+    return LEVELS[min(own, top)]
 
 
 def _question_history(session: Session, day: date) -> dict[str, list[tuple[bool, date]]]:

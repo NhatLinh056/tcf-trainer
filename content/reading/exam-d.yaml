@@ -1,0 +1,387 @@
+# Held-out mock exam, form D. Texts and questions are original.
+kind: reading
+items:
+  - id: ex-d-re-01
+    level: A1
+    split: exam
+    exam_form: D
+    topic: santé
+    format: notice
+    title: "Pharmacie du Marché"
+    text: |
+      Ouvert de 9 h à 19 h.
+      Dimanche : sonnez à la porte bleue.
+    questions:
+      - id: ex-d-re-01-q1
+        prompt: "Que faut-il faire le dimanche ?"
+        options: ["Entrer par le marché", "Téléphoner", "Sonner", "Attendre le lundi"]
+        answer: 2
+        evidence: "sonnez à la porte bleue"
+        explanation_vi: "Chủ nhật thì bấm chuông ở cửa xanh."
+
+  - id: ex-d-re-02
+    level: A1
+    split: exam
+    exam_form: D
+    topic: relations
+    format: letter
+    title: "Petit mot"
+    text: |
+      Léo,
+      Je suis chez la voisine. Ton goûter est dans la cuisine.
+      Mamie
+    questions:
+      - id: ex-d-re-02-q1
+        prompt: "Où est la grand-mère ?"
+        options: ["Chez Léo", "Chez la voisine", "Au travail", "Dans la cuisine"]
+        answer: 1
+        evidence: "Je suis chez la voisine"
+        explanation_vi: "Bà đang ở nhà hàng xóm; đồ ăn nhẹ ở trong bếp."
+
+  - id: ex-d-re-03
+    level: A1
+    split: exam
+    exam_form: D
+    topic: consommation
+    format: ad
+    title: "Marché aux livres"
+    text: |
+      Samedi, place de l'Église.
+      Un livre : 2 euros. Trois livres : 5 euros.
+    questions:
+      - id: ex-d-re-03-q1
+        prompt: "Combien coûtent trois livres ?"
+        options: ["5 euros", "6 euros", "2 euros", "3 euros"]
+        answer: 0
+        evidence: "Trois livres : 5 euros"
+        explanation_vi: "Ba quyển giá 5 euro."
+
+  - id: ex-d-re-04
+    level: A1
+    split: exam
+    exam_form: D
+    topic: transports
+    format: notice
+    title: "Parking de la gare"
+    text: |
+      Première heure gratuite.
+      Payez à la machine avant de sortir.
+    questions:
+      - id: ex-d-re-04-q1
+        prompt: "Quand faut-il payer ?"
+        options: ["En arrivant", "Avant de partir", "Après une semaine", "Le lendemain"]
+        answer: 1
+        evidence: "Payez à la machine avant de sortir"
+        explanation_vi: "Trả tiền ở máy trước khi ra."
+
+  - id: ex-d-re-05
+    level: A2
+    split: exam
+    exam_form: D
+    topic: loisirs
+    format: email
+    title: "Objet : Cours de danse"
+    text: |
+      Bonjour à tous,
+      La salle est en travaux la semaine prochaine. Le cours de mardi aura donc lieu au gymnase Pasteur, à la même heure. Apportez des chaussures propres, c'est obligatoire là-bas.
+      À mardi !
+      Nadia
+    questions:
+      - id: ex-d-re-05-q1
+        prompt: "Qu'est-ce qui change mardi ?"
+        options: ["L'heure", "Le prix", "Le professeur", "Le lieu"]
+        answer: 3
+        evidence: "Le cours de mardi aura donc lieu au gymnase Pasteur"
+        explanation_vi: "Chỉ đổi địa điểm, giờ vẫn như cũ."
+      - id: ex-d-re-05-q2
+        prompt: "Que faut-il apporter ?"
+        options: ["Des chaussures propres", "Une bouteille d'eau", "Un certificat", "Une serviette"]
+        answer: 0
+        evidence: "Apportez des chaussures propres"
+        explanation_vi: "Phòng tập bắt buộc mang giày sạch."
+
+  - id: ex-d-re-06
+    level: A2
+    split: exam
+    exam_form: D
+    topic: travail
+    format: ad
+    title: "Le café des Halles recrute"
+    text: |
+      Nous cherchons un serveur ou une serveuse pour juillet et août. Vous travaillerez du mercredi au dimanche, le soir. Pas besoin d'expérience : nous vous formons. Il faut parler un peu anglais.
+      Passez nous voir le matin avec votre CV.
+    questions:
+      - id: ex-d-re-06-q1
+        prompt: "Qu'est-ce qui est demandé aux candidats ?"
+        options: ["Avoir de l'expérience", "Habiter près du café", "Parler un peu anglais", "Travailler toute l'année"]
+        answer: 2
+        evidence: "Il faut parler un peu anglais"
+        explanation_vi: "Không cần kinh nghiệm nhưng cần biết chút tiếng Anh."
+      - id: ex-d-re-06-q2
+        prompt: "Comment faut-il répondre ?"
+        options: ["En écrivant un email", "En remplissant un formulaire", "En téléphonant le soir", "En allant au café"]
+        answer: 3
+        evidence: "Passez nous voir le matin avec votre CV"
+        explanation_vi: "Đến trực tiếp quán vào buổi sáng, mang theo CV."
+
+  - id: ex-d-re-07
+    level: A2
+    split: exam
+    exam_form: D
+    topic: logement
+    format: letter
+    title: "À nos voisins"
+    text: |
+      Chers voisins,
+      Samedi soir, nous fêtons nos dix ans de mariage. Il y aura un peu de musique jusqu'à une heure du matin. Si le bruit vous gêne, appelez-nous au 06 15 25 35 45. Et si vous êtes libres, venez boire un verre avec nous !
+      Les Dubois, 3e étage
+    questions:
+      - id: ex-d-re-07-q1
+        prompt: "Pourquoi les Dubois écrivent-ils ?"
+        options: ["Pour demander le silence", "Pour annoncer leur départ", "Pour prévenir du bruit", "Pour chercher un musicien"]
+        answer: 2
+        evidence: "Il y aura un peu de musique jusqu'à une heure du matin"
+        explanation_vi: "Họ báo trước sẽ có nhạc đến 1 giờ sáng."
+      - id: ex-d-re-07-q2
+        prompt: "Que peuvent faire les voisins samedi ?"
+        options: ["Venir à la fête", "Apporter un gâteau", "Dormir à l'hôtel", "Prêter des chaises"]
+        answer: 0
+        evidence: "venez boire un verre avec nous"
+        explanation_vi: "Gia đình mời hàng xóm rảnh thì sang chơi."
+
+  - id: ex-d-re-08
+    level: B1
+    split: exam
+    exam_form: D
+    topic: ville
+    format: article
+    title: "Un potager sur le toit"
+    text: |
+      Depuis le printemps, des tomates et des courgettes poussent sur le toit de la bibliothèque municipale. L'idée vient de trois habitantes du quartier, qui n'avaient pas de jardin. La mairie a d'abord hésité, car elle craignait que le toit ne soit pas assez solide. Après une étude rassurante, elle a donné son accord.
+      Chaque samedi, une vingtaine de bénévoles arrosent, plantent et discutent. La récolte n'est pas vendue : elle est offerte à une association qui prépare des repas pour les personnes en difficulté.
+    questions:
+      - id: ex-d-re-08-q1
+        prompt: "Pourquoi la mairie a-t-elle hésité ?"
+        options: ["Elle préférait un autre quartier.", "Elle avait peur pour le bâtiment.", "Elle manquait de bénévoles.", "Elle trouvait le projet trop cher."]
+        answer: 1
+        evidence: "elle craignait que le toit ne soit pas assez solide"
+        explanation_vi: "Thành phố sợ mái nhà không đủ chắc."
+      - id: ex-d-re-08-q2
+        prompt: "Que deviennent les légumes ?"
+        options: ["Ils sont donnés.", "Les bénévoles les emportent.", "La bibliothèque les expose.", "Ils sont vendus au marché."]
+        answer: 0
+        evidence: "elle est offerte à une association"
+        explanation_vi: "Rau được tặng cho một hội nấu ăn cho người khó khăn."
+
+  - id: ex-d-re-09
+    level: B1
+    split: exam
+    exam_form: D
+    topic: consommation
+    format: email
+    title: "Objet : Votre commande n° 4821"
+    text: |
+      Bonjour Monsieur Garnier,
+      Nous avons bien reçu votre commande du 3 mars. Malheureusement, la lampe que vous avez choisie n'est plus disponible en vert avant le mois de mai. Vous avez deux possibilités : recevoir dès cette semaine le même modèle en gris, ou annuler cet article et être remboursé sous cinq jours.
+      Le reste de votre commande est parti ce matin. Merci de nous indiquer votre choix avant vendredi. Sans réponse de votre part, l'article sera annulé automatiquement.
+      Le service clients
+    questions:
+      - id: ex-d-re-09-q1
+        prompt: "Quel est le problème avec la lampe ?"
+        options: ["Elle a été envoyée par erreur.", "Elle est arrivée cassée.", "La couleur demandée manque.", "Son prix a augmenté."]
+        answer: 2
+        evidence: "n'est plus disponible en vert avant le mois de mai"
+        explanation_vi: "Màu xanh lá hết hàng đến tháng 5."
+      - id: ex-d-re-09-q2
+        prompt: "Que se passera-t-il si M. Garnier ne répond pas ?"
+        options: ["Il recevra la lampe grise.", "Il ne recevra pas de lampe.", "Toute la commande sera bloquée.", "Il devra payer des frais."]
+        answer: 1
+        evidence: "Sans réponse de votre part, l'article sera annulé automatiquement"
+        explanation_vi: "Không trả lời thì món này bị huỷ; phần còn lại đã gửi."
+
+  - id: ex-d-re-10
+    level: B1
+    split: exam
+    exam_form: D
+    topic: santé
+    format: article
+    title: "Et si l'on dormait mieux ?"
+    text: |
+      Beaucoup de gens pensent qu'il faut se coucher tôt pour être en forme. Pour le docteur Simon, l'essentiel est ailleurs : « Ce qui compte, c'est de se lever toujours à la même heure, même le week-end. » Le corps s'habitue alors à un rythme et le sommeil vient plus facilement le soir.
+      Le médecin conseille aussi de laisser le téléphone dans une autre pièce. Quant à la sieste, il n'y est pas opposé, à condition qu'elle ne dépasse pas vingt minutes.
+    questions:
+      - id: ex-d-re-10-q1
+        prompt: "Quel est le conseil principal du docteur Simon ?"
+        options: ["Prendre un médicament léger", "Aller au lit le plus tôt possible", "Dormir davantage le week-end", "Garder une heure de lever régulière"]
+        answer: 3
+        evidence: "c'est de se lever toujours à la même heure"
+        explanation_vi: "Quan trọng nhất là luôn dậy cùng một giờ."
+      - id: ex-d-re-10-q2
+        prompt: "Que pense-t-il de la sieste ?"
+        options: ["Elle doit rester courte.", "Elle est mauvaise pour tous.", "Elle convient surtout aux enfants.", "Elle remplace une nuit de sommeil."]
+        answer: 0
+        evidence: "à condition qu'elle ne dépasse pas vingt minutes"
+        explanation_vi: "Ông đồng ý ngủ trưa nếu không quá 20 phút."
+
+  - id: ex-d-re-11
+    level: B1
+    split: exam
+    exam_form: D
+    topic: études
+    format: notice
+    title: "Bourse « Un semestre ailleurs »"
+    text: |
+      La région aide les étudiants qui partent étudier à l'étranger pendant au moins quatre mois. Le montant est de 300 euros par mois. Cette aide s'adresse aux jeunes de moins de 26 ans inscrits dans une université de la région.
+      Le dossier se remplit en ligne avant le 15 avril. Il faut y joindre une lettre de motivation et l'accord de l'université d'accueil. Au retour, chaque étudiant devra présenter son expérience dans un lycée.
+    questions:
+      - id: ex-d-re-11-q1
+        prompt: "Qui peut demander cette bourse ?"
+        options: ["Un lycéen qui part un mois", "Un salarié de 30 ans en formation", "Un étudiant de 22 ans de la région", "Un étudiant étranger d'une autre région"]
+        answer: 2
+        evidence: "jeunes de moins de 26 ans inscrits dans une université de la région"
+        explanation_vi: "Phải dưới 26 tuổi và học đại học trong vùng."
+      - id: ex-d-re-11-q2
+        prompt: "À quoi s'engage l'étudiant ?"
+        options: ["À rembourser une partie de l'aide", "À écrire un article chaque mois", "À rester un an à l'étranger", "À parler de son séjour à des lycéens"]
+        answer: 3
+        evidence: "chaque étudiant devra présenter son expérience dans un lycée"
+        explanation_vi: "Khi về, sinh viên phải kể trải nghiệm ở một trường cấp ba."
+
+  - id: ex-d-re-12
+    level: B2
+    split: exam
+    exam_form: D
+    topic: technologie
+    format: article
+    title: "Le retour du téléphone simple"
+    text: |
+      Ils ne permettent ni de regarder des vidéos ni de consulter ses courriels, et c'est précisément ce qui fait leur succès. Les ventes de téléphones dits « simples » progressent, en particulier chez les 18-25 ans, génération que l'on imaginait inséparable de ses écrans.
+      Faut-il y voir un rejet de la technologie ? Les vendeurs nuancent : la plupart des acheteurs conservent leur smartphone, qu'ils laissent à la maison le soir ou le week-end. Il s'agit moins de se déconnecter pour de bon que de reprendre la main sur son temps. Reste que les démarches administratives, les billets de train et les paiements passent de plus en plus par une application, ce qui limite l'expérience à quelques heures.
+    questions:
+      - id: ex-d-re-12-q1
+        prompt: "Comment la plupart des acheteurs utilisent-ils ce téléphone ?"
+        options: ["Pour surveiller leurs enfants", "En alternance avec un smartphone", "Uniquement pour leur travail", "Comme seul appareil au quotidien"]
+        answer: 1
+        evidence: "la plupart des acheteurs conservent leur smartphone"
+        explanation_vi: "Họ vẫn giữ smartphone và chỉ dùng máy đơn giản vào một số lúc."
+      - id: ex-d-re-12-q2
+        prompt: "Qu'est-ce qui freine cet usage ?"
+        options: ["De nombreux services exigent une application.", "Ces appareils tombent vite en panne.", "Les jeunes s'en lassent rapidement.", "Leur prix reste trop élevé."]
+        answer: 0
+        evidence: "passent de plus en plus par une application"
+        explanation_vi: "Giấy tờ, vé tàu, thanh toán ngày càng cần ứng dụng."
+
+  - id: ex-d-re-13
+    level: B2
+    split: exam
+    exam_form: D
+    topic: environnement
+    format: article
+    title: "Réparer plutôt que jeter"
+    text: |
+      Depuis l'instauration d'une aide à la réparation, le nombre d'appareils remis en état a doublé dans le département. Le principe est simple : le client paie moins, l'État verse la différence à l'artisan. Pourtant, dans son atelier, Karim Benali ne se réjouit qu'à moitié.
+      « Les clients sont là, mais pas les pièces », résume-t-il. Certains fabricants mettent des semaines à les livrer, d'autres les vendent presque au prix de l'appareil neuf. Selon lui, tant que les marques ne seront pas contraintes de fournir des pièces à un tarif raisonnable, l'aide publique ne fera que déplacer le problème.
+    questions:
+      - id: ex-d-re-13-q1
+        prompt: "Quel est l'effet de l'aide à la réparation ?"
+        options: ["Les appareils neufs coûtent moins cher.", "Les fabricants ouvrent des ateliers.", "Les artisans ont baissé leur qualité.", "Davantage d'appareils sont réparés."]
+        answer: 3
+        evidence: "le nombre d'appareils remis en état a doublé"
+        explanation_vi: "Số máy được sửa đã tăng gấp đôi."
+      - id: ex-d-re-13-q2
+        prompt: "Que souhaite Karim Benali ?"
+        options: ["Une aide plus élevée pour les clients", "Moins de concurrence entre ateliers", "Des obligations pour les fabricants", "Une formation pour les réparateurs"]
+        answer: 2
+        evidence: "tant que les marques ne seront pas contraintes de fournir des pièces"
+        explanation_vi: "Ông muốn các hãng bị buộc cung cấp linh kiện giá hợp lý."
+
+  - id: ex-d-re-14
+    level: B2
+    split: exam
+    exam_form: D
+    topic: logement
+    format: letter
+    title: "Courrier des lecteurs"
+    text: |
+      Madame, Monsieur,
+      Votre article du 12 janvier présente la colocation entre retraités et étudiants comme la solution idéale à la crise du logement. J'héberge moi-même une étudiante depuis deux ans et je ne le regrette pas un instant : nos dîners du jeudi me sont devenus précieux. Permettez-moi cependant une réserve. Vous évoquez un loyer réduit « en échange de quelques services ». Or, rien ne précise où s'arrêtent ces services. Parmi mes connaissances, plusieurs jeunes se sont retrouvés à faire les courses, le ménage et même les soins d'une personne dépendante. Sans contrat clair, une belle idée peut vite tourner à l'exploitation.
+      Hélène Vasseur
+    questions:
+      - id: ex-d-re-14-q1
+        prompt: "Quel est le but principal de cette lettre ?"
+        options: ["Raconter une mauvaise expérience personnelle", "Signaler un risque oublié par l'article", "Dénoncer le prix élevé des loyers", "Chercher une nouvelle colocataire"]
+        answer: 1
+        evidence: "Permettez-moi cependant une réserve"
+        explanation_vi: "Bà hài lòng với trải nghiệm của mình nhưng nêu rủi ro thiếu hợp đồng rõ ràng."
+
+  - id: ex-d-re-15
+    level: B2
+    split: exam
+    exam_form: D
+    topic: voyage
+    format: article
+    title: "Visiter moins pour voir mieux"
+    text: |
+      Trois capitales en cinq jours : longtemps, l'exploit a fait rêver. Une partie des voyageurs lui préfère désormais le séjour long, dans une seule région, souvent rejointe en train. Les agences parlent de « voyage lent » et y voient un marché prometteur.
+      L'économiste Inès Roche invite toutefois à ne pas idéaliser le phénomène. Partir trois semaines suppose de disposer de congés et d'argent, ce qui n'est pas donné à tous. Elle observe en outre que certains adeptes du voyage lent continuent de prendre l'avion une fois par an pour une destination lointaine. « C'est un complément, rarement un renoncement », conclut-elle.
+    questions:
+      - id: ex-d-re-15-q1
+        prompt: "En quoi consiste le « voyage lent » ?"
+        options: ["À rester longtemps au même endroit", "À traverser plusieurs pays en train", "À voyager hors des périodes de vacances", "À marcher plutôt que prendre la voiture"]
+        answer: 0
+        evidence: "préfère désormais le séjour long, dans une seule région"
+        explanation_vi: "Ở lâu trong một vùng thay vì đi nhiều nơi."
+      - id: ex-d-re-15-q2
+        prompt: "Quelle limite l'économiste souligne-t-elle ?"
+        options: ["Il fatigue les voyageurs âgés.", "Il intéresse peu les agences.", "Il abîme les régions visitées.", "Il est surtout accessible aux plus aisés."]
+        answer: 3
+        evidence: "suppose de disposer de congés et d'argent"
+        explanation_vi: "Phải có ngày nghỉ và tiền, không phải ai cũng có."
+
+  - id: ex-d-re-16
+    level: C1
+    split: exam
+    exam_form: D
+    topic: société
+    format: article
+    title: "Éloge de l'ennui ?"
+    text: |
+      Il est de bon ton, aujourd'hui, de réhabiliter l'ennui. Magazines et conférenciers le parent de toutes les vertus : il stimulerait l'imagination, réparerait l'attention, rendrait même les enfants plus inventifs. Que l'on ait besoin de temps morts, nul ne le conteste. Mais cet engouement repose sur une confusion commode entre l'ennui choisi et l'ennui subi.
+      Le cadre qui éteint son téléphone le temps d'un week-end s'offre un luxe ; l'adolescent sans transport ni argent de poche, lui, ne savoure rien. Pour que le vide soit fécond, encore faut-il pouvoir en sortir. À vanter indistinctement ses bienfaits, on finit par transformer un privilège en leçon de morale.
+    questions:
+      - id: ex-d-re-16-q1
+        prompt: "Que reproche l'auteur aux défenseurs de l'ennui ?"
+        options: ["De s'appuyer sur des études trop anciennes", "D'encourager la paresse des enfants", "D'ignorer les inégalités qu'il recouvre", "De nier le besoin de repos"]
+        answer: 2
+        evidence: "une confusion commode entre l'ennui choisi et l'ennui subi"
+        explanation_vi: "Họ lẫn lộn giữa sự nhàm chán tự chọn (đặc quyền) và bị áp đặt."
+      - id: ex-d-re-16-q2
+        prompt: "À quelle condition l'ennui est-il fécond, selon l'auteur ?"
+        options: ["Si les écrans sont interdits", "Si l'on est libre d'y mettre fin", "S'il dure assez longtemps", "S'il est partagé avec d'autres"]
+        answer: 1
+        evidence: "encore faut-il pouvoir en sortir"
+        explanation_vi: "Chỉ khi ta có thể thoát khỏi nó."
+
+  - id: ex-d-re-17
+    level: C1
+    split: exam
+    exam_form: D
+    topic: alimentation
+    format: article
+    title: "La recette authentique n'existe pas"
+    text: |
+      Chaque région défend sa recette « authentique », de préférence contre celle du village voisin. L'historien de la cuisine Paul Sérac s'en amuse : bon nombre de plats réputés ancestraux n'ont guère plus d'un siècle, et doivent leur forme actuelle aux restaurateurs désireux de plaire aux premiers touristes.
+      Faudrait-il pour autant parler d'imposture ? Sérac s'en garde bien. Une tradition, rappelle-t-il, n'est pas un objet que l'on conserve sous verre, mais un geste que chaque génération reprend et modifie. Ce qui le gêne, ce n'est pas que l'on invente, c'est que l'on fige : en déposant des recettes officielles, les confréries gastronomiques interrompent le mouvement même qui leur a donné naissance.
+    questions:
+      - id: ex-d-re-17-q1
+        prompt: "Qu'apprend-on sur de nombreux plats « ancestraux » ?"
+        options: ["Ils viennent tous de l'étranger.", "Ils étaient réservés aux jours de fête.", "Ils ont disparu des restaurants.", "Ils sont plus récents qu'on ne le croit."]
+        answer: 3
+        evidence: "n'ont guère plus d'un siècle"
+        explanation_vi: "Nhiều món chỉ khoảng một thế kỷ tuổi."
+      - id: ex-d-re-17-q2
+        prompt: "Que critique Paul Sérac ?"
+        options: ["La volonté de fixer les recettes", "Le goût des touristes", "L'invention de nouveaux plats", "Le prix des produits régionaux"]
+        answer: 0
+        evidence: "c'est que l'on fige"
+        explanation_vi: "Ông không phản đối sáng tạo mà phản đối việc đóng khung công thức."

@@ -108,11 +108,10 @@ def path_units(session: Session) -> list[UnitView]:
             status = "locked"
         views.append(UnitView(unit, status, best))
     if not current_found:
-        # Already above the target: the first unit not done is still the one to work on.
-        for view in views:
-            if view.status == "skippable":
-                view.status = "current"
-                break
+        # Already above the target: work on what is left, the highest level first.
+        left = [v for v in views if v.status == "skippable"]
+        if left:
+            max(left, key=lambda v: _rank(v.unit.level)).status = "current"
     return views
 
 

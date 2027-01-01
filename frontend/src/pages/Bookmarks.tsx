@@ -16,7 +16,7 @@ const TABS: { id: Section | 'all'; label: string }[] = [
   { id: 'reading', label: 'Đọc' },
 ]
 
-const LEVELS = ['all', 'A2', 'B1', 'B2', 'C1'] as const
+const LEVELS = ['all', 'A1', 'A2', 'B1', 'B2', 'C1'] as const
 
 function fold(text: string): string {
   return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
