@@ -3,28 +3,48 @@
 An exam form is a set of ``split: exam`` questions sharing an ``exam_form``
 letter. Taking it once releases it to practice. Answers in exam mode never
 change ratings or item difficulties.
+
+Two more forms, MIX and MINI, are drawn at random from the practice questions.
 """
 
 import math
+import random
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from tcf.audio.urls import audio_url_for
 from tcf.content.models import Question
+from tcf.content.pool import practice_filter
 from tcf.content.router import passage_out
 from tcf.exam.models import ExamRelease, ExamSession
+from tcf.planner.models import StudyDay
 from tcf.practice.models import Attempt
 from tcf.rating import MAX_RATING, MIN_RATING, SCALE, level_for
 
 SECTION_MINUTES = {"listening": 25, "structures": 15, "reading": 45}
 _A = math.log(10) / SCALE  # rating.expected() as a logistic curve: 1 / (1 + e^(-a(θ - b)))
+# Number of questions per level. MIX has the layout of the written forms and MINI is a short
+# version; both are drawn from the practice questions, so they never run out.
+BLUEPRINTS: dict[str, dict[str, dict[str, int]]] = {
+    "MIX": {"listening": {"A1": 4, "A2": 7, "B1": 8, "B2": 6, "C1": 4},
+            "structures": {"A1": 2, "A2": 4, "B1": 5, "B2": 4, "C1": 3},
+            "reading": {"A1": 4, "A2": 6, "B1": 8, "B2": 7, "C1": 4}},
+    "MINI": {"listening": {"A1": 1, "A2": 3, "B1": 3, "B2": 2, "C1": 1},
+             "structures": {"A1": 1, "A2": 1, "B1": 2, "B2": 1, "C1": 1},
+             "reading": {"A1": 2, "A2": 2, "B1": 2, "B2": 2, "C1": 2}},
+}
+MINI_MINUTES = {"listening": 9, "structures": 5, "reading": 16}
+REUSE_DAYS = 30  # a question answered more recently is drawn only when nothing else is left
+MONTHLY, WEEKLY = 28, 7  # days between two suggested exams
+SPRINT_DAYS = 28  # before the exam date
+FIRST_AFTER = 14  # days of study
 FLAG_MIN_ATTEMPTS = 5
 
 
@@ -76,20 +96,86 @@ def list_forms(session: Session) -> list[dict[str, Any]]:
     taken = set(session.scalars(select(ExamSession.form)
                                 .where(ExamSession.finished_at.is_not(None))))
     released = set(session.scalars(select(ExamRelease.form)))
-    return [{"form": form, "counts": {s: counts[form][s] for s in SECTION_MINUTES},
-             "taken": form in taken, "released": form in released}
-            for form in sorted(counts)]
+    forms = [{"form": form, "counts": {s: counts[form][s] for s in SECTION_MINUTES},
+              "taken": form in taken, "released": form in released}
+             for form in sorted(counts)]
+    pool = {(s, lv): n for s, lv, n in session.execute(
+        select(Question.section, Question.level, func.count())
+        .where(practice_filter(Question)).group_by(Question.section, Question.level))}
+    for form, blueprint in BLUEPRINTS.items():
+        if all(pool.get((s, lv), 0) >= n
+               for s, levels in blueprint.items() for lv, n in levels.items()):
+            forms.append({"form": form,
+                          "counts": {s: sum(levels.values()) for s, levels in blueprint.items()},
+                          "taken": form in taken, "released": True})
+    return forms
+
+
+def _draw(session: Session, form: str, day: date) -> list[Question]:
+    """Random practice questions following the form's blueprint, avoiding recent ones and
+    those planned for today."""
+    last = dict(session.execute(
+        select(Attempt.question_id, func.max(Attempt.day)).group_by(Attempt.question_id)).all())
+    today = session.get(StudyDay, day)
+    for item_id in (i for t in today.plan for i in t["item_ids"]) if today else ():
+        last[item_id] = day
+    groups: dict[tuple[str, str], dict[str, list[Question]]] = defaultdict(
+        lambda: defaultdict(list))
+    for q in session.scalars(select(Question).where(practice_filter(Question))
+                             .order_by(Question.id)):
+        groups[q.section, q.level][q.passage_id or q.id].append(q)
+
+    def rank(group: list[Question]) -> tuple[date, float]:
+        seen = max((last[q.id] for q in group if q.id in last), default=date.min)
+        recent = seen != date.min and (day - seen).days < REUSE_DAYS
+        return seen if recent else date.min, random.random()
+
+    drawn: list[Question] = []
+    for section, levels in BLUEPRINTS[form].items():
+        for level, needed in levels.items():
+            ranked = sorted(groups[section, level].values(), key=rank)
+            questions = [q for group in ranked for q in group]
+            if len(questions) < needed:
+                raise LookupError(form)
+            drawn += questions[:needed]
+    return drawn
+
+
+def suggest_exam(session: Session, day: date, days_left: int | None) -> str | None:
+    """The form to take now: weekly in the last four weeks before the exam, monthly earlier,
+    the first one after two weeks of study. Written forms not taken yet come first."""
+    if days_left is not None and days_left < 2:
+        return None
+    sprint = days_left is not None and days_left <= SPRINT_DAYS
+    last = session.scalar(select(func.max(ExamSession.day)).where(
+        ExamSession.finished_at.is_not(None), ExamSession.form != "MINI"))
+    if last is not None:
+        if (day - last).days < (WEEKLY if sprint else MONTHLY):
+            return None
+    elif not sprint:
+        studied = session.scalar(
+            select(func.count()).select_from(StudyDay).where(StudyDay.day < day))
+        if (studied or 0) < FIRST_AFTER:
+            return None
+    forms = list_forms(session)
+    fresh = [str(f["form"]) for f in forms if f["form"] not in BLUEPRINTS and not f["taken"]]
+    if fresh:
+        return fresh[0]
+    return "MIX" if any(f["form"] == "MIX" for f in forms) else None
 
 
 def start_exam(session: Session, form: str, day: date) -> tuple[ExamSession, list[dict[str, Any]]]:
-    questions = _form_questions(session, form)
+    if form in BLUEPRINTS:  # in order of level, with the questions on a text together
+        questions = _draw(session, form, day)
+    else:
+        questions = sorted(_form_questions(session, form), key=lambda q: (q.difficulty, q.id))
     if not questions:
         raise LookupError(form)
+    minutes_for = MINI_MINUTES if form == "MINI" else SECTION_MINUTES
     sections = [
         {"section": section, "minutes": minutes,
-         "question_ids": [q.id for q in sorted(questions, key=lambda q: (q.difficulty, q.id))
-                          if q.section == section]}
-        for section, minutes in SECTION_MINUTES.items()
+         "question_ids": [q.id for q in questions if q.section == section]}
+        for section, minutes in minutes_for.items()
     ]
     exam = ExamSession(form=form, day=day, started_at=datetime.now(UTC), attempt_floor=0,
                        sections=sections)
@@ -209,8 +295,9 @@ def finish_exam(session: Session, exam: ExamSession, day: date) -> dict[str, Any
     result = {"session_id": exam.id, "form": exam.form, "sections": results}
     exam.finished_at = datetime.now(UTC)
     exam.result = result
-    session.execute(insert(ExamRelease).values(form=exam.form, released_day=day)
-                    .on_conflict_do_nothing())
+    if exam.form not in BLUEPRINTS:
+        session.execute(insert(ExamRelease).values(form=exam.form, released_day=day)
+                        .on_conflict_do_nothing())
     session.commit()
     return result
 

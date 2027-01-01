@@ -57,6 +57,7 @@ def test_mistakes_notebook_excludes_fixed_by_default(client: TestClient, session
         Attempt(question_id=q1, chosen=1, correct=False, mode="practice", day=date(2027, 1, 9)),
         Attempt(question_id=q2, chosen=1, correct=False, mode="practice", day=date(2027, 1, 8)),
         Attempt(question_id=q2, chosen=0, correct=True, mode="practice", day=date(2027, 1, 10)),
+        Attempt(question_id=q2, chosen=0, correct=True, mode="practice", day=date(2027, 1, 17)),
     ])
     session.flush()
     active = client.get("/api/practice/mistakes").json()

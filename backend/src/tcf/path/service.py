@@ -7,7 +7,7 @@ starting level can be skipped by passing their checkpoint.
 
 import random
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from math import ceil
 from typing import Literal
 
@@ -29,6 +29,9 @@ CHECKPOINT_QUOTAS: dict["PoolSection", int] = {"structures": 5, "listening": 3, 
 PASS_SCORE = 0.80
 MOCK_WEEKS = 4
 MINUTES_PER_WEEKLY_UNIT = 30  # 60 minutes a day are enough for two units a week
+READY_ANSWERS, READY_SHARE = 8, 0.70  # grammar practised before the checkpoint is offered
+READY_ANYWAY = 20  # answers after which it is offered whatever the results
+RETRY_CHECKPOINT_DAYS = 2
 DONE = ("passed", "skipped")
 
 Status = Literal["done", "current", "locked", "skippable"]
@@ -202,6 +205,26 @@ def checkpoint_ids(session: Session, unit: Unit, day: date) -> list[str]:
     leftovers = [qid for section in CHECKPOINT_QUOTAS for qid in lists[section]]
     chosen += leftovers[:CHECKPOINT_SIZE - len(chosen)]
     return chosen
+
+
+def checkpoint_ready(session: Session, unit: Unit, day: date) -> bool:
+    """Whether the learner has practised the unit's grammar enough to take its checkpoint:
+    mostly right lately, or a lot of answers. A failed try needs two days of practice first."""
+    progress = session.get(UnitProgress, unit.id)
+    if progress is not None and progress.status in DONE:
+        return False
+    if session.scalar(select(CheckpointSession.id).where(
+            CheckpointSession.unit_id == unit.id, CheckpointSession.finished.is_(True),
+            CheckpointSession.day > day - timedelta(days=RETRY_CHECKPOINT_DAYS)).limit(1)):
+        return False
+    answers = list(session.scalars(
+        select(Attempt.correct).join(Question, Question.id == Attempt.question_id)
+        .where(Question.grammar_note_id.in_(unit.grammar_note_ids), Attempt.mode == "practice",
+               Attempt.day <= day)
+        .order_by(Attempt.day.desc(), Attempt.id.desc()).limit(READY_ANYWAY)))
+    recent = answers[:10]
+    return len(answers) >= READY_ANYWAY or (
+        len(answers) >= READY_ANSWERS and sum(recent) >= READY_SHARE * len(recent))
 
 
 def start_unit(session: Session, unit_id: str, day: date) -> UnitProgress:

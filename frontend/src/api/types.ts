@@ -52,12 +52,15 @@ export type VerbTable = S['VerbTableOut']
 
 export type Section = 'listening' | 'structures' | 'reading'
 export type TaskKind = 'lesson' | 'vocab_review' | 'vocab_new' | Section | 'dictation'
+  | 'mistakes' | 'checkpoint'
 
 export interface PlanTask {
   kind: TaskKind
   title_vi: string
   planned: number
   done: number
+  /** Estimated minutes for what is left. */
+  minutes?: number
   item_ids: string[]
   remaining_ids?: string[]
 }
@@ -69,6 +72,8 @@ export interface Today {
   tasks: PlanTask[]
   thin_sections: string[]
   external_listening_minutes?: number
+  /** The mock exam it is time to take, if any. */
+  exam_suggestion?: string | null
 }
 
 export interface SectionStats {
@@ -83,6 +88,10 @@ export type StatsSummary = Record<Section, SectionStats>
 export const SECTION_NAMES: Record<string, string> = {
   listening: 'Nghe', structures: 'Ngữ pháp', reading: 'Đọc', dictation: 'Chép chính tả',
 }
+
+/** Two mock exams are drawn at random from the practice questions; the others are written ones. */
+export const formName = (form: string) =>
+  ({ MIX: 'Đề trộn', MINI: 'Đề ngắn' })[form] ?? `Đề ${form}`
 
 /** Vietnamese names of the content themes (the YAML packs use the French words). */
 export const THEME_NAMES: Record<string, string> = {

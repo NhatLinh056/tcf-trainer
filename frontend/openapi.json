@@ -936,8 +936,27 @@
           "practice"
         ],
         "summary": "Review Counts",
-        "description": "Sizes of the due-card, mistake and bookmark lists, for the menu badges.",
+        "description": "Sizes of the due-card, mistake and bookmark lists, for the menu badges.\n\nWith the learner's ``day``, only the mistakes due by then.",
         "operationId": "review_counts_api_review_counts_get",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -945,6 +964,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReviewCountsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -5633,6 +5662,23 @@
             "format": "date",
             "title": "Last Day"
           },
+          "stage": {
+            "type": "integer",
+            "title": "Stage",
+            "default": 0
+          },
+          "due_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due Day"
+          },
           "grammar_note_id": {
             "anyOf": [
               {
@@ -7084,6 +7130,11 @@
               }
             ],
             "title": "Best Score"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready",
+            "default": false
           }
         },
         "type": "object",
