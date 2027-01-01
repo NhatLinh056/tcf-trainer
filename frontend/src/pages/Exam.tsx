@@ -154,7 +154,7 @@ function ExamAnalysis({ answers }: { answers: Reviewed[] }) {
     <section className="exam-analysis">
       <h3>Mất điểm ở đâu</h3>
       <table className="table">
-        <thead><tr><th>Câu đúng theo trình độ</th>{levels.map((l) => <th key={l}>{l}</th>)}</tr></thead>
+        <thead><tr><th>Đúng trên số câu đã trả lời</th>{levels.map((l) => <th key={l}>{l}</th>)}</tr></thead>
         <tbody>
           {parts.map((s) => (
             <tr key={s}>
