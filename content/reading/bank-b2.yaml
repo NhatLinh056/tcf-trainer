@@ -1,0 +1,260 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: reading
+items:
+  - id: re-b2-0065
+    level: B2
+    topic: société
+    format: article
+    title: "Ces villes qui comptent leurs pas"
+    text: |
+      Pourquoi un habitant de tel quartier marche-t-il deux fois plus qu'un autre, à âge et à revenu comparables ? Pour le comprendre, une équipe de géographes a équipé huit cents volontaires d'un podomètre et leur a demandé de noter les raisons de chacun de leurs trajets.
+      Premier enseignement : la distance explique peu de choses. Les gens acceptent volontiers quinze minutes de marche, pourvu qu'il se passe quelque chose en chemin. Une rue bordée de vitrines, de fenêtres et d'arbres paraît plus courte qu'un long mur aveugle de même longueur.
+      Second enseignement, plus délicat pour les élus : les grands travaux de prestige n'ont guère d'effet. Ce sont des aménagements modestes, un passage éclairé, un trottoir élargi, un raccourci rouvert entre deux immeubles, qui font changer les habitudes. Peu photogéniques, ils figurent rarement dans les discours d'inauguration.
+    questions:
+      - id: re-b2-0065-q1
+        prompt: "D'après l'étude, qu'est-ce qui encourage le plus à marcher ?"
+        options: ["Une courte distance", "Un parcours animé", "Un bon état de santé", "Un revenu élevé"]
+        answer: 1
+        evidence: "pourvu qu'il se passe quelque chose en chemin"
+        explanation_vi: "Khoảng cách ít quan trọng; con đường sinh động mới khiến người ta chịu đi bộ."
+      - id: re-b2-0065-q2
+        prompt: "Que suggère l'auteur à propos des élus ?"
+        options: ["Ils préfèrent les projets visibles.", "Ils manquent d'argent pour agir.", "Ils marchent eux-mêmes très peu.", "Ils ignorent les résultats scientifiques."]
+        answer: 0
+        evidence: "Peu photogéniques, ils figurent rarement dans les discours d'inauguration"
+        explanation_vi: "Việc nhỏ hiệu quả nhưng không \"ăn ảnh\" nên ít được chính trị gia nhắc tới."
+
+  - id: re-b2-0066
+    level: B2
+    topic: travail
+    format: article
+    title: "Le salaire affiché à l'entrée"
+    text: |
+      Chez ce fabricant de matériel médical, le tableau des rémunérations est consultable par tous, du stagiaire à la directrice. Une folie ? « C'était surtout un pari, reconnaît cette dernière. Je m'attendais à des portes qui claquent. Il y en a eu deux. »
+      Car la transparence oblige à justifier. Avant de publier les chiffres, la direction a dû corriger une quinzaine d'écarts que personne n'était capable d'expliquer, le plus souvent au détriment de femmes revenues d'un congé maternité. Le coût de l'opération : moins d'un pour cent de la masse salariale.
+      Les économistes restent partagés. Si la mesure réduit les injustices, elle peut aussi freiner les augmentations individuelles, l'employeur craignant de devoir en accorder à tous. Sur ce point, la directrice ne dément pas : « On négocie moins dans mon bureau, c'est vrai. On discute davantage des règles. »
+    questions:
+      - id: re-b2-0066-q1
+        prompt: "Qu'a révélé la préparation de cette mesure ?"
+        options: ["Des erreurs dans les contrats des stagiaires", "Un coût trop élevé pour l'entreprise", "Des différences de salaire injustifiées", "Un grand nombre de démissions"]
+        answer: 2
+        evidence: "la direction a dû corriger une quinzaine d'écarts que personne n'était capable d'expliquer"
+        explanation_vi: "Khi chuẩn bị công khai mới lộ ra các chênh lệch không ai giải thích nổi."
+      - id: re-b2-0066-q2
+        prompt: "Quel inconvénient les économistes signalent-ils ?"
+        options: ["Plus de conflits entre collègues", "Moins d'augmentations personnelles", "Une perte progressive de clients importants", "Des recrutements plus difficiles"]
+        answer: 1
+        evidence: "elle peut aussi freiner les augmentations individuelles"
+        explanation_vi: "Chủ ngại tăng lương riêng cho một người vì phải tăng cho tất cả."
+
+  - id: re-b2-0067
+    level: B2
+    topic: environnement
+    format: article
+    title: "Le retour du castor"
+    text: |
+      Exterminé pour sa fourrure au début du siècle dernier, le castor a discrètement repris possession de nos rivières. Longtemps, on ne s'en est ému que pour s'en réjouir. Aujourd'hui, il divise.
+      D'un côté, les agriculteurs dont les champs sont inondés par ses barrages. « Il travaille bien, je ne dis pas le contraire, mais il travaille chez moi », ironise l'un d'eux. De l'autre, les hydrologues, qui observent que ces retenues ralentissent les crues, filtrent l'eau et maintiennent l'humidité en pleine sécheresse, le tout sans coûter un centime à la collectivité.
+      Entre les deux camps, des médiateurs proposent des solutions techniques : un tuyau glissé dans le barrage permet d'abaisser le niveau de l'eau sans que l'animal, pourtant réputé obstiné, s'en aperçoive. Quant aux dommages, un fonds régional les rembourse en partie depuis l'an dernier.
+    questions:
+      - id: re-b2-0067-q1
+        prompt: "Que reproche l'agriculteur au castor ?"
+        options: ["D'effrayer ses animaux", "De polluer la rivière", "De manger ses récoltes", "D'inonder ses terres"]
+        answer: 3
+        evidence: "les agriculteurs dont les champs sont inondés par ses barrages"
+        explanation_vi: "Đập của hải ly làm ngập ruộng của họ."
+      - id: re-b2-0067-q2
+        prompt: "Pourquoi les hydrologues défendent-ils cet animal ?"
+        options: ["Il rend gratuitement des services utiles.", "Il limite le nombre de poissons.", "Il attire les touristes.", "Il est en voie de disparition."]
+        answer: 0
+        evidence: "ralentissent les crues, filtrent l'eau et maintiennent l'humidité en pleine sécheresse, le tout sans coûter un centime"
+        explanation_vi: "Đập giúp giảm lũ, lọc nước, giữ ẩm mà không tốn tiền."
+
+  - id: re-b2-0068
+    level: B2
+    topic: médias
+    format: article
+    title: "Lire moins de nouvelles pour mieux s'informer"
+    text: |
+      Longtemps grande consommatrice d'actualité, Hélène Brac a supprimé toutes les alertes de son téléphone. Cette enseignante n'est pas une exception : d'après plusieurs enquêtes, près d'une personne sur trois déclare éviter les informations, au moins par périodes.
+      Il serait trop facile d'y voir de l'indifférence. Interrogées plus longuement, ces personnes évoquent surtout un sentiment d'impuissance : à quoi bon connaître, heure par heure, des catastrophes sur lesquelles on n'a aucune prise ? Beaucoup continuent d'ailleurs de lire, mais autrement : un hebdomadaire, une longue enquête, une lettre d'information choisie.
+      Des rédactions en ont tiré les conséquences. Plutôt que d'ajouter du volume, elles publient moins, expliquent davantage et signalent, lorsqu'elles existent, les solutions testées ailleurs. Il ne s'agit pas de rassurer à tout prix, précisent-elles, mais de rendre au lecteur l'envie de comprendre.
+    questions:
+      - id: re-b2-0068-q1
+        prompt: "Pourquoi ces personnes évitent-elles l'actualité ?"
+        options: ["Elles ne font pas confiance aux journalistes.", "Elles se sentent impuissantes.", "Elles manquent de temps.", "Elles ne s'intéressent à rien."]
+        answer: 1
+        evidence: "ces personnes évoquent surtout un sentiment d'impuissance"
+        explanation_vi: "Không phải thờ ơ mà là cảm giác bất lực."
+      - id: re-b2-0068-q2
+        prompt: "Comment certaines rédactions ont-elles réagi ?"
+        options: ["En baissant le prix des abonnements", "En n'annonçant que de bonnes nouvelles", "En publiant moins mais mieux", "En envoyant plus d'alertes"]
+        answer: 2
+        evidence: "elles publient moins, expliquent davantage"
+        explanation_vi: "Họ giảm số lượng và giải thích kỹ hơn, không chỉ đưa tin vui."
+
+  - id: re-b2-0069
+    level: B2
+    topic: technologie
+    format: letter
+    title: "Courrier des lecteurs : la caisse automatique"
+    text: |
+      Madame, Monsieur,
+      Votre article de mardi sur les caisses automatiques m'a laissée perplexe. Vous y célébrez le « gain de temps » du client. J'aimerais savoir lequel. J'ai remplacé la caissière : je scanne, je pèse, j'emballe, et lorsque la machine se bloque, j'attends, comme hier.
+      Je ne suis pas opposée au progrès ; je suis informaticienne. Mais je remarque que personne ne m'a proposé de réduction pour le travail que j'effectue désormais à la place d'une employée. Surtout, je pense à mon père, quatre-vingt-trois ans, pour qui la caisse était parfois la seule conversation de la journée.
+      Mon supermarché vient d'ouvrir une « caisse bavarde », où il est permis de prendre son temps. L'idée est charmante. Je trouve tout de même curieux qu'on présente comme une innovation ce qui existait partout il y a dix ans.
+      Claire Aubert, Rennes
+    questions:
+      - id: re-b2-0069-q1
+        prompt: "Quel argument du journal la lectrice conteste-t-elle ?"
+        options: ["Le prix des produits", "L'âge des clients", "La gentillesse des caissières", "La rapidité des caisses automatiques"]
+        answer: 3
+        evidence: "Vous y célébrez le « gain de temps » du client. J'aimerais savoir lequel."
+        explanation_vi: "Cô mỉa mai: chẳng thấy tiết kiệm thời gian ở chỗ nào."
+      - id: re-b2-0069-q2
+        prompt: "Quel est le ton de la lectrice à propos de la « caisse bavarde » ?"
+        options: ["Furieux", "Enthousiaste", "Ironique", "Indifférent"]
+        answer: 2
+        evidence: "Je trouve tout de même curieux qu'on présente comme une innovation ce qui existait partout il y a dix ans"
+        explanation_vi: "Cô khen \"dễ thương\" nhưng châm biếm: đó là thứ trước đây đâu cũng có."
+
+  - id: re-b2-0070
+    level: B2
+    topic: études
+    format: article
+    title: "Réviser en dormant ?"
+    text: |
+      L'idée de s'instruire pendant son sommeil fait rêver depuis un siècle, et vendre depuis presque aussi longtemps. Disons-le d'emblée : aucun enregistrement diffusé sous l'oreiller ne vous apprendra le chinois.
+      Le sommeil n'est pas pour autant étranger à l'apprentissage. Il ne fait rien entrer, mais il range. Dans une expérience devenue classique, deux groupes mémorisent la même liste de mots ; celui qui dort avant le test se trompe nettement moins que celui qui reste éveillé le même nombre d'heures.
+      On en déduit un conseil que les étudiants n'aiment guère entendre : la nuit blanche avant l'examen annule une partie du travail qu'elle prétend compléter. Mieux vaut revoir brièvement ses notes le soir, puis éteindre la lumière. Quant aux vendeurs de cassettes miracles, ils ont depuis longtemps changé de support, pas de promesse.
+    questions:
+      - id: re-b2-0070-q1
+        prompt: "Quel est le rôle du sommeil selon l'article ?"
+        options: ["Il n'a aucun effet sur la mémoire.", "Il permet d'acquérir de nouveaux mots.", "Il remplace les révisions.", "Il consolide ce que l'on a appris."]
+        answer: 3
+        evidence: "Il ne fait rien entrer, mais il range"
+        explanation_vi: "Giấc ngủ không \"nạp\" kiến thức mới mà sắp xếp cái đã học."
+      - id: re-b2-0070-q2
+        prompt: "Que critique l'auteur dans la dernière phrase ?"
+        options: ["Des produits toujours trompeurs", "Des appareils démodés", "Des étudiants paresseux", "Des examens trop difficiles"]
+        answer: 0
+        evidence: "ils ont depuis longtemps changé de support, pas de promesse"
+        explanation_vi: "Phương tiện đổi (từ băng sang ứng dụng) nhưng lời hứa hão vẫn vậy."
+
+  - id: re-b2-0071
+    level: B2
+    topic: santé
+    format: article
+    title: "Les médecins prescrivent le musée"
+    text: |
+      À Montréal, puis à Bruxelles et à Lille, des médecins ont commencé à inscrire sur leurs ordonnances une visite au musée. Le patient se présente à l'accueil avec son papier, accompagné d'un proche s'il le souhaite, et entre gratuitement.
+      Personne ne prétend guérir une dépression avec un tableau. Les responsables du programme parlent d'un complément, destiné d'abord à des personnes isolées, pour qui le plus difficile est de franchir leur propre porte. « L'ordonnance donne une raison de sortir, et surtout une légitimité, observe une psychologue. Certains n'auraient jamais osé entrer. »
+      Les premières évaluations sont encourageantes, mais portent sur de petits groupes, et l'on ignore si l'effet dure. Des sceptiques font en outre remarquer qu'une promenade accompagnée ferait peut-être aussi bien l'affaire. Ce à quoi la psychologue répond, amusée : « Peut-être. Mais il pleut souvent, à Lille. »
+    questions:
+      - id: re-b2-0071-q1
+        prompt: "À qui cette ordonnance s'adresse-t-elle en priorité ?"
+        options: ["À des enfants malades", "À des personnes seules", "À des amateurs d'art", "À des patients guéris"]
+        answer: 1
+        evidence: "destiné d'abord à des personnes isolées"
+        explanation_vi: "Chương trình ưu tiên người sống cô lập."
+      - id: re-b2-0071-q2
+        prompt: "Quelle limite l'article mentionne-t-il ?"
+        options: ["Les patients ne viennent pas.", "Les musées refusent de participer.", "Le programme coûte trop cher.", "Les résultats restent à confirmer."]
+        answer: 3
+        evidence: "portent sur de petits groupes, et l'on ignore si l'effet dure"
+        explanation_vi: "Nhóm nghiên cứu nhỏ và chưa biết tác dụng có bền không."
+
+  - id: re-b2-0072
+    level: B2
+    topic: relations
+    format: article
+    title: "Les amis que l'on perd"
+    text: |
+      On consacre des chansons aux ruptures amoureuses, des livres entiers à la famille ; sur les amitiés qui s'éteignent, presque rien. C'est qu'elles finissent rarement par une scène. On repousse un dîner, on répond plus tard, puis plus du tout, et un jour on s'aperçoit que l'on ne connaît pas le prénom du petit dernier.
+      La sociologue Anne Delmas a interrogé deux cents personnes à ce sujet. Contrairement à ce qu'elle supposait, le déménagement n'est pas la première cause d'éloignement. Ce sont les décalages de vie qui usent les liens : l'un a des enfants, l'autre pas ; l'un réussit, l'autre cherche un emploi et n'ose plus proposer le restaurant.
+      La plupart des personnes interrogées aimeraient reprendre contact, mais craignent d'être importunes. Or, lorsqu'on questionne les amis en question, huit sur dix se disent prêts à répondre. L'obstacle, conclut la chercheuse, tient moins à la rancune qu'à une pudeur partagée.
+    questions:
+      - id: re-b2-0072-q1
+        prompt: "Quelle est la principale cause d'éloignement entre amis ?"
+        options: ["La distance géographique", "Des situations de vie différentes", "Une dispute violente", "La jalousie amoureuse"]
+        answer: 1
+        evidence: "Ce sont les décalages de vie qui usent les liens"
+        explanation_vi: "Không phải chuyển nhà mà là hoàn cảnh sống lệch nhau."
+      - id: re-b2-0072-q2
+        prompt: "Qu'est-ce qui empêche de reprendre contact ?"
+        options: ["La peur de déranger", "Le manque d'envie", "La rancune", "L'oubli"]
+        answer: 0
+        evidence: "craignent d'être importunes"
+        explanation_vi: "« Importun » = làm phiền. Hai bên đều ngại chứ không giận nhau."
+
+  - id: re-b2-0073
+    level: B2
+    topic: consommation
+    format: article
+    title: "Louer sa perceuse"
+    text: |
+      Une perceuse domestique sert en moyenne une dizaine de minutes dans toute son existence. L'argument, martelé par les plateformes de location entre particuliers, paraissait imparable : pourquoi acheter ce dont on n'a presque jamais besoin ?
+      Dix ans après, le bilan est mitigé. Plusieurs de ces sites ont fermé, faute d'utilisateurs. C'est que l'on avait négligé un détail : pour économiser vingt euros, il faut prendre rendez-vous, traverser la ville, vérifier l'état de l'outil, puis recommencer le lendemain en sens inverse. Une perceuse neuve, à l'inverse, arrive en vingt-quatre heures.
+      Là où le partage fonctionne, c'est à l'échelle d'un immeuble ou d'une bibliothèque de quartier : on connaît le lieu, on y passe de toute façon. La leçon vaut au-delà du bricolage. Ce n'est pas l'argument écologique, ni même le prix, qui fait changer les comportements, mais la simplicité.
+    questions:
+      - id: re-b2-0073-q1
+        prompt: "Pourquoi de nombreux sites de location ont-ils échoué ?"
+        options: ["Les outils étaient de mauvaise qualité.", "La loi les a interdits.", "La démarche était trop contraignante.", "Les prix étaient trop élevés."]
+        answer: 2
+        evidence: "il faut prendre rendez-vous, traverser la ville, vérifier l'état de l'outil, puis recommencer le lendemain"
+        explanation_vi: "Phải hẹn, đi xa, kiểm tra rồi mang trả: quá phiền để tiết kiệm 20 euro."
+      - id: re-b2-0073-q2
+        prompt: "Selon l'auteur, qu'est-ce qui modifie vraiment les habitudes ?"
+        options: ["Le souci de la planète", "La facilité", "Les économies réalisées", "La publicité"]
+        answer: 1
+        evidence: "mais la simplicité"
+        explanation_vi: "Câu kết: không phải sinh thái hay giá, mà là sự đơn giản."
+
+  - id: re-b2-0074
+    level: B2
+    topic: administration
+    format: article
+    title: "Un écrivain public à la bibliothèque"
+    text: |
+      Le mardi après-midi, au fond de la bibliothèque Pablo-Neruda, une petite file se forme devant le bureau de Gérard Simonet. Retraité de l'enseignement, il est écrivain public bénévole : il rédige, pour ceux qui n'y parviennent pas seuls, lettres, recours et demandes d'aide.
+      On l'imagine recevant surtout des personnes qui ne savent pas lire. Elles sont minoritaires. « Je vois des artisans, des étudiants, même un comptable, raconte-t-il. Ce n'est pas le français qui leur manque, c'est celui de l'administration. » Depuis que les formulaires se remplissent à l'écran, sa clientèle a d'ailleurs doublé.
+      Il refuse cependant d'écrire à la place des gens. Il pose des questions, reformule, relit à voix haute. « S'ils ne se reconnaissent pas dans la lettre, elle ne vaut rien. » Son seul regret : l'absence de relève, car la fonction, bénévole, attire peu les jeunes.
+    questions:
+      - id: re-b2-0074-q1
+        prompt: "Quel public fréquente ce service ?"
+        options: ["Des étrangers récemment arrivés", "Principalement des retraités", "Des personnes de tous milieux", "Uniquement des personnes qui ne savent pas lire"]
+        answer: 2
+        evidence: "Je vois des artisans, des étudiants, même un comptable"
+        explanation_vi: "Đủ mọi thành phần, không chỉ người không biết chữ."
+      - id: re-b2-0074-q2
+        prompt: "Comment Gérard Simonet conçoit-il son rôle ?"
+        options: ["Il rédige seul, le plus vite possible.", "Il apprend à lire aux visiteurs.", "Il aide chacun à exprimer ses propres idées.", "Il défend les usagers devant le tribunal."]
+        answer: 2
+        evidence: "S'ils ne se reconnaissent pas dans la lettre, elle ne vaut rien"
+        explanation_vi: "Ông hỏi, diễn đạt lại để bức thư đúng là tiếng nói của họ."
+
+  - id: re-b2-0075
+    level: B2
+    topic: administration
+    format: letter
+    title: "Objet : Recours contre un refus d'aide au logement"
+    text: |
+      Madame, Monsieur,
+      Par courrier du 4 mars, vous m'informez que ma demande d'aide au logement est rejetée au motif que mes revenus dépasseraient le plafond autorisé. Je me permets de contester cette décision.
+      En effet, le montant retenu correspond à l'année où j'occupais un emploi à temps plein. Or je suis étudiante depuis septembre et ne perçois plus que 480 euros par mois, comme l'attestent les trois bulletins de salaire ci-joints. Votre site précise d'ailleurs qu'un changement de situation doit être pris en compte à partir du mois suivant.
+      Je vous saurais donc gré de bien vouloir réexaminer mon dossier. Mon loyer étant dû le 5 de chaque mois, une réponse rapide m'éviterait de sérieuses difficultés.
+      Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+      Mélissa Carrier
+    questions:
+      - id: re-b2-0075-q1
+        prompt: "Pourquoi l'aide a-t-elle été refusée ?"
+        options: ["Elle n'habite plus à cette adresse.", "Ses revenus ont été jugés trop élevés.", "Son dossier était incomplet.", "Elle a dépassé la date limite."]
+        answer: 1
+        evidence: "mes revenus dépasseraient le plafond autorisé"
+        explanation_vi: "Cơ quan cho rằng thu nhập vượt trần."
+      - id: re-b2-0075-q2
+        prompt: "Quel est l'argument principal de Mélissa ?"
+        options: ["Sa situation a changé.", "Son employeur s'est trompé.", "Son loyer a augmenté.", "Elle a mal rempli le formulaire."]
+        answer: 0
+        evidence: "le montant retenu correspond à l'année où j'occupais un emploi à temps plein"
+        explanation_vi: "Số liệu cũ từ lúc cô đi làm toàn thời gian; nay cô là sinh viên."

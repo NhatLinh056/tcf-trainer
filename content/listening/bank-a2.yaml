@@ -1,0 +1,135 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: listening
+items:
+  - id: li-a2-0130
+    level: A2
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, le train pour Annecy est bien à dix heures ?"}
+      - {voice: m1, text: "Il est supprimé, madame. Le prochain part à midi, mais il y a un car dans vingt minutes, devant la gare."}
+      - {voice: f1, text: "Deux heures d'attente, c'est trop long. Alors je prends le car, tant pis."}
+    prompt: "Que va faire la femme ?"
+    options: ["Attendre le train suivant", "Louer une voiture", "Rentrer chez elle", "Prendre le car"]
+    answer: 3
+    evidence: "Alors je prends le car, tant pis"
+    explanation_vi: "Tàu tiếp theo phải chờ hai tiếng nên chị chọn đi xe khách (car)."
+
+  - id: li-a2-0131
+    level: A2
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour, c'est madame Roux, de l'agence. C'est au sujet de l'appartement de la rue Pasteur. Demain, est-ce que vous pouvez venir à dix-huit heures plutôt qu'à seize heures ? Rappelez-moi, merci."}
+    prompt: "Pourquoi est-ce que madame Roux appelle ?"
+    options: ["Pour demander une clé", "Pour changer l'heure de la visite", "Pour annuler la visite", "Pour donner le prix du loyer"]
+    answer: 1
+    evidence: "est-ce que vous pouvez venir à dix-huit heures plutôt qu'à seize heures"
+    explanation_vi: "Chị muốn dời giờ xem nhà từ 16 giờ sang 18 giờ, không hủy."
+
+  - id: li-a2-0132
+    level: A2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, j'ai mal à la gorge depuis hier. Je n'ai pas de fièvre."}
+      - {voice: m2, text: "Ce n'est sûrement pas grave. Buvez des boissons chaudes et reposez-vous. Si vous avez encore mal dans trois jours, allez voir votre médecin."}
+    prompt: "Qu'est-ce que le pharmacien conseille d'abord ?"
+    options: ["De voir un médecin tout de suite", "D'aller aux urgences", "De prendre des antibiotiques", "De boire chaud et de se reposer"]
+    answer: 3
+    evidence: "Buvez des boissons chaudes et reposez-vous"
+    explanation_vi: "Dược sĩ khuyên uống nước ấm và nghỉ ngơi trước; chỉ gặp bác sĩ nếu ba ngày sau vẫn đau."
+
+  - id: li-a2-0133
+    level: A2
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Il vous plaît, ce pull bleu ?"}
+      - {voice: f2, text: "Oui, la couleur est très jolie et il n'est pas cher. Mais le moyen est trop serré. Vous avez le grand ?"}
+      - {voice: m1, text: "Ah non, désolé, il n'y en a plus."}
+    prompt: "Quel est le problème avec le pull ?"
+    options: ["La taille", "Le prix", "La qualité", "La couleur"]
+    answer: 0
+    evidence: "le moyen est trop serré"
+    explanation_vi: "Màu và giá đều được, nhưng cỡ M chật và cửa hàng hết cỡ L."
+
+  - id: li-a2-0134
+    level: A2
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f1, text: "Mesdames et messieurs, le musée ferme ses portes dans quinze minutes. Nous vous invitons à vous diriger vers la sortie. La boutique reste ouverte jusqu'à dix-neuf heures. Merci de votre visite."}
+    prompt: "Que doivent faire les visiteurs maintenant ?"
+    options: ["Attendre leur guide", "Aller vers la sortie", "Visiter le jardin", "Acheter un billet"]
+    answer: 1
+    evidence: "Nous vous invitons à vous diriger vers la sortie"
+    explanation_vi: "Bảo tàng đóng cửa sau mười lăm phút, khách được mời đi về phía lối ra."
+
+  - id: li-a2-0135
+    level: A2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f2, text: "Karim, Sonia est malade. Tu peux la remplacer samedi ?"}
+      - {voice: m1, text: "Samedi ? Ma fille a un match à quinze heures. Donc je peux faire le matin, mais pas l'après-midi."}
+      - {voice: f2, text: "Le matin, c'est parfait. Merci !"}
+    prompt: "Quand est-ce que Karim va travailler ?"
+    options: ["Vendredi soir", "Samedi après-midi", "Samedi matin", "Dimanche matin"]
+    answer: 2
+    evidence: "je peux faire le matin, mais pas l'après-midi"
+    explanation_vi: "Karim chỉ nhận làm sáng thứ Bảy vì chiều có trận bóng của con gái."
+
+  - id: li-a2-0136
+    level: A2
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Lina, tu as tout pour ton examen ? Ton cahier, tes stylos ?"}
+      - {voice: f1, text: "Oui, tout est dans mon sac... Oh non ! Mon dictionnaire est resté sur la table de la cuisine."}
+      - {voice: m2, text: "Prends le mien. Tu me le rendras ce soir."}
+    prompt: "Qu'est-ce que Lina a oublié ?"
+    options: ["Son dictionnaire", "Son téléphone", "Son cahier", "Ses clés"]
+    answer: 0
+    evidence: "Mon dictionnaire est resté sur la table de la cuisine"
+    explanation_vi: "Lina có vở nhưng để quên từ điển trên bàn bếp."
+
+  - id: li-a2-0137
+    level: A2
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f1, text: "J'ai une chambre avec vue sur la mer, mais il y a un bar juste en dessous. Et une autre sur la cour, plus petite et très calme."}
+      - {voice: m1, text: "La mer, c'est beau, mais je préfère dormir. Donnez-moi la chambre sur la cour."}
+    prompt: "Quelle chambre l'homme choisit-il ?"
+    options: ["La chambre pour quatre personnes", "La chambre avec vue sur la mer", "La chambre sur la cour", "La chambre avec balcon"]
+    answer: 2
+    evidence: "je préfère dormir. Donnez-moi la chambre sur la cour"
+    explanation_vi: "Phòng nhìn ra biển ồn vì có quán bar, nên ông chọn phòng phía sân trong."
+
+  - id: li-a2-0138
+    level: A2
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Et comme dessert ? Notre gâteau au chocolat est excellent."}
+      - {voice: f2, text: "J'adore le chocolat ! Il y a quoi dedans ?"}
+      - {voice: m1, text: "Du beurre, des œufs et des noix."}
+      - {voice: f2, text: "Ah, dommage, je suis allergique aux noix. Je vais prendre une salade de fruits."}
+    prompt: "Pourquoi est-ce que la femme ne prend pas le gâteau ?"
+    options: ["Elle ne mange pas de noix", "Elle n'aime pas le chocolat", "Elle le trouve trop cher", "Elle n'a plus faim"]
+    answer: 0
+    evidence: "je suis allergique aux noix"
+    explanation_vi: "Chị thích sô-cô-la nhưng bị dị ứng với quả hạch trong bánh."
+
+  - id: li-a2-0139
+    level: A2
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: f1, text: "Salut Marc, c'est Julie. Pour l'anniversaire de Léa, je m'occupe du repas et Paul a déjà le cadeau. Est-ce que tu peux apporter ton enceinte et un peu de musique ? On se retrouve à vingt heures. Bisous !"}
+    prompt: "Qu'est-ce que Julie demande à Marc ?"
+    options: ["D'acheter un cadeau", "De préparer le repas", "De venir plus tôt", "D'apporter de la musique"]
+    answer: 3
+    evidence: "Est-ce que tu peux apporter ton enceinte et un peu de musique"
+    explanation_vi: "Julie lo đồ ăn, Paul lo quà; Marc chỉ cần mang loa và nhạc."

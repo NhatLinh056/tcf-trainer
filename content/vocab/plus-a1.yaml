@@ -1,0 +1,48 @@
+# Written for this project: everyday words that complete the core packs.
+kind: vocab
+items:
+  - {id: vo-a1-relations-0017, fr: "le garçon", vi: "cậu bé, con trai", pos: noun, gender: m, level: A1, theme: "relations", example_fr: "Le garçon a cinq ans.", example_vi: "Cậu bé năm tuổi."}
+  - {id: vo-a1-relations-0018, fr: "le monsieur", vi: "ông, quý ông", pos: noun, gender: m, level: A1, theme: "relations", example_fr: "Ce monsieur est mon voisin.", example_vi: "Ông này là hàng xóm của tôi."}
+  - {id: vo-a1-relations-0019, fr: "la dame", vi: "bà, quý bà", pos: noun, gender: f, level: A1, theme: "relations", example_fr: "La dame porte un chapeau.", example_vi: "Bà ấy đội mũ."}
+  - {id: vo-a1-relations-0020, fr: "grand", vi: "to, cao", pos: adj, gender: null, level: A1, theme: "relations", example_fr: "Mon père est grand.", example_vi: "Bố tôi cao."}
+  - {id: vo-a1-relations-0021, fr: "jeune", vi: "trẻ", pos: adj, gender: null, level: A1, theme: "relations", example_fr: "Elle est très jeune.", example_vi: "Cô ấy rất trẻ."}
+  - {id: vo-a1-relations-0022, fr: "content", vi: "vui, hài lòng", pos: adj, gender: null, level: A1, theme: "relations", example_fr: "Je suis content, merci !", example_vi: "Tôi rất vui, cảm ơn!"}
+  - {id: vo-a1-relations-0023, fr: "parler", vi: "nói", pos: verb, gender: null, level: A1, theme: "relations", example_fr: "Je parle un peu français.", example_vi: "Tôi nói được một chút tiếng Pháp."}
+  - {id: vo-a1-relations-0024, fr: "le numéro", vi: "số", pos: noun, gender: m, level: A1, theme: "relations", example_fr: "Quel est ton numéro ?", example_vi: "Số của bạn là gì?"}
+  - {id: vo-a1-relations-0025, fr: "l'adresse", vi: "địa chỉ", pos: noun, gender: f, level: A1, theme: "relations", example_fr: "Mon adresse est 8, rue Verte.", example_vi: "Địa chỉ của tôi là 8, phố Verte."}
+  - {id: vo-a1-relations-0026, fr: "s'il vous plaît", vi: "làm ơn", pos: expr, gender: null, level: A1, theme: "relations", example_fr: "Un café, s'il vous plaît.", example_vi: "Làm ơn cho tôi một cà phê."}
+  - {id: vo-a1-relations-0027, fr: "pardon", vi: "xin lỗi", pos: expr, gender: null, level: A1, theme: "relations", example_fr: "Pardon, je ne comprends pas.", example_vi: "Xin lỗi, tôi không hiểu."}
+  - {id: vo-a1-relations-0028, fr: "à bientôt", vi: "hẹn sớm gặp lại", pos: expr, gender: null, level: A1, theme: "relations", example_fr: "Merci et à bientôt !", example_vi: "Cảm ơn và hẹn sớm gặp lại!"}
+  - {id: vo-a1-relations-0029, fr: "bonsoir", vi: "chào buổi tối", pos: expr, gender: null, level: A1, theme: "relations", example_fr: "Bonsoir, madame.", example_vi: "Chào bà buổi tối."}
+  - {id: vo-a1-alimentation-0017, fr: "le chocolat", vi: "sô-cô-la", pos: noun, gender: m, level: A1, theme: "alimentation", example_fr: "J'aime le chocolat.", example_vi: "Tôi thích sô-cô-la."}
+  - {id: vo-a1-alimentation-0018, fr: "la soupe", vi: "món súp", pos: noun, gender: f, level: A1, theme: "alimentation", example_fr: "La soupe est chaude.", example_vi: "Súp nóng."}
+  - {id: vo-a1-alimentation-0019, fr: "le jus de fruits", vi: "nước trái cây", pos: noun, gender: m, level: A1, theme: "alimentation", example_fr: "Un jus de fruits, s'il vous plaît.", example_vi: "Cho tôi một ly nước trái cây."}
+  - {id: vo-a1-alimentation-0020, fr: "la glace", vi: "kem", pos: noun, gender: f, level: A1, theme: "alimentation", example_fr: "Une glace à la vanille, merci.", example_vi: "Một cây kem va-ni, cảm ơn."}
+  - {id: vo-a1-alimentation-0021, fr: "la carotte", vi: "cà rốt", pos: noun, gender: f, level: A1, theme: "alimentation", example_fr: "Il achète des carottes.", example_vi: "Anh ấy mua cà rốt."}
+  - {id: vo-a1-alimentation-0022, fr: "les pâtes", vi: "mì ống", pos: noun, gender: f, level: A1, theme: "alimentation", example_fr: "Ce soir, on mange des pâtes.", example_vi: "Tối nay chúng ta ăn mì."}
+  - {id: vo-a1-alimentation-0023, fr: "le croissant", vi: "bánh sừng bò", pos: noun, gender: m, level: A1, theme: "alimentation", example_fr: "Deux croissants, s'il vous plaît.", example_vi: "Cho tôi hai bánh sừng bò."}
+  - {id: vo-a1-alimentation-0024, fr: "chaud", vi: "nóng", pos: adj, gender: null, level: A1, theme: "alimentation", example_fr: "Le café est trop chaud.", example_vi: "Cà phê nóng quá."}
+  - {id: vo-a1-alimentation-0025, fr: "froid", vi: "lạnh", pos: adj, gender: null, level: A1, theme: "alimentation", example_fr: "L'eau est froide.", example_vi: "Nước lạnh."}
+  - {id: vo-a1-alimentation-0026, fr: "un kilo de", vi: "một ki-lô", pos: expr, gender: null, level: A1, theme: "alimentation", example_fr: "Un kilo de pommes, s'il vous plaît.", example_vi: "Cho tôi một ki-lô táo."}
+  - {id: vo-a1-loisirs-0018, fr: "le tennis", vi: "quần vợt", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Je joue au tennis le lundi.", example_vi: "Tôi chơi quần vợt thứ Hai."}
+  - {id: vo-a1-loisirs-0019, fr: "la danse", vi: "môn nhảy", pos: noun, gender: f, level: A1, theme: "loisirs", example_fr: "Elle fait de la danse.", example_vi: "Cô ấy tập nhảy."}
+  - {id: vo-a1-loisirs-0020, fr: "le chat", vi: "con mèo", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Mon chat est noir.", example_vi: "Con mèo của tôi màu đen."}
+  - {id: vo-a1-loisirs-0021, fr: "le chien", vi: "con chó", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Le chien est dans le jardin.", example_vi: "Con chó ở trong vườn."}
+  - {id: vo-a1-loisirs-0022, fr: "le matin", vi: "buổi sáng", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Le matin, je bois un thé.", example_vi: "Buổi sáng tôi uống trà."}
+  - {id: vo-a1-loisirs-0023, fr: "le soir", vi: "buổi tối", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Le soir, je lis.", example_vi: "Buổi tối tôi đọc sách."}
+  - {id: vo-a1-loisirs-0024, fr: "lundi", vi: "thứ Hai", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Le cours commence lundi.", example_vi: "Lớp học bắt đầu thứ Hai."}
+  - {id: vo-a1-loisirs-0025, fr: "dimanche", vi: "Chủ nhật", pos: noun, gender: m, level: A1, theme: "loisirs", example_fr: "Dimanche, on va au parc.", example_vi: "Chủ nhật chúng tôi đi công viên."}
+  - {id: vo-a1-loisirs-0026, fr: "demain", vi: "ngày mai", pos: expr, gender: null, level: A1, theme: "loisirs", example_fr: "À demain !", example_vi: "Hẹn mai gặp!"}
+  - {id: vo-a1-loisirs-0027, fr: "aujourd'hui", vi: "hôm nay", pos: expr, gender: null, level: A1, theme: "loisirs", example_fr: "Aujourd'hui, c'est mardi.", example_vi: "Hôm nay là thứ Ba."}
+  - {id: vo-a1-loisirs-0028, fr: "hier", vi: "hôm qua", pos: expr, gender: null, level: A1, theme: "loisirs", example_fr: "Hier, j'étais malade.", example_vi: "Hôm qua tôi ốm."}
+  - {id: vo-a1-loisirs-0029, fr: "adorer", vi: "rất thích", pos: verb, gender: null, level: A1, theme: "loisirs", example_fr: "J'adore ce film !", example_vi: "Tôi mê bộ phim này!"}
+  - {id: vo-a1-transports-0017, fr: "la banque", vi: "ngân hàng", pos: noun, gender: f, level: A1, theme: "transports", example_fr: "La banque ouvre à neuf heures.", example_vi: "Ngân hàng mở lúc chín giờ."}
+  - {id: vo-a1-transports-0018, fr: "la poste", vi: "bưu điện", pos: noun, gender: f, level: A1, theme: "transports", example_fr: "Où est la poste ?", example_vi: "Bưu điện ở đâu?"}
+  - {id: vo-a1-transports-0019, fr: "l'église", vi: "nhà thờ", pos: noun, gender: f, level: A1, theme: "transports", example_fr: "Tournez après l'église.", example_vi: "Rẽ sau nhà thờ."}
+  - {id: vo-a1-transports-0020, fr: "ici", vi: "ở đây", pos: expr, gender: null, level: A1, theme: "transports", example_fr: "J'habite ici.", example_vi: "Tôi sống ở đây."}
+  - {id: vo-a1-transports-0021, fr: "là-bas", vi: "đằng kia", pos: expr, gender: null, level: A1, theme: "transports", example_fr: "La gare est là-bas.", example_vi: "Nhà ga ở đằng kia."}
+  - {id: vo-a1-transports-0022, fr: "devant", vi: "phía trước", pos: expr, gender: null, level: A1, theme: "transports", example_fr: "Je suis devant le cinéma.", example_vi: "Tôi ở trước rạp phim."}
+  - {id: vo-a1-transports-0023, fr: "derrière", vi: "phía sau", pos: expr, gender: null, level: A1, theme: "transports", example_fr: "Le parking est derrière l'hôtel.", example_vi: "Bãi đậu xe ở sau khách sạn."}
+  - {id: vo-a1-transports-0024, fr: "entre", vi: "ở giữa", pos: expr, gender: null, level: A1, theme: "transports", example_fr: "La poste est entre la banque et le café.", example_vi: "Bưu điện nằm giữa ngân hàng và quán cà phê."}
+  - {id: vo-a1-transports-0025, fr: "en face de", vi: "đối diện", pos: expr, gender: null, level: A1, theme: "transports", example_fr: "L'hôtel est en face de la gare.", example_vi: "Khách sạn đối diện nhà ga."}
+  - {id: vo-a1-transports-0026, fr: "prendre", vi: "đi (phương tiện), lấy", pos: verb, gender: null, level: A1, theme: "transports", example_fr: "Je prends le métro.", example_vi: "Tôi đi tàu điện ngầm."}

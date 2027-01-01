@@ -11,7 +11,7 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
 
 - **Starting level and target level** — choose A2, B1, B2 or C1 and an exam date, then pick your
   current level or take a short placement test, drawn at random each time.
-- **Learning path** — 36 units from A1 to C1, each one or two grammar points practised on a
+- **Learning path** — 44 units from A1 to C1, each one or two grammar points practised on a
   theme. You start at the level of your weakest part; a 10-question checkpoint (80 % to
   pass) finishes a unit or lets you skip it. The pace is checked against your exam date,
   keeping the last four weeks for mock exams.
@@ -99,12 +99,12 @@ The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
 
 | Kind | Amount |
 |---|---|
-| Grammar lessons | 38, each with 3 spoken examples, common mistakes and 3 quick checks, plus 10 TCF tips |
-| Structures questions | 322, at least 8 per grammar lesson |
-| Listening questions | 442 (A1 32, A2 129, B1 139, B2 92, C1 50), including 20 extended B1 dialogues using Piper |
-| Reading texts | 171 (A1 12, A2 38, B1 57, B2 49, C1 15): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
-| Dictations | 78 (A1 8, A2 23, B1 29, B2 12, C1 6), of which 6 recorded by a real speaker (Tatoeba) |
-| Vocabulary | about 790 words by theme; 563 also recorded by real speakers (Lingua Libre) |
+| Grammar lessons | 46, each with 3 spoken examples, common mistakes and 3 quick checks, plus 10 TCF tips |
+| Structures questions | 432, at least 8 per grammar lesson |
+| Listening questions | 515 (A1 32, A2 139, B1 155, B2 116, C1 73), including 20 extended B1 dialogues using Piper |
+| Reading texts | 210 (A1 12, A2 46, B1 67, B2 60, C1 25): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
+| Dictations | 117 (A1 8, A2 23, B1 44, B2 26, C1 16), of which 6 recorded by a real speaker (Tatoeba) |
+| Vocabulary | about 1,260 words by theme; 563 also recorded by real speakers (Lingua Libre) |
 | Mock exams | Forms A, B, C and D, each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
 
 `content-local/` (not committed) can hold packs whose licence forbids redistribution, such as
