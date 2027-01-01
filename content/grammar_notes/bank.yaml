@@ -1,0 +1,292 @@
+# Written for this project.
+kind: grammar_notes
+items:
+  - id: gn-doubles-pronoms
+    level: B1
+    order: 41
+    title: "Deux pronoms dans la même phrase"
+    body_md: |
+      Khi câu có hai đại từ bổ ngữ, thứ tự của chúng cố định:
+      • **me / te / nous / vous** đứng trước **le / la / les**: *Il me le donne. Je vous les envoie.*
+      • **le / la / les** đứng trước **lui / leur**: *Je le lui dis. Nous les leur montrons.*
+      • **y** rồi đến **en** luôn đứng cuối: *Il y en a. Je vous en parle.*
+      • Với **mệnh lệnh khẳng định**, đại từ đứng sau động từ, COD trước: *Donne-le-moi ! Montre-la-lui !*
+      • Với **mệnh lệnh phủ định**, trở về thứ tự thường: *Ne le lui dis pas !*
+    examples:
+      - {fr: "Ton mot de passe, ne le lui donne jamais.", vi: "Mật khẩu của bạn, đừng bao giờ đưa cho anh ta."}
+      - {fr: "Mes photos ? Je vous les enverrai ce soir.", vi: "Ảnh của tôi à? Tối nay tôi sẽ gửi cho các bạn."}
+      - {fr: "Si tu veux des conseils, je peux t'en donner.", vi: "Nếu bạn muốn lời khuyên, tôi có thể cho bạn vài lời."}
+    pitfalls_vi: |
+      • Sai: « je lui le donne ». Đúng: je **le lui** donne.
+      • « Donne-moi-le » chỉ có trong văn nói; trong bài thi chọn **donne-le-moi**.
+      • Moi + en → **m'en**: *Donne-m'en deux.*
+    quick_check:
+      - id: gn-doubles-pronoms-qc1
+        prompt: "Le code ? Il ___ a envoyé par message."
+        options: ["moi l'", "l'me", "le m'", "me l'"]
+        answer: 3
+        explanation_vi: "Me đứng trước le."
+      - id: gn-doubles-pronoms-qc2
+        prompt: "J'ai expliqué le problème à mes parents : je ___ ai expliqué."
+        options: ["le leur", "les leur", "leur le", "leur les"]
+        answer: 0
+        explanation_vi: "Le đứng trước leur."
+      - id: gn-doubles-pronoms-qc3
+        prompt: "Ces câbles sont à lui : rends-___ !"
+        options: ["leur-les", "lui-les", "les-lui", "les-leur"]
+        answer: 2
+        explanation_vi: "Mệnh lệnh khẳng định: COD rồi COI."
+
+  - id: gn-cause-but
+    level: B1
+    order: 42
+    title: "Exprimer la cause, la conséquence et le but"
+    body_md: |
+      **Nguyên nhân**
+      • *parce que*, *car* (không đứng đầu câu) ; *comme* (đứng đầu câu) ; *puisque* (lý do người nghe đã biết) + mệnh đề.
+      • *à cause de* (tiêu cực), *grâce à* (tích cực) + danh từ.
+      **Hệ quả**
+      • *donc*, *alors*, *c'est pourquoi*, *par conséquent*.
+      • *si / tellement* + tính từ + *que* ; *tant de / tellement de* + danh từ + *que*.
+      **Mục đích**
+      • *pour / afin de* + nguyên mẫu khi cùng chủ ngữ ; *pour que / afin que* + **subjonctif** khi khác chủ ngữ.
+    examples:
+      - {fr: "Comme le train avait du retard, nous avons pris un taxi.", vi: "Vì tàu đến muộn nên chúng tôi đi taxi."}
+      - {fr: "Il y avait tellement de bruit que je n'ai pas dormi.", vi: "Ồn đến mức tôi không ngủ được."}
+      - {fr: "Je t'écris l'adresse pour que tu ne te perdes pas.", vi: "Mình viết địa chỉ cho bạn để bạn không bị lạc."}
+    pitfalls_vi: |
+      • *Parce que* + mệnh đề, nhưng *à cause de* + danh từ.
+      • *Grâce à* chỉ dùng khi kết quả tốt.
+      • « Pour que » luôn cần subjonctif: *pour que tu **puisses***, không phải *tu peux*.
+    quick_check:
+      - id: gn-cause-but-qc1
+        prompt: "Nous sommes restés à l'hôtel ___ la pluie."
+        options: ["pour que", "à cause de", "parce que", "comme"]
+        answer: 1
+        explanation_vi: "Danh từ đứng sau, nguyên nhân tiêu cực."
+      - id: gn-cause-but-qc2
+        prompt: "Je réserve maintenant ___ nous ayons de bonnes places."
+        options: ["pour", "pour que", "puisque", "parce que"]
+        answer: 1
+        explanation_vi: "Ayons là subjonctif → pour que."
+      - id: gn-cause-but-qc3
+        prompt: "Il faisait ___ chaud que personne ne sortait."
+        options: ["très", "trop", "beaucoup", "tellement"]
+        answer: 3
+        explanation_vi: "Tellement + tính từ + que."
+
+  - id: gn-b2-temps-anteriorite
+    level: B2
+    order: 43
+    title: "Situer dans le temps : antériorité, durée, futur antérieur"
+    body_md: |
+      **Futur antérieur** = *avoir / être* ở futur simple + participe passé: việc sẽ **hoàn thành trước** một việc hoặc một mốc tương lai. *Quand vous aurez signé, je vous donnerai le reçu.*
+      **Từ nối thời gian**
+      • *dès que, aussitôt que, une fois que, après que* + **indicatif**.
+      • *avant que, jusqu'à ce que, en attendant que* + **subjonctif**.
+      • Cùng chủ ngữ: *avant de* + nguyên mẫu ; *après* + infinitif passé (*après avoir signé*).
+      **Mốc và khoảng thời gian**
+      • *depuis* (còn tiếp diễn), *pendant* (khoảng đã khép lại), *il y a* (mốc quá khứ), *dans* (mốc tương lai), *en* (thời gian cần để làm xong).
+    examples:
+      - {fr: "Dès que nous aurons reçu votre dossier, nous vous écrirons.", vi: "Ngay khi nhận được hồ sơ, chúng tôi sẽ viết thư cho bạn."}
+      - {fr: "Ne partez pas avant que l'agent ait signé.", vi: "Đừng đi trước khi nhân viên ký."}
+      - {fr: "Après avoir payé, conservez bien votre reçu.", vi: "Sau khi trả tiền, hãy giữ kỹ biên lai."}
+    pitfalls_vi: |
+      • *Après que* + indicatif, dù người Pháp hay nói sai với subjonctif.
+      • *Dans deux semaines* (hai tuần nữa) khác *en deux semaines* (mất hai tuần để làm xong).
+      • Sau *quand, dès que* nói về tương lai phải dùng thì tương lai: *quand tu **viendras***.
+    quick_check:
+      - id: gn-b2-temps-anteriorite-qc1
+        prompt: "Aussitôt que vous ___ le paiement, la commande partira."
+        options: ["aurez validé", "ayez validé", "aviez validé", "validiez"]
+        answer: 0
+        explanation_vi: "Trước một việc tương lai → futur antérieur."
+      - id: gn-b2-temps-anteriorite-qc2
+        prompt: "Elle a rempli tout le dossier ___ dix minutes."
+        options: ["il y a", "dans", "depuis", "en"]
+        answer: 3
+        explanation_vi: "Thời gian cần để hoàn thành → en."
+      - id: gn-b2-temps-anteriorite-qc3
+        prompt: "Je garde votre place en attendant que vous ___."
+        options: ["revenez", "êtes revenu", "reveniez", "reviendrez"]
+        answer: 2
+        explanation_vi: "En attendant que + subjonctif."
+
+  - id: gn-b2-opinion-mode
+    level: B2
+    order: 44
+    title: "Indicatif ou subjonctif après une opinion"
+    body_md: |
+      **Indicatif** khi người nói coi điều đó là thật hoặc rất có khả năng:
+      • *penser, croire, trouver, estimer, espérer que* (khẳng định) ; *il est probable, certain, évident que* ; *il me semble que* ; *on dirait que*.
+      **Subjonctif** khi có nghi ngờ, cảm xúc, đánh giá hoặc ý muốn:
+      • *douter que, ne pas penser que, ne pas croire que* ; *il est possible, peu probable, regrettable, normal que* ; *il semble que* ; *le fait que* (thường gặp).
+    examples:
+      - {fr: "Je crois que ce vendeur a raison.", vi: "Tôi tin là người bán này nói đúng."}
+      - {fr: "Je ne crois pas que ce vendeur ait raison.", vi: "Tôi không tin là người bán này nói đúng."}
+      - {fr: "Il est possible que le colis soit déjà arrivé.", vi: "Có thể gói hàng đã đến rồi."}
+    pitfalls_vi: |
+      • *Possible* → subjonctif nhưng *probable* → indicatif.
+      • *Espérer que* → indicatif, khác với *souhaiter que* → subjonctif.
+      • *Il me semble que* (ý kiến của tôi) → indicatif ; *il semble que* → thường là subjonctif.
+    quick_check:
+      - id: gn-b2-opinion-mode-qc1
+        prompt: "Il est possible que ce modèle ___ plus cher."
+        options: ["est", "sera", "était", "soit"]
+        answer: 3
+        explanation_vi: "Il est possible que → subjonctif."
+      - id: gn-b2-opinion-mode-qc2
+        prompt: "Nous souhaitons que le client ___ remboursé."
+        options: ["sera", "est", "soit", "serait"]
+        answer: 2
+        explanation_vi: "Souhaiter que → subjonctif."
+      - id: gn-b2-opinion-mode-qc3
+        prompt: "Je suis certain que cette offre ___ fausse."
+        options: ["fût", "soit", "ait été", "est"]
+        answer: 3
+        explanation_vi: "Être certain que → indicatif."
+
+  - id: gn-c1-subjonctif-relative
+    level: C1
+    order: 45
+    title: "Le subjonctif dans la proposition relative"
+    body_md: |
+      Mệnh đề quan hệ thường dùng indicatif. Nó chuyển sang **subjonctif** trong ba trường hợp:
+      • **Đối tượng được tìm, chưa chắc có**: *Je cherche un assistant qui **sache** le russe.* So sánh: *J'ai un assistant qui **sait** le russe* (có thật).
+      • **Sự tồn tại bị phủ nhận hoặc nghi ngờ**: *Il n'y a personne qui **puisse** le faire. Y a-t-il quelqu'un qui **veuille** parler ?*
+      • **Sau so sánh nhất và** *le seul, l'unique, le premier, le dernier*, khi người nói đánh giá: *C'est le meilleur film que **j'aie** vu.*
+      Nếu chỉ nêu một sự kiện khách quan, vẫn dùng indicatif: *Le premier qui **est arrivé** a ouvert la porte.*
+    examples:
+      - {fr: "Elle rêve d'un métier qui lui permette de voyager.", vi: "Cô ấy mơ một nghề cho phép mình đi đây đi đó."}
+      - {fr: "C'est l'unique solution que nous ayons trouvée.", vi: "Đó là giải pháp duy nhất chúng tôi tìm ra."}
+      - {fr: "Je ne vois rien qui justifie ce retard.", vi: "Tôi không thấy điều gì biện minh được cho sự chậm trễ này."}
+    pitfalls_vi: |
+      • Cùng một câu, đổi thì là đổi nghĩa: *un poste qui me plaît* (đã có) / *un poste qui me plaise* (đang tìm).
+      • Nhiều động từ -er có hai dạng giống nhau; hãy thử thay bằng *être* hoặc *savoir*.
+      • Nhớ hợp giống số của participe với *que* đứng trước: *la meilleure idée que tu aies **eue***.
+    quick_check:
+      - id: gn-c1-subjonctif-relative-qc1
+        prompt: "Y a-t-il un collègue qui ___ me remplacer demain ?"
+        options: ["veux", "voulait-il", "veuille", "voudrez"]
+        answer: 2
+        explanation_vi: "Hỏi về sự tồn tại → subjonctif."
+      - id: gn-c1-subjonctif-relative-qc2
+        prompt: "C'est le plus beau bureau que j'___ jamais vu."
+        options: ["aie", "ai-je", "avais eu", "aies"]
+        answer: 0
+        explanation_vi: "So sánh nhất → subjonctif passé: que j'aie vu."
+      - id: gn-c1-subjonctif-relative-qc3
+        prompt: "Elle a une assistante qui ___ cinq langues."
+        options: ["parlent", "parle", "ait parlé", "parlât"]
+        answer: 1
+        explanation_vi: "Người có thật → indicatif."
+
+  - id: gn-c1-concession-hypothese
+    level: C1
+    order: 46
+    title: "Concession et hypothèse : quel que, quoi que, pour peu que"
+    body_md: |
+      **Nhượng bộ với subjonctif**
+      • *quel(le)(s) que* + être + danh từ (hợp với danh từ): *Quelles que soient les raisons…*
+      • *quoi que, qui que, où que* + subjonctif: *Quoi qu'il arrive…*
+      • *si / aussi / quelque* + tính từ + *que*: *Si rapide que soit l'appareil…*
+      • *que… ou (que/non)*: *Qu'il pleuve ou non…*
+      **Giả thiết và điều kiện với subjonctif**
+      • *à condition que, pourvu que* (miễn là), *pour peu que* (chỉ cần), *à supposer que* (giả sử), *à moins que* (trừ khi).
+      **Với danh từ**: *faute de* (vì thiếu), *à défaut de* (nếu không có), *sauf*.
+    examples:
+      - {fr: "Quelles que soient vos craintes, parlez-en à l'équipe.", vi: "Dù bạn lo sợ điều gì, hãy nói với cả nhóm."}
+      - {fr: "Pour peu que le réseau ralentisse, tout se bloque.", vi: "Chỉ cần mạng chậm một chút là mọi thứ đứng lại."}
+      - {fr: "À défaut de preuve, on ne peut accuser personne.", vi: "Không có bằng chứng thì không thể buộc tội ai."}
+    pitfalls_vi: |
+      • *Quel que* (hai từ, trước être) khác *quelque* (một từ, trước tính từ hoặc danh từ).
+      • *Quoi que* (bất cứ điều gì) khác *quoique* (mặc dù).
+      • *Pourvu que* đứng đầu câu cảm thán là lời ước: *Pourvu qu'il réussisse !*
+    quick_check:
+      - id: gn-c1-concession-hypothese-qc1
+        prompt: "___ soient les risques, le projet avancera."
+        options: ["Quels que", "Quelque", "Quoi que", "Quelles que"]
+        answer: 0
+        explanation_vi: "Hợp với les risques (đực, nhiều)."
+      - id: gn-c1-concession-hypothese-qc2
+        prompt: "___ qu'il arrive, gardez une copie du fichier."
+        options: ["Quel", "Quoi", "Où", "Quoique"]
+        answer: 1
+        explanation_vi: "Quoi qu'il arrive = dù chuyện gì xảy ra."
+      - id: gn-c1-concession-hypothese-qc3
+        prompt: "Le robot s'arrête à moins qu'on ne lui ___ un ordre."
+        options: ["donnera", "donne", "donnerait", "a donné"]
+        answer: 1
+        explanation_vi: "À moins que + subjonctif."
+
+  - id: gn-c1-temps-litteraires
+    level: C1
+    order: 47
+    title: "Reconnaître les temps littéraires"
+    body_md: |
+      Văn học và sử học dùng những thì bạn chỉ cần **nhận ra** khi đọc:
+      • **Passé simple** = passé composé của văn viết. Đuôi: -er → *-a, -èrent* ; phần lớn -ir/-re → *-it, -irent* ; một nhóm → *-ut, -urent* ; *venir, tenir* → *vint, tinrent*.
+      • Bất quy tắc hay gặp: *être → fut, furent* ; *avoir → eut, eurent* ; *faire → fit, firent* ; *voir → vit, virent* ; *naître → naquit* ; *vivre → vécut*.
+      • **Passé antérieur** = *eut / fut* + participe, việc xảy ra ngay trước một passé simple, sau *quand, dès que, après que*.
+      • **Subjonctif imparfait**: *qu'il fût, qu'il eût, qu'il parlât, qu'il vînt*. Khi đọc, hiểu như subjonctif présent.
+    examples:
+      - {fr: "Il naquit à Dijon et vécut toute sa vie en Bourgogne.", vi: "Ông sinh ở Dijon và sống cả đời ở vùng Bourgogne."}
+      - {fr: "Dès qu'elle eut fini ses études, elle ouvrit une école.", vi: "Ngay khi học xong, bà mở một ngôi trường."}
+      - {fr: "On craignait qu'il ne fût trop tard.", vi: "Người ta sợ rằng đã quá muộn."}
+    pitfalls_vi: |
+      • Dấu mũ phân biệt: *il fut* (passé simple) / *qu'il fût* (subjonctif).
+      • *Il vit* có thể là *voir* (passé simple) hoặc *vivre* (présent): xem ngữ cảnh.
+      • *Ils fîmes* không tồn tại: *nous fîmes, ils firent*.
+    quick_check:
+      - id: gn-c1-temps-litteraires-qc1
+        prompt: "Victor Hugo ___ à Besançon en 1802."
+        options: ["naquit", "naissa", "naît-il", "naquis"]
+        answer: 0
+        explanation_vi: "Passé simple của naître, ngôi thứ ba."
+      - id: gn-c1-temps-litteraires-qc2
+        prompt: "Les étudiants ___ debout pour applaudir le savant."
+        options: ["se mit", "se mettèrent", "se mirent", "se mîmes"]
+        answer: 2
+        explanation_vi: "Passé simple của se mettre: ils se mirent."
+      - id: gn-c1-temps-litteraires-qc3
+        prompt: "Quand il ___ son discours, la salle resta muette."
+        options: ["ait achevé", "a achevé", "achèvera", "eut achevé"]
+        answer: 3
+        explanation_vi: "Passé antérieur trước passé simple resta."
+
+  - id: gn-c1-mise-en-relief
+    level: C1
+    order: 48
+    title: "Mettre en relief et comparer des évolutions"
+    body_md: |
+      **Nhấn mạnh**
+      • *C'est… qui* (chủ ngữ) / *c'est… que* (phần còn lại): *C'est à toi **que** je parle.*
+      • *Ce qui / ce que / ce dont / ce à quoi…, c'est…* Chọn theo giới từ của động từ: *avoir besoin **de** → ce dont ; penser **à** → ce à quoi.*
+      • *Ce n'est qu'après… que* (mãi sau khi) ; *si…, c'est que / c'est parce que*.
+      **So sánh sự biến đổi**
+      • *Plus…, plus… / plus…, moins… / moins…, plus…* (không mạo từ).
+      • *d'autant plus / moins… que* (càng… vì) ; *autant… que* ; *de plus en plus*.
+    examples:
+      - {fr: "Ce dont nous avons besoin, c'est de temps.", vi: "Thứ chúng ta cần là thời gian."}
+      - {fr: "Plus l'offre s'élargit, moins on sait choisir.", vi: "Hàng càng nhiều, ta càng khó chọn."}
+      - {fr: "Il est d'autant plus déçu qu'il avait payé d'avance.", vi: "Anh ấy càng thất vọng vì đã trả tiền trước."}
+    pitfalls_vi: |
+      • Sau *c'est à…, c'est de…* luôn dùng **que**, không dùng *à qui, dont*: *C'est de lui **que** je parle.*
+      • Không nói « le plus…, le plus… »: *plus j'y pense, plus j'hésite*.
+      • *D'autant plus… **que***, không phải « parce que ».
+    quick_check:
+      - id: gn-c1-mise-en-relief-qc1
+        prompt: "___ je rêve, c'est d'une vie plus simple."
+        options: ["Ce que", "Ce qui", "Ce à quoi", "Ce dont"]
+        answer: 3
+        explanation_vi: "Rêver de → ce dont."
+      - id: gn-c1-mise-en-relief-qc2
+        prompt: "C'est de publicité ___ il est question ici."
+        options: ["qui", "qu'", "dont", "où"]
+        answer: 1
+        explanation_vi: "C'est de… que."
+      - id: gn-c1-mise-en-relief-qc3
+        prompt: "Moins on achète, ___ on économise."
+        options: ["autant", "le plus", "plus", "d'autant"]
+        answer: 2
+        explanation_vi: "Moins…, plus…: tỉ lệ nghịch."

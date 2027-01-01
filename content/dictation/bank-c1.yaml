@@ -1,0 +1,122 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: dictation
+items:
+  - id: di-c1-0007
+    level: C1
+    topic: travail
+    title: "Le mythe du multitâche"
+    voice: f1
+    sentences:
+      - "Il est de bon ton de se vanter de mener plusieurs tâches de front."
+      - "Les neurosciences ont pourtant établi que notre cerveau ne fait que passer de l'une à l'autre."
+      - "Chaque interruption, si brève soit-elle, se paie d'un effort de reconcentration."
+      - "Aussi certaines entreprises ont-elles instauré des plages horaires dépourvues de toute sollicitation."
+      - "Reste à savoir si les dirigeants sauront s'y astreindre eux-mêmes."
+
+  - id: di-c1-0008
+    level: C1
+    topic: travail
+    title: "La reconnaissance au travail"
+    voice: m1
+    sentences:
+      - "Nombre de salariés se disent moins affectés par leur rémunération que par l'indifférence de leur hiérarchie."
+      - "Un remerciement sincère ne saurait toutefois tenir lieu de politique salariale."
+      - "Encore faut-il que les éloges ne soient pas distribués à tout propos."
+      - "À force d'être galvaudés, ils finissent par éveiller la méfiance."
+      - "La reconnaissance la plus précieuse demeure sans doute la confiance accordée."
+
+  - id: di-c1-0009
+    level: C1
+    topic: technologie
+    title: "Confier sa mémoire aux machines"
+    voice: f2
+    sentences:
+      - "Jamais nous n'avons eu accès à autant de connaissances avec si peu d'effort."
+      - "D'aucuns y voient une libération, d'autres l'amorce d'un appauvrissement."
+      - "Dès lors que tout peut être retrouvé, à quoi bon retenir quoi que ce soit ?"
+      - "C'est oublier que l'on ne cherche bien que ce que l'on connaît déjà un peu."
+      - "Une mémoire vide ne sait pas même quelles questions poser."
+
+  - id: di-c1-0010
+    level: C1
+    topic: technologie
+    title: "Des algorithmes peu neutres"
+    voice: m2
+    sentences:
+      - "On prête volontiers aux algorithmes une objectivité dont les humains seraient dépourvus."
+      - "Or ils apprennent à partir de décisions passées, avec leurs préjugés et leurs angles morts."
+      - "Un logiciel de recrutement a ainsi écarté des candidates pourtant compétentes."
+      - "Quelque sophistiqués qu'ils soient, ces outils exigent une surveillance constante."
+      - "Il serait illusoire de déléguer à une machine notre sens de la justice."
+
+  - id: di-c1-0011
+    level: C1
+    topic: études
+    title: "L'orthographe, une passion française"
+    voice: f1
+    sentences:
+      - "Peu de sujets suscitent en France des réactions aussi vives qu'une réforme de l'orthographe."
+      - "La moindre suppression d'accent est vécue par certains comme une atteinte au patrimoine."
+      - "Les linguistes rappellent pourtant que la langue n'a cessé d'évoluer au fil des siècles."
+      - "Derrière la querelle se dissimule une question autrement plus sérieuse, celle de la distinction sociale."
+      - "Maîtriser les exceptions, c'est aussi montrer que l'on appartient au cercle des initiés."
+
+  - id: di-c1-0012
+    level: C1
+    topic: études
+    title: "Transmettre le goût de la recherche"
+    voice: m1
+    sentences:
+      - "La curiosité des enfants semble inépuisable jusqu'au jour où l'on commence à noter leurs réponses."
+      - "Il ne s'agit pas de renoncer à toute évaluation, loin s'en faut."
+      - "Encore conviendrait-il de valoriser les questions autant que les résultats."
+      - "Un élève qui avoue son ignorance fait déjà preuve d'esprit scientifique."
+      - "C'est cette humilité-là que les manuels peinent à enseigner."
+
+  - id: di-c1-0013
+    level: C1
+    topic: consommation
+    title: "Le commerce de la nostalgie"
+    voice: f2
+    sentences:
+      - "Rééditions de jouets, emballages d'antan, refrains d'autrefois : le passé se vend à merveille."
+      - "Les publicitaires ont compris quel réconfort procure un souvenir d'enfance."
+      - "Peu importe que l'époque évoquée ait été moins douce qu'on ne le prétend."
+      - "Ce que nous achetons, c'est moins un objet qu'une version embellie de nous-mêmes."
+      - "La nostalgie serait-elle devenue une marchandise comme les autres ?"
+
+  - id: di-c1-0014
+    level: C1
+    topic: consommation
+    title: "L'illusion du choix"
+    voice: m2
+    sentences:
+      - "Un rayon de supermarché peut proposer jusqu'à quarante sortes de yaourts."
+      - "Cette abondance, censée nous satisfaire, engendre bien souvent une forme de lassitude."
+      - "Plus les possibilités se multiplient, plus nous redoutons de nous être trompés."
+      - "Par ailleurs, la plupart de ces marques appartiennent à une poignée de groupes."
+      - "La liberté du consommateur s'en trouve singulièrement réduite."
+
+  - id: di-c1-0015
+    level: C1
+    topic: société
+    title: "La politesse à l'épreuve du temps"
+    voice: f1
+    sentences:
+      - "Chaque génération déplore que la suivante ait perdu le sens des bonnes manières."
+      - "Des textes vieux de plusieurs siècles formulent déjà exactement le même reproche."
+      - "Il se pourrait donc que la politesse ne disparaisse pas, mais qu'elle change de codes."
+      - "Envoyer un message avant de téléphoner relève aujourd'hui de la courtoisie élémentaire."
+      - "Nos aïeux y auraient vu, quant à eux, une étrange froideur."
+
+  - id: di-c1-0016
+    level: C1
+    topic: médias
+    title: "Le silence des experts"
+    voice: m1
+    sentences:
+      - "Il est rare qu'un spécialiste reconnaisse, sur un plateau de télévision, ne pas savoir."
+      - "Le format des émissions récompense les certitudes au détriment de la nuance."
+      - "Ceux qui hésitent ne sont tout simplement pas réinvités."
+      - "Il en résulte un débat bruyant où l'assurance tient lieu de compétence."
+      - "Sans doute appartient-il aussi au public de réhabiliter le doute."

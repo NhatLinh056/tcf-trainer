@@ -1,0 +1,170 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: dictation
+items:
+  - id: di-b2-0013
+    level: B2
+    topic: société
+    title: "Le retour des cafés associatifs"
+    voice: f1
+    sentences:
+      - "Dans les villages où le dernier commerce a fermé, des habitants ont décidé de prendre les choses en main."
+      - "Ils ouvrent des cafés associatifs, tenus à tour de rôle par des bénévoles."
+      - "On y boit un verre, on y emprunte un livre, on y répare parfois une bicyclette."
+      - "Bien que l'équilibre financier reste fragile, ces lieux attirent toutes les générations."
+      - "Certaines communes envisagent même de leur confier un point postal."
+
+  - id: di-b2-0014
+    level: B2
+    topic: travail
+    title: "Changer de métier à quarante ans"
+    voice: m1
+    sentences:
+      - "Après quinze ans passés dans une banque, Samir a choisi de devenir menuisier."
+      - "Ses proches craignaient qu'il ne regrette la sécurité de son ancien emploi."
+      - "La formation s'est révélée plus exigeante qu'il ne l'avait imaginé."
+      - "Ses revenus ont baissé, mais il affirme n'avoir jamais aussi bien dormi."
+      - "Il conseille toutefois de ne pas se lancer sans avoir mis un peu d'argent de côté."
+
+  - id: di-b2-0015
+    level: B2
+    topic: environnement
+    title: "La ville la nuit"
+    voice: f2
+    sentences:
+      - "De plus en plus de communes éteignent leurs lampadaires au milieu de la nuit."
+      - "Cette mesure permet de réaliser des économies, mais aussi de protéger les animaux nocturnes."
+      - "Certains habitants redoutaient une augmentation des cambriolages."
+      - "Or, les chiffres publiés jusqu'à présent ne confirment pas cette inquiétude."
+      - "En levant les yeux, beaucoup ont redécouvert un ciel qu'ils avaient oublié."
+
+  - id: di-b2-0016
+    level: B2
+    topic: médias
+    title: "La presse locale en difficulté"
+    voice: m2
+    sentences:
+      - "Les journaux régionaux perdent des lecteurs depuis une vingtaine d'années."
+      - "La publicité, dont ils dépendaient largement, s'est déplacée vers les plateformes numériques."
+      - "Pourtant, ils sont souvent les seuls à suivre les décisions d'un conseil municipal."
+      - "Lorsqu'un titre disparaît, c'est toute une partie de la vie publique qui devient invisible."
+      - "Plusieurs rédactions misent désormais sur des abonnements à prix réduit."
+
+  - id: di-b2-0017
+    level: B2
+    topic: santé
+    title: "Le sommeil des adolescents"
+    voice: f1
+    sentences:
+      - "À l'adolescence, l'horloge biologique se décale d'environ deux heures."
+      - "Il ne s'agit donc pas de paresse si les lycéens peinent à se lever."
+      - "Les spécialistes recommandent d'éviter les écrans pendant l'heure qui précède le coucher."
+      - "Encore faudrait-il que les parents en fassent autant."
+      - "Un établissement de Lyon a retardé le début des cours, et l'attention des élèves s'est améliorée."
+
+  - id: di-b2-0018
+    level: B2
+    topic: technologie
+    title: "Réparer plutôt que remplacer"
+    voice: m1
+    sentences:
+      - "Un appareil sur deux est jeté alors qu'il pourrait encore être réparé."
+      - "Le coût de la main-d'œuvre décourage souvent les consommateurs."
+      - "C'est pourquoi des ateliers gratuits se sont multipliés ces dernières années."
+      - "Des bénévoles y montrent comment démonter un grille-pain ou changer une batterie."
+      - "On en repart avec un objet qui fonctionne et le sentiment d'avoir appris quelque chose."
+
+  - id: di-b2-0019
+    level: B2
+    topic: études
+    title: "Étudier loin de chez soi"
+    voice: f2
+    sentences:
+      - "Partir étudier à l'étranger est souvent présenté comme une aventure enthousiasmante."
+      - "On évoque moins facilement la solitude des premières semaines."
+      - "Les démarches administratives, effectuées dans une autre langue, peuvent s'avérer épuisantes."
+      - "La plupart des étudiants déclarent néanmoins avoir gagné en autonomie."
+      - "Ceux qui s'engagent dans une association s'intègrent généralement plus vite."
+
+  - id: di-b2-0020
+    level: B2
+    topic: relations
+    title: "Apprendre à se disputer"
+    voice: m2
+    sentences:
+      - "On croit souvent qu'un couple heureux est un couple qui ne se dispute jamais."
+      - "Les psychologues affirment au contraire que le silence peut être plus nocif que le conflit."
+      - "Ce qui compte, c'est la manière dont on exprime son désaccord."
+      - "Mieux vaut parler de ce que l'on ressent que d'accuser l'autre."
+      - "Et il est parfois sage d'attendre le lendemain pour reprendre la discussion."
+
+  - id: di-b2-0021
+    level: B2
+    topic: consommation
+    title: "Le prix de la gratuité"
+    voice: f1
+    sentences:
+      - "De nombreuses applications ne demandent pas un centime à leurs utilisateurs."
+      - "Elles se financent grâce à la publicité et aux données qu'elles recueillent."
+      - "Rares sont ceux qui lisent les conditions d'utilisation avant de les accepter."
+      - "Il est pourtant possible de limiter les autorisations en quelques minutes."
+      - "Si c'est gratuit, demandez-vous ce que vous donnez en échange."
+
+  - id: di-b2-0022
+    level: B2
+    topic: administration
+    title: "Des services publics itinérants"
+    voice: m1
+    sentences:
+      - "Dans cette vallée, le bureau administratif le plus proche se trouve à une heure de route."
+      - "Un bus aménagé parcourt donc les villages deux fois par semaine."
+      - "À son bord, deux agents aident les habitants à constituer leurs dossiers."
+      - "Ils sont très sollicités par les personnes qui ne disposent pas d'une connexion internet."
+      - "Le département, satisfait de l'expérience, souhaite acheter un second véhicule."
+
+  - id: di-b2-0023
+    level: B2
+    topic: alimentation
+    title: "Manger local, une évidence ?"
+    voice: f2
+    sentences:
+      - "Acheter des produits cultivés près de chez soi paraît toujours plus écologique."
+      - "La réalité est cependant un peu plus complexe."
+      - "Une tomate produite sous une serre chauffée peut polluer davantage qu'une tomate transportée du sud."
+      - "Le respect des saisons compte donc autant que la distance parcourue."
+      - "Consommer local n'a de sens que si l'on accepte d'attendre l'été."
+
+  - id: di-b2-0024
+    level: B2
+    topic: voyage
+    title: "Voyager hors saison"
+    voice: m2
+    sentences:
+      - "Certains sites reçoivent en août plus de visiteurs qu'ils ne peuvent en supporter."
+      - "Pour y remédier, plusieurs régions encouragent les voyageurs à venir au printemps."
+      - "Les hôtels pratiquent alors des tarifs nettement plus avantageux."
+      - "Les habitants, moins pressés, prennent le temps de bavarder."
+      - "Encore faut-il que les employeurs acceptent de modifier les dates des congés."
+
+  - id: di-b2-0025
+    level: B2
+    topic: loisirs
+    title: "Le succès des jeux de société"
+    voice: f1
+    sentences:
+      - "On les croyait condamnés par les consoles, et pourtant les jeux de société se portent à merveille."
+      - "Des centaines de nouveautés paraissent chaque année en France."
+      - "Les amateurs apprécient surtout le fait de se retrouver autour d'une même table."
+      - "Des bars spécialisés proposent de découvrir les règles avec un animateur."
+      - "Ce que l'on achète, au fond, c'est une soirée sans téléphone."
+
+  - id: di-b2-0026
+    level: B2
+    topic: logement
+    title: "Vivre dans moins d'espace"
+    voice: m1
+    sentences:
+      - "Face à la hausse des prix, certains ménages choisissent volontairement un logement plus petit."
+      - "Ils se débarrassent d'objets dont ils ne se servaient plus depuis des années."
+      - "Chaque meuble doit remplir plusieurs fonctions, ce qui demande un peu d'imagination."
+      - "Tous ne s'y adaptent pas, notamment lorsque les enfants grandissent."
+      - "Ceux qui ont réussi disent avoir gagné du temps et de la tranquillité."

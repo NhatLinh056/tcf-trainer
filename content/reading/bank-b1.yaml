@@ -1,0 +1,268 @@
+# Original texts written for this project. People, places and figures in them are invented.
+kind: reading
+items:
+  - id: re-b1-0088
+    level: B1
+    topic: travail
+    format: article
+    title: "Le vélo de fonction"
+    text: |
+      Certaines entreprises ne proposent plus seulement une voiture à leurs salariés, mais un vélo. Le principe est simple : l'employeur loue un vélo électrique, paie l'entretien et l'assurance, et le salarié l'utilise aussi bien pour aller travailler que le week-end.
+      À Grenoble, une société de soixante personnes a tenté l'expérience il y a deux ans. Le directeur pensait convaincre une dizaine d'employés ; ils sont aujourd'hui trente-quatre. « Je gagne vingt minutes par trajet et j'arrive de meilleure humeur », explique Nora, comptable.
+      Tout n'est pourtant pas parfait. Le parking à vélos est déjà trop petit, et ceux qui habitent à plus de quinze kilomètres se sentent oubliés. L'entreprise étudie maintenant une aide pour le train.
+    questions:
+      - id: re-b1-0088-q1
+        prompt: "Quand les salariés peuvent-ils utiliser ce vélo ?"
+        options: ["Uniquement le week-end", "À tout moment", "Seulement pendant les réunions à l'extérieur", "Seulement pour aller au travail"]
+        answer: 1
+        evidence: "aussi bien pour aller travailler que le week-end"
+        explanation_vi: "« Aussi bien… que » = cả hai: đi làm lẫn cuối tuần."
+      - id: re-b1-0088-q2
+        prompt: "Qu'est-ce qui a surpris le directeur ?"
+        options: ["Le nombre de salariés intéressés", "Le prix de la location", "La mauvaise humeur des employés", "Le manque de sécurité"]
+        answer: 0
+        evidence: "Le directeur pensait convaincre une dizaine d'employés ; ils sont aujourd'hui trente-quatre"
+        explanation_vi: "Ông nghĩ chừng mười người, thực tế ba mươi tư."
+      - id: re-b1-0088-q3
+        prompt: "À qui l'entreprise veut-elle aussi proposer une aide ?"
+        options: ["Aux parents de jeunes enfants", "Aux salariés sans permis", "Aux salariés qui habitent loin", "Aux nouveaux employés"]
+        answer: 2
+        evidence: "ceux qui habitent à plus de quinze kilomètres se sentent oubliés"
+        explanation_vi: "Những người ở xa không đạp xe được nên sẽ có hỗ trợ đi tàu."
+
+  - id: re-b1-0089
+    level: B1
+    topic: études
+    format: letter
+    title: "Lettre à une ancienne professeure"
+    text: |
+      Chère Madame Vidal,
+      Vous ne vous souvenez peut-être pas de moi : j'étais au fond de la classe, près du radiateur, en 2009. Je détestais l'histoire et je vous le montrais bien.
+      Un jour, au lieu de me punir, vous m'avez confié un vieux carnet de soldat en me demandant de le raconter aux autres. J'y ai passé trois nuits. Pour la première fois, une leçon parlait de quelqu'un de mon âge.
+      Je viens d'être nommé guide au musée de la ville. Chaque matin, quand un groupe d'adolescents s'ennuie devant moi, je pense au carnet. J'aimerais vous inviter à une de mes visites, si vous en avez envie.
+      Avec toute ma reconnaissance,
+      Julien Ferrand
+    questions:
+      - id: re-b1-0089-q1
+        prompt: "Quel élève était Julien ?"
+        options: ["Un élève peu intéressé", "Un élève souvent absent", "Un élève brillant", "Un élève très timide"]
+        answer: 0
+        evidence: "Je détestais l'histoire et je vous le montrais bien"
+        explanation_vi: "Anh ghét môn lịch sử và thể hiện ra mặt."
+      - id: re-b1-0089-q2
+        prompt: "Pourquoi Julien écrit-il cette lettre ?"
+        options: ["Pour s'excuser d'une absence", "Pour demander un emploi", "Pour rendre le carnet", "Pour remercier sa professeure"]
+        answer: 3
+        evidence: "Avec toute ma reconnaissance"
+        explanation_vi: "« Reconnaissance » = lòng biết ơn; cách giao cuốn sổ đã đổi đời anh."
+
+  - id: re-b1-0090
+    level: B1
+    topic: santé
+    format: article
+    title: "Apprendre à respirer"
+    text: |
+      Dans une école primaire de Nantes, la journée commence par trois minutes de silence. Les enfants ferment les yeux, posent une main sur leur ventre et respirent lentement.
+      L'idée vient de l'infirmière scolaire. « Beaucoup d'élèves venaient me voir avec des maux de ventre avant les contrôles. Ils n'étaient pas malades, ils avaient peur », raconte-t-elle.
+      Après un an, les visites à l'infirmerie ont diminué d'un tiers. Les enseignants, d'abord méfiants parce qu'ils craignaient de perdre du temps, sont maintenant les premiers à réclamer cet exercice. Quelques parents le pratiquent même à la maison, avant d'aller au travail.
+    questions:
+      - id: re-b1-0090-q1
+        prompt: "D'où venaient les maux de ventre des élèves ?"
+        options: ["D'un virus", "De la nourriture de la cantine", "Du manque de sommeil", "De leur peur des contrôles"]
+        answer: 3
+        evidence: "Ils n'étaient pas malades, ils avaient peur"
+        explanation_vi: "Các em đau bụng vì sợ bài kiểm tra chứ không phải bị bệnh."
+      - id: re-b1-0090-q2
+        prompt: "Comment l'attitude des enseignants a-t-elle évolué ?"
+        options: ["Ils veulent le remplacer par une activité sportive.", "Ils n'ont jamais eu de doute.", "Ils sont devenus favorables à l'exercice.", "Ils refusent de continuer."]
+        answer: 2
+        evidence: "d'abord méfiants parce qu'ils craignaient de perdre du temps, sont maintenant les premiers à réclamer cet exercice"
+        explanation_vi: "Lúc đầu nghi ngại, nay chính họ yêu cầu làm."
+
+  - id: re-b1-0091
+    level: B1
+    topic: technologie
+    format: article
+    title: "Un téléphone pour deux"
+    text: |
+      Sarah et Mehdi, parents de deux adolescents, ont fait un choix étonnant : depuis septembre, leurs enfants partagent un seul téléphone. Le lundi, il est à Tom ; le mardi, à Lina, et ainsi de suite.
+      « Nous ne voulions pas l'interdire, parce que leurs amis s'organisent par messages, explique Sarah. Mais un appareil chacun, c'était deux enfants enfermés dans leur chambre. »
+      Les débuts ont été difficiles : disputes, messages lus par l'autre, batterie vide. Il a fallu fixer des règles, que les enfants ont écrites eux-mêmes. Aujourd'hui, Lina avoue qu'elle apprécie « les jours sans », même si elle ne le dit pas à ses amies.
+    questions:
+      - id: re-b1-0091-q1
+        prompt: "Pourquoi les parents n'ont-ils pas interdit le téléphone ?"
+        options: ["Pour les aider à faire leurs devoirs plus rapidement", "Pour qu'ils apprennent à se servir des outils numériques", "Pour que les enfants gardent le contact avec leurs amis", "Pour pouvoir les appeler"]
+        answer: 2
+        evidence: "parce que leurs amis s'organisent par messages"
+        explanation_vi: "Bạn bè hẹn nhau qua tin nhắn nên cấm hẳn sẽ cô lập các con."
+      - id: re-b1-0091-q2
+        prompt: "Qui a rédigé les règles ?"
+        options: ["Les enfants", "Les professeurs", "Les amis", "Les parents"]
+        answer: 0
+        evidence: "Il a fallu fixer des règles, que les enfants ont écrites eux-mêmes"
+        explanation_vi: "Chính hai con tự viết quy định."
+      - id: re-b1-0091-q3
+        prompt: "Que pense Lina des jours sans téléphone ?"
+        options: ["Elle les aime bien, mais en secret.", "Elle les trouve insupportables.", "Elle en profite pour voir ses amies.", "Elle voudrait les supprimer."]
+        answer: 0
+        evidence: "Lina avoue qu'elle apprécie « les jours sans », même si elle ne le dit pas à ses amies"
+        explanation_vi: "Cô bé thích nhưng không nói với bạn."
+
+  - id: re-b1-0092
+    level: B1
+    topic: voyage
+    format: article
+    title: "Dormir chez les pompiers"
+    text: |
+      Quand Élodie et Marc ont traversé la France à pied, ils n'avaient réservé aucun hôtel. Leur méthode : frapper aux portes, vers dix-huit heures, et demander un coin de jardin pour planter leur tente.
+      « En trois mois, on nous a dit non seulement sept fois », calcule Marc. Le plus souvent, on leur proposait mieux : une chambre d'amis, une grange, et même une nuit dans une caserne de pompiers, un soir d'orage.
+      Leur conseil ? Commencer par demander de l'eau. « La conversation s'engage, on se fait confiance, et la question du logement arrive toute seule. » Ils préparent maintenant un livre où chaque chapitre portera le prénom d'un de leurs hôtes.
+    questions:
+      - id: re-b1-0092-q1
+        prompt: "Comment les voyageurs trouvaient-ils où dormir ?"
+        options: ["En réservant sur internet", "En allant dans des campings", "En s'adressant aux mairies", "En demandant aux habitants"]
+        answer: 3
+        evidence: "frapper aux portes, vers dix-huit heures, et demander un coin de jardin"
+        explanation_vi: "Họ gõ cửa nhà dân xin góc vườn dựng lều."
+      - id: re-b1-0092-q2
+        prompt: "Pourquoi faut-il d'abord demander de l'eau ?"
+        options: ["Parce que l'eau est rare", "Pour économiser de l'argent", "Pour créer un contact", "Parce que la marche donne soif"]
+        answer: 2
+        evidence: "La conversation s'engage, on se fait confiance"
+        explanation_vi: "Xin nước là cách bắt chuyện và tạo lòng tin."
+
+  - id: re-b1-0093
+    level: B1
+    topic: alimentation
+    format: article
+    title: "Le distributeur de la ferme"
+    text: |
+      Au bord de la route de Saint-Aubin, une petite maison en bois attire les automobilistes. À l'intérieur, pas de vendeur, mais soixante casiers vitrés remplis d'œufs, de yaourts et de légumes. On paie par carte, la porte s'ouvre, on repart.
+      Derrière cette idée, trois agriculteurs qui en avaient assez de passer leurs samedis au marché. « Nous vendons plus qu'avant et nous voyons enfin nos enfants le week-end », dit Coralie Masson.
+      Certains clients regrettent le contact humain. Pour eux, les fermiers ont gardé une habitude : le vendredi soir, l'un des trois est présent pour discuter et faire goûter les produits.
+    questions:
+      - id: re-b1-0093-q1
+        prompt: "Pourquoi les agriculteurs ont-ils créé ce distributeur ?"
+        options: ["Pour remplacer un supermarché fermé", "Pour avoir du temps libre le week-end", "Pour vendre à l'étranger", "Pour augmenter les prix"]
+        answer: 1
+        evidence: "trois agriculteurs qui en avaient assez de passer leurs samedis au marché"
+        explanation_vi: "Họ chán cảnh mất ngày thứ Bảy ở chợ; nay cuối tuần được ở với con."
+      - id: re-b1-0093-q2
+        prompt: "Que se passe-t-il le vendredi soir ?"
+        options: ["Un marché a lieu au village.", "Les produits sont gratuits.", "Le distributeur est fermé.", "On peut rencontrer un des fermiers."]
+        answer: 3
+        evidence: "l'un des trois est présent pour discuter et faire goûter les produits"
+        explanation_vi: "Tối thứ Sáu một trong ba người có mặt để trò chuyện và mời nếm thử."
+
+  - id: re-b1-0094
+    level: B1
+    topic: relations
+    format: article
+    title: "Le dîner du jeudi"
+    text: |
+      Depuis onze ans, la famille Benoît suit une règle simple : le jeudi soir, tout le monde dîne ensemble, sans exception et sans téléphone. Quand les enfants étaient petits, c'était facile. Aujourd'hui, l'aîné travaille à trente kilomètres et la plus jeune fait du théâtre.
+      « Il y a deux ans, nous avons failli arrêter, raconte le père. Chacun avait toujours une bonne raison d'être absent. » C'est la cadette, pourtant la plus occupée, qui a protesté. Elle a proposé que celui qui ne vient pas choisisse le menu de la semaine suivante… et le prépare.
+      Depuis, les absences sont rares. « On ne se dit pas toujours des choses importantes, reconnaît la mère. Mais le jour où il y en a une, on sait quand en parler. »
+    questions:
+      - id: re-b1-0094-q1
+        prompt: "Qui a sauvé cette habitude familiale ?"
+        options: ["La mère", "Le père", "L'aîné", "La plus jeune"]
+        answer: 3
+        evidence: "C'est la cadette, pourtant la plus occupée, qui a protesté"
+        explanation_vi: "« La cadette » = cô con gái út, người đã phản đối việc bỏ bữa tối chung."
+      - id: re-b1-0094-q2
+        prompt: "Que doit faire une personne absente ?"
+        options: ["Payer un restaurant", "Préparer le repas suivant", "Faire la vaisselle toute la semaine", "Téléphoner pendant le dîner"]
+        answer: 1
+        evidence: "celui qui ne vient pas choisisse le menu de la semaine suivante… et le prépare"
+        explanation_vi: "Người vắng mặt phải nấu bữa của tuần sau."
+
+  - id: re-b1-0095
+    level: B1
+    topic: relations
+    format: email
+    title: "Objet : Notre dispute de samedi"
+    text: |
+      Salut Romain,
+      Je n'ai pas bien dormi depuis samedi et je préfère t'écrire, parce qu'au téléphone je m'énerve trop vite.
+      Tu as dit que je ne t'avais pas soutenu quand tu as perdu ton travail. Sur le moment, j'ai trouvé ça injuste : je t'avais envoyé des annonces presque chaque jour. En y réfléchissant, j'ai compris que tu n'avais pas besoin d'annonces. Tu avais besoin qu'on passe du temps ensemble, et ça, je ne l'ai pas vu. Je te demande pardon.
+      Par contre, j'aurais aimé que tu me le dises avant, et pas devant tout le monde.
+      Je serai au café de la gare mercredi à 18 h. Si tu n'es pas prêt, je comprendrai.
+      Karim
+    questions:
+      - id: re-b1-0095-q1
+        prompt: "Pourquoi Karim écrit-il au lieu de téléphoner ?"
+        options: ["Pour rester calme", "Pour gagner du temps", "Parce que son téléphone est cassé", "Parce que Romain ne répond plus"]
+        answer: 0
+        evidence: "parce qu'au téléphone je m'énerve trop vite"
+        explanation_vi: "Gọi điện thì anh dễ nổi nóng."
+      - id: re-b1-0095-q2
+        prompt: "Qu'est-ce que Karim a compris ?"
+        options: ["Romain n'a jamais lu ses messages.", "Romain avait déjà un nouveau travail.", "Romain voulait surtout sa présence.", "Romain voulait de l'argent."]
+        answer: 2
+        evidence: "Tu avais besoin qu'on passe du temps ensemble"
+        explanation_vi: "Romain cần bạn ở bên chứ không cần tin tuyển dụng."
+      - id: re-b1-0095-q3
+        prompt: "Que reproche Karim à Romain ?"
+        options: ["D'être arrivé en retard", "D'avoir oublié leur rendez-vous", "D'avoir parlé en public", "D'avoir quitté son emploi"]
+        answer: 2
+        evidence: "et pas devant tout le monde"
+        explanation_vi: "Anh tiếc là Romain đã nói ra trước mặt mọi người."
+
+  - id: re-b1-0096
+    level: B1
+    topic: médias
+    format: article
+    title: "La radio du collège"
+    text: |
+      Tous les vendredis à 13 h, le silence se fait dans la cour du collège Aimé-Césaire : Radio Récré commence. Pendant vingt minutes, des élèves de douze à quinze ans présentent les nouvelles de l'établissement, une interview et une chanson.
+      Le projet est né d'un problème. De fausses rumeurs circulaient sur les téléphones, et une élève en avait beaucoup souffert. La professeure documentaliste a alors proposé aux jeunes de devenir eux-mêmes journalistes. La première règle : ne rien dire à l'antenne sans l'avoir vérifié auprès de deux personnes.
+      Le résultat dépasse ses espérances. « Certains, qui n'osaient pas lire à voix haute en classe, présentent maintenant l'émission », dit-elle. L'an prochain, la radio sera diffusée dans la maison de retraite voisine, à la demande des résidents.
+    questions:
+      - id: re-b1-0096-q1
+        prompt: "Pourquoi cette radio a-t-elle été créée ?"
+        options: ["Pour faire connaître des chanteurs", "À la demande des parents", "Pour occuper les élèves punis", "À cause de fausses informations"]
+        answer: 3
+        evidence: "De fausses rumeurs circulaient sur les téléphones"
+        explanation_vi: "Dự án ra đời vì tin đồn sai lan truyền làm hại một học sinh."
+      - id: re-b1-0096-q2
+        prompt: "Que doivent faire les élèves avant de parler ?"
+        options: ["Demander l'accord des parents", "Vérifier leurs informations", "Choisir une chanson", "Écrire un texte complet"]
+        answer: 1
+        evidence: "ne rien dire à l'antenne sans l'avoir vérifié auprès de deux personnes"
+        explanation_vi: "Phải kiểm chứng với hai người."
+      - id: re-b1-0096-q3
+        prompt: "Quel progrès la professeure remarque-t-elle ?"
+        options: ["Des élèves timides prennent la parole.", "Les notes de français augmentent.", "Les élèves arrivent à l'heure.", "Les élèves lisent plus de romans."]
+        answer: 0
+        evidence: "Certains, qui n'osaient pas lire à voix haute en classe, présentent maintenant l'émission"
+        explanation_vi: "Các em nhút nhát nay dẫn chương trình."
+
+  - id: re-b1-0097
+    level: B1
+    topic: médias
+    format: article
+    title: "Le journal qui n'a qu'un lecteur"
+    text: |
+      Chaque dimanche, Odile, soixante et onze ans, imprime un journal de quatre pages en un seul exemplaire. Il est destiné à son frère Jean, qui vit à l'hôpital et ne voit presque plus.
+      On y trouve les nouvelles du village, la météo, une recette et des mots croisés, le tout écrit en très gros caractères. « Il pouvait écouter la radio, bien sûr, mais elle ne dit jamais si la boulangère a eu son bébé », s'amuse Odile.
+      Peu à peu, les infirmières se sont mises à le lire, puis les autres patients. Le maire a proposé de l'imprimer pour toute la commune. Odile a refusé : « Un journal pour tout le monde, il y en a déjà. » Elle accepte seulement qu'on fasse des photocopies à l'hôpital.
+    questions:
+      - id: re-b1-0097-q1
+        prompt: "Pourquoi Odile écrit-elle en gros caractères ?"
+        options: ["Son frère voit mal.", "Elle a peu de nouvelles à raconter.", "Le maire le lui a demandé.", "Elle écrit à la main."]
+        answer: 0
+        evidence: "ne voit presque plus"
+        explanation_vi: "Em trai bà gần như không còn nhìn thấy."
+      - id: re-b1-0097-q2
+        prompt: "Qu'est-ce que la radio ne peut pas donner à Jean ?"
+        options: ["Des informations nationales", "La météo", "De la musique", "Des nouvelles de son village"]
+        answer: 3
+        evidence: "elle ne dit jamais si la boulangère a eu son bébé"
+        explanation_vi: "Đài không kể chuyện thường ngày trong làng."
+      - id: re-b1-0097-q3
+        prompt: "Que répond Odile au maire ?"
+        options: ["Elle demande de l'argent.", "Elle ne veut pas d'un journal pour toute la commune.", "Elle préfère travailler à la radio.", "Elle lui laisse le journal."]
+        answer: 1
+        evidence: "Un journal pour tout le monde, il y en a déjà"
+        explanation_vi: "Bà từ chối vì báo này dành riêng cho em trai."
