@@ -353,6 +353,8 @@ export interface paths {
         /**
          * Review Counts
          * @description Sizes of the due-card, mistake and bookmark lists, for the menu badges.
+         *
+         *     With the learner's ``day``, only the mistakes due by then.
          */
         get: operations["review_counts_api_review_counts_get"];
         put?: never;
@@ -2011,6 +2013,13 @@ export interface components {
              * Format: date
              */
             last_day: string;
+            /**
+             * Stage
+             * @default 0
+             */
+            stage: number;
+            /** Due Day */
+            due_day?: string | null;
             /** Grammar Note Id */
             grammar_note_id?: string | null;
             /** Grammar Note Title */
@@ -2512,6 +2521,11 @@ export interface components {
             status: string;
             /** Best Score */
             best_score: number | null;
+            /**
+             * Ready
+             * @default false
+             */
+            ready: boolean;
         };
         /** UnitProgressData */
         UnitProgressData: {
@@ -3257,7 +3271,9 @@ export interface operations {
     };
     review_counts_api_review_counts_get: {
         parameters: {
-            query?: never;
+            query?: {
+                day?: string | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -3271,6 +3287,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewCountsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

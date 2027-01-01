@@ -17,7 +17,11 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
   keeping the last four weeks for mock exams.
 - **Daily plan** — about an hour a day (configurable), weighted towards listening. About
   70 % comes from the current unit; the rest targets weak topics, items you should get
-  right about 70 % of the time, and failed items again after 2 and 7 days.
+  right about 70 % of the time, and topics left aside for a while. Due reviews come first,
+  grammar exercises follow the lesson, items go from easy to hard, and the unit's checkpoint
+  is added once its grammar has been practised enough.
+- **Mistake notebook** — every wrong answer, mock exams included, comes back after 2 days and
+  again a week later; it leaves the notebook once it is right both times.
 - **Knowledge** — grammar lessons in path order with examples to listen to, common
   mistakes and quick checks, TCF tips, and vocabulary progress by theme.
 - **Listening** — TCF-style questions with audio in several voices, in *exam* mode (one
@@ -35,7 +39,10 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
   and per topic) and for every question picks exercises just above your level.
 - **Mock exams** — each form stays out of practice until submitted. Timed sections (listening
   25 min, structures 15 min, reading 45 min), one listen, no going back. Each part gets a
-  score estimate on the TCF scale (Rasch model) with its margin of error and CEFR level.
+  score estimate on the TCF scale (Rasch model) with its margin of error and CEFR level, and
+  the result shows the topics to practise. A full random exam and a 30-minute short one are
+  drawn from the practice questions. The app suggests one a month, then one a week in the
+  last four weeks.
 - **Question reports** — report a wrong question from practice (it is hidden until fixed);
   `tcf items report` lists questions whose distractors are chosen more than the key.
 - **Progress** — four weeks of practice accuracy, the five topics with most errors and

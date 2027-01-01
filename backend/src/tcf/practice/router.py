@@ -9,7 +9,6 @@ from typing import Annotated, Any, Literal
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
-from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session
 
 from tcf.config import Settings, get_settings
@@ -21,6 +20,7 @@ from tcf.exam.models import ExamSession
 from tcf.exam.router import SectionResult
 from tcf.path.models import ExternalListening
 from tcf.practice.conjugation import all_verb_tables, generate_drills
+from tcf.practice.mistakes import due_mistakes, mistake_states, open_mistakes
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import SECTIONS, Mode, record_attempt, summary
 from tcf.profile.service import get_profile
@@ -114,6 +114,8 @@ class MistakeOut(BaseModel):
     prompt: str
     wrong_count: int
     last_day: date
+    stage: int = 0  # right answers on separate days since the last failure
+    due_day: date | None = None  # None once remembered
     grammar_note_id: str | None = None
     grammar_note_title: str | None = None
 
@@ -271,56 +273,23 @@ def list_mistakes(
     include_fixed: bool = False,
     limit: Annotated[int, Query(ge=1, le=1000)] = 30,
 ) -> list[MistakeOut]:
-    stmt = (
-        select(
-            Attempt.question_id,
-            Attempt.correct,
-            Attempt.day,
-            Question.section,
-            Question.level,
-            Question.topic,
-            Question.format,
-            Question.prompt,
-            Question.grammar_note_id,
-            GrammarNote.title,
-        )
-        .join(Question, Question.id == Attempt.question_id)
+    states = {qid: s for qid, s in mistake_states(session, section).items()
+              if include_fixed or s.open}
+    ranked = sorted(states, key=lambda qid: (states[qid].last_day, states[qid].wrong_count),
+                    reverse=True)[:limit]
+    rows = {q.id: (q, title) for q, title in session.execute(
+        select(Question, GrammarNote.title)
         .outerjoin(GrammarNote, GrammarNote.id == Question.grammar_note_id)
-        .where(Attempt.mode == "practice", practice_filter(Question))
-        .order_by(Attempt.day, Attempt.id)
-    )
-    if section is not None:
-        stmt = stmt.where(Question.section == section)
-
-    stats: dict[str, dict[str, Any]] = {}
-    for qid, right, d, sec, level, topic, fmt, prompt, note_id, note_title in session.execute(stmt):
-        rec = stats.setdefault(qid, {
-            "question_id": qid,
-            "section": sec,
-            "level": level,
-            "topic": topic,
-            "format": fmt,
-            "prompt": prompt,
-            "wrong_count": 0,
-            "last_day": d,
-            "last_correct": bool(right),
-            "grammar_note_id": note_id,
-            "grammar_note_title": note_title,
-        })
-        rec["last_day"] = d
-        rec["last_correct"] = bool(right)
-        if not right:
-            rec["wrong_count"] += 1
-
-    filtered = [
-        rec for rec in stats.values()
-        if rec["wrong_count"] > 0 and (include_fixed or not rec["last_correct"])
-    ]
-    filtered.sort(key=lambda r: (r["last_day"], r["wrong_count"]), reverse=True)
-    return [
-        MistakeOut(**{k: v for k, v in rec.items() if k != "last_correct"})
-        for rec in filtered[:limit]
-    ]
+        .where(Question.id.in_(ranked)))}
+    out = []
+    for qid in ranked:
+        (q, title), state = rows[qid], states[qid]
+        out.append(MistakeOut(
+            question_id=q.id, section=q.section, level=q.level, topic=q.topic, format=q.format,
+            prompt=q.prompt, wrong_count=state.wrong_count, last_day=state.last_day,
+            stage=state.stage, due_day=state.due, grammar_note_id=q.grammar_note_id,
+            grammar_note_title=title))
+    return out
 
 
 class ReviewCountsOut(BaseModel):
@@ -330,26 +299,19 @@ class ReviewCountsOut(BaseModel):
 
 
 @router.get("/review-counts", response_model=ReviewCountsOut)
-def review_counts(session: SessionDep) -> ReviewCountsOut:
-    """Sizes of the due-card, mistake and bookmark lists, for the menu badges."""
-    latest = (
-        select(Attempt.correct)
-        .join(Question, Question.id == Attempt.question_id)
-        .where(Attempt.mode == "practice", practice_filter(Question))
-        .ext(distinct_on(Attempt.question_id))
-        .order_by(Attempt.question_id, Attempt.day.desc(), Attempt.id.desc())
-        .subquery()
-    )
+def review_counts(session: SessionDep, day: date | None = None) -> ReviewCountsOut:
+    """Sizes of the due-card, mistake and bookmark lists, for the menu badges.
+
+    With the learner's ``day``, only the mistakes due by then."""
     vocab = session.scalar(
         select(func.count()).select_from(VocabCard).join(VocabEntry)
         .where(VocabCard.due <= datetime.now(UTC), VocabEntry.active.is_(True)))
-    mistakes = session.scalar(
-        select(func.count()).select_from(latest).where(latest.c.correct.is_(False)))
+    mistakes = len(open_mistakes(session) if day is None else due_mistakes(session, day))
     bookmarks = session.scalar(
         select(func.count()).select_from(QuestionBookmark)
         .join(Question, Question.id == QuestionBookmark.question_id)
         .where(practice_filter(Question)))
-    return ReviewCountsOut(vocab=vocab or 0, mistakes=mistakes or 0, bookmarks=bookmarks or 0)
+    return ReviewCountsOut(vocab=vocab or 0, mistakes=mistakes, bookmarks=bookmarks or 0)
 
 
 class VerbFormOut(BaseModel):

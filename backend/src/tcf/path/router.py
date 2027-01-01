@@ -14,6 +14,7 @@ from tcf.path.models import CheckpointSession, ExternalListening, LessonView
 from tcf.path.service import (
     CHECKPOINT_SIZE,
     checkpoint_ids,
+    checkpoint_ready,
     current_unit,
     finish_checkpoint,
     learner_start_level,
@@ -37,6 +38,7 @@ class UnitOut(BaseModel):
     format_focus: str | None
     status: str
     best_score: float | None
+    ready: bool = False  # enough practice for the checkpoint; only ever true for the current unit
 
 
 class PaceOut(BaseModel):
@@ -99,7 +101,8 @@ def get_path(day: date, session: SessionDep) -> PathOut:
     units = [
         UnitOut(id=v.unit.id, level=v.unit.level, order=v.unit.order, title_vi=v.unit.title_vi,
                 theme=v.unit.theme, grammar_note_ids=v.unit.grammar_note_ids,
-                format_focus=v.unit.format_focus, status=v.status, best_score=v.best_score)
+                format_focus=v.unit.format_focus, status=v.status, best_score=v.best_score,
+                ready=v.status == "current" and checkpoint_ready(session, v.unit, day))
         for v in path_units(session)
     ]
     p = pace(session, day)

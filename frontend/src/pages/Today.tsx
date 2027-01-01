@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { usePath, useProfile, useStats, useToday } from '../api/hooks'
-import { type PlanTask, SECTION_NAMES, themeName } from '../api/types'
+import { type PlanTask, SECTION_NAMES, formName, themeName } from '../api/types'
 import { IconArrowRight, IconCheck, IconFlame } from '../components/Icons'
 import PageSkeleton from '../components/Skeleton'
 import SkillMark from '../components/SkillMark'
@@ -13,12 +13,14 @@ import { frenchDate, localDay } from '../lib/today'
 const ROUTES: Record<PlanTask['kind'], string> = {
   lesson: '/knowledge', vocab_review: '/vocab', vocab_new: '/vocab?tab=new', listening: '/practice/listening',
   dictation: '/dictation', structures: '/practice/structures', reading: '/practice/reading',
+  mistakes: '/mistakes?today=1', checkpoint: '/path',
 }
 
 function routeFor(task: PlanTask): string {
   if (task.kind === 'lesson' && task.item_ids.length > 0) {
     return `/knowledge/${task.remaining_ids?.[0] ?? task.item_ids[0]}`
   }
+  if (task.kind === 'checkpoint') return `/path/${task.item_ids[0]}/checkpoint`
   return ROUTES[task.kind]
 }
 
@@ -33,6 +35,22 @@ function CurrentUnit() {
       <p className="unit-title">{unit.title_vi}</p>
       {path.data.pace.warning && <p className="notice">{path.data.pace.warning}</p>}
       <Link to="/path">Xem lộ trình</Link>
+    </section>
+  )
+}
+
+function ExamSuggestion({ form, daysLeft }: { form: string; daysLeft: number | null }) {
+  const sprint = daysLeft !== null && daysLeft <= 28
+  return (
+    <section className="side-block">
+      <h2>Đến lúc thi thử</h2>
+      <p className="unit-title">{formName(form)}</p>
+      <p className="muted">
+        {sprint
+          ? 'Bốn tuần cuối nên làm mỗi tuần một đề, khoảng 85 phút.'
+          : 'Mỗi tháng làm một đề để biết mình đang ở đâu, khoảng 85 phút.'}
+      </p>
+      <Link to="/exam">Mở trang thi thử</Link>
     </section>
   )
 }
@@ -157,6 +175,7 @@ export default function Today() {
   const plannedTotal = visible.reduce((sum, t) => sum + t.planned, 0)
   const overallPct = plannedTotal > 0 ? Math.round((doneTotal / plannedTotal) * 100) : 0
   const allDone = visible.length > 0 && visible.every((t) => t.done >= t.planned)
+  const minutesLeft = visible.reduce((sum, t) => sum + (t.minutes ?? 0), 0)
   const nextTask = visible.find((t) => t.done < t.planned)
 
   return (
@@ -206,7 +225,7 @@ export default function Today() {
             )}
           </div>
           {minutes && (
-            <p className="muted today-minutes">Lịch học {minutes} phút mỗi ngày. <Link to="/settings">Đổi số phút</Link></p>
+            <p className="muted today-minutes">{minutesLeft > 0 && minutesLeft < minutes ? `Còn khoảng ${minutesLeft} phút trong lịch ${minutes} phút hôm nay. ` : `Lịch học ${minutes} phút mỗi ngày. `}<Link to="/settings">Đổi số phút</Link></p>
           )}
           {regenerate.error && <p role="alert" className="error">{regenerate.error.message}</p>}
         </div>
@@ -246,6 +265,7 @@ export default function Today() {
       </section>
 
       <div className="today-side">
+        {today.data.exam_suggestion && <ExamSuggestion form={today.data.exam_suggestion} daysLeft={days_left} />}
         <CurrentUnit />
         <section className="side-block">
           <h2>Trình độ ước tính</h2>
