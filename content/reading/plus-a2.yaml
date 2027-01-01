@@ -1,0 +1,490 @@
+# Written for this project (January 2027), to give each level more new practice items.
+kind: reading
+items:
+  - id: re-a2-0038
+    level: A2
+    topic: alimentation
+    format: notice
+    title: "La cantine change !"
+    text: |
+      À partir du 1er octobre, la cantine de l'entreprise ouvre de 11 h 45 à 14 h.
+      Chaque jour, vous pouvez choisir entre un plat avec viande et un plat végétarien. Le repas complet coûte 6 euros.
+      Vous devez réserver votre repas la veille, avant 16 h, sur le site de la cantine.
+      Nouveau : le vendredi, le dessert est offert !
+    questions:
+      - id: re-a2-0038-q1
+        prompt: "Quand faut-il réserver ?"
+        options: ["Le vendredi", "Le jour d'avant", "Une semaine avant", "Le matin même"]
+        answer: 1
+        evidence: "réserver votre repas la veille, avant 16 h"
+        explanation_vi: "« La veille » = ngày hôm trước, trước 16 giờ."
+      - id: re-a2-0038-q2
+        prompt: "Qu'est-ce qui est gratuit le vendredi ?"
+        options: ["Le plat végétarien", "La boisson", "Le repas complet", "Le dessert"]
+        answer: 3
+        evidence: "le vendredi, le dessert est offert"
+        explanation_vi: "« Offert » = được tặng. Thứ Sáu món tráng miệng miễn phí."
+      - id: re-a2-0038-q3
+        prompt: "Que peut manger une personne qui n'aime pas la viande ?"
+        options: ["Un plat végétarien", "Seulement un dessert", "Rien à la cantine", "Un repas de la maison"]
+        answer: 0
+        evidence: "choisir entre un plat avec viande et un plat végétarien"
+        explanation_vi: "Mỗi ngày đều có một món chay để chọn."
+
+  - id: re-a2-0039
+    level: A2
+    topic: alimentation
+    format: email
+    title: "Dîner de samedi"
+    text: |
+      Salut Romain,
+      Merci pour ton invitation ! Je viens avec plaisir samedi soir. Par contre, ma copine Aïcha ne peut pas venir, elle travaille à l'hôpital ce soir-là.
+      Je peux faire une tarte aux pommes, si tu veux. Est-ce que quelqu'un est allergique à quelque chose ?
+      J'arriverai vers 20 h 15, car mon train arrive à 19 h 50.
+      À samedi !
+      Victor
+    questions:
+      - id: re-a2-0039-q1
+        prompt: "Pourquoi Aïcha ne vient-elle pas ?"
+        options: ["Elle est en voyage.", "Elle n'est pas invitée.", "Elle travaille.", "Elle est malade."]
+        answer: 2
+        evidence: "elle travaille à l'hôpital ce soir-là"
+        explanation_vi: "Aïcha làm việc ở bệnh viện tối đó, chứ không phải bị bệnh."
+      - id: re-a2-0039-q2
+        prompt: "Que propose Victor ?"
+        options: ["De venir plus tôt", "De faire la vaisselle", "D'acheter du vin", "De préparer un dessert"]
+        answer: 3
+        evidence: "Je peux faire une tarte aux pommes"
+        explanation_vi: "Victor đề nghị làm bánh táo, tức là món tráng miệng."
+      - id: re-a2-0039-q3
+        prompt: "Comment Victor vient-il ?"
+        options: ["En bus", "En train", "À vélo", "En voiture"]
+        answer: 1
+        evidence: "mon train arrive à 19 h 50"
+        explanation_vi: "Tàu của Victor đến lúc 19 giờ 50."
+
+  - id: re-a2-0040
+    level: A2
+    topic: logement
+    format: ad
+    title: "Chambre à louer chez l'habitant"
+    text: |
+      Retraitée, je loue une chambre de 14 m² dans ma maison, à dix minutes à pied de l'université. La chambre est meublée : lit, bureau, armoire.
+      Vous pouvez utiliser la cuisine et le jardin. La salle de bains est partagée.
+      Loyer : 320 euros par mois, Internet compris. Je cherche une personne calme et non-fumeuse. J'ai deux chats !
+      Appelez Mme Garnier après 18 h.
+    questions:
+      - id: re-a2-0040-q1
+        prompt: "Pour qui est cette chambre, surtout ?"
+        options: ["Pour un retraité", "Pour une famille", "Pour un étudiant", "Pour un couple"]
+        answer: 2
+        evidence: "à dix minutes à pied de l'université"
+        explanation_vi: "Phòng cho một người, gần trường đại học, có bàn học: hợp với sinh viên."
+      - id: re-a2-0040-q2
+        prompt: "Qu'est-ce qui est inclus dans le prix ?"
+        options: ["Internet", "Le téléphone", "Le ménage", "Les repas"]
+        answer: 0
+        evidence: "320 euros par mois, Internet compris"
+        explanation_vi: "« Internet compris » = đã gồm Internet."
+      - id: re-a2-0040-q3
+        prompt: "Qui ne peut pas prendre cette chambre ?"
+        options: ["Un fumeur", "Un cuisinier", "Une personne sans voiture", "Un musicien calme"]
+        answer: 0
+        evidence: "Je cherche une personne calme et non-fumeuse"
+        explanation_vi: "Bà Garnier tìm người không hút thuốc."
+
+  - id: re-a2-0041
+    level: A2
+    topic: logement
+    format: email
+    title: "Problème dans la salle de bains"
+    text: |
+      Bonjour Monsieur Perrin,
+      Je suis votre locataire, au 8, rue Pasteur. Depuis lundi, il y a une fuite sous le lavabo de la salle de bains. J'ai mis un seau, mais je dois le vider trois fois par jour.
+      Pouvez-vous envoyer un plombier rapidement ? Je suis chez moi le matin jusqu'à 11 h, et le mercredi toute la journée.
+      Merci d'avance,
+      Linh Tran
+    questions:
+      - id: re-a2-0041-q1
+        prompt: "Quel est le problème ?"
+        options: ["Le lavabo est sale.", "La porte est cassée.", "La lumière ne marche pas.", "De l'eau coule."]
+        answer: 3
+        evidence: "il y a une fuite sous le lavabo"
+        explanation_vi: "« Une fuite » = rò nước dưới bồn rửa."
+      - id: re-a2-0041-q2
+        prompt: "Que demande Linh ?"
+        options: ["Un autre appartement", "Une baisse du loyer", "La visite d'un plombier", "Un nouveau lavabo"]
+        answer: 2
+        evidence: "Pouvez-vous envoyer un plombier rapidement"
+        explanation_vi: "Linh nhờ chủ nhà gửi thợ sửa ống nước."
+      - id: re-a2-0041-q3
+        prompt: "Quand Linh est-elle chez elle l'après-midi ?"
+        options: ["Le lundi", "Le mercredi", "Jamais", "Tous les jours"]
+        answer: 1
+        evidence: "le mercredi toute la journée"
+        explanation_vi: "Các ngày khác chỉ ở nhà đến 11 giờ; thứ Tư thì cả ngày."
+
+  - id: re-a2-0042
+    level: A2
+    topic: loisirs
+    format: email
+    title: "Randonnée du 15 mai"
+    text: |
+      Bonjour à tous,
+      Notre prochaine randonnée aura lieu le dimanche 15 mai. Nous marcherons 12 kilomètres autour du lac. Le chemin est facile, les enfants à partir de 8 ans peuvent venir.
+      Rendez-vous à 9 h devant la gare. Prenez de l'eau, un pique-nique et de bonnes chaussures.
+      S'il pleut, la sortie sera reportée au 22 mai.
+      Le club Marche et Nature
+    questions:
+      - id: re-a2-0042-q1
+        prompt: "Que se passe-t-il en cas de pluie ?"
+        options: ["La sortie change de date.", "La sortie est annulée.", "La sortie est plus courte.", "La sortie part plus tard."]
+        answer: 0
+        evidence: "S'il pleut, la sortie sera reportée au 22 mai"
+        explanation_vi: "« Reportée » = dời sang ngày 22/5, không phải huỷ."
+      - id: re-a2-0042-q2
+        prompt: "Qui peut participer ?"
+        options: ["Un enfant de cinq ans", "Seulement des sportifs", "Seulement des adultes", "Un enfant de dix ans"]
+        answer: 3
+        evidence: "les enfants à partir de 8 ans peuvent venir"
+        explanation_vi: "Trẻ từ 8 tuổi tham gia được, đường đi dễ."
+      - id: re-a2-0042-q3
+        prompt: "Que faut-il apporter ?"
+        options: ["De l'argent", "Une carte", "À manger", "Un vélo"]
+        answer: 2
+        evidence: "Prenez de l'eau, un pique-nique et de bonnes chaussures"
+        explanation_vi: "Cần mang đồ ăn picnic, nước và giày tốt."
+
+  - id: re-a2-0043
+    level: A2
+    topic: loisirs
+    format: notice
+    title: "Salle de sport municipale"
+    text: |
+      Inscription : 15 euros par mois, 10 euros pour les étudiants.
+      Ouvert du lundi au samedi, de 8 h à 21 h. Fermé les jours fériés.
+      Une serviette et des chaussures propres sont obligatoires. Il est interdit de manger dans la salle, mais vous pouvez apporter une bouteille d'eau.
+      Première séance : un professeur vous montre comment utiliser les machines.
+    questions:
+      - id: re-a2-0043-q1
+        prompt: "Quand la salle est-elle fermée ?"
+        options: ["Le samedi", "Le dimanche", "Le matin", "Le lundi"]
+        answer: 1
+        evidence: "Ouvert du lundi au samedi"
+        explanation_vi: "Mở từ thứ Hai đến thứ Bảy, vậy Chủ nhật đóng cửa."
+      - id: re-a2-0043-q2
+        prompt: "Qu'est-ce qui est permis dans la salle ?"
+        options: ["Manger un sandwich", "Boire de l'eau", "Venir sans serviette", "Garder ses chaussures de ville"]
+        answer: 1
+        evidence: "vous pouvez apporter une bouteille d'eau"
+        explanation_vi: "Được mang nước, không được ăn; khăn và giày sạch là bắt buộc."
+      - id: re-a2-0043-q3
+        prompt: "Que se passe-t-il la première fois ?"
+        options: ["Il y a un examen.", "On visite la piscine.", "La séance est gratuite.", "Un professeur aide."]
+        answer: 3
+        evidence: "un professeur vous montre comment utiliser les machines"
+        explanation_vi: "Buổi đầu có giáo viên chỉ cách dùng máy."
+
+  - id: re-a2-0044
+    level: A2
+    topic: transports
+    format: notice
+    title: "Travaux sur la ligne A du métro"
+    text: |
+      Du 10 au 24 juillet, la ligne A est fermée entre les stations Mairie et Hôpital.
+      Des bus gratuits remplacent le métro. Ils passent toutes les 8 minutes, de 5 h 30 à minuit. L'arrêt se trouve devant la sortie 2 de chaque station.
+      Attention : le trajet en bus dure environ 15 minutes de plus.
+    questions:
+      - id: re-a2-0044-q1
+        prompt: "Comment peut-on aller de Mairie à Hôpital en juillet ?"
+        options: ["En métro", "En tramway", "En bus", "En train"]
+        answer: 2
+        evidence: "Des bus gratuits remplacent le métro"
+        explanation_vi: "Xe buýt miễn phí thay cho métro trong thời gian sửa chữa."
+      - id: re-a2-0044-q2
+        prompt: "Combien coûte ce transport ?"
+        options: ["Rien", "Un ticket de métro", "Quinze euros", "Huit euros"]
+        answer: 0
+        evidence: "Des bus gratuits"
+        explanation_vi: "Xe buýt này miễn phí. 8 và 15 là số phút."
+      - id: re-a2-0044-q3
+        prompt: "Quel est l'inconvénient ?"
+        options: ["Il faut réserver.", "Il n'y a rien le soir.", "Le voyage est plus long.", "Les arrêts sont loin."]
+        answer: 2
+        evidence: "le trajet en bus dure environ 15 minutes de plus"
+        explanation_vi: "Đi xe buýt lâu hơn khoảng 15 phút."
+
+  - id: re-a2-0045
+    level: A2
+    topic: transports
+    format: ad
+    title: "Voyagez à plusieurs !"
+    text: |
+      Vous allez tous les jours de Blois à Tours en voiture ? Vous êtes seul dans votre voiture ? Partagez votre trajet !
+      Avec RouleEnsemble, trouvez en deux minutes des passagers près de chez vous. Vous payez moins d'essence, et vous rencontrez des gens.
+      L'inscription est gratuite. Les conducteurs doivent envoyer une photo de leur permis.
+    questions:
+      - id: re-a2-0045-q1
+        prompt: "À quoi sert RouleEnsemble ?"
+        options: ["À partager une voiture", "À passer le permis", "À louer une voiture", "À acheter de l'essence"]
+        answer: 0
+        evidence: "Partagez votre trajet"
+        explanation_vi: "Dịch vụ giúp đi chung xe trên cùng một tuyến đường."
+      - id: re-a2-0045-q2
+        prompt: "Quel est l'avantage pour le conducteur ?"
+        options: ["Il reçoit un cadeau.", "Il gagne du temps.", "Il a une voiture neuve.", "Il dépense moins."]
+        answer: 3
+        evidence: "Vous payez moins d'essence"
+        explanation_vi: "Tài xế tốn ít tiền xăng hơn."
+      - id: re-a2-0045-q3
+        prompt: "Que doit envoyer un conducteur ?"
+        options: ["Une photo de la voiture", "Une photo du permis", "Une lettre", "De l'argent"]
+        answer: 1
+        evidence: "Les conducteurs doivent envoyer une photo de leur permis"
+        explanation_vi: "Tài xế phải gửi ảnh bằng lái."
+
+  - id: re-a2-0046
+    level: A2
+    topic: voyage
+    format: letter
+    title: "Des nouvelles de Montréal"
+    text: |
+      Chère Mamie,
+      Je suis à Montréal depuis deux semaines. Il fait très froid, moins quinze degrés ! J'ai acheté un gros manteau et des bottes.
+      Ma chambre est petite, mais confortable. Les gens sont très gentils et parlent avec un accent amusant. Au début, je ne comprenais pas tout !
+      Hier, j'ai vu mon premier match de hockey : génial !
+      Je rentre à Noël. Je t'embrasse,
+      Zoé
+    questions:
+      - id: re-a2-0046-q1
+        prompt: "Qu'est-ce que Zoé a acheté ?"
+        options: ["Un billet de hockey", "Des cadeaux de Noël", "Des vêtements chauds", "Des meubles"]
+        answer: 2
+        evidence: "J'ai acheté un gros manteau et des bottes"
+        explanation_vi: "Trời rất lạnh nên Zoé mua áo khoác dày và ủng."
+      - id: re-a2-0046-q2
+        prompt: "Qu'est-ce qui était difficile au début ?"
+        options: ["Trouver une chambre", "Se faire des amis", "Manger au restaurant", "Comprendre les gens"]
+        answer: 3
+        evidence: "Au début, je ne comprenais pas tout"
+        explanation_vi: "Lúc đầu Zoé không hiểu hết vì giọng địa phương."
+      - id: re-a2-0046-q3
+        prompt: "Quand Zoé revient-elle ?"
+        options: ["Dans deux semaines", "À Noël", "En été", "Demain"]
+        answer: 1
+        evidence: "Je rentre à Noël"
+        explanation_vi: "Zoé về vào dịp Giáng sinh. Hai tuần là thời gian đã ở đó."
+
+  - id: re-a2-0047
+    level: A2
+    topic: voyage
+    format: notice
+    title: "Auberge de jeunesse du Port"
+    text: |
+      Bienvenue ! Voici quelques règles pour bien vivre ensemble :
+      – L'accueil est ouvert de 7 h à 23 h. Après 23 h, utilisez le code de la porte.
+      – Merci de ne pas faire de bruit dans les chambres après 22 h.
+      – La cuisine est à votre disposition. Lavez votre vaisselle après le repas.
+      – Le jour du départ, laissez votre chambre avant 10 h. Vous pouvez laisser vos sacs à l'accueil.
+    questions:
+      - id: re-a2-0047-q1
+        prompt: "Comment entrer à minuit ?"
+        options: ["Avec un code", "Avec une clé", "C'est impossible.", "En sonnant"]
+        answer: 0
+        evidence: "Après 23 h, utilisez le code de la porte"
+        explanation_vi: "Sau 23 giờ dùng mã cửa để vào."
+      - id: re-a2-0047-q2
+        prompt: "Que faut-il faire après le repas ?"
+        options: ["Fermer la cuisine", "Payer la cuisine", "Nettoyer ses assiettes", "Sortir ses poubelles"]
+        answer: 2
+        evidence: "Lavez votre vaisselle après le repas"
+        explanation_vi: "« Laver la vaisselle » = rửa bát đĩa."
+      - id: re-a2-0047-q3
+        prompt: "Que peut-on faire le jour du départ ?"
+        options: ["Laisser ses bagages", "Manger gratuitement", "Garder la chambre jusqu'à midi", "Partir sans payer"]
+        answer: 0
+        evidence: "Vous pouvez laisser vos sacs à l'accueil"
+        explanation_vi: "Phải trả phòng trước 10 giờ nhưng được gửi túi ở lễ tân."
+
+  - id: re-a2-0048
+    level: A2
+    topic: santé
+    format: notice
+    title: "Fortes chaleurs : les bons gestes"
+    text: |
+      Cette semaine, il va faire jusqu'à 38 degrés. Pour rester en bonne santé :
+      – buvez de l'eau souvent, même si vous n'avez pas soif ;
+      – fermez les volets pendant la journée et ouvrez les fenêtres la nuit ;
+      – ne faites pas de sport entre 11 h et 18 h ;
+      – téléphonez à vos voisins âgés.
+      La salle de la mairie est climatisée et ouverte à tous de 12 h à 19 h.
+    questions:
+      - id: re-a2-0048-q1
+        prompt: "Quand peut-on faire du sport ?"
+        options: ["À 17 h", "Tôt le matin", "À 15 h", "À midi"]
+        answer: 1
+        evidence: "ne faites pas de sport entre 11 h et 18 h"
+        explanation_vi: "Không tập từ 11 đến 18 giờ, nên sáng sớm là hợp lý."
+      - id: re-a2-0048-q2
+        prompt: "Que faut-il faire la nuit ?"
+        options: ["Aller à la mairie", "Fermer les volets", "Appeler ses voisins", "Ouvrir les fenêtres"]
+        answer: 3
+        evidence: "ouvrez les fenêtres la nuit"
+        explanation_vi: "Ban ngày đóng cửa chớp, ban đêm mở cửa sổ."
+      - id: re-a2-0048-q3
+        prompt: "Pourquoi aller à la mairie ?"
+        options: ["On y fait du sport.", "On y reçoit de l'eau.", "Il y fait frais.", "On y voit un médecin."]
+        answer: 2
+        evidence: "La salle de la mairie est climatisée et ouverte à tous"
+        explanation_vi: "Phòng ở toà thị chính có máy lạnh."
+
+  - id: re-a2-0049
+    level: A2
+    topic: santé
+    format: email
+    title: "Ton accident"
+    text: |
+      Cher Mathieu,
+      Ta sœur m'a dit que tu es tombé de vélo et que tu as le bras cassé. Mon pauvre ! Est-ce que tu as encore mal ?
+      Je sais que tu ne peux pas conduire pendant un mois. Si tu veux, je peux t'emmener au travail le matin, c'est sur ma route. Et vendredi, je peux faire tes courses.
+      Repose-toi bien !
+      Sandrine
+    questions:
+      - id: re-a2-0049-q1
+        prompt: "Qu'est-ce qui est arrivé à Mathieu ?"
+        options: ["Il s'est blessé au travail.", "Il a eu un accident de vélo.", "Il a eu un accident de voiture.", "Il est tombé dans l'escalier."]
+        answer: 1
+        evidence: "tu es tombé de vélo et que tu as le bras cassé"
+        explanation_vi: "Mathieu ngã xe đạp và gãy tay."
+      - id: re-a2-0049-q2
+        prompt: "Comment Sandrine le sait-elle ?"
+        options: ["Par le médecin", "Par Mathieu", "Par un collègue", "Par la sœur de Mathieu"]
+        answer: 3
+        evidence: "Ta sœur m'a dit"
+        explanation_vi: "Chị/em gái của Mathieu kể cho cô ấy."
+      - id: re-a2-0049-q3
+        prompt: "Que propose Sandrine le matin ?"
+        options: ["De le conduire au travail", "De préparer le repas", "De rester avec lui", "De faire ses courses"]
+        answer: 0
+        evidence: "je peux t'emmener au travail le matin"
+        explanation_vi: "Buổi sáng cô ấy chở đi làm; đi chợ giúp là thứ Sáu."
+
+  - id: re-a2-0050
+    level: A2
+    topic: consommation
+    format: ad
+    title: "La boutique qui répare"
+    text: |
+      Votre téléphone est cassé ? Ne le jetez pas !
+      Chez Répar'Tout, nous réparons téléphones, ordinateurs et petits appareils de cuisine. Le prix est donné avant la réparation, et vous êtes libre de dire non.
+      La plupart des réparations sont faites en une journée. Garantie : six mois.
+      Nous vendons aussi des téléphones d'occasion à partir de 90 euros.
+    questions:
+      - id: re-a2-0050-q1
+        prompt: "Que fait cette boutique ?"
+        options: ["Elle loue des ordinateurs.", "Elle répare des appareils.", "Elle vend des cuisines.", "Elle jette les vieux téléphones."]
+        answer: 1
+        evidence: "nous réparons téléphones, ordinateurs et petits appareils de cuisine"
+        explanation_vi: "Cửa hàng sửa điện thoại, máy tính và đồ bếp nhỏ."
+      - id: re-a2-0050-q2
+        prompt: "Quand connaît-on le prix ?"
+        options: ["Le lendemain", "Six mois après", "Avant la réparation", "Après la réparation"]
+        answer: 2
+        evidence: "Le prix est donné avant la réparation"
+        explanation_vi: "Giá được báo trước khi sửa và khách có quyền từ chối."
+      - id: re-a2-0050-q3
+        prompt: "Combien de temps faut-il, en général ?"
+        options: ["Une heure", "Une semaine", "Six mois", "Un jour"]
+        answer: 3
+        evidence: "faites en une journée"
+        explanation_vi: "Đa số sửa trong một ngày. Sáu tháng là thời hạn bảo hành."
+
+  - id: re-a2-0051
+    level: A2
+    topic: consommation
+    format: email
+    title: "Votre commande n° 4821"
+    text: |
+      Bonjour Madame Silva,
+      Votre commande est arrivée dans notre magasin. La robe bleue est disponible, mais le pantalon noir n'existe plus dans votre taille. Nous allons vous rembourser 35 euros sur votre carte.
+      Vous avez 10 jours pour venir chercher votre robe, du mardi au samedi, de 10 h à 19 h. Merci d'apporter ce mail.
+      Cordialement,
+      La boutique Mirabelle
+    questions:
+      - id: re-a2-0051-q1
+        prompt: "Quel est le problème ?"
+        options: ["Un vêtement n'est plus disponible.", "La commande est perdue.", "La carte ne marche pas.", "La robe est trop grande."]
+        answer: 0
+        evidence: "le pantalon noir n'existe plus dans votre taille"
+        explanation_vi: "Quần đen đã hết cỡ của bà Silva."
+      - id: re-a2-0051-q2
+        prompt: "Que reçoit madame Silva pour le pantalon ?"
+        options: ["De l'argent", "Une robe", "Un autre pantalon", "Un bon d'achat"]
+        answer: 0
+        evidence: "Nous allons vous rembourser 35 euros"
+        explanation_vi: "« Rembourser » = hoàn tiền vào thẻ."
+      - id: re-a2-0051-q3
+        prompt: "Quel jour ne peut-elle pas venir ?"
+        options: ["Le jeudi", "Le samedi", "Le lundi", "Le mardi"]
+        answer: 2
+        evidence: "du mardi au samedi"
+        explanation_vi: "Cửa hàng mở từ thứ Ba đến thứ Bảy."
+
+  - id: re-a2-0052
+    level: A2
+    topic: relations
+    format: email
+    title: "Nouvelle adresse"
+    text: |
+      Salut tout le monde,
+      Ça y est, nous avons déménagé ! Nous habitons maintenant au 27, avenue des Roses, au quatrième étage. Il n'y a pas d'ascenseur, mais la vue est superbe.
+      Pour fêter ça, nous vous invitons le samedi 6 juin à partir de 18 h. N'apportez pas de cadeau, mais venez avec votre bonne humeur… et une chaise, car nous n'en avons que quatre !
+      Léna et Omar
+    questions:
+      - id: re-a2-0052-q1
+        prompt: "Pourquoi Léna et Omar font-ils une fête ?"
+        options: ["Ils partent en voyage.", "Ils se marient.", "C'est leur anniversaire.", "Ils ont un nouveau logement."]
+        answer: 3
+        evidence: "nous avons déménagé"
+        explanation_vi: "Họ vừa chuyển nhà và mời bạn bè đến ăn mừng."
+      - id: re-a2-0052-q2
+        prompt: "Qu'est-ce que les invités doivent apporter ?"
+        options: ["Un cadeau", "Une chaise", "Une boisson", "Un gâteau"]
+        answer: 1
+        evidence: "et une chaise, car nous n'en avons que quatre"
+        explanation_vi: "Họ chỉ có bốn ghế nên nhờ khách mang ghế, không cần quà."
+      - id: re-a2-0052-q3
+        prompt: "Qu'est-ce qui n'est pas pratique ?"
+        options: ["La rue est bruyante.", "L'appartement est loin.", "Il faut monter à pied.", "La vue est laide."]
+        answer: 2
+        evidence: "Il n'y a pas d'ascenseur"
+        explanation_vi: "Nhà ở tầng 4 (kiểu Pháp) mà không có thang máy."
+
+  - id: re-a2-0053
+    level: A2
+    topic: relations
+    format: ad
+    title: "Cherche correspondant"
+    text: |
+      Bonjour ! Je m'appelle Pablo, j'ai 24 ans et j'habite à Séville. J'apprends le français depuis un an et je cherche quelqu'un pour parler une heure par semaine en ligne : trente minutes en français et trente minutes en espagnol.
+      J'aime la cuisine, le cinéma et les jeux vidéo. Je suis libre le soir et le dimanche.
+      Écrivez-moi : pablo@exemple.es
+    questions:
+      - id: re-a2-0053-q1
+        prompt: "Que veut Pablo ?"
+        options: ["Pratiquer le français", "Visiter la France", "Vendre des jeux vidéo", "Trouver un travail"]
+        answer: 0
+        evidence: "je cherche quelqu'un pour parler une heure par semaine en ligne"
+        explanation_vi: "Pablo học tiếng Pháp và tìm người để nói chuyện trực tuyến."
+      - id: re-a2-0053-q2
+        prompt: "Comment se passe l'échange ?"
+        options: ["Seulement en français", "Par lettres", "Dans un café", "Dans deux langues"]
+        answer: 3
+        evidence: "trente minutes en français et trente minutes en espagnol"
+        explanation_vi: "Nửa giờ tiếng Pháp, nửa giờ tiếng Tây Ban Nha."
+      - id: re-a2-0053-q3
+        prompt: "Quand Pablo peut-il parler ?"
+        options: ["Le mardi matin", "Le mardi soir", "Le lundi à midi", "Le samedi matin"]
+        answer: 1
+        evidence: "Je suis libre le soir et le dimanche"
+        explanation_vi: "Pablo rảnh buổi tối và Chủ nhật, nên tối thứ Ba được."

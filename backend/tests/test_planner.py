@@ -468,3 +468,67 @@ def test_long_days_use_all_their_minutes() -> None:
     minutes = (20 * 0.75 + counts["listening"] * 1.5 + counts["dictation"]
                + counts["structures"] * 0.75 + counts["reading"] * 1.5)
     assert 234 <= minutes <= 240
+
+
+# --- A plan that fits each skill, with new items first ----------------------------------
+
+def _right_answers(session: Session, ids: list[str], day: date) -> None:
+    from tcf.practice.models import Attempt
+
+    session.add_all([Attempt(question_id=qid, chosen=0, correct=True, mode="practice", day=day)
+                     for qid in ids])
+    session.flush()
+
+
+def test_each_skill_is_practised_at_its_own_level(client: TestClient, session: Session) -> None:
+    """The unit follows the weakest skill; a strong reader still gets texts at their level."""
+    from tcf.practice.models import SkillRating
+    from tcf.profile.service import get_profile
+
+    _path_unit(session, level="A2")
+    get_profile(session).target_level = "B2"
+    for section, rating in (("listening", 250), ("structures", 250), ("reading", 450)):
+        session.add(SkillRating(section=section, topic="", rating=rating))
+    for section in ("listening", "reading"):
+        for level in ("A2", "B2"):
+            make_questions(session, section, level, 30)
+    tasks = _tasks(client)
+    assert all("-b2-" in qid for qid in tasks["reading"]["item_ids"])
+    assert all("-a2-" in qid for qid in tasks["listening"]["item_ids"])
+
+
+def test_new_items_come_before_items_already_right(session: Session) -> None:
+    from tcf.planner.service import select_items
+
+    unit = _path_unit(session, level="A2")
+    known = make_questions(session, "listening", "A2", 10)
+    fresh = make_questions(session, "listening", "B1", 20)
+    _right_answers(session, known, date(2027, 1, 9))
+    chosen = select_items(session, "listening", 10, date(2027, 1, 10), unit=unit)
+    assert len(chosen) == 10 and set(chosen) <= set(fresh)
+
+
+def test_old_right_answers_come_before_items_far_too_hard(session: Session) -> None:
+    from tcf.planner.service import select_items
+
+    known = make_questions(session, "listening", "A2", 12)
+    make_questions(session, "listening", "C1", 20)
+    _right_answers(session, known[:6], date(2027, 1, 2))
+    _right_answers(session, known[6:], date(2027, 1, 1))
+    chosen = select_items(session, "listening", 6, date(2027, 1, 10))
+    assert set(chosen) == set(known[6:])  # the ones not seen for longest
+
+
+def test_failed_dictation_waits_before_coming_back(session: Session) -> None:
+    from tcf.dictation.models import DictationAttempt
+    from tcf.planner.service import _picks
+
+    _seed_full_pool(session)
+    session.add(DictationAttempt(dictation_id="di-a2-gen-0", sentence_index=0, typed="x",
+                                 accuracy=0.3, day=date(2027, 1, 9), final=True))
+    session.flush()
+
+    def tier(day: date) -> int:
+        return next(p.tier for p in _picks(session, "dictation", day) if p.id == "di-a2-gen-0")
+
+    assert [tier(date(2027, 1, d)) for d in (10, 11)] == [2, 1]
