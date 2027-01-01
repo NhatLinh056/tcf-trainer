@@ -129,9 +129,9 @@ function NewWords({ onLearned }: { onLearned: () => void }) {
   )
 }
 
-function WordBook() {
+function WordBook({ initialQuery }: { initialQuery: string }) {
   const qc = useQueryClient()
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(initialQuery)
   const [level, setLevel] = useState('')
   const [source, setSource] = useState<'' | 'content' | 'personal'>('')
   const [page, setPage] = useState(1)
@@ -301,7 +301,7 @@ export default function Vocab() {
       </div>
       {tab === 'review' && <Review />}
       {tab === 'new' && <NewWords onLearned={() => setTab('review')} />}
-      {tab === 'book' && <WordBook />}
+      {tab === 'book' && <WordBook key={params.get('q') ?? ''} initialQuery={params.get('q') ?? ''} />}
     </>
   )
 }

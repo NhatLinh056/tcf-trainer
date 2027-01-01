@@ -696,39 +696,41 @@ export default function Knowledge() {
 
           <h2 className="section-title">Ngữ pháp</h2>
           {needle && levels.length === 0 && <p className="muted">Không tìm thấy bài ngữ pháp phù hợp.</p>}
-          {levels.map((level) => {
-            const list = grammar.filter((n) => n.level === level)
-            const read = list.filter((n) => n.read).length
-            return (
-              <section key={level} className="toc-level">
-                <header className="toc-head">
-                  <h3><span className="toc-code">{level}</span> <span className="toc-name">{LEVEL_NAMES[level] ?? ''}</span></h3>
-                  <span className="toc-progress">{read}/{list.length} bài đã học</span>
-                  <Meter value={read} total={list.length} />
-                </header>
-                <ol className="toc">
-                  {list.map((n) => {
-                    const age = daysSince(n.last_reviewed_day, todayStr)
-                    const isStale = age !== null && age >= STALE_DAYS
-                    const state = n.read ? 'read' : n.id === nextId ? 'next' : ''
-                    return (
-                      <li key={n.id} className={state}>
-                        <Link className="toc-row" to={`/knowledge/${n.id}`}>
-                          <span className="toc-num">{number.get(n.id)}</span>
-                          <span className="toc-title fr">
-                            <span>{n.title}</span>
-                            {n.pinned && <span className="pin-badge">Đã ghim</span>}
-                            {isStale && <span className="stale-badge">Ôn lại</span>}
-                          </span>
-                          <span className="toc-status">{n.read ? 'Đã học' : state === 'next' ? 'Học tiếp' : ''}</span>
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ol>
-              </section>
-            )
-          })}
+          <div className="toc-levels">
+            {levels.map((level) => {
+              const list = grammar.filter((n) => n.level === level)
+              const read = list.filter((n) => n.read).length
+              return (
+                <section key={level} className="toc-level">
+                  <header className="toc-head">
+                    <h3><span className="toc-code">{level}</span> <span className="toc-name">{LEVEL_NAMES[level] ?? ''}</span></h3>
+                    <span className="toc-progress">{read}/{list.length} bài đã học</span>
+                    <Meter value={read} total={list.length} />
+                  </header>
+                  <ol className="toc">
+                    {list.map((n) => {
+                      const age = daysSince(n.last_reviewed_day, todayStr)
+                      const isStale = age !== null && age >= STALE_DAYS
+                      const state = n.read ? 'read' : n.id === nextId ? 'next' : ''
+                      return (
+                        <li key={n.id} className={state}>
+                          <Link className="toc-row" to={`/knowledge/${n.id}`}>
+                            <span className="toc-num">{number.get(n.id)}</span>
+                            <span className="toc-title fr">
+                              <span>{n.title}</span>
+                              {n.pinned && <span className="pin-badge">Đã ghim</span>}
+                              {isStale && <span className="stale-badge">Ôn lại</span>}
+                            </span>
+                            <span className="toc-status">{n.read ? 'Đã học' : state === 'next' ? 'Học tiếp' : ''}</span>
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </section>
+              )
+            })}
+          </div>
 
           {tips.length > 0 && (
             <section className="tips-block">

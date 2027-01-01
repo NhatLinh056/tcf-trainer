@@ -100,6 +100,7 @@ export const THEME_NAMES: Record<string, string> = {
   environnement: 'Môi trường', médias: 'Truyền thông', administration: 'Thủ tục hành chính',
   relations: 'Gia đình, bạn bè', voyage: 'Du lịch', technologie: 'Công nghệ',
   société: 'Xã hội', quotidien: 'Đời sống hằng ngày', ville: 'Thành phố', personnel: 'Cá nhân',
+  sciences: 'Khoa học', culture: 'Văn hóa',
 }
 
 export const themeName = (theme: string): string => THEME_NAMES[theme] ?? theme
