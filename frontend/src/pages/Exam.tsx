@@ -1,8 +1,9 @@
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { api, unwrap } from '../api/client'
 import { useProfile } from '../api/hooks'
-import { SECTION_NAMES } from '../api/types'
+import { SECTION_NAMES, formName, themeName } from '../api/types'
 import { IconCheck } from '../components/Icons'
 import SkillMark from '../components/SkillMark'
 import QuestionCard from '../components/QuestionCard'
@@ -135,6 +136,63 @@ function clock(ms: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
 }
 
+/** Where the points were lost: by level, then by topic with a link to practise it. */
+function ExamAnalysis({ answers }: { answers: Reviewed[] }) {
+  if (answers.length === 0) return null
+  const levels = [...new Set(answers.map((a) => a.question.level))].sort()
+  const parts = [...new Set(answers.map((a) => a.question.section))]
+  const topics = new Map<string, { section: string; topic: string; wrong: number; total: number }>()
+  for (const { question: q, result } of answers) {
+    const key = `${q.section}:${q.topic}`
+    const row = topics.get(key) ?? { section: q.section, topic: q.topic, wrong: 0, total: 0 }
+    topics.set(key, { ...row, total: row.total + 1, wrong: row.wrong + (result.correct ? 0 : 1) })
+  }
+  const weak = [...topics.values()].filter((t) => t.wrong > 0)
+    .sort((a, b) => b.wrong - a.wrong || b.wrong / b.total - a.wrong / a.total).slice(0, 5)
+  const wrong = answers.filter((a) => !a.result.correct).length
+  return (
+    <section className="exam-analysis">
+      <h3>Mất điểm ở đâu</h3>
+      <table className="table">
+        <thead><tr><th>Đúng trên số câu đã trả lời</th>{levels.map((l) => <th key={l}>{l}</th>)}</tr></thead>
+        <tbody>
+          {parts.map((s) => (
+            <tr key={s}>
+              <td>{sectionName(s)}</td>
+              {levels.map((l) => {
+                const rows = answers.filter((a) => a.question.section === s && a.question.level === l)
+                return <td key={l}>{rows.length ? `${rows.filter((a) => a.result.correct).length}/${rows.length}` : '–'}</td>
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {weak.length > 0 && (
+        <>
+          <h3>Nên luyện thêm</h3>
+          <ul className="links">
+            {weak.map((t) => (
+              <li key={t.section + t.topic}>
+                <Link to={`/practice/${t.section}?topic=${encodeURIComponent(t.topic)}`}>
+                  {sectionName(t.section)}: {themeName(t.topic)}
+                </Link>{' '}
+                <span className="muted">sai {t.wrong}/{t.total} câu</span>
+              </li>
+            ))}
+          </ul>
+          <p className="muted">{wrong} câu sai đã vào Sổ lỗi sai và sẽ đến hạn ôn sau 2 ngày.</p>
+        </>
+      )}
+    </section>
+  )
+}
+
+/** What makes each kind of exam different, shown under its name. */
+const FORM_HINTS: Record<string, string> = {
+  MIX: 'Đủ 76 câu như thi thật, mỗi lần một đề khác, lấy từ kho luyện.',
+  MINI: '26 câu trong 30 phút, để kiểm tra nhanh. Sai số lớn hơn đề đủ.',
+}
+
 /** Counts down to ``deadline`` and calls ``onTimeUp`` once when it is reached. */
 function Countdown({ deadline, sessionId, onTimeUp }: {
   deadline: number; sessionId: number; onTimeUp: () => void
@@ -193,7 +251,7 @@ function Sitting({
     })),
     onSuccess: () => {
       writeSavedSitting(null)
-      for (const key of ['exams', 'active-exam', 'today', 'stats']) {
+      for (const key of ['exams', 'active-exam', 'today', 'stats', 'mistakes', 'review-counts']) {
         void qc.invalidateQueries({ queryKey: [key] })
       }
     },
@@ -251,7 +309,7 @@ function Sitting({
     const result = finish.data
     return (
       <section aria-live="polite">
-        <h2>Kết quả đề {exam.form}</h2>
+        <h2>Kết quả: {formName(exam.form)}</h2>
         {finish.error && (
           <div className="error">
             <p>{finish.error.message}</p>
@@ -279,11 +337,12 @@ function Sitting({
             />
             <p className="hint">
               Điểm là ước tính trên thang TCF (100–699) từ đề luyện tập của app, không phải điểm thi
-              chính thức. Đề ít câu thì sai số (±) lớn. Các câu của đề này giờ được dùng trong phần luyện tập.
+              chính thức. Đề ít câu thì sai số (±) lớn.
             </p>
             <div className="actions">
               <button type="button" className="secondary" onClick={onReset}>Về danh sách đề</button>
             </div>
+            <ExamAnalysis answers={answers} />
             <ReviewList items={answers} />
           </>
         )}
@@ -419,17 +478,42 @@ export default function Exam() {
     }
   }
 
+  const written = (forms.data ?? []).filter((f) => !FORM_HINTS[f.form])
+  const drawn = (forms.data ?? []).filter((f) => FORM_HINTS[f.form])
+  const card = (f: NonNullable<typeof forms.data>[number]) => (
+    <li key={f.form}>
+      <span className="exam-form-name">{formName(f.form)}</span>
+      {FORM_HINTS[f.form]
+        ? <p className="hint exam-form-hint">{FORM_HINTS[f.form]}</p>
+        : <span className="exam-form-state">{f.taken ? 'Đã làm' : 'Chưa làm'}</span>}
+      <ul className="exam-form-counts">
+        {Object.entries(f.counts).map(([s, n]) => (
+          <li key={s}><SkillMark kind={s} size="sm" />{sectionName(s)}<span className="num">{n} câu</span></li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        onClick={() => { writeSavedSitting(null); setLocalDraft(null); start.mutate(f.form) }}
+        disabled={start.isPending} aria-busy={start.isPending}
+      >
+        {FORM_HINTS[f.form]
+          ? `Tạo ${formName(f.form).toLowerCase()} mới`
+          : `${f.taken ? 'Làm lại' : 'Làm'} đề ${f.form}`}
+      </button>
+    </li>
+  )
+
   return (
     <>
       <h1>Thi thử</h1>
       <p className="page-intro">
         Đề thi thử theo dạng TCF: Nghe 25 phút, Ngữ pháp 15 phút, Đọc 45 phút, có đếm giờ và không
-        xem đáp án trong lúc làm. Mỗi đề được giữ riêng đến lần nộp đầu tiên, sau đó các câu hỏi sẽ xuất hiện trong phần luyện tập. Nên làm trong 4 tuần cuối trước kỳ thi.
+        xem đáp án trong lúc làm. Câu hỏi của các đề A, B, C… được giữ riêng đến lần nộp đầu tiên, sau đó mới vào phần luyện tập. Nên làm mỗi tháng một đề, và mỗi tuần một đề trong 4 tuần cuối.
       </p>
       {resumable && (
         <div className="notice">
           <p className="mb-8">
-            Bạn đang làm dở <strong>Đề {resumable.form}</strong> (Phần {Math.min(resumable.part + 1, resumable.sections.length)}/{resumable.sections.length}).
+            Bạn đang làm dở <strong>{formName(resumable.form)}</strong> (Phần {Math.min(resumable.part + 1, resumable.sections.length)}/{resumable.sections.length}).
           </p>
           <div className="actions mt-0">
             <button type="button" onClick={() => setResumed(resumable)}>Tiếp tục làm bài</button>
@@ -448,26 +532,13 @@ export default function Exam() {
       {forms.data && forms.data.length === 0 && (
         <p className="notice">Chưa có đề thi thử. Đề sẽ có trong bộ nội dung tiếp theo.</p>
       )}
-      <ul className="exam-forms">
-        {(forms.data ?? []).map((f) => (
-          <li key={f.form}>
-            <span className="exam-form-name">Đề {f.form}</span>
-            <span className="exam-form-state">{f.taken ? 'Đã làm' : 'Chưa làm'}</span>
-            <ul className="exam-form-counts">
-              {Object.entries(f.counts).map(([s, n]) => (
-                <li key={s}><SkillMark kind={s} size="sm" />{sectionName(s)}<span className="num">{n} câu</span></li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              onClick={() => { writeSavedSitting(null); setLocalDraft(null); start.mutate(f.form) }}
-              disabled={start.isPending} aria-busy={start.isPending}
-            >
-              {f.taken ? `Làm lại đề ${f.form}` : `Làm đề ${f.form}`}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <ul className="exam-forms">{written.map(card)}</ul>
+      {drawn.length > 0 && (
+        <>
+          <h2>Đề tạo tự động</h2>
+          <ul className="exam-forms">{drawn.map(card)}</ul>
+        </>
+      )}
       {start.error && <p className="error">{start.error.message}</p>}
     </>
   )

@@ -11,13 +11,17 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
 
 - **Starting level and target level** — choose A2, B1, B2 or C1 and an exam date, then pick your
   current level or take a short placement test, drawn at random each time.
-- **Learning path** — 28 units from A2 to B2, each one or two grammar points practised on a
+- **Learning path** — 36 units from A1 to C1, each one or two grammar points practised on a
   theme. You start at the level of your weakest part; a 10-question checkpoint (80 % to
   pass) finishes a unit or lets you skip it. The pace is checked against your exam date,
   keeping the last four weeks for mock exams.
 - **Daily plan** — about an hour a day (configurable), weighted towards listening. About
   70 % comes from the current unit; the rest targets weak topics, items you should get
-  right about 70 % of the time, and failed items again after 2 and 7 days.
+  right about 70 % of the time, and topics left aside for a while. Due reviews come first,
+  grammar exercises follow the lesson, items go from easy to hard, and the unit's checkpoint
+  is added once its grammar has been practised enough.
+- **Mistake notebook** — every wrong answer, mock exams included, comes back after 2 days and
+  again a week later; it leaves the notebook once it is right both times.
 - **Knowledge** — grammar lessons in path order with examples to listen to, common
   mistakes and quick checks, TCF tips, and vocabulary progress by theme.
 - **Listening** — TCF-style questions with audio in several voices, in *exam* mode (one
@@ -35,7 +39,10 @@ Everything runs on your machine: no cloud services, no API keys, no tracking.
   and per topic) and for every question picks exercises just above your level.
 - **Mock exams** — each form stays out of practice until submitted. Timed sections (listening
   25 min, structures 15 min, reading 45 min), one listen, no going back. Each part gets a
-  score estimate on the TCF scale (Rasch model) with its margin of error and CEFR level.
+  score estimate on the TCF scale (Rasch model) with its margin of error and CEFR level, and
+  the result shows the topics to practise. A full random exam and a 30-minute short one are
+  drawn from the practice questions. The app suggests one a month, then one a week in the
+  last four weeks.
 - **Question reports** — report a wrong question from practice (it is hidden until fixed);
   `tcf items report` lists questions whose distractors are chosen more than the key.
 - **Progress** — four weeks of practice accuracy, the five topics with most errors and
@@ -99,13 +106,13 @@ The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
 
 | Kind | Amount |
 |---|---|
-| Grammar lessons | 30, each with 3 spoken examples, common mistakes and 3 quick checks, plus 7 TCF tips |
-| Structures questions | about 250, at least 8 per grammar lesson |
-| Listening questions | 304 (A2 73, B1 139, B2 64, C1 28), including 20 extended B1 dialogues using Piper |
-| Reading texts | 143 (A2 22, B1 57, B2 49, C1 15): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
-| Dictations | 70 (A2 23, B1 29, B2 12, C1 6), of which 6 recorded by a real speaker (Tatoeba) |
-| Vocabulary | about 600 words by theme; 563 also recorded by real speakers (Lingua Libre) |
-| Mock exams | Forms A, B and C, each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
+| Grammar lessons | 38, each with 3 spoken examples, common mistakes and 3 quick checks, plus 10 TCF tips |
+| Structures questions | 322, at least 8 per grammar lesson |
+| Listening questions | 442 (A1 32, A2 129, B1 139, B2 92, C1 50), including 20 extended B1 dialogues using Piper |
+| Reading texts | 171 (A1 12, A2 38, B1 57, B2 49, C1 15): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
+| Dictations | 78 (A1 8, A2 23, B1 29, B2 12, C1 6), of which 6 recorded by a real speaker (Tatoeba) |
+| Vocabulary | about 790 words by theme; 563 also recorded by real speakers (Lingua Libre) |
+| Mock exams | Forms A, B, C and D, each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
 
 `content-local/` (not committed) can hold packs whose licence forbids redistribution, such as
 Tatoeba dictations recorded under CC BY-NC; `scripts/place_answers.py` moves the right answer

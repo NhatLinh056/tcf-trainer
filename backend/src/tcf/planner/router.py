@@ -12,6 +12,7 @@ from tcf.content.models import Passage, Question
 from tcf.content.pool import practice_filter
 from tcf.db import get_session
 from tcf.dictation.models import DictationAttempt
+from tcf.exam.service import suggest_exam
 from tcf.planner.service import (
     PracticeStatus,
     external_minutes,
@@ -62,6 +63,7 @@ def _today_payload(session: Session, day: date) -> dict[str, Any]:
         "day": day, "days_left": days_left, "streak": streak(session, day), "tasks": tasks,
         "thin_sections": thin_sections(session, profile.target_level),
         "external_listening_minutes": external_minutes(session, day),
+        "exam_suggestion": suggest_exam(session, day, days_left),
     }
 
 

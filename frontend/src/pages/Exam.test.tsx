@@ -28,7 +28,7 @@ it('runs timed sections, moves on when time is up, then shows the estimate', asy
     ] }),
     'GET /api/questions/q1': () => question('q1', 'listening'),
     'GET /api/questions/q2': () => question('q2', 'structures'),
-    'POST /api/attempts': () => ({ correct: true, answer: 0, explanation_vi: 'secret', transcript: null,
+    'POST /api/attempts': () => ({ correct: false, answer: 1, explanation_vi: 'secret', transcript: null,
       grammar_note_id: null, section_rating: 250 }),
     'POST /api/exams/7/finish': () => ({ session_id: 7, form: 'A', sections: [
       { section: 'listening', total: 1, answered: 0, correct: 0, score: 100, se: 300, level: 'A1' },
@@ -49,6 +49,8 @@ it('runs timed sections, moves on when time is up, then shows the estimate', asy
   expect(await screen.findByText(/Điểm là ước tính/)).toBeInTheDocument()
   expect(screen.getByText(/699 ± 300/)).toBeInTheDocument()
   // The review lists the answered question only (q1 ran out of time).
+  expect(screen.getByRole('link', { name: 'Ngữ pháp: t' })).toHaveAttribute('href', '/practice/structures?topic=t')
+  expect(screen.getByText(/1 câu sai đã vào Sổ lỗi sai/)).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Xem lại đáp án' })).toBeInTheDocument()
   expect(screen.getAllByText('secret')).toHaveLength(1)
   const attempt = calls.find((c) => c.path === '/api/attempts')

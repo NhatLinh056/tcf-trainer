@@ -9,6 +9,7 @@ grammar points and theme, at the learner's own level in that skill);
 the rest is adaptive: items the learner should get right about 70 % of the
 time, weak and little-practised topics first, failed items again after 2 and
 then 7 days.
+Mistakes that are due come back in a task of their own.
 """
 
 import math
@@ -25,9 +26,10 @@ from sqlalchemy.orm import Session
 from tcf.content.models import Dictation, GrammarNote, Passage, Question, QuestionBookmark, Unit
 from tcf.content.pool import practice_filter
 from tcf.dictation.models import DictationAttempt
-from tcf.path.models import ExternalListening, LessonView
-from tcf.path.service import current_unit, unit_pool_tiers
+from tcf.path.models import CheckpointSession, ExternalListening, LessonView
+from tcf.path.service import checkpoint_ready, current_unit, unit_pool_tiers
 from tcf.planner.models import StudyDay
+from tcf.practice.mistakes import due_mistakes
 from tcf.practice.models import Attempt, SkillRating
 from tcf.practice.service import get_rating
 from tcf.profile.service import get_profile
@@ -41,17 +43,25 @@ PracticeStatus = Literal["all", "unseen", "mistakes", "bookmarked"]
 SHARES = {"listening": 0.25, "dictation": 0.20, "vocab": 0.20, "structures": 0.15,
           "reading": 0.20}
 COSTS = {"listening": 1.5, "dictation": 1.0, "structures": 0.75, "reading": 1.5,
-         "vocab_review": 0.25, "vocab_new": 0.75}
+         "vocab_review": 0.25, "vocab_new": 0.75, "mistakes": 1.0, "lesson": 5.0,
+         "checkpoint": 10.0}  # minutes per item
+MISTAKE_SHARE, BACKLOG_SHARE = 0.20, 0.30  # of the day, at most, for mistakes that are due
+BACKLOG_DAYS = 3  # days of review waiting before the larger share applies
 MAX_NEW_WORDS = 20
 TITLES = {
-    "vocab_review": "Ôn từ đến hạn", "vocab_new": "Học từ mới", "listening": "Nghe",
-    "dictation": "Chép chính tả", "structures": "Ngữ pháp", "reading": "Đọc",
+    "vocab_review": "Ôn từ đến hạn", "mistakes": "Ôn lại câu sai", "structures": "Ngữ pháp",
+    "listening": "Nghe", "dictation": "Chép chính tả", "reading": "Đọc",
+    "vocab_new": "Học từ mới", "checkpoint": "Kiểm tra unit",
 }
-KINDS = list(TITLES)
+# What is fading comes first, then the lesson and the grammar that applies it.
+ORDER = ["vocab_review", "mistakes", "lesson", "structures", "listening", "dictation",
+         "reading", "vocab_new", "checkpoint"]
+SKILLS = ("listening", "dictation", "structures", "reading")
 WINDOW_BELOW, WINDOW_ABOVE, WIDEN_STEP, MAX_WIDEN = 75, 100, 100, 3
 UNIT_SHARE = 0.70
 TARGET_SUCCESS = 0.70
 EXPLORE_BELOW = 5  # topic attempts under which a topic gets an exploration bonus
+STALE_DAYS = 21  # a topic left this long gets the full bonus to come back
 REVIEW_DAYS = 7  # an item answered right may come back after a week, once new ones run out
 RETRY_DAYS = (2, 7)  # a failed item comes back after 2 days, then 7 after a second failure
 
@@ -92,7 +102,7 @@ def dynamic_shares(
 
 
 def plan_counts(
-    minutes: int, due: int, shares: dict[str, float] | None = None
+    minutes: float, due: int, shares: dict[str, float] | None = None
 ) -> dict[str, int]:
     """Number of items per task for ``minutes`` of study with ``due`` vocabulary reviews.
 
@@ -181,10 +191,10 @@ def _window(session: Session, section: str) -> tuple[float, float]:
 
 
 def _practice_level(session: Session, section: str) -> str:
-    """The learner's level in a skill, between A2 (the lowest with content) and the target."""
+    """The learner's level in a skill, at most the target."""
     top = LEVELS.index(get_profile(session).target_level)
     own = LEVELS.index(level_for(get_rating(session, section).rating))
-    return LEVELS[max(LEVELS.index("A2"), min(own, top))]
+    return LEVELS[min(own, top)]
 
 
 def _question_history(session: Session, day: date) -> dict[str, list[tuple[bool, date]]]:
@@ -381,26 +391,30 @@ def practice_filters(
     }
 
 
-def _adaptive_keys(session: Session, section: str, picks: list[Pick],
+def _adaptive_keys(session: Session, section: str, picks: list[Pick], day: date,
                    rng: random.Random) -> dict[str, float]:
-    """Lower is better: close to a 70 % chance of success, weak topics, unexplored topics."""
+    """Lower is better: close to a 70 % chance of success, weak topics, unexplored topics,
+    and topics not practised for a while."""
     stored = {(r.section, r.topic): r.rating for r in session.scalars(
         select(SkillRating).where(SkillRating.section == section))}
     rating = stored.get((section, ""), START_RATING)
-    attempts = dict(session.execute(
-        select(Question.topic, func.count(Attempt.id))
-        .join(Attempt, Attempt.question_id == Question.id)
-        .where(Question.section == section).group_by(Question.topic)
-    ).all())
+    attempts: dict[str, tuple[int, date]] = {
+        name: (n, last) for name, n, last in session.execute(
+            select(Question.topic, func.count(Attempt.id), func.max(Attempt.day))
+            .join(Attempt, Attempt.question_id == Question.id)
+            .where(Question.section == section).group_by(Question.topic))}
     keys = {}
     for pick in picks:
         fit = abs(expected(rating, pick.difficulty) - TARGET_SUCCESS)
         if pick.topic:
             weak = max(0.0, rating - stored.get((section, pick.topic), rating)) / 100
-            explore = 0.5 if attempts.get(pick.topic, 0) < EXPLORE_BELOW else 0.0
+            tried, last = attempts.get(pick.topic, (0, day))
+            explore = 0.5 if tried < EXPLORE_BELOW else 0.0
+            stale = min(1.0, (day - last).days / STALE_DAYS)
         else:
-            weak = explore = 0.0
-        keys[pick.id] = fit - 0.3 * weak - 0.2 * explore + rng.random() * 1e-6
+            weak = explore = stale = 0.0
+        keys[pick.id] = (fit - 0.3 * weak - 0.2 * explore - 0.15 * stale
+                         + rng.random() * 1e-6)
     return keys
 
 
@@ -421,7 +435,8 @@ def select_items(
 
     With a ``unit``, about 70 % come from the unit's pool, as long as it has new items or
     retries due; the adaptive selection fills the rest. Listening, reading and dictation use
-    the learner's level in that skill, not the unit's, which follows the weakest skill."""
+    the learner's level in that skill, not the unit's, which follows the weakest skill.
+    Items come from easy to hard, as in the exam."""
     exclude = exclude or set()
     picks = [
         p
@@ -433,7 +448,7 @@ def select_items(
     window_section = "listening" if section == "dictation" else section
     lo, hi = _window(session, window_section)
     rng = random.Random(f"{day.isoformat()}:{section}:{salt}")
-    keys = _adaptive_keys(session, window_section, picks, rng)
+    keys = _adaptive_keys(session, window_section, picks, day, rng)
 
     chosen: list[Pick] = []
     if unit is not None and needed > 0:
@@ -461,6 +476,7 @@ def select_items(
     taken = {p.id for p in chosen}
     rest = [p for p in picks if p.id not in taken]
     chosen += _choose(rest, needed - _size(chosen), lo, hi, keys, day)
+    chosen.sort(key=lambda p: round(p.difficulty, -1))
     return [i for p in chosen for i in p.item_ids]
 
 
@@ -484,20 +500,27 @@ def _due_ids(session: Session) -> list[str]:
     ))
 
 
-def _day_counts(session: Session, day: date, due: int) -> dict[str, int]:
-    """Items per task for the learner's minutes, weak skills and days left."""
+def _day_counts(session: Session, day: date, due: int, mistakes: int) -> dict[str, int]:
+    """Items per task for the learner's minutes, weak skills and days left. Mistakes that are
+    due take their time first, the rest is shared."""
     profile = get_profile(session)
     ratings = {s: get_rating(session, s).rating for s in ("listening", "structures", "reading")}
     days_left = max(0, (profile.exam_date - day).days) if profile.exam_date else None
     shares = dynamic_shares(ratings, profile.target_level, days_left)
-    return plan_counts(profile.daily_minutes, due, shares=shares)
+    minutes = profile.daily_minutes
+    usual = MISTAKE_SHARE * minutes / COSTS["mistakes"]
+    share = BACKLOG_SHARE if mistakes > BACKLOG_DAYS * usual else MISTAKE_SHARE
+    review = min(mistakes, math.floor(share * minutes / COSTS["mistakes"] + 1e-9))
+    left = minutes - review * COSTS["mistakes"]
+    return {"mistakes": review, **plan_counts(left, due, shares=shares)}
 
 
 def _new_plan(
     session: Session, day: date, *, salt: str = "", exclude: set[str] | None = None
 ) -> list[dict[str, Any]]:
     due_ids = _due_ids(session)
-    counts = _day_counts(session, day, len(due_ids))
+    wrong_ids = due_mistakes(session, day)
+    counts = _day_counts(session, day, len(due_ids), len(wrong_ids))
     unit = current_unit(session)
     new_words = pick_new_entries(session, counts["vocab_new"],
                                  theme=unit.theme if unit else None,
@@ -505,8 +528,10 @@ def _new_plan(
     items: dict[str, list[str]] = {
         "vocab_review": due_ids[: counts["vocab_review"]],
         "vocab_new": [e.id for e in new_words],
+        "mistakes": wrong_ids[: counts["mistakes"]],
     }
-    for section in ("listening", "dictation", "structures", "reading"):
+    exclude = (exclude or set()) | set(items["mistakes"])
+    for section in SKILLS:
         items[section] = select_items(
             session, section, counts[section], day, exclude=exclude, salt=salt, unit=unit
         )
@@ -515,15 +540,19 @@ def _new_plan(
     lesson = _lesson_task(session, unit)
     if lesson is not None:
         plan.append(lesson)
-    for kind in KINDS:
-        ids = items[kind]
+    if unit is not None and checkpoint_ready(session, unit, day):
+        plan.append({"kind": "checkpoint", "title_vi": f"{TITLES['checkpoint']}: {unit.title_vi}",
+                     "planned": 1, "item_ids": [unit.id]})
+    for kind, ids in items.items():
+        if kind == "mistakes" and not ids:
+            continue
         planned = len(ids)
         if kind == "dictation":
             sizes = dict(session.execute(select(Dictation.id, Dictation.sentences)).all())
             planned = sum(len(sizes[i]) for i in ids)
         plan.append({"kind": kind, "title_vi": TITLES[kind], "planned": planned,
                      "item_ids": ids})
-    return plan
+    return sorted(plan, key=lambda t: ORDER.index(t["kind"]))
 
 
 def regenerate_plan(session: Session, day: date) -> list[dict[str, Any]]:
@@ -536,6 +565,8 @@ def regenerate_plan(session: Session, day: date) -> list[dict[str, Any]]:
         session.commit()
         return fresh
 
+    # Reviews and tests are due anyway: asking for other exercises does not replace them.
+    fixed = [t for t in stored.plan if t["kind"] in ("mistakes", "checkpoint")]
     kept: dict[str, list[str]] = {}
     old_unfinished: set[str] = set()
     for task in stored.plan:
@@ -543,13 +574,16 @@ def regenerate_plan(session: Session, day: date) -> list[dict[str, Any]]:
         remaining = set(prog.get("remaining_ids", []))
         kept[task["kind"]] = [i for i in task["item_ids"] if i not in remaining]
         old_unfinished |= remaining
+    old_unfinished |= {i for t in fixed for i in t["item_ids"]}
 
     fresh = _new_plan(session, day, salt=salt, exclude=old_unfinished)
-    merged: list[dict[str, Any]] = []
+    merged: list[dict[str, Any]] = list(fixed)
     for task in fresh:
         kind = task["kind"]
+        if kind in ("mistakes", "checkpoint"):
+            continue
         keep = kept.get(kind, [])
-        if kind in ("listening", "structures", "reading", "dictation"):
+        if kind in SKILLS:
             combined = list(keep)
             for item_id in task["item_ids"]:
                 if item_id not in combined:
@@ -565,6 +599,7 @@ def regenerate_plan(session: Session, day: date) -> list[dict[str, Any]]:
             merged.append({**task, "item_ids": combined, "planned": planned})
         else:
             merged.append(task)
+    merged.sort(key=lambda t: ORDER.index(t["kind"]))
     stored.plan = merged
     session.commit()
     return merged
@@ -606,7 +641,9 @@ def resize_plan(session: Session, day: date) -> None:
     # Words learned today are due again within minutes; they already count as new words.
     learned = set(tasks["vocab_new"]["item_ids"])
     due_ids = [i for i in _due_ids(session) if i not in learned]
-    counts = _day_counts(session, day, len(set(due_ids) | done["vocab_review"]))
+    wrong_ids = due_mistakes(session, day) if "mistakes" in tasks else []
+    counts = _day_counts(session, day, len(set(due_ids) | done["vocab_review"]),
+                         len(set(wrong_ids) | done.get("mistakes", set())))
     unit = current_unit(session)
     dictation_sizes = {did: len(sentences) for did, sentences in session.execute(
         select(Dictation.id, Dictation.sentences))}
@@ -629,13 +666,18 @@ def resize_plan(session: Session, day: date) -> None:
         if missing > 0:
             if kind == "vocab_review":
                 ids += [i for i in due_ids if i not in ids][:missing]
+            elif kind == "mistakes":
+                taken = {i for t in stored.plan for i in t["item_ids"]}
+                ids += [i for i in wrong_ids if i not in taken][:missing]
             elif kind == "vocab_new":
                 fresh = pick_new_entries(session, missing + len(ids),
                                          theme=unit.theme if unit else None,
                                          level=unit.level if unit else None)
                 ids += [e.id for e in fresh if e.id not in ids][:missing]
             else:
-                ids += select_items(session, kind, missing, day, exclude=set(ids),
+                ids += select_items(session, kind, missing, day,
+                                    exclude=set(ids) | set(tasks.get("mistakes", {})
+                                                           .get("item_ids", [])),
                                     salt="resize", unit=unit)
         plan.append({**task, "item_ids": ids, "planned": sum(sizes.get(i, 1) for i in ids)})
     stored.plan = plan
@@ -685,7 +727,11 @@ def _progress(session: Session, task: dict[str, Any], day: date) -> dict[str, An
             "done": min(task["planned"], done),
             "remaining_ids": [i for i in item_ids if done_by_id.get(i, 0) < sizes.get(i, 0)],
         }
-    if kind == "lesson":
+    if kind == "checkpoint":
+        stmt = select(CheckpointSession.unit_id).where(
+            CheckpointSession.day == day, CheckpointSession.finished.is_(True),
+            CheckpointSession.unit_id.in_(item_ids))
+    elif kind == "lesson":
         stmt = select(LessonView.note_id).where(
             LessonView.day == day, LessonView.note_id.in_(item_ids))
     elif kind in ("vocab_review", "vocab_new"):
@@ -700,7 +746,11 @@ def _progress(session: Session, task: dict[str, Any], day: date) -> dict[str, An
 
 
 def tasks_with_progress(session: Session, day: date) -> list[dict[str, Any]]:
-    return [_progress(session, task, day) for task in get_plan(session, day)]
+    tasks = [_progress(session, task, day) for task in get_plan(session, day)]
+    for task in tasks:
+        left = max(0, task["planned"] - task["done"])
+        task["minutes"] = math.ceil(left * COSTS[task["kind"]])
+    return tasks
 
 
 def external_minutes(session: Session, day: date) -> int:

@@ -1,0 +1,90 @@
+# Written for this project: first A1 pack.
+kind: dictation
+items:
+  - id: di-a1-0001
+    level: A1
+    topic: relations
+    title: "Je me présente"
+    voice: f1
+    sentences:
+      - "Bonjour, je m'appelle Anna."
+      - "J'ai trente ans."
+      - "Je suis mariée et j'ai un fils."
+      - "J'habite à Bordeaux."
+
+  - id: di-a1-0002
+    level: A1
+    topic: relations
+    title: "Ma famille"
+    voice: m1
+    sentences:
+      - "Voici ma famille."
+      - "Mon père est professeur."
+      - "Ma mère est infirmière."
+      - "J'ai deux sœurs et un frère."
+
+  - id: di-a1-0003
+    level: A1
+    topic: alimentation
+    title: "Au café"
+    voice: f2
+    sentences:
+      - "Bonjour monsieur."
+      - "Je voudrais un café et un croissant."
+      - "C'est combien ?"
+      - "Merci, bonne journée !"
+
+  - id: di-a1-0004
+    level: A1
+    topic: alimentation
+    title: "Le petit-déjeuner"
+    voice: m2
+    sentences:
+      - "Le matin, je mange du pain."
+      - "Ma femme boit un thé."
+      - "Les enfants aiment le lait."
+      - "Nous mangeons à sept heures."
+
+  - id: di-a1-0005
+    level: A1
+    topic: loisirs
+    title: "Le week-end"
+    voice: f1
+    sentences:
+      - "Le samedi, je joue au tennis."
+      - "Le dimanche, je regarde un film."
+      - "J'aime aussi la musique."
+      - "Mon ami joue de la guitare."
+
+  - id: di-a1-0006
+    level: A1
+    topic: loisirs
+    title: "Il fait beau"
+    voice: m1
+    sentences:
+      - "Aujourd'hui, il fait beau."
+      - "Nous allons au parc."
+      - "Les enfants jouent au ballon."
+      - "Moi, je lis un livre."
+
+  - id: di-a1-0007
+    level: A1
+    topic: transports
+    title: "Je vais au travail"
+    voice: f2
+    sentences:
+      - "Le matin, je prends le bus."
+      - "Le bus arrive à huit heures."
+      - "Mon bureau est à côté de la gare."
+      - "Le soir, je rentre à pied."
+
+  - id: di-a1-0008
+    level: A1
+    topic: transports
+    title: "Où est la poste ?"
+    voice: m2
+    sentences:
+      - "Pardon madame, où est la poste ?"
+      - "Allez tout droit."
+      - "La poste est à gauche."
+      - "C'est à côté de la banque."

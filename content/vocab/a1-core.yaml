@@ -1,0 +1,68 @@
+# Written for this project: first A1 pack.
+kind: vocab
+items:
+  - {id: vo-a1-relations-0001, fr: "bonjour", vi: "xin chào", pos: expr, gender: null, level: A1, theme: relations, example_fr: "Bonjour, ça va ?", example_vi: "Xin chào, bạn khoẻ không?"}
+  - {id: vo-a1-relations-0002, fr: "petit", vi: "nhỏ", pos: adj, gender: null, level: A1, theme: relations, example_fr: "Mon fils est petit.", example_vi: "Con trai tôi còn nhỏ."}
+  - {id: vo-a1-relations-0003, fr: "la mère", vi: "mẹ", pos: noun, gender: f, level: A1, theme: relations, example_fr: "Ma mère s'appelle Hoa.", example_vi: "Mẹ tôi tên là Hoa."}
+  - {id: vo-a1-relations-0004, fr: "le père", vi: "bố", pos: noun, gender: m, level: A1, theme: relations, example_fr: "Mon père travaille à Lyon.", example_vi: "Bố tôi làm việc ở Lyon."}
+  - {id: vo-a1-relations-0005, fr: "la sœur", vi: "chị/em gái", pos: noun, gender: f, level: A1, theme: relations, example_fr: "J'ai une sœur.", example_vi: "Tôi có một chị gái."}
+  - {id: vo-a1-relations-0006, fr: "le frère", vi: "anh/em trai", pos: noun, gender: m, level: A1, theme: relations, example_fr: "Mon frère a dix ans.", example_vi: "Em trai tôi 10 tuổi."}
+  - {id: vo-a1-relations-0007, fr: "le fils", vi: "con trai", pos: noun, gender: m, level: A1, theme: relations, example_fr: "Leur fils est petit.", example_vi: "Con trai họ còn nhỏ."}
+  - {id: vo-a1-relations-0008, fr: "la fille", vi: "con gái, cô gái", pos: noun, gender: f, level: A1, theme: relations, example_fr: "Ma fille aime les chats.", example_vi: "Con gái tôi thích mèo."}
+  - {id: vo-a1-relations-0009, fr: "le prénom", vi: "tên", pos: noun, gender: m, level: A1, theme: relations, example_fr: "Quel est votre prénom ?", example_vi: "Tên của anh/chị là gì?"}
+  - {id: vo-a1-relations-0010, fr: "le nom", vi: "họ, tên", pos: noun, gender: m, level: A1, theme: relations, example_fr: "Mon nom est Tran.", example_vi: "Họ của tôi là Trần."}
+  - {id: vo-a1-relations-0011, fr: "l'âge", vi: "tuổi", pos: noun, gender: m, level: A1, theme: relations, example_fr: "Quel âge as-tu ?", example_vi: "Bạn bao nhiêu tuổi?"}
+  - {id: vo-a1-relations-0012, fr: "s'appeler", vi: "tên là", pos: verb, gender: null, level: A1, theme: relations, example_fr: "Je m'appelle Minh.", example_vi: "Tôi tên là Minh."}
+  - {id: vo-a1-relations-0013, fr: "habiter", vi: "sống, ở", pos: verb, gender: null, level: A1, theme: relations, example_fr: "J'habite à Paris.", example_vi: "Tôi sống ở Paris."}
+  - {id: vo-a1-relations-0014, fr: "merci", vi: "cảm ơn", pos: expr, gender: null, level: A1, theme: relations, example_fr: "Merci beaucoup !", example_vi: "Cảm ơn nhiều!"}
+  - {id: vo-a1-relations-0015, fr: "au revoir", vi: "tạm biệt", pos: expr, gender: null, level: A1, theme: relations, example_fr: "Au revoir, à demain !", example_vi: "Tạm biệt, mai gặp nhé!"}
+  - {id: vo-a1-relations-0016, fr: "enchanté", vi: "rất vui được gặp", pos: expr, gender: null, level: A1, theme: relations, example_fr: "Enchanté, moi, c'est Paul.", example_vi: "Rất vui được gặp, tôi là Paul."}
+  - {id: vo-a1-alimentation-0001, fr: "le café", vi: "cà phê", pos: noun, gender: m, level: A1, theme: alimentation, example_fr: "Je bois un café le matin.", example_vi: "Tôi uống cà phê buổi sáng."}
+  - {id: vo-a1-alimentation-0002, fr: "le thé", vi: "trà", pos: noun, gender: m, level: A1, theme: alimentation, example_fr: "Un thé, s'il vous plaît.", example_vi: "Cho tôi một trà ạ."}
+  - {id: vo-a1-alimentation-0003, fr: "le lait", vi: "sữa", pos: noun, gender: m, level: A1, theme: alimentation, example_fr: "Le lait est dans le frigo.", example_vi: "Sữa ở trong tủ lạnh."}
+  - {id: vo-a1-alimentation-0004, fr: "la pomme", vi: "táo", pos: noun, gender: f, level: A1, theme: alimentation, example_fr: "Je mange une pomme.", example_vi: "Tôi ăn một quả táo."}
+  - {id: vo-a1-alimentation-0005, fr: "la banane", vi: "chuối", pos: noun, gender: f, level: A1, theme: alimentation, example_fr: "La banane est jaune.", example_vi: "Quả chuối màu vàng."}
+  - {id: vo-a1-alimentation-0006, fr: "l'orange", vi: "cam", pos: noun, gender: f, level: A1, theme: alimentation, example_fr: "J'aime le jus d'orange.", example_vi: "Tôi thích nước cam."}
+  - {id: vo-a1-alimentation-0007, fr: "la tomate", vi: "cà chua", pos: noun, gender: f, level: A1, theme: alimentation, example_fr: "Une tomate rouge.", example_vi: "Một quả cà chua đỏ."}
+  - {id: vo-a1-alimentation-0008, fr: "le riz", vi: "cơm, gạo", pos: noun, gender: m, level: A1, theme: alimentation, example_fr: "Je mange du riz avec du poisson.", example_vi: "Tôi ăn cơm với cá."}
+  - {id: vo-a1-alimentation-0009, fr: "la salade", vi: "rau trộn, xà lách", pos: noun, gender: f, level: A1, theme: alimentation, example_fr: "La salade est bonne.", example_vi: "Món salad ngon."}
+  - {id: vo-a1-alimentation-0010, fr: "le verre", vi: "cái ly", pos: noun, gender: m, level: A1, theme: alimentation, example_fr: "Un verre d'eau, merci.", example_vi: "Một ly nước, cảm ơn."}
+  - {id: vo-a1-alimentation-0011, fr: "la table", vi: "cái bàn", pos: noun, gender: f, level: A1, theme: alimentation, example_fr: "Une table pour deux, s'il vous plaît.", example_vi: "Cho tôi bàn hai người ạ."}
+  - {id: vo-a1-alimentation-0012, fr: "manger", vi: "ăn", pos: verb, gender: null, level: A1, theme: alimentation, example_fr: "On mange à midi.", example_vi: "Chúng ta ăn lúc 12 giờ trưa."}
+  - {id: vo-a1-alimentation-0013, fr: "boire", vi: "uống", pos: verb, gender: null, level: A1, theme: alimentation, example_fr: "Je veux boire de l'eau.", example_vi: "Tôi muốn uống nước."}
+  - {id: vo-a1-alimentation-0014, fr: "bon", vi: "ngon, tốt", pos: adj, gender: null, level: A1, theme: alimentation, example_fr: "Ce pain est bon.", example_vi: "Bánh mì này ngon."}
+  - {id: vo-a1-alimentation-0015, fr: "avoir faim", vi: "đói", pos: expr, gender: null, level: A1, theme: alimentation, example_fr: "J'ai faim !", example_vi: "Tôi đói rồi!"}
+  - {id: vo-a1-alimentation-0016, fr: "c'est combien ?", vi: "bao nhiêu tiền?", pos: expr, gender: null, level: A1, theme: alimentation, example_fr: "Le sandwich, c'est combien ?", example_vi: "Bánh mì kẹp bao nhiêu tiền?"}
+  - {id: vo-a1-loisirs-0001, fr: "la photo", vi: "bức ảnh", pos: noun, gender: f, level: A1, theme: loisirs, example_fr: "C'est une belle photo.", example_vi: "Đó là một bức ảnh đẹp."}
+  - {id: vo-a1-loisirs-0002, fr: "le ballon", vi: "quả bóng", pos: noun, gender: m, level: A1, theme: loisirs, example_fr: "Le ballon est rouge.", example_vi: "Quả bóng màu đỏ."}
+  - {id: vo-a1-loisirs-0003, fr: "la radio", vi: "đài, radio", pos: noun, gender: f, level: A1, theme: loisirs, example_fr: "J'écoute la radio le matin.", example_vi: "Tôi nghe đài buổi sáng."}
+  - {id: vo-a1-loisirs-0004, fr: "la guitare", vi: "đàn ghi-ta", pos: noun, gender: f, level: A1, theme: loisirs, example_fr: "Il joue de la guitare.", example_vi: "Anh ấy chơi ghi-ta."}
+  - {id: vo-a1-loisirs-0005, fr: "la chanson", vi: "bài hát", pos: noun, gender: f, level: A1, theme: loisirs, example_fr: "J'aime cette chanson.", example_vi: "Tôi thích bài hát này."}
+  - {id: vo-a1-loisirs-0006, fr: "lire", vi: "đọc", pos: verb, gender: null, level: A1, theme: loisirs, example_fr: "Elle aime lire.", example_vi: "Cô ấy thích đọc sách."}
+  - {id: vo-a1-loisirs-0007, fr: "il pleut", vi: "trời mưa", pos: expr, gender: null, level: A1, theme: loisirs, example_fr: "Il pleut, on reste ici.", example_vi: "Trời mưa, mình ở lại đây."}
+  - {id: vo-a1-loisirs-0008, fr: "le livre", vi: "sách", pos: noun, gender: m, level: A1, theme: loisirs, example_fr: "Je lis un livre.", example_vi: "Tôi đọc một quyển sách."}
+  - {id: vo-a1-loisirs-0009, fr: "la télé", vi: "ti vi", pos: noun, gender: f, level: A1, theme: loisirs, example_fr: "On regarde la télé ?", example_vi: "Mình xem ti vi nhé?"}
+  - {id: vo-a1-loisirs-0010, fr: "le football", vi: "bóng đá", pos: noun, gender: m, level: A1, theme: loisirs, example_fr: "Il joue au football.", example_vi: "Anh ấy chơi bóng đá."}
+  - {id: vo-a1-loisirs-0011, fr: "le parc", vi: "công viên", pos: noun, gender: m, level: A1, theme: loisirs, example_fr: "Les enfants sont au parc.", example_vi: "Bọn trẻ ở công viên."}
+  - {id: vo-a1-loisirs-0012, fr: "le week-end", vi: "cuối tuần", pos: noun, gender: m, level: A1, theme: loisirs, example_fr: "Bon week-end !", example_vi: "Cuối tuần vui vẻ!"}
+  - {id: vo-a1-loisirs-0013, fr: "aimer", vi: "thích, yêu", pos: verb, gender: null, level: A1, theme: loisirs, example_fr: "J'aime le cinéma.", example_vi: "Tôi thích điện ảnh."}
+  - {id: vo-a1-loisirs-0014, fr: "regarder", vi: "xem, nhìn", pos: verb, gender: null, level: A1, theme: loisirs, example_fr: "Je regarde les photos.", example_vi: "Tôi xem ảnh."}
+  - {id: vo-a1-loisirs-0015, fr: "écouter", vi: "nghe", pos: verb, gender: null, level: A1, theme: loisirs, example_fr: "Écoutez, s'il vous plaît.", example_vi: "Xin hãy nghe."}
+  - {id: vo-a1-loisirs-0016, fr: "chanter", vi: "hát", pos: verb, gender: null, level: A1, theme: loisirs, example_fr: "Ma sœur chante bien.", example_vi: "Chị tôi hát hay."}
+  - {id: vo-a1-loisirs-0017, fr: "il fait beau", vi: "trời đẹp", pos: expr, gender: null, level: A1, theme: loisirs, example_fr: "Il fait beau aujourd'hui.", example_vi: "Hôm nay trời đẹp."}
+  - {id: vo-a1-transports-0001, fr: "le taxi", vi: "xe taxi", pos: noun, gender: m, level: A1, theme: transports, example_fr: "Je prends un taxi.", example_vi: "Tôi đi taxi."}
+  - {id: vo-a1-transports-0002, fr: "la route", vi: "con đường", pos: noun, gender: f, level: A1, theme: transports, example_fr: "La route est longue.", example_vi: "Con đường dài."}
+  - {id: vo-a1-transports-0003, fr: "à côté de", vi: "bên cạnh", pos: expr, gender: null, level: A1, theme: transports, example_fr: "La poste est à côté de la banque.", example_vi: "Bưu điện ở cạnh ngân hàng."}
+  - {id: vo-a1-transports-0004, fr: "le bus", vi: "xe buýt", pos: noun, gender: m, level: A1, theme: transports, example_fr: "Le bus arrive.", example_vi: "Xe buýt đến rồi."}
+  - {id: vo-a1-transports-0005, fr: "l'avion", vi: "máy bay", pos: noun, gender: m, level: A1, theme: transports, example_fr: "L'avion est grand.", example_vi: "Máy bay to."}
+  - {id: vo-a1-transports-0006, fr: "la rue", vi: "đường phố", pos: noun, gender: f, level: A1, theme: transports, example_fr: "C'est dans cette rue.", example_vi: "Nó ở trong phố này."}
+  - {id: vo-a1-transports-0007, fr: "le ticket", vi: "vé", pos: noun, gender: m, level: A1, theme: transports, example_fr: "Un ticket de métro, s'il vous plaît.", example_vi: "Cho tôi một vé métro ạ."}
+  - {id: vo-a1-transports-0008, fr: "la ville", vi: "thành phố", pos: noun, gender: f, level: A1, theme: transports, example_fr: "C'est une petite ville.", example_vi: "Đó là một thành phố nhỏ."}
+  - {id: vo-a1-transports-0009, fr: "à gauche", vi: "bên trái", pos: expr, gender: null, level: A1, theme: transports, example_fr: "Tournez à gauche.", example_vi: "Rẽ trái."}
+  - {id: vo-a1-transports-0010, fr: "à droite", vi: "bên phải", pos: expr, gender: null, level: A1, theme: transports, example_fr: "La banque est à droite.", example_vi: "Ngân hàng ở bên phải."}
+  - {id: vo-a1-transports-0011, fr: "tout droit", vi: "đi thẳng", pos: expr, gender: null, level: A1, theme: transports, example_fr: "Allez tout droit.", example_vi: "Đi thẳng."}
+  - {id: vo-a1-transports-0012, fr: "près de", vi: "gần", pos: expr, gender: null, level: A1, theme: transports, example_fr: "J'habite près de la mer.", example_vi: "Tôi sống gần biển."}
+  - {id: vo-a1-transports-0013, fr: "loin", vi: "xa", pos: adv, gender: null, level: A1, theme: transports, example_fr: "C'est loin ?", example_vi: "Có xa không?"}
+  - {id: vo-a1-transports-0014, fr: "aller", vi: "đi", pos: verb, gender: null, level: A1, theme: transports, example_fr: "Je vais au bureau.", example_vi: "Tôi đến văn phòng."}
+  - {id: vo-a1-transports-0015, fr: "arriver", vi: "đến nơi", pos: verb, gender: null, level: A1, theme: transports, example_fr: "J'arrive à neuf heures.", example_vi: "Tôi đến lúc 9 giờ."}
+  - {id: vo-a1-transports-0016, fr: "à pied", vi: "đi bộ", pos: expr, gender: null, level: A1, theme: transports, example_fr: "Je vais au marché à pied.", example_vi: "Tôi đi bộ ra chợ."}

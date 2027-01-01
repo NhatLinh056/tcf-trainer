@@ -32,6 +32,7 @@ import PageSkeleton from './components/Skeleton'
 import { ToastProvider } from './components/Toast'
 import { FocusModeProvider, useFocusMode } from './lib/focusMode'
 import { useTheme } from './lib/theme'
+import { localDay } from './lib/today'
 import { useIsMobile } from './lib/useMediaQuery'
 import Bookmarks from './pages/Bookmarks'
 import Checkpoint from './pages/Checkpoint'
@@ -144,7 +145,7 @@ function AppShell() {
 
   const counts = useQuery({
     queryKey: ['review-counts'],
-    queryFn: () => unwrap(api.GET('/api/review-counts')),
+    queryFn: () => unwrap(api.GET('/api/review-counts', { params: { query: { day: localDay() } } })),
     enabled: ready,
     retry: false,
     refetchOnWindowFocus: true, // cards fall due while the app sits in the background

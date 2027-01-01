@@ -87,3 +87,21 @@ it('regenerates today plan when clicking Đổi bài mới', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Đổi bài mới' }))
   expect(calls.some((c) => c.method === 'POST' && c.path === '/api/today/regenerate')).toBe(true)
 })
+
+it('leads to the review of mistakes, the unit test and the suggested exam', async () => {
+  mockApi({
+    'GET /api/today': () => ({
+      day: '2027-01-10', days_left: 20, streak: 0, thin_sections: [], exam_suggestion: 'MIX',
+      tasks: [
+        { kind: 'mistakes', title_vi: 'Ôn lại câu sai', planned: 12, done: 0, minutes: 12, item_ids: ['a'] },
+        { kind: 'checkpoint', title_vi: 'Kiểm tra unit: Le passé', planned: 1, done: 0, minutes: 10, item_ids: ['unit-a2-03'] },
+      ],
+    }),
+    'GET /api/profile': () => ({ target_level: 'B1', exam_date: null, daily_minutes: 60, placement_done: true }),
+  })
+  renderWithProviders(<Today />)
+  expect(await screen.findByRole('link', { name: /Ôn lại câu sai/ })).toHaveAttribute('href', '/mistakes?today=1')
+  expect(screen.getByRole('link', { name: /Kiểm tra unit/ })).toHaveAttribute('href', '/path/unit-a2-03/checkpoint')
+  expect(screen.getByText('Đề trộn')).toBeInTheDocument()
+  expect(await screen.findByText(/Còn khoảng 22 phút/)).toBeInTheDocument()
+})

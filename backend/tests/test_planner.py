@@ -497,6 +497,18 @@ def test_each_skill_is_practised_at_its_own_level(client: TestClient, session: S
     assert all("-a2-" in qid for qid in tasks["listening"]["item_ids"])
 
 
+def test_beginner_practises_at_a1(session: Session) -> None:
+    from tcf.planner.service import select_items
+    from tcf.practice.models import SkillRating
+
+    unit = _path_unit(session, level="A1")
+    session.add(SkillRating(section="listening", topic="", rating=150))
+    easy = make_questions(session, "listening", "A1", 10)
+    make_questions(session, "listening", "A2", 20)
+    chosen = select_items(session, "listening", 10, date(2027, 1, 10), unit=unit)
+    assert len(set(chosen) & set(easy)) >= 7
+
+
 def test_new_items_come_before_items_already_right(session: Session) -> None:
     from tcf.planner.service import select_items
 

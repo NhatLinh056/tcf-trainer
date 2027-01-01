@@ -1,0 +1,437 @@
+# Held-out mock exam, form D. Texts and questions are original.
+kind: listening
+items:
+  - id: ex-d-li-01
+    level: A1
+    split: exam
+    exam_form: D
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Votre fils fait de la musique ?"}
+      - {voice: f1, text: "Oui, il joue du piano. Son frère préfère la guitare."}
+    prompt: "De quel instrument joue l'enfant ?"
+    options: ["Du piano", "De la flûte", "Du violon", "De la guitare"]
+    answer: 0
+    evidence: "il joue du piano"
+    explanation_vi: "Con trai chị ấy chơi piano; guitar là của anh trai."
+
+  - id: ex-d-li-02
+    level: A1
+    split: exam
+    exam_form: D
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Il est grand, votre appartement ?"}
+      - {voice: m2, text: "Non, il y a deux chambres et une petite cuisine."}
+    prompt: "Combien de chambres y a-t-il ?"
+    options: ["Une", "Quatre", "Trois", "Deux"]
+    answer: 3
+    evidence: "il y a deux chambres"
+    explanation_vi: "Căn hộ có hai phòng ngủ."
+
+  - id: ex-d-li-03
+    level: A1
+    split: exam
+    exam_form: D
+    topic: ville
+    format: announcement
+    script:
+      - {voice: f1, text: "Bonjour. Attention, le musée est fermé le mardi. Le dimanche, l'entrée est gratuite."}
+    prompt: "Quel jour le musée est-il fermé ?"
+    options: ["Le jeudi", "Le lundi", "Le mardi", "Le dimanche"]
+    answer: 2
+    evidence: "le musée est fermé le mardi"
+    explanation_vi: "Bảo tàng đóng cửa thứ Ba."
+
+  - id: ex-d-li-04
+    level: A1
+    split: exam
+    exam_form: D
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu retournes en Italie cet été ?"}
+      - {voice: m1, text: "Non. Cette année, je vais en Grèce, avec ma femme."}
+    prompt: "Où l'homme part-il en vacances ?"
+    options: ["En Espagne", "En Grèce", "En Italie", "Au Portugal"]
+    answer: 1
+    evidence: "Cette année, je vais en Grèce"
+    explanation_vi: "Năm nay anh ấy đi Hy Lạp, năm ngoái là Ý."
+
+  - id: ex-d-li-05
+    level: A2
+    split: exam
+    exam_form: D
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bonjour, je voudrais changer ce manteau. La couleur est parfaite, mais il est trop petit pour mon mari."}
+      - {voice: m1, text: "Pas de problème. Vous avez le ticket de caisse ?"}
+    prompt: "Pourquoi la cliente rapporte-t-elle le manteau ?"
+    options: ["Il n'est pas chaud.", "Il est trop cher.", "Il est trop petit.", "Il est abîmé."]
+    answer: 2
+    evidence: "il est trop petit pour mon mari"
+    explanation_vi: "Áo quá chật với chồng cô ấy; cô vẫn thích màu đó."
+
+  - id: ex-d-li-06
+    level: A2
+    split: exam
+    exam_form: D
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour madame Morel, ici le cabinet du docteur Petit. Demain, le docteur doit partir à dix heures. Pouvez-vous venir à neuf heures au lieu de onze heures ? Rappelez-nous, merci."}
+    prompt: "Que doit faire madame Morel ?"
+    options: ["Payer la consultation", "Venir plus tôt", "Apporter des papiers", "Changer de médecin"]
+    answer: 1
+    evidence: "Pouvez-vous venir à neuf heures au lieu de onze heures"
+    explanation_vi: "Phòng khám xin dời hẹn từ 11 giờ lên 9 giờ."
+
+  - id: ex-d-li-07
+    level: A2
+    split: exam
+    exam_form: D
+    topic: transports
+    format: announcement
+    script:
+      - {voice: m2, text: "Votre attention, s'il vous plaît. En raison de travaux, le train de quatorze heures pour Tours est supprimé. Un car vous attend devant la gare. Votre billet reste valable."}
+    prompt: "Comment les voyageurs vont-ils aller à Tours ?"
+    options: ["En car", "En train", "En taxi", "En métro"]
+    answer: 0
+    evidence: "Un car vous attend devant la gare"
+    explanation_vi: "Tàu bị huỷ, có xe khách thay thế trước nhà ga."
+
+  - id: ex-d-li-08
+    level: A2
+    split: exam
+    exam_form: D
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "C'est l'anniversaire de Claire samedi. Un livre, ça te va ?"}
+      - {voice: f1, text: "Elle en a déjà trop. On lui achète un sac ? Elle a cassé le sien."}
+      - {voice: m1, text: "Bonne idée, j'y vais demain."}
+    prompt: "Qu'est-ce qu'ils vont offrir à Claire ?"
+    options: ["Un parfum", "Un livre", "Des fleurs", "Un sac"]
+    answer: 3
+    evidence: "On lui achète un sac"
+    explanation_vi: "Claire đã có quá nhiều sách nên họ chọn túi."
+
+  - id: ex-d-li-09
+    level: A2
+    split: exam
+    exam_form: D
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, je voudrais emprunter ce livre, mais j'ai laissé ma carte à la maison."}
+      - {voice: f2, text: "Désolée, sans carte, ce n'est pas possible. Je vous le garde jusqu'à demain."}
+    prompt: "Qu'est-ce que l'étudiant a oublié ?"
+    options: ["Son devoir", "Son stylo", "Son livre", "Sa carte"]
+    answer: 3
+    evidence: "j'ai laissé ma carte à la maison"
+    explanation_vi: "Cậu ấy để quên thẻ ở nhà nên không mượn được sách."
+
+  - id: ex-d-li-10
+    level: A2
+    split: exam
+    exam_form: D
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Vous avez encore de la tarte aux pommes ?"}
+      - {voice: m1, text: "Ah non, c'est fini. Il reste des fruits, du yaourt ou de la glace."}
+      - {voice: f1, text: "Alors, je vais prendre une glace à la vanille."}
+    prompt: "Que va prendre la femme comme dessert ?"
+    options: ["Une glace", "Un yaourt", "Une tarte", "Des fruits"]
+    answer: 0
+    evidence: "je vais prendre une glace"
+    explanation_vi: "Hết bánh tart nên cô ấy chọn kem."
+
+  - id: ex-d-li-11
+    level: A2
+    split: exam
+    exam_form: D
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour, c'est monsieur Blanc, votre voisin du dessous. Je vous appelle parce que de l'eau coule du plafond de ma cuisine. Vous pouvez regarder chez vous, s'il vous plaît ? C'est urgent."}
+    prompt: "Pourquoi monsieur Blanc appelle-t-il ?"
+    options: ["Il y a trop de bruit.", "Il y a une fuite d'eau.", "Il veut vendre son appartement.", "Il a perdu ses clés."]
+    answer: 1
+    evidence: "de l'eau coule du plafond de ma cuisine"
+    explanation_vi: "Nước chảy từ trần bếp, tức là bị rò nước từ nhà trên."
+
+  - id: ex-d-li-12
+    level: B1
+    split: exam
+    exam_form: D
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Julien, tu cherches vraiment un autre travail ? Pourtant, tu es bien payé."}
+      - {voice: m1, text: "Oui, et l'équipe est sympa. Mais après cinq ans, je n'apprends plus rien de nouveau. Je fais la même chose tous les matins."}
+      - {voice: f1, text: "Parles-en d'abord à ton chef, il peut te proposer une formation."}
+    prompt: "Pourquoi Julien veut-il quitter son poste ?"
+    options: ["Il ne gagne pas assez.", "Il s'entend mal avec son chef.", "Il n'apprend plus rien.", "Il habite trop loin."]
+    answer: 2
+    evidence: "je n'apprends plus rien de nouveau"
+    explanation_vi: "Lương và đồng nghiệp đều ổn; anh ấy chán vì không học được gì thêm."
+
+  - id: ex-d-li-13
+    level: B1
+    split: exam
+    exam_form: D
+    topic: ville
+    format: news
+    script:
+      - {voice: f2, text: "Fermée depuis six ans, l'ancienne piscine du centre va retrouver du public. Les habitants ont refusé le projet de parking. Après un an de travaux, le bâtiment deviendra une salle d'escalade, avec un café au rez-de-chaussée."}
+    prompt: "À quoi servira l'ancienne piscine ?"
+    options: ["À organiser des concerts", "À loger des étudiants", "À garer des voitures", "À faire du sport en salle"]
+    answer: 3
+    evidence: "deviendra une salle d'escalade"
+    explanation_vi: "Hồ bơi cũ thành phòng leo núi trong nhà, tức là chỗ chơi thể thao."
+
+  - id: ex-d-li-14
+    level: B1
+    split: exam
+    exam_form: D
+    topic: technologie
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour madame, c'est l'atelier Info Plus. J'ai examiné votre ordinateur. Le disque fonctionne encore très bien, donc inutile d'en racheter un. En revanche, je vous conseille de remplacer seulement la batterie. Cela coûterait quarante-cinq euros. Dites-moi si vous êtes d'accord."}
+    prompt: "Que propose le réparateur ?"
+    options: ["De changer la batterie", "De rembourser la cliente", "De garder l'appareil un mois", "D'acheter un ordinateur neuf"]
+    answer: 0
+    evidence: "je vous conseille de remplacer seulement la batterie"
+    explanation_vi: "Ổ cứng vẫn tốt, chỉ cần thay pin."
+
+  - id: ex-d-li-15
+    level: B1
+    split: exam
+    exam_form: D
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Alors, ces vacances en Bretagne ?"}
+      - {voice: f2, text: "L'hôtel était charmant et nous avons très bien mangé. Malheureusement, il a plu presque toute la semaine. Nous n'avons fait qu'une seule promenade au bord de la mer !"}
+      - {voice: m2, text: "Quel dommage. Et vous y retournerez ?"}
+      - {voice: f2, text: "Oui, mais au mois de juin."}
+    prompt: "Qu'est-ce qui a déçu la femme pendant son voyage ?"
+    options: ["Le prix", "L'hôtel", "Le temps", "La cuisine"]
+    answer: 2
+    evidence: "il a plu presque toute la semaine"
+    explanation_vi: "Khách sạn và món ăn tốt, nhưng mưa gần như cả tuần."
+
+  - id: ex-d-li-16
+    level: B1
+    split: exam
+    exam_form: D
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: f1, text: "Votre carte change toutes les semaines. C'est pour attirer les curieux ?"}
+      - {voice: m1, text: "Pas du tout. En fait, je cuisine ce que les agriculteurs voisins récoltent. S'il n'y a plus de tomates, il n'y a plus de salade de tomates. Certains clients sont surpris au début, puis ils s'habituent."}
+    prompt: "Pourquoi ce restaurateur change-t-il souvent sa carte ?"
+    options: ["Il veut surprendre les critiques.", "Il cuisine selon les récoltes.", "Ses clients demandent des nouveautés.", "Ses cuisiniers changent souvent."]
+    answer: 1
+    evidence: "je cuisine ce que les agriculteurs voisins récoltent"
+    explanation_vi: "Thực đơn đổi theo nông sản thu hoạch gần đó."
+
+  - id: ex-d-li-17
+    level: B1
+    split: exam
+    exam_form: D
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, je tousse depuis hier. Est-ce qu'il me faut un antibiotique ?"}
+      - {voice: f1, text: "Non, pas pour un simple rhume. Prenez ce sirop matin et soir, et buvez beaucoup, du thé par exemple. Si vous toussez encore dans cinq jours, allez voir un médecin."}
+    prompt: "Que recommande la pharmacienne ?"
+    options: ["De consulter si la toux continue", "De rester au lit trois jours", "D'arrêter de boire du thé", "De prendre un antibiotique"]
+    answer: 0
+    evidence: "Si vous toussez encore dans cinq jours, allez voir un médecin"
+    explanation_vi: "Nếu 5 ngày nữa vẫn ho thì đi khám bác sĩ."
+
+  - id: ex-d-li-18
+    level: B1
+    split: exam
+    exam_form: D
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers clients, notre magasin fermera ses portes dans une heure. Pour éviter le gaspillage, les produits frais à consommer demain sont à moitié prix. Cherchez l'étiquette orange dans les rayons. Le service de livraison reprendra lundi matin."}
+    prompt: "Que peuvent faire les clients ce soir ?"
+    options: ["Rester après l'heure de fermeture", "Goûter des produits gratuits", "Payer moins cher certains produits", "Se faire livrer sans frais"]
+    answer: 2
+    evidence: "les produits frais à consommer demain sont à moitié prix"
+    explanation_vi: "Đồ tươi gần hết hạn được giảm nửa giá."
+
+  - id: ex-d-li-19
+    level: B1
+    split: exam
+    exam_form: D
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Excusez-moi de vous déranger. Je travaille à la maison, et votre chien aboie dès que vous partez au bureau."}
+      - {voice: m1, text: "Oh, je suis désolé, je ne le savais pas ! La nuit, il est si calme. Ma sœur pourrait le garder dans la journée."}
+      - {voice: f2, text: "Ce serait vraiment gentil."}
+    prompt: "Quel est le problème entre les deux voisins ?"
+    options: ["La musique est trop forte.", "La voiture bloque l'entrée.", "Les poubelles sentent mauvais.", "Le chien aboie la journée."]
+    answer: 3
+    evidence: "votre chien aboie dès que vous partez"
+    explanation_vi: "Chó sủa mỗi khi chủ đi làm."
+
+  - id: ex-d-li-20
+    level: B2
+    split: exam
+    exam_form: D
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "On se plaint partout du nombre de réunions. Est-ce une question d'organisation ?"}
+      - {voice: f1, text: "C'est ce que l'on croit. Les entreprises achètent des outils, fixent des durées maximales, et rien ne change. À mon avis, on se réunit souvent parce qu'on n'ose pas laisser les gens décider seuls. Tant que cela n'évolue pas, l'agenda restera plein."}
+    prompt: "Que constate la consultante à propos des réunions ?"
+    options: ["Elles sont utiles surtout aux débutants.", "Leur nombre cache un manque de confiance.", "Leur durée diminue grâce au télétravail.", "Elles coûtent moins cher qu'avant."]
+    answer: 1
+    evidence: "on se réunit souvent parce qu'on n'ose pas laisser les gens décider seuls"
+    explanation_vi: "Họp nhiều là vì không dám để nhân viên tự quyết, tức thiếu tin tưởng."
+
+  - id: ex-d-li-21
+    level: B2
+    split: exam
+    exam_form: D
+    topic: environnement
+    format: news
+    script:
+      - {voice: f2, text: "Ils s'y étaient opposés avec force il y a dix ans. Aujourd'hui, les pêcheurs de la baie demandent l'agrandissement de la réserve marine. La raison est simple : si la pêche y reste interdite, les prises ont augmenté à ses abords. Aucune compensation financière ne leur avait pourtant été accordée."}
+    prompt: "Pourquoi les pêcheurs soutiennent-ils finalement la réserve ?"
+    options: ["Ils reçoivent une aide de l'État.", "Les touristes achètent leur pêche.", "La zone interdite a été réduite.", "Les poissons se multiplient autour."]
+    answer: 3
+    evidence: "les prises ont augmenté à ses abords"
+    explanation_vi: "Lượng cá đánh được quanh khu bảo tồn đã tăng."
+
+  - id: ex-d-li-22
+    level: B2
+    split: exam
+    exam_form: D
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Avoue que ces cours en ligne sont excellents. Et ils sont gratuits !"}
+      - {voice: f1, text: "Je ne critique pas leur contenu. Mais regarde qui va jusqu'au bout : ceux qui savaient déjà travailler seuls réussissent, les autres abandonnent au bout de deux semaines."}
+      - {voice: m1, text: "Il suffirait peut-être d'ajouter un tuteur."}
+      - {voice: f1, text: "Justement, c'est ce qui manque."}
+    prompt: "Que reproche la femme aux cours en ligne ?"
+    options: ["Ils favorisent les élèves déjà autonomes.", "Ils sont mal préparés par les enseignants.", "Ils sont trop chers pour les familles.", "Ils demandent un matériel compliqué."]
+    answer: 0
+    evidence: "ceux qui savaient déjà travailler seuls réussissent"
+    explanation_vi: "Chỉ những người vốn biết tự học mới thành công."
+
+  - id: ex-d-li-23
+    level: B2
+    split: exam
+    exam_form: D
+    topic: médias
+    format: interview
+    script:
+      - {voice: f2, text: "Vous aviez cent mille abonnés, et vous avez tout fermé. Étiez-vous victime d'attaques ?"}
+      - {voice: m2, text: "Très peu, à vrai dire. Ma rédaction a même essayé de me retenir. Seulement, je finissais par écrire sur ce qui faisait réagir, pas sur ce qui comptait. Le jour où je m'en suis aperçu, j'ai arrêté."}
+    prompt: "Pourquoi ce journaliste a-t-il quitté les réseaux sociaux ?"
+    options: ["Son journal le lui avait demandé.", "Il n'y trouvait plus de lecteurs.", "Il y choisissait mal ses sujets.", "Il y recevait des menaces."]
+    answer: 2
+    evidence: "je finissais par écrire sur ce qui faisait réagir, pas sur ce qui comptait"
+    explanation_vi: "Anh ấy nhận ra mình chọn đề tài gây phản ứng chứ không phải đề tài quan trọng."
+
+  - id: ex-d-li-24
+    level: B2
+    split: exam
+    exam_form: D
+    topic: logement
+    format: news
+    script:
+      - {voice: f1, text: "Deux ans après le plafonnement des loyers, la mairie dresse un premier bilan. Comme prévu, les prix se sont stabilisés. Mais, ce que personne n'avait anticipé, une partie des propriétaires a préféré vendre plutôt que de continuer à louer. Trouver un appartement demande donc plus de patience qu'auparavant."}
+    prompt: "Quel est l'effet inattendu de la mesure ?"
+    options: ["Les loyers ont fortement augmenté.", "Il y a moins de logements à louer.", "Les étudiants quittent le centre.", "Les immeubles sont moins bien entretenus."]
+    answer: 1
+    evidence: "une partie des propriétaires a préféré vendre"
+    explanation_vi: "Giá thuê ổn định nhưng chủ nhà bán đi nên ít nhà cho thuê hơn."
+
+  - id: ex-d-li-25
+    level: B2
+    split: exam
+    exam_form: D
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f2, text: "Trente mille spectateurs, aucune file d'attente : quelle réussite, ce festival !"}
+      - {voice: m1, text: "Je ne dis pas le contraire, tout fonctionne à merveille. Mais avant, on y découvrait des groupes de la région. Maintenant, avec les mêmes vedettes que partout ailleurs, on pourrait être n'importe où."}
+      - {voice: f2, text: "Tu es nostalgique !"}
+      - {voice: m1, text: "Peut-être un peu."}
+    prompt: "Qu'est-ce que l'homme pense du festival ?"
+    options: ["Il est devenu mal organisé.", "Il devrait durer plus longtemps.", "Il a perdu son caractère.", "Il attire trop peu de monde."]
+    answer: 2
+    evidence: "on pourrait être n'importe où"
+    explanation_vi: "Lễ hội lớn lên, tổ chức tốt, nhưng không còn nét riêng."
+
+  - id: ex-d-li-26
+    level: C1
+    split: exam
+    exam_form: D
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Les moins de trente ans votent peu. Faut-il y voir un renoncement ?"}
+      - {voice: f2, text: "On s'obstine à prendre leur défiance envers les partis pour de l'indifférence. Or, qu'il s'agisse du climat ou du logement, ils s'engagent, mais de façon ponctuelle, sur des causes précises. Le problème n'est pas tant leur absence que notre incapacité à reconnaître des formes d'action qui échappent aux urnes."}
+    prompt: "Quelle idée reçue la sociologue remet-elle en cause ?"
+    options: ["Les générations ne se parlent plus du tout.", "Les partis politiques ont perdu leurs militants.", "Les associations manquent toujours de moyens.", "Les jeunes se désintéressent de la vie publique."]
+    answer: 3
+    evidence: "à prendre leur défiance envers les partis pour de l'indifférence"
+    explanation_vi: "Bà cho rằng không tin đảng phái không có nghĩa là thờ ơ với việc chung."
+
+  - id: ex-d-li-27
+    level: C1
+    split: exam
+    exam_form: D
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f1, text: "Une machine qui se trompe moins que le médecin, n'est-ce pas une bonne nouvelle ?"}
+      - {voice: m2, text: "Assurément, et je ne crois guère au scénario du cabinet sans médecin. Ce qui m'inquiète, c'est qu'à force d'avoir raison, elle endorme notre vigilance. Le jour où survient l'erreur, rare mais grave, plus personne n'est en position de la déceler."}
+    prompt: "Que redoute surtout le chercheur ?"
+    options: ["Que les logiciels restent trop coûteux", "Que l'on cesse de vérifier les réponses", "Que les machines remplacent les médecins", "Que les données des patients soient volées"]
+    answer: 1
+    evidence: "c'est qu'à force d'avoir raison, elle endorme notre vigilance"
+    explanation_vi: "Máy đúng quá thường xuyên khiến bác sĩ không còn kiểm tra nữa."
+
+  - id: ex-d-li-28
+    level: C1
+    split: exam
+    exam_form: D
+    topic: ville
+    format: news
+    script:
+      - {voice: f2, text: "Planter des arbres dans les quartiers populaires : qui s'y opposerait ? Une étude menée dans douze métropoles invite pourtant à la prudence. Si la fraîcheur et la qualité de l'air y gagnent, les prix de l'immobilier s'envolent à proximité, si bien qu'au bout de dix ans, ceux à qui ces espaces étaient destinés n'ont plus les moyens d'y habiter."}
+    prompt: "Que souligne l'étude sur les nouveaux parcs ?"
+    options: ["Ils peuvent chasser les habitants modestes.", "Ils coûtent plus cher que prévu.", "Ils améliorent à peine la qualité de l'air.", "Ils sont peu fréquentés en semaine."]
+    answer: 0
+    evidence: "ceux à qui ces espaces étaient destinés n'ont plus les moyens d'y habiter"
+    explanation_vi: "Công viên làm giá nhà tăng, người nghèo phải dọn đi."
+
+  - id: ex-d-li-29
+    level: C1
+    split: exam
+    exam_form: D
+    topic: travail
+    format: interview
+    script:
+      - {voice: m1, text: "Votre livre s'en prend à une formule que beaucoup trouvent enviable, le « métier passion »."}
+      - {voice: f1, text: "Je n'ai rien contre la passion, elle m'a fait écrire ce livre. Mais voyez les soignants, les enseignants, les artistes : sous prétexte qu'on aime ce qu'on fait, on tolère l'intolérable, heures impayées comprises. L'enthousiasme devient alors un argument commode pour ne rien négocier."}
+    prompt: "Quel regard l'auteure porte-t-elle sur le « métier passion » ?"
+    options: ["Il reste réservé aux professions artistiques.", "Il garantit un meilleur équilibre personnel.", "Il disparaît chez les jeunes diplômés.", "Il sert à faire accepter de mauvaises conditions."]
+    answer: 3
+    evidence: "sous prétexte qu'on aime ce qu'on fait, on tolère l'intolérable"
+    explanation_vi: "Niềm đam mê bị dùng làm cớ để chấp nhận điều kiện làm việc tồi."
