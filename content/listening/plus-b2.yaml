@@ -1,0 +1,368 @@
+# Written for this project (January 2027), to give each level more new practice items.
+kind: listening
+items:
+  - id: li-b2-0065
+    level: B2
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Votre café associatif fête ses cinq ans, alors que beaucoup de projets semblables ont fermé. Quel est votre secret ?"}
+      - {voice: f1, text: "On pense souvent que c'est une question de prix ou de subventions. En réalité, la mairie nous prête le local, rien de plus. Ce qui fait la différence, c'est que ce sont les habitants qui tiennent le bar, choisissent les animations et décident des horaires. Ils se sentent chez eux, donc ils reviennent."}
+    prompt: "Pourquoi ce café associatif fonctionne-t-il bien, selon la responsable ?"
+    options: ["Il se trouve dans un quartier touristique.", "Les prix sont plus bas qu'ailleurs.", "La mairie paie tous les salaires.", "Les habitants participent à sa gestion."]
+    answer: 3
+    evidence: "ce sont les habitants qui tiennent le bar, choisissent les animations et décident des horaires"
+    explanation_vi: "Bà cho rằng quán thành công vì chính cư dân quản lý, chứ không phải nhờ giá rẻ hay trợ cấp."
+
+  - id: li-b2-0066
+    level: B2
+    topic: société
+    format: news
+    script:
+      - {voice: f2, text: "Héberger un étudiant en échange d'un peu de compagnie : la formule séduit de plus en plus de retraités à Angers. Depuis septembre, soixante duos se sont formés et les deux générations se disent satisfaites. L'association reçoit cependant bien plus de demandes qu'elle ne peut en satisfaire : quatre cents étudiants attendent, mais peu de logements disposent d'une chambre vraiment indépendante."}
+    prompt: "Quelle est la principale limite de ce dispositif ?"
+    options: ["Il manque de logements adaptés.", "Le loyer demandé est trop élevé.", "Les personnes âgées se plaignent du bruit.", "Les étudiants refusent d'y participer."]
+    answer: 0
+    evidence: "peu de logements disposent d'une chambre vraiment indépendante"
+    explanation_vi: "Có 400 sinh viên trong danh sách chờ, nhưng ít nhà có phòng thật sự riêng biệt."
+
+  - id: li-b2-0067
+    level: B2
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as signé la pétition contre la fermeture de la bibliothèque ?"}
+      - {voice: f1, text: "Pas encore. Je suis d'accord sur le fond, mais elle ne dit pas ce qu'on veut à la place. Des horaires réduits ? Une équipe de bénévoles ? Si on ne propose rien de précis, la mairie nous répondra poliment et rien ne changera."}
+      - {voice: m2, text: "Alors aide-nous à la réécrire !"}
+    prompt: "Que reproche la femme à la pétition ?"
+    options: ["De viser la mauvaise personne", "D'être trop imprécise", "D'arriver trop tard", "D'être trop agressive"]
+    answer: 1
+    evidence: "elle ne dit pas ce qu'on veut à la place"
+    explanation_vi: "Cô ấy ủng hộ mục tiêu, nhưng chê bản kiến nghị không nêu rõ muốn gì thay thế."
+
+  - id: li-b2-0068
+    level: B2
+    topic: médias
+    format: interview
+    script:
+      - {voice: f1, text: "Votre quotidien régional produit un podcast depuis deux ans. Est-ce rentable ?"}
+      - {voice: m1, text: "Pas encore, et nous le savions. Chaque épisode demande presque une semaine de travail. Mais soixante pour cent de nos auditeurs n'avaient jamais acheté le journal. Pour nous, c'est une porte d'entrée : certains finissent par s'abonner, d'autres découvrent simplement que l'actualité locale les concerne."}
+    prompt: "Que dit ce journaliste de son podcast ?"
+    options: ["Il a remplacé les articles écrits.", "Il demande moins de travail qu'un article.", "Il touche un public qui ne lisait pas le journal.", "Il rapporte désormais plus d'argent que le journal imprimé."]
+    answer: 2
+    evidence: "soixante pour cent de nos auditeurs n'avaient jamais acheté le journal"
+    explanation_vi: "60 % người nghe chưa từng mua báo, tức là podcast mang lại công chúng mới. Nó vẫn chưa có lãi."
+
+  - id: li-b2-0069
+    level: B2
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu n'as pas vu l'info ? C'est tombé il y a une heure !"}
+      - {voice: m1, text: "Non, j'ai supprimé toutes ces applications. À la fin, je sursautais à chaque alerte, même la nuit. Maintenant, j'écoute le journal de dix-neuf heures, et c'est tout."}
+      - {voice: f2, text: "Et tu n'as pas l'impression de manquer quelque chose ?"}
+      - {voice: m1, text: "Au contraire, je comprends mieux, parce qu'on m'explique les faits au lieu de me les jeter à la figure."}
+    prompt: "Pourquoi l'homme a-t-il supprimé ses applications d'information ?"
+    options: ["Les alertes le stressaient.", "Son téléphone n'avait plus de place.", "Les articles étaient payants.", "Les nouvelles étaient souvent fausses."]
+    answer: 0
+    evidence: "je sursautais à chaque alerte"
+    explanation_vi: "Anh ấy vẫn theo dõi tin tức (bản tin tối), nhưng bỏ ứng dụng vì thông báo liên tục gây căng thẳng."
+
+  - id: li-b2-0070
+    level: B2
+    topic: médias
+    format: news
+    script:
+      - {voice: m2, text: "Bonne nouvelle pour les personnes sourdes ou malentendantes : à partir de janvier, la chaîne Canal Ouest l'annonce, tous ses programmes en direct seront sous-titrés. Jusqu'ici, seules les émissions enregistrées l'étaient. Les associations, qui réclamaient cette mesure depuis dix ans, demandent maintenant que la qualité des sous-titres soit contrôlée par un organisme indépendant."}
+    prompt: "Que va changer la chaîne de télévision ?"
+    options: ["Elle supprimera ses émissions en direct.", "Elle sous-titrera tous ses programmes en direct.", "Elle embauchera des présentateurs sourds.", "Elle diffusera moins de publicité."]
+    answer: 1
+    evidence: "tous ses programmes en direct seront sous-titrés"
+    explanation_vi: "Từ tháng Giêng mọi chương trình trực tiếp sẽ có phụ đề; trước đó chỉ chương trình ghi sẵn mới có."
+
+  - id: li-b2-0071
+    level: B2
+    topic: médias
+    format: interview
+    script:
+      - {voice: m2, text: "Vous animez des ateliers d'éducation aux médias. Que dites-vous aux parents inquiets ?"}
+      - {voice: f2, text: "Qu'interdire ne suffit pas : ce qui est interdit à la maison se regarde chez les copains. Quant aux logiciels de contrôle, un adolescent les contourne en dix minutes. Demandez-leur plutôt pourquoi une vidéo leur plaît, qui l'a faite et dans quel but. On est souvent surpris par la finesse de leurs réponses."}
+    prompt: "Quel conseil donne l'enseignante aux parents ?"
+    options: ["Interdire les écrans avant quinze ans", "Installer un logiciel de contrôle", "Discuter des vidéos avec leurs enfants", "Regarder les vidéos avant leurs enfants"]
+    answer: 2
+    evidence: "Demandez-leur plutôt pourquoi une vidéo leur plaît, qui l'a faite et dans quel but"
+    explanation_vi: "Cô giáo khuyên trò chuyện về video hơn là cấm hoặc cài phần mềm kiểm soát."
+
+  - id: li-b2-0072
+    level: B2
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as lu la critique du dernier film de Sorel ? Il le démolit complètement."}
+      - {voice: f1, text: "Qu'il n'ait pas aimé, c'est son droit, et il argumente plutôt bien. Ce qui m'agace, c'est qu'il raconte la moitié de l'intrigue ! J'avais prévu d'y aller samedi, et maintenant je connais presque la fin."}
+    prompt: "Que pense la femme de la critique du film ?"
+    options: ["Elle est trop courte.", "Elle est mal écrite.", "Elle est trop sévère.", "Elle révèle trop l'histoire."]
+    answer: 3
+    evidence: "il raconte la moitié de l'intrigue"
+    explanation_vi: "Cô ấy không phàn nàn về ý kiến của nhà phê bình, mà vì bài viết kể lộ nửa cốt truyện."
+
+  - id: li-b2-0073
+    level: B2
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Diallo, Anne Keller, des ressources humaines de Novatis. Je vous appelle à la suite de votre entretien. Pour le poste d'assistant commercial, nous avons retenu une personne plus expérimentée. Cependant, votre candidature nous a beaucoup plu, et nous ouvrons le mois prochain un poste de chargé de clientèle, qui correspond mieux à votre parcours. Si cela vous intéresse, rappelez-moi avant vendredi."}
+    prompt: "Que propose Mme Keller au candidat ?"
+    options: ["Un autre poste que celui demandé", "Une formation avant l'embauche", "Un stage non rémunéré", "Un deuxième entretien pour le même poste"]
+    answer: 0
+    evidence: "un poste de chargé de clientèle, qui correspond mieux à votre parcours"
+    explanation_vi: "Vị trí ban đầu đã giao cho người khác, nhưng bà đề nghị một vị trí khác hợp hơn."
+
+  - id: li-b2-0074
+    level: B2
+    topic: travail
+    format: interview
+    script:
+      - {voice: f2, text: "Fermer un restaurant le samedi et le dimanche, c'est risqué, non ?"}
+      - {voice: m2, text: "On m'a pris pour un fou ! Le samedi, c'était mon meilleur jour. Mais je perdais un cuisinier tous les six mois, et former quelqu'un coûte très cher. Depuis que l'équipe a ses week-ends, personne n'est parti. J'ai perdu un peu de chiffre d'affaires, mais j'ai retrouvé le sommeil."}
+    prompt: "Pourquoi ce restaurateur ferme-t-il désormais le week-end ?"
+    options: ["Parce que les clients se faisaient rares", "Pour garder son personnel", "Parce qu'il souhaite changer de métier", "Pour réduire ses dépenses d'énergie"]
+    answer: 1
+    evidence: "je perdais un cuisinier tous les six mois"
+    explanation_vi: "Ông mất doanh thu cuối tuần nhưng giữ được nhân viên, trước đây cứ nửa năm lại có một đầu bếp nghỉ."
+
+  - id: li-b2-0075
+    level: B2
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, ces bureaux sans place attitrée, tu t'y fais ?"}
+      - {voice: m1, text: "Le bruit, je m'y suis habitué, avec un bon casque. Mais si j'arrive après neuf heures, je me retrouve à l'autre bout de l'étage, loin de mon équipe. Du coup, on s'envoie des messages alors qu'on est dans le même bâtiment. C'est absurde."}
+    prompt: "Qu'est-ce qui gêne l'homme dans les bureaux partagés ?"
+    options: ["Le bruit permanent des conversations", "La distance entre son domicile et le bureau", "L'impossibilité de s'installer avec son équipe", "Le manque de matériel informatique"]
+    answer: 2
+    evidence: "je me retrouve à l'autre bout de l'étage, loin de mon équipe"
+    explanation_vi: "Anh ấy quen được tiếng ồn; điều khó chịu là không có chỗ cố định nên hay ngồi xa nhóm."
+
+  - id: li-b2-0076
+    level: B2
+    topic: relations
+    format: interview
+    script:
+      - {voice: m1, text: "Faut-il intervenir quand ses enfants se disputent ?"}
+      - {voice: f1, text: "Le moins possible, sauf bien sûr s'il y a de la violence. Beaucoup de parents se sentent coupables, comme si une dispute était un échec. Or la fratrie est un formidable terrain d'entraînement. C'est là qu'on apprend à défendre son point de vue et à trouver un compromis. Si l'adulte tranche à chaque fois, l'enfant n'apprend qu'à venir se plaindre."}
+    prompt: "Selon la psychologue, à quoi servent les disputes entre frères et sœurs ?"
+    options: ["À attirer l'attention des parents", "À oublier les problèmes de l'école", "À montrer qui est le plus fort", "À apprendre à négocier"]
+    answer: 3
+    evidence: "C'est là qu'on apprend à défendre son point de vue et à trouver un compromis"
+    explanation_vi: "Cãi nhau giúp trẻ học cách bảo vệ ý kiến và thoả hiệp; cha mẹ chỉ nên can thiệp khi có bạo lực."
+
+  - id: li-b2-0077
+    level: B2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu n'as pas l'air ravie que Judith parte au Canada."}
+      - {voice: f2, text: "Si, je suis contente pour elle, elle en rêvait. Mais j'ai découvert la nouvelle sur les réseaux sociaux, comme tout le monde. Vingt ans d'amitié ! J'aurais voulu l'entendre de sa bouche."}
+      - {voice: m2, text: "Elle avait peut-être peur de ta réaction."}
+    prompt: "Pourquoi la femme est-elle déçue par son amie ?"
+    options: ["Son amie a révélé un secret.", "Son amie part vivre à l'étranger.", "Son amie n'est pas venue à son mariage.", "Elle a appris la nouvelle par quelqu'un d'autre."]
+    answer: 3
+    evidence: "J'aurais voulu l'entendre de sa bouche"
+    explanation_vi: "Cô ấy mừng cho bạn đi Canada, nhưng buồn vì biết tin qua mạng xã hội chứ không phải do bạn kể."
+
+  - id: li-b2-0078
+    level: B2
+    topic: relations
+    format: news
+    script:
+      - {voice: f1, text: "À Roubaix, on apprend à cuisiner avec ses voisins. Une fois par semaine, un habitant enseigne un plat de son enfance à une dizaine de personnes du quartier. Le projet devait durer trois mois ; il entre dans sa quatrième année. D'après une enquête menée par l'université, plus de la moitié des participants continuent à se voir en dehors des cours, notamment pour garder les enfants ou faire du covoiturage."}
+    prompt: "Qu'observe-t-on dans ces cours de cuisine ?"
+    options: ["Des voisins y nouent des liens durables.", "Les recettes deviennent de plus en plus chères.", "Les hommes y sont plus nombreux.", "Les participants abandonnent rapidement."]
+    answer: 0
+    evidence: "plus de la moitié des participants continuent à se voir en dehors des cours"
+    explanation_vi: "Hơn một nửa học viên vẫn gặp nhau ngoài giờ học, nên lớp nấu ăn tạo quan hệ lâu dài."
+
+  - id: li-b2-0079
+    level: B2
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Ton voisin se sert toujours de ta place de parking ?"}
+      - {voice: m1, text: "Presque tous les soirs ! J'avais préparé une lettre pour le propriétaire."}
+      - {voice: f2, text: "Sans lui en parler d'abord ? Il va le prendre comme une attaque. Il ne sait peut-être même pas que cette place est à toi."}
+      - {voice: m1, text: "Tu as raison. Ce soir, je vais lui dire les choses simplement, et la lettre attendra."}
+    prompt: "Que va finalement faire l'homme ?"
+    options: ["Écrire au propriétaire", "Parler franchement à son voisin", "Déménager avant l'été", "Ne plus répondre à son voisin"]
+    answer: 1
+    evidence: "je vais lui dire les choses simplement"
+    explanation_vi: "Anh ấy định viết thư cho chủ nhà, nhưng nghe lời khuyên nên sẽ nói thẳng với hàng xóm."
+
+  - id: li-b2-0080
+    level: B2
+    topic: environnement
+    format: announcement
+    script:
+      - {voice: m2, text: "Chers visiteurs, bienvenue au parc naturel des Marais. D'avril à juillet, plusieurs espèces d'oiseaux font leur nid directement au sol. Un simple pas de côté peut détruire une couvée entière. C'est pourquoi nous vous prions de ne pas quitter les sentiers balisés et de tenir vos chiens en laisse. Des jumelles vous sont prêtées gratuitement à l'accueil."}
+    prompt: "Que demande-t-on aux visiteurs du parc ?"
+    options: ["De signaler les oiseaux blessés", "De ramasser les plantes mortes", "De rester sur les chemins balisés", "De venir sans enfants"]
+    answer: 2
+    evidence: "nous vous prions de ne pas quitter les sentiers balisés"
+    explanation_vi: "Chim làm tổ trên mặt đất nên khách phải đi đúng lối có đánh dấu; chó thì phải xích."
+
+  - id: li-b2-0081
+    level: B2
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m1, text: "Vous avez replanté trois kilomètres de haies autour de vos champs. Pour quelle raison ?"}
+      - {voice: f2, text: "À l'origine, uniquement pour couper le vent, qui abîmait mes cultures. Je m'attendais même à perdre un peu de rendement, à cause de l'ombre. En fait, non. Et surtout, des oiseaux et des insectes utiles se sont installés : en trois ans, j'ai divisé par deux mes traitements contre les insectes. Ça, je ne l'avais pas du tout prévu."}
+    prompt: "Qu'est-ce qui a surpris l'agricultrice après la plantation de haies ?"
+    options: ["Ses champs produisent moins.", "Les voisins ont protesté.", "Les animaux ont quitté ses champs.", "Elle utilise moins de pesticides."]
+    answer: 3
+    evidence: "j'ai divisé par deux mes traitements contre les insectes"
+    explanation_vi: "Bà trồng hàng rào cây để chắn gió, bất ngờ là côn trùng có ích đến nên thuốc trừ sâu giảm một nửa."
+
+  - id: li-b2-0082
+    level: B2
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f1, text: "L'artisan est passé pour l'isolation du toit. C'est dix mille euros, aides déduites."}
+      - {voice: m2, text: "Dix mille ! Pour la planète, je veux bien trier mes déchets, mais là…"}
+      - {voice: f1, text: "Attends, regarde : on économiserait mille euros de chauffage par an."}
+      - {voice: m2, text: "Dix ans pour rembourser les travaux, et après, c'est tout bénéfice… Et comme on ne compte pas déménager… Bon, appelle-le."}
+    prompt: "Quel argument convainc finalement l'homme ?"
+    options: ["L'avis de ses voisins", "Le confort de la maison", "L'économie réalisée sur la durée", "La protection de la planète"]
+    answer: 2
+    evidence: "Dix ans pour rembourser les travaux, et après, c'est tout bénéfice"
+    explanation_vi: "Anh ấy chê chi phí cao, nhưng bị thuyết phục khi thấy sau 10 năm sẽ có lãi."
+
+  - id: li-b2-0083
+    level: B2
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f1, text: "Docteur, vos patients vous apportent-ils les données de leur montre ?"}
+      - {voice: m1, text: "De plus en plus. Et je ne vais pas vous dire que c'est inutile : l'an dernier, une patiente a découvert ainsi un vrai trouble du rythme cardiaque. Mais pour une alerte justifiée, j'en vois dix qui ne reposent sur rien, et des gens qui n'en dorment plus. Ce sont des signaux d'alerte, pas des diagnostics. Il faut les lire avec un professionnel."}
+    prompt: "Quelle est la position du médecin sur les montres connectées ?"
+    options: ["Elles sont utiles, à condition de les interpréter avec prudence.", "Elles remplaceront bientôt les examens réalisés aujourd'hui à l'hôpital.", "Elles devraient être interdites aux patients anxieux.", "Elles sont dangereuses pour le cœur."]
+    answer: 0
+    evidence: "Ce sont des signaux d'alerte, pas des diagnostics"
+    explanation_vi: "Bác sĩ thấy đồng hồ có ích nhưng chỉ là tín hiệu cảnh báo, không phải chẩn đoán."
+
+  - id: li-b2-0084
+    level: B2
+    topic: technologie
+    format: news
+    script:
+      - {voice: f2, text: "Alors que de nombreuses mairies suppriment leurs guichets, Saint-Aubin fait le choix inverse. Certes, le site internet de la commune fonctionne parfaitement. Mais une enquête a révélé qu'un habitant sur cinq renonçait à une démarche faute de savoir la faire en ligne. Deux agents les reçoivent donc chaque matin, sans rendez-vous, et leur apprennent, s'ils le souhaitent, à se servir du site."}
+    prompt: "Pourquoi cette commune garde-t-elle un guichet humain ?"
+    options: ["Le nouveau site internet de la commune ne fonctionne pas correctement.", "Une partie des habitants n'est pas à l'aise avec le numérique.", "La loi interdit les démarches en ligne.", "Les agents ont menacé de faire grève."]
+    answer: 1
+    evidence: "un habitant sur cinq renonçait à une démarche faute de savoir la faire en ligne"
+    explanation_vi: "Một phần năm cư dân bỏ dở thủ tục vì không biết làm trực tuyến, nên xã giữ lại quầy có nhân viên."
+
+  - id: li-b2-0085
+    level: B2
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m1, text: "On pourrait mettre un assistant vocal dans la cuisine. Mes parents adorent le leur."}
+      - {voice: f2, text: "Un micro allumé en permanence ? Non merci."}
+      - {voice: m1, text: "Il ne s'active que si on prononce son nom."}
+      - {voice: f2, text: "Oui, mais pour reconnaître son nom, il faut bien qu'il écoute tout le reste ! Et où partent ces données ? Personne n'est capable de me le dire clairement."}
+    prompt: "Que craint la femme à propos de l'assistant vocal ?"
+    options: ["Qu'il tombe souvent en panne", "Qu'il enregistre leurs conversations", "Qu'il coûte trop cher", "Que les enfants ne sachent plus lire"]
+    answer: 1
+    evidence: "il faut bien qu'il écoute tout le reste"
+    explanation_vi: "Cô ấy lo thiết bị lúc nào cũng nghe, dù chồng nói nó chỉ bật khi được gọi."
+
+  - id: li-b2-0086
+    level: B2
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f1, text: "Vous avez investi dans un robot de traite. Le regrettez-vous ?"}
+      - {voice: m2, text: "Financièrement, c'est lourd, j'en ai encore pour huit ans de crédit. Et non, le lait n'est pas meilleur. Mais avant, je devais être là à cinq heures du matin et à cinq heures du soir, tous les jours de l'année. Maintenant, les vaches y vont quand elles veulent, et moi, je peux emmener mes enfants à l'école. Ça n'a pas de prix."}
+    prompt: "Qu'apporte le robot à cette exploitation, selon l'éleveur ?"
+    options: ["Une baisse de ses dettes", "Une meilleure qualité de lait", "Des horaires plus souples", "Un contact plus étroit avec ses animaux"]
+    answer: 2
+    evidence: "je peux emmener mes enfants à l'école"
+    explanation_vi: "Robot vắt sữa đắt và sữa không ngon hơn, nhưng giúp ông linh hoạt giờ giấc."
+
+  - id: li-b2-0087
+    level: B2
+    topic: études
+    format: interview
+    script:
+      - {voice: m2, text: "Votre école encourage les étudiants à interrompre leur cursus pendant un an. N'est-ce pas du temps perdu ?"}
+      - {voice: m1, text: "C'est ce que craignent les familles. Certains travaillent, d'autres s'engagent dans une association ou partent à l'étranger : peu importe la forme. Ce qui compte, c'est le recul. Ils reviennent en sachant pourquoi ils étudient, et une bonne partie change même de spécialité. Nous préférons qu'ils le fassent à vingt ans plutôt qu'à quarante."}
+    prompt: "Quel est l'objectif principal de cette année de césure, selon le directeur ?"
+    options: ["Mûrir son projet professionnel", "Améliorer ses notes", "Voyager à moindre coût", "Gagner de l'argent pour ses études"]
+    answer: 0
+    evidence: "Ils reviennent en sachant pourquoi ils étudient"
+    explanation_vi: "Hiệu trưởng nhấn mạnh sinh viên trở lại với lý do học rõ ràng, chứ không phải chuyện du lịch hay tiền."
+
+  - id: li-b2-0088
+    level: B2
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "On ne te voit plus au groupe de révision. Tu t'es fâchée avec quelqu'un ?"}
+      - {voice: f1, text: "Pas du tout, je les adore ! Le problème, c'est qu'on passait une heure à bavarder avant d'ouvrir un livre. Je me suis aperçue que j'avançais deux fois plus vite seule à la bibliothèque. Je continue à les retrouver, mais pour le café."}
+    prompt: "Pourquoi la femme a-t-elle quitté le groupe de révision ?"
+    options: ["Elle s'est disputée avec un étudiant.", "Elle a déjà réussi l'examen.", "Elle habite trop loin.", "Elle y perdait du temps."]
+    answer: 3
+    evidence: "on passait une heure à bavarder avant d'ouvrir un livre"
+    explanation_vi: "Nhóm học hay tán chuyện cả tiếng nên cô ấy thấy phí thời gian; quan hệ với mọi người vẫn tốt."
+
+  - id: li-b2-0089
+    level: B2
+    topic: études
+    format: news
+    script:
+      - {voice: m2, text: "Commencer les cours à neuf heures au lieu de huit : c'est l'expérience menée depuis un an par un lycée de Grenoble. Premier constat : les retards ont chuté de quarante pour cent et les absences du lundi ont presque disparu. En revanche, il est trop tôt pour mesurer un effet sur les résultats scolaires, prévient la direction, qui doit aussi régler un problème de transports en fin de journée."}
+    prompt: "Quel effet a eu le changement d'horaire dans ce lycée ?"
+    options: ["Les retards et les absences ont diminué.", "Les résultats ont nettement progressé.", "Les élèves se couchent plus tôt.", "Les professeurs ont demandé à partir."]
+    answer: 0
+    evidence: "les retards ont chuté de quarante pour cent et les absences du lundi ont presque disparu"
+    explanation_vi: "Đi muộn giảm 40 %, vắng thứ Hai gần như hết; còn điểm số thì chưa thể kết luận."
+
+  - id: li-b2-0090
+    level: B2
+    topic: santé
+    format: announcement
+    script:
+      - {voice: f2, text: "Vous êtes en relation avec le centre médical des Tilleuls. En raison d'un nombre élevé d'appels, votre attente est estimée à vingt minutes. Cette ligne est réservée aux prises de rendez-vous et aux urgences de la journée. Pour toute question sur un résultat ou une ordonnance, merci d'utiliser la messagerie de notre site : une infirmière vous répondra sous vingt-quatre heures."}
+    prompt: "Que doivent faire les patients qui ont une simple question ?"
+    options: ["Rappeler après dix-huit heures", "Utiliser la messagerie en ligne", "Venir sans rendez-vous", "S'adresser à la pharmacie"]
+    answer: 1
+    evidence: "merci d'utiliser la messagerie de notre site"
+    explanation_vi: "Câu hỏi về kết quả hay đơn thuốc thì nhắn qua trang web; điện thoại dành cho việc đặt hẹn và cấp cứu."
+
+  - id: li-b2-0091
+    level: B2
+    topic: santé
+    format: interview
+    script:
+      - {voice: m1, text: "À quoi ressemble la journée d'une infirmière scolaire ?"}
+      - {voice: f1, text: "À une course ! Je m'occupe de trois établissements, soit mille huit cents élèves. On croit que je soigne des genoux écorchés ; en fait, les jeunes viennent surtout parler, de leur sommeil, de leur stress. Je les écoute, mais entre deux urgences. Et la prévention, qui devrait être le cœur de mon métier, passe toujours après."}
+    prompt: "Que regrette l'infirmière scolaire ?"
+    options: ["De ne pas pouvoir donner de médicaments", "D'être mal acceptée par les professeurs", "De manquer de temps pour la prévention", "De recevoir trop d'élèves qui font semblant"]
+    answer: 2
+    evidence: "la prévention, qui devrait être le cœur de mon métier, passe toujours après"
+    explanation_vi: "Phụ trách ba trường nên bà chỉ xử lý việc gấp, còn phòng bệnh luôn bị gác lại."
+
+  - id: li-b2-0092
+    level: B2
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu cours toujours ? Je ne vois plus tes performances en ligne."}
+      - {voice: m2, text: "Je cours plus que jamais, mais sans l'application. Elle me félicitait, me comparait aux autres, me reprochait mes jours de repos… Un matin, je suis sorti avec de la fièvre pour ne pas perdre ma série. Là, je me suis dit : je courais pour l'application, plus pour moi."}
+    prompt: "Pourquoi l'homme a-t-il arrêté son application de course ?"
+    options: ["Elle lui a causé une blessure.", "Elle était devenue payante.", "Elle contenait des erreurs de distance.", "Elle transformait son plaisir en obligation."]
+    answer: 3
+    evidence: "je courais pour l'application, plus pour moi"
+    explanation_vi: "Ứng dụng khiến anh ấy chạy để đạt thành tích chứ không còn vì thích."

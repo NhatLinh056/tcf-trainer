@@ -1,0 +1,283 @@
+# Written for this project (January 2027), to give each level more new practice items.
+kind: listening
+items:
+  - id: li-c1-0029
+    level: C1
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Votre dernier essai s'en prend au mérite. Faut-il donc cesser de récompenser l'effort ?"}
+      - {voice: f1, text: "Ce serait me prêter une thèse que je ne défends pas. L'effort existe, et il est souvent admirable. Ce que je conteste, c'est l'usage que l'on fait du mot : en félicitant le vainqueur, on oublie de regarder la ligne de départ. Le mérite devient alors une manière élégante de dire aux perdants qu'ils n'ont à s'en prendre qu'à eux-mêmes."}
+    prompt: "Quelle critique la sociologue adresse-t-elle à la notion de mérite ?"
+    options: ["Elle masque l'inégalité des conditions de départ.", "Elle décourage avant tout les élèves les plus brillants.", "Elle favorise les métiers manuels.", "Elle est étrangère à la culture française."]
+    answer: 0
+    evidence: "en félicitant le vainqueur, on oublie de regarder la ligne de départ"
+    explanation_vi: "Bà không phủ nhận nỗ lực, nhưng cho rằng khái niệm « mérite » che khuất xuất phát điểm không đều nhau."
+
+  - id: li-c1-0030
+    level: C1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m2, text: "Six mois de consultation sur le réaménagement de la place, trois réunions, un questionnaire : on ne pourra pas dire que la mairie n'a pas écouté."}
+      - {voice: f2, text: "Écouté, sans doute. Entendu, c'est autre chose. J'ai appris que l'appel d'offres était parti à l'imprimerie avant la dernière réunion. À ce compte-là, on aurait pu nous épargner les petits-fours."}
+    prompt: "Que sous-entend la femme au sujet de la consultation publique ?"
+    options: ["Les habitants y ont mal répondu.", "Elle a coûté trop cher.", "Les décisions étaient déjà prises.", "Elle aurait dû rester confidentielle."]
+    answer: 2
+    evidence: "l'appel d'offres était parti à l'imprimerie avant la dernière réunion"
+    explanation_vi: "Hồ sơ mời thầu đã in trước buổi họp cuối, ngụ ý là tham vấn chỉ mang tính hình thức."
+
+  - id: li-c1-0031
+    level: C1
+    topic: société
+    format: news
+    script:
+      - {voice: f1, text: "Le bénévolat n'est pas en crise, il change de visage. C'est ce qui ressort d'une étude rendue publique hier. Contrairement à une idée tenace, les moins de trente ans sont aussi nombreux qu'avant à donner de leur temps. Mais on s'engage volontiers pour une cause ou un événement, beaucoup moins pour un mandat de trois ans. Résultat : les associations trouvent des bras, tandis que leurs conseils d'administration peinent à se renouveler."}
+    prompt: "Que révèle l'étude sur le bénévolat ?"
+    options: ["Les retraités y consacrent moins d'heures.", "Les associations refusent les nouveaux venus.", "Les jeunes s'en détournent massivement.", "L'engagement devient plus ponctuel."]
+    answer: 3
+    evidence: "on s'engage volontiers pour une cause ou un événement, beaucoup moins pour un mandat de trois ans"
+    explanation_vi: "Số tình nguyện viên không giảm, nhưng người ta gắn bó theo sự kiện hơn là nhận nhiệm kỳ dài."
+
+  - id: li-c1-0032
+    level: C1
+    topic: société
+    format: interview
+    script:
+      - {voice: f2, text: "Accoudoirs au milieu des bancs, assises inclinées : ce mobilier vous indigne, dites-vous."}
+      - {voice: m2, text: "Il m'indigne, et surtout il m'étonne par sa bêtise. On prétend viser une poignée de sans-abri, qui iront dormir cinquante mètres plus loin. Ceux qu'on chasse pour de bon, ce sont la personne âgée, la femme enceinte, l'adolescent qui attend son bus. Une ville où l'on ne peut plus s'asseoir est une ville que l'on traverse, pas une ville que l'on habite."}
+    prompt: "Comment l'urbaniste juge-t-il les bancs « anti-sans-abri » ?"
+    options: ["Ils devraient être mieux signalés.", "Ils nuisent finalement à tous les usagers.", "Ils ont résolu un vrai problème de sécurité.", "Ils sont une nécessité regrettable."]
+    answer: 1
+    evidence: "la personne âgée, la femme enceinte, l'adolescent qui attend son bus"
+    explanation_vi: "Loại ghế này nhằm đuổi người vô gia cư, nhưng cuối cùng gây bất tiện cho tất cả mọi người."
+
+  - id: li-c1-0033
+    level: C1
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f1, text: "Vous avez voté pour le nouveau règlement, finalement ?"}
+      - {voice: m1, text: "Sur le principe, je n'ai rien à redire : il fallait bien encadrer les locations touristiques. Mais quand je lis que tout occupant est « invité à signaler » les manquements de ses voisins, je me demande dans quel immeuble on s'apprête à vivre. Un règlement ne vaut que par la mesure de ceux qui s'en servent."}
+    prompt: "Quelle est l'attitude de l'homme envers le nouveau règlement de la copropriété ?"
+    options: ["Il le rejette entièrement.", "Il en approuve le but, mais en craint l'application.", "Il regrette de ne pas avoir participé à sa rédaction.", "Il y est tout à fait indifférent."]
+    answer: 1
+    evidence: "Sur le principe, je n'ai rien à redire"
+    explanation_vi: "Ông đồng ý về nguyên tắc, chỉ lo người ta áp dụng quá mức, hàng xóm tố cáo nhau."
+
+  - id: li-c1-0034
+    level: C1
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f2, text: "Planter des arbres pour compenser un vol long-courrier, est-ce une supercherie ?"}
+      - {voice: m1, text: "Le mot est fort, mais la logique est bancale. L'avion émet aujourd'hui ; l'arbre, s'il survit, absorbera dans trente ans. Je ne dis pas qu'il ne faut pas planter. Je dis que la compensation devrait intervenir en dernier, une fois épuisées toutes les réductions possibles. Or, dans bien des entreprises, elle arrive en premier, parce qu'elle achète surtout une bonne conscience."}
+    prompt: "Que reproche le chercheur à la compensation carbone ?"
+    options: ["De reposer uniquement sur des arbres trop jeunes et trop fragiles", "De coûter trop cher aux petites entreprises", "D'être ignorée du grand public", "De dispenser les entreprises de réduire leurs émissions"]
+    answer: 3
+    evidence: "elle achète surtout une bonne conscience"
+    explanation_vi: "Ông cho rằng bù trừ carbon chủ yếu mua sự yên tâm lương tâm, giúp doanh nghiệp né việc cắt giảm thật."
+
+  - id: li-c1-0035
+    level: C1
+    topic: environnement
+    format: news
+    script:
+      - {voice: m2, text: "Trente ans après son retour dans les Alpes, le loup continue de diviser. Certes, les pertes des éleveurs sont indemnisées. Mais l'argent ne compense ni les nuits de surveillance, ni l'entretien des chiens de protection, ni l'angoisse, rappellent les bergers, pour qui ce sont toujours les mêmes qui paient la facture de la biodiversité. Les naturalistes, eux, plaident pour un partage plus équitable de cet effort, plutôt que pour de nouveaux tirs."}
+    prompt: "Pourquoi le retour du loup divise-t-il dans cette vallée ?"
+    options: ["Les randonneurs ont subi plusieurs attaques.", "Les scientifiques contestent sa présence.", "Les mesures de protection pèsent sur les éleveurs.", "Les chasseurs refusent de le compter."]
+    answer: 2
+    evidence: "ce sont toujours les mêmes qui paient la facture de la biodiversité"
+    explanation_vi: "Người chăn nuôi nhận bồi thường nhưng phải gánh công việc bảo vệ đàn, nên họ thấy bất công."
+
+  - id: li-c1-0036
+    level: C1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Avoue qu'avec ta voiture électrique, tu as la conscience tranquille."}
+      - {voice: f1, text: "Plus tranquille qu'avant, oui. Sur l'ensemble de sa durée de vie, elle émet nettement moins. Mais n'allons pas crier victoire : elle occupe autant de place, elle use autant les routes, et un embouteillage électrique reste un embouteillage. Tant qu'on n'aura pas réduit le nombre de trajets, on n'aura fait que la moitié du chemin."}
+    prompt: "Que pense la femme de la voiture électrique ?"
+    options: ["Elle n'est qu'une partie de la solution.", "Elle va résoudre les embouteillages.", "Elle pollue davantage qu'une voiture à essence.", "Elle est réservée aux plus riches."]
+    answer: 0
+    evidence: "un embouteillage électrique reste un embouteillage"
+    explanation_vi: "Cô ấy công nhận ưu điểm, nhưng vấn đề chính là có quá nhiều xe, kể cả xe điện."
+
+  - id: li-c1-0037
+    level: C1
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m2, text: "L'Espagne réutilise une part notable de ses eaux usées, la France presque rien. Sommes-nous en retard ?"}
+      - {voice: f2, text: "Sur le papier, oui. Nos stations savent produire une eau parfaitement adaptée à l'arrosage, et les agriculteurs sont demandeurs. Les normes ont d'ailleurs été assouplies. Non, le verrou n'est plus technique, il est dans les têtes : prononcez les mots « eaux usées » dans une réunion publique, et vous verrez les visages se fermer. Il nous faut d'abord un travail de pédagogie."}
+    prompt: "Quel obstacle freine surtout la réutilisation des eaux usées, selon l'ingénieure ?"
+    options: ["L'insuffisance des techniques", "L'abondance des pluies", "L'hostilité des agriculteurs", "La réticence du public"]
+    answer: 3
+    evidence: "le verrou n'est plus technique, il est dans les têtes"
+    explanation_vi: "Kỹ thuật đã sẵn sàng; rào cản lớn nhất là tâm lý e ngại của người dân."
+
+  - id: li-c1-0038
+    level: C1
+    topic: environnement
+    format: announcement
+    script:
+      - {voice: f1, text: "Communiqué de la préfecture. Compte tenu du vent et de la sécheresse, le risque d'incendie sera demain très élevé. L'accès au massif des Crêtes est par conséquent interdit, à pied comme à vélo, à l'exception des sorties encadrées par un guide agréé, autorisées jusqu'à onze heures. Les riverains sont tenus de débroussailler les abords de leur habitation. Tout contrevenant s'expose à une amende."}
+    prompt: "Dans quel cas l'accès au massif reste-t-il possible demain ?"
+    options: ["Pour les cyclistes, après midi", "Avec un guide agréé, le matin", "Pour les habitants, toute la journée", "À pied, en petit groupe"]
+    answer: 1
+    evidence: "à l'exception des sorties encadrées par un guide agréé, autorisées jusqu'à onze heures"
+    explanation_vi: "Khu rừng đóng cửa vì nguy cơ cháy, chỉ trừ nhóm có hướng dẫn viên được cấp phép, đến 11 giờ."
+
+  - id: li-c1-0039
+    level: C1
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Prends plutôt cette lessive, elle a un label écologique."}
+      - {voice: m2, text: "Tu as regardé lequel ? Il n'y a ni organisme certificateur, ni critères, rien. Renseignement pris, c'est la marque qui se l'est décerné toute seule. Une jolie feuille verte, et le tour est joué."}
+      - {voice: f2, text: "Et dire que je la paie depuis des mois les yeux fermés…"}
+    prompt: "Pourquoi l'homme se méfie-t-il du label « vert » de ce produit ?"
+    options: ["Il coûte plus cher au consommateur.", "Il a été retiré du marché l'an dernier.", "Il a été créé par le fabricant lui-même.", "Il ne concerne que l'emballage."]
+    answer: 2
+    evidence: "c'est la marque qui se l'est décerné toute seule"
+    explanation_vi: "Nhãn xanh do chính nhãn hàng tự đặt ra và tự trao, không có bên độc lập kiểm chứng."
+
+  - id: li-c1-0040
+    level: C1
+    topic: médias
+    format: interview
+    script:
+      - {voice: m1, text: "Il vous arrive, dites-vous, de renoncer à une information pourtant vérifiée. N'est-ce pas de l'autocensure ?"}
+      - {voice: f1, text: "Je comprends la question, mais non. L'autocensure, c'est se taire par peur. Nous, nous différons. Quand on m'apporte une hausse spectaculaire de la délinquance dans un quartier, je veux savoir si l'on y a simplement ouvert un commissariat. Un chiffre vrai, privé de son contexte, peut mentir aussi sûrement qu'un faux. Je préfère arriver deuxième avec l'explication."}
+    prompt: "Pourquoi la rédactrice en chef refuse-t-elle parfois de publier une information exacte ?"
+    options: ["Parce qu'elle manque de contexte", "Parce que la source veut être payée", "Parce qu'elle déplaît aux annonceurs", "Parce que d'autres l'ont déjà publiée"]
+    answer: 0
+    evidence: "un chiffre vrai, privé de son contexte, peut mentir"
+    explanation_vi: "Bà cho rằng một con số đúng nhưng thiếu bối cảnh vẫn có thể gây hiểu sai."
+
+  - id: li-c1-0041
+    level: C1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m2, text: "Au moins, hier soir, chacun a eu exactement le même temps de parole. C'est assez rare pour être salué."}
+      - {voice: f2, text: "Le même temps, oui, et c'est bien le problème ! D'un côté trente ans de recherche, de l'autre une anecdote sur son beau-frère. À force de vouloir être équitable, l'animateur a laissé croire que les deux se valaient. Le chronomètre ne remplace pas le discernement."}
+    prompt: "Quel reproche la femme fait-elle au débat télévisé ?"
+    options: ["Il ne respectait pas l'horaire annoncé.", "Il était réservé à des spécialistes.", "Il donnait beaucoup trop longtemps la parole au public présent.", "Il mettait sur le même plan des avis de valeur inégale."]
+    answer: 3
+    evidence: "d'un côté trente ans de recherche, de l'autre une anecdote"
+    explanation_vi: "Chương trình đặt ngang hàng ba mươi năm nghiên cứu với một giai thoại, tạo cân bằng giả."
+
+  - id: li-c1-0042
+    level: C1
+    topic: médias
+    format: news
+    script:
+      - {voice: f1, text: "Le Courrier des Alpes change de mains. Le groupe industriel Varenne, qui en devient l'unique actionnaire, s'est engagé à maintenir les emplois et l'édition papier pendant cinq ans. Voilà qui n'apaise qu'en partie les journalistes : ils disent n'avoir obtenu aucune garantie écrite quant à leur liberté de ton, alors même que le groupe est au cœur de plusieurs dossiers que la rédaction suit de près."}
+    prompt: "Quelle inquiétude suscite le rachat du journal ?"
+    options: ["La hausse du prix de l'abonnement", "La disparition de son édition papier", "La perte de son indépendance éditoriale", "Le départ de ses abonnés étrangers"]
+    answer: 2
+    evidence: "aucune garantie écrite quant à leur liberté de ton"
+    explanation_vi: "Chủ mới hứa giữ việc làm, nhưng không có cam kết bằng văn bản về quyền tự do biên tập."
+
+  - id: li-c1-0043
+    level: C1
+    topic: médias
+    format: interview
+    script:
+      - {voice: f2, text: "On parle des fausses nouvelles comme d'un mal de notre époque. L'historien que vous êtes sourit ?"}
+      - {voice: m1, text: "Un peu. Au dix-huitième siècle, des libelles parfaitement mensongers circulaient sous le manteau, souvent pour servir un clan. Le public n'était ni plus naïf ni plus lucide qu'aujourd'hui. Ce qui a changé, c'est l'échelle et le rythme : une rumeur mettait des semaines à gagner Lyon, elle fait désormais le tour du monde avant que le démenti soit rédigé."}
+    prompt: "Selon l'historien, qu'est-ce qui est réellement nouveau dans les fausses nouvelles ?"
+    options: ["Leur usage politique", "La vitesse de leur diffusion", "La crédulité du public", "Leur contenu mensonger"]
+    answer: 1
+    evidence: "Ce qui a changé, c'est l'échelle et le rythme"
+    explanation_vi: "Tin giả, mục đích chính trị hay sự cả tin đều có từ lâu; điểm mới là quy mô và tốc độ lan truyền."
+
+  - id: li-c1-0044
+    level: C1
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f1, text: "Moi, je ne lis plus que les résumés automatiques. Trois lignes, et j'ai l'essentiel."}
+      - {voice: m2, text: "L'essentiel, ou ce qui y ressemble ? J'ai fait l'essai avec un de mes propres articles. Rien n'était faux, à proprement parler. Seulement, les « peut-être » et les « sous réserve » passent à la trappe. J'avais écrit une hypothèse, j'ai retrouvé une certitude."}
+    prompt: "Que pense l'homme des résumés d'articles produits automatiquement ?"
+    options: ["Ils font perdre les nuances du texte.", "Ils contiennent surtout des fautes de langue.", "Ils sont plus longs que les originaux.", "Ils devraient remplacer les introductions."]
+    answer: 0
+    evidence: "les « peut-être » et les « sous réserve » passent à la trappe"
+    explanation_vi: "Bản tóm tắt giữ kết luận nhưng bỏ mất các sắc thái dè dặt của tác giả."
+
+  - id: li-c1-0045
+    level: C1
+    topic: médias
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour Hélène, Bertrand, des éditions du Quai. Votre manuscrit a enthousiasmé tout le comité, soyez rassurée, et la parution reste fixée à mars. Un point, toutefois. Notre avocate a relu le chapitre quatre : nommer l'entreprise sans produire le document nous expose à un procès. Soit vous retrouvez cette note interne, soit nous reformulons ensemble, sans rien céder sur le fond. Rappelez-moi dès que possible."}
+    prompt: "Pourquoi l'éditeur appelle-t-il l'autrice ?"
+    options: ["Pour la féliciter d'un prix littéraire", "Pour lui demander d'atténuer un passage", "Pour avancer la date de parution", "Pour lui annoncer l'abandon du livre"]
+    answer: 1
+    evidence: "nommer l'entreprise sans produire le document nous expose à un procès"
+    explanation_vi: "Luật sư khuyên sửa chương 4 vì nêu tên công ty mà không có tài liệu thì có thể bị kiện."
+
+  - id: li-c1-0046
+    level: C1
+    topic: santé
+    format: interview
+    script:
+      - {voice: f1, text: "Faut-il tout dire à un malade ?"}
+      - {voice: m2, text: "On ne ment pas à un patient, c'est une règle absolue. Mais la vérité n'est pas une valise qu'on dépose au pied du lit avant de s'en aller. Certains veulent tout savoir le jour même, d'autres posent une question, puis attendent une semaine avant d'oser la suivante. Mon travail consiste à répondre à la question posée, sans devancer celle qui viendra, ni l'esquiver."}
+    prompt: "Que défend le médecin à propos du mensonge au patient ?"
+    options: ["Il faut toujours tout dire immédiatement.", "Il faut cacher les diagnostics graves.", "Il faut laisser la famille décider.", "Il faut dire la vérité au rythme du patient."]
+    answer: 3
+    evidence: "la vérité n'est pas une valise qu'on dépose au pied du lit"
+    explanation_vi: "Ông không tán thành nói dối, nhưng cho rằng sự thật phải được nói dần, theo câu hỏi của bệnh nhân."
+
+  - id: li-c1-0047
+    level: C1
+    topic: santé
+    format: news
+    script:
+      - {voice: m1, text: "Comment attirer des médecins là où ils manquent ? Un rapport parlementaire publié ce matin renvoie dos à dos partisans de la contrainte et défenseurs des primes. Les secondes, coûteuses, créent surtout un effet d'aubaine ; la première risquerait de détourner les étudiants de la médecine générale. Quant à la téléconsultation, elle dépanne sans soigner dans la durée. Conclusion des auteurs : aucune de ces réponses ne suffira isolément, et c'est leur articulation, territoire par territoire, qu'il faut organiser."}
+    prompt: "Que recommande le rapport sur les déserts médicaux ?"
+    options: ["D'obliger les jeunes médecins à s'y installer", "De généraliser la consultation à distance", "De combiner plusieurs mesures", "D'augmenter seulement les primes"]
+    answer: 2
+    evidence: "aucune de ces réponses ne suffira isolément"
+    explanation_vi: "Báo cáo cho rằng tiền thưởng, ép buộc hay khám từ xa đều không đủ nếu làm riêng lẻ."
+
+  - id: li-c1-0048
+    level: C1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je suis content que tu te sois décidée à voir quelqu'un. Depuis le temps qu'on te le répétait !"}
+      - {voice: f1, text: "Oh, tu sais, j'avais toujours une bonne excuse : un dossier à boucler, la rentrée, les fêtes. Mes collègues avaient beau insister, je faisais la sourde oreille. Et puis un soir, c'est ma fille qui m'a demandé pourquoi je ne riais plus. Elle a sept ans. J'ai pris rendez-vous le lendemain."}
+    prompt: "Qu'est-ce qui a convaincu la femme de consulter ?"
+    options: ["Une remarque de sa fille", "Une douleur insupportable", "Un article de presse", "L'insistance de son employeur"]
+    answer: 0
+    evidence: "c'est ma fille qui m'a demandé pourquoi je ne riais plus"
+    explanation_vi: "Cô ấy viện cớ bận việc, cho đến khi con gái hỏi sao mẹ không còn cười nữa."
+
+  - id: li-c1-0049
+    level: C1
+    topic: santé
+    format: interview
+    script:
+      - {voice: f2, text: "« Jardiner fait vivre plus longtemps » : ce titre a fait le tour des journaux. Vous y croyez ?"}
+      - {voice: f1, text: "J'aimerais bien, je jardine ! L'étude est sérieuse, menée sur quarante mille personnes, et personne ne conteste ses chiffres. Mais elle constate, elle n'explique pas. Il se peut tout aussi bien que les gens en bonne santé aient davantage envie de jardiner. Pour trancher, il faudrait un tout autre protocole."}
+    prompt: "Pourquoi la chercheuse appelle-t-elle à la prudence au sujet de cette étude ?"
+    options: ["Elle ne prouve pas de lien de cause à effet.", "Elle a été financée par un laboratoire.", "Elle contredit toutes les études précédentes.", "Elle porte sur trop peu de personnes."]
+    answer: 0
+    evidence: "il se peut tout aussi bien que les gens en bonne santé aient davantage envie de jardiner"
+    explanation_vi: "Tương quan không phải nhân quả: có thể người khoẻ mạnh mới thích làm vườn, chứ không phải làm vườn khiến khoẻ."
+
+  - id: li-c1-0050
+    level: C1
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f2, text: "On vous a pourtant livré du matériel flambant neuf, cette année."}
+      - {voice: m1, text: "Et je ne m'en plains pas, il est remarquable. L'équipe aussi, d'ailleurs, y compris les plus jeunes. Seulement, chaque geste doit être saisi, codé, justifié. Sur une garde de douze heures, j'en passe quatre devant un écran. On m'a formé à examiner des malades, et je finis par les connaître à travers leurs formulaires."}
+    prompt: "Que déplore l'homme dans le fonctionnement de l'hôpital ?"
+    options: ["Le comportement des familles", "Le manque d'expérience des plus jeunes membres de l'équipe", "Le temps consacré aux tâches administratives", "La qualité du nouveau matériel"]
+    answer: 2
+    evidence: "Sur une garde de douze heures, j'en passe quatre devant un écran"
+    explanation_vi: "Trong ca trực 12 tiếng, ông mất 4 tiếng trước màn hình để nhập liệu thay vì ở bên bệnh nhân."
