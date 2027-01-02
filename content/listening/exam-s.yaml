@@ -1,0 +1,430 @@
+# Held-out mock exam, form S. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-s-li-01
+    level: A1
+    split: exam
+    exam_form: S
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Pardon, le train pour Lille part à quelle heure ?"}
+      - {voice: m1, text: "Il part à huit heures, madame."}
+    prompt: "À quelle heure part le train ?"
+    options: ["À 9 heures", "À 7 heures", "À 10 heures", "À 8 heures"]
+    answer: 3
+    evidence: "Il part à huit heures"
+    explanation_vi: "Tàu khởi hành lúc 8 giờ."
+
+  - id: ex-s-li-02
+    level: A1
+    split: exam
+    exam_form: S
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour, madame."}
+      - {voice: f2, text: "Bonjour. Deux billets pour Nice, s'il vous plaît."}
+    prompt: "Combien de billets veut la femme ?"
+    options: ["Cinq", "Un", "Trois", "Deux"]
+    answer: 3
+    evidence: "Deux billets pour Nice"
+    explanation_vi: "Chị mua hai vé."
+
+  - id: ex-s-li-03
+    level: A1
+    split: exam
+    exam_form: S
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "Qui est-ce ? Un client ?"}
+      - {voice: f1, text: "Non, voilà le directeur !"}
+    prompt: "Qui arrive ?"
+    options: ["Un étudiant", "Le directeur", "Le médecin", "Un client"]
+    answer: 1
+    evidence: "voilà le directeur"
+    explanation_vi: "Giám đốc đang đến."
+
+  - id: ex-s-li-04
+    level: A1
+    split: exam
+    exam_form: S
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Elle est lourde, ta valise !"}
+      - {voice: m1, text: "Oui, ce sont mes livres."}
+    prompt: "Qu'est-ce que l'homme a dans sa valise ?"
+    options: ["Des chaussures", "Des livres", "Du vin", "Des cadeaux"]
+    answer: 1
+    evidence: "ce sont mes livres"
+    explanation_vi: "Trong va-li toàn sách."
+
+  - id: ex-s-li-05
+    level: A2
+    split: exam
+    exam_form: S
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "C'est grave, docteur ?"}
+      - {voice: f2, text: "Non. Vous pouvez marcher et travailler, mais pas de sport pendant une semaine."}
+    prompt: "Que doit faire l'homme cette semaine ?"
+    options: ["Manger moins", "Rester au lit", "Ne pas faire de sport", "Prendre des vacances"]
+    answer: 2
+    evidence: "pas de sport pendant une semaine"
+    explanation_vi: "Một tuần không tập thể thao."
+
+  - id: ex-s-li-06
+    level: A2
+    split: exam
+    exam_form: S
+    topic: santé
+    format: announcement
+    script:
+      - {voice: f2, text: "La pharmacie du centre organise samedi une journée de vaccination contre la grippe, ouverte à tous et sans rendez-vous, de neuf heures à dix-sept heures."}
+    prompt: "Qui peut se faire vacciner samedi ?"
+    options: ["Tout le monde", "Les plus de 65 ans", "Les infirmiers", "Les enfants"]
+    answer: 0
+    evidence: "ouverte à tous"
+    explanation_vi: "Tiêm cho tất cả mọi người."
+
+  - id: ex-s-li-07
+    level: A2
+    split: exam
+    exam_form: S
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f2, text: "Alors, ce match Lille-Nantes ?"}
+      - {voice: m1, text: "Incroyable ! Lille menait deux à zéro, et finalement, Nantes a gagné trois à deux."}
+    prompt: "Qui a gagné le match ?"
+    options: ["L'équipe de Paris", "L'équipe de Lille", "L'équipe de Nantes", "Personne"]
+    answer: 2
+    evidence: "Nantes a gagné trois à deux"
+    explanation_vi: "Nantes thắng 3-2."
+
+  - id: ex-s-li-08
+    level: A2
+    split: exam
+    exam_form: S
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Alors, la Bretagne ?"}
+      - {voice: m1, text: "L'hôtel était parfait, mais il a plu tous les jours. Je n'ai pas vu la plage !"}
+    prompt: "Pourquoi l'homme est-il déçu de son voyage ?"
+    options: ["Il a plu tout le temps", "L'hôtel était sale", "Il a perdu sa valise", "Il a été malade"]
+    answer: 0
+    evidence: "il a plu tous les jours"
+    explanation_vi: "Trời mưa suốt."
+
+  - id: ex-s-li-09
+    level: A2
+    split: exam
+    exam_form: S
+    topic: environnement
+    format: news
+    script:
+      - {voice: f1, text: "Demain, la pluie continue sur le Nord et il neigera dans les Alpes. Et dans le Sud, du soleil mais beaucoup de vent. Attention sur les routes !"}
+    prompt: "Quel temps fera-t-il demain dans le Sud ?"
+    options: ["Il y aura du vent", "Il y aura de la neige", "Il y aura du brouillard", "Il y aura de la pluie"]
+    answer: 0
+    evidence: "dans le Sud, du soleil mais beaucoup de vent"
+    explanation_vi: "Miền Nam nắng nhưng gió mạnh."
+
+  - id: ex-s-li-10
+    level: A2
+    split: exam
+    exam_form: S
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f2, text: "Mon fils a très mal à une dent, c'est urgent !"}
+      - {voice: f1, text: "Je comprends, mais il n'y a plus une seule place aujourd'hui. Demain, huit heures, je vous mets en premier."}
+    prompt: "Pourquoi le dentiste ne peut-il pas recevoir l'enfant aujourd'hui ?"
+    options: ["Il est malade", "Il ne soigne pas les enfants", "Il est complet", "Il est en vacances"]
+    answer: 2
+    evidence: "il n'y a plus une seule place aujourd'hui"
+    explanation_vi: "Hết chỗ trong ngày."
+
+  - id: ex-s-li-11
+    level: A2
+    split: exam
+    exam_form: S
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu as vu ? Le vieux cinéma est à vendre."}
+      - {voice: m2, text: "Dommage ! J'y allais tous les mercredis quand j'étais petit."}
+    prompt: "Quel bâtiment est à vendre ?"
+    options: ["La poste", "L'ancien cinéma", "L'école", "Le café"]
+    answer: 1
+    evidence: "Le vieux cinéma est à vendre"
+    explanation_vi: "Rạp chiếu phim cũ đang rao bán."
+
+  - id: ex-s-li-12
+    level: B1
+    split: exam
+    exam_form: S
+    topic: santé
+    format: interview
+    script:
+      - {voice: m1, text: "Faut-il supprimer le pain et le fromage pour perdre du poids ?"}
+      - {voice: f1, text: "Gardez-les, si vous les aimez ! Regardez plutôt votre montre : en dix minutes, votre corps n'a pas le temps de comprendre qu'il a assez mangé. Asseyez-vous et prenez au moins vingt minutes."}
+    prompt: "D'après la diététicienne, quelle erreur fait-on souvent ?"
+    options: ["On mange trop de fruits", "On saute le dîner", "On boit trop d'eau", "On mange trop vite"]
+    answer: 3
+    evidence: "en dix minutes, votre corps n'a pas le temps de comprendre qu'il a assez mangé"
+    explanation_vi: "Ăn 10 phút thì cơ thể chưa kịp thấy no."
+
+  - id: ex-s-li-13
+    level: B1
+    split: exam
+    exam_form: S
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f2, text: "Attention, changement de porte. Les passagers du vol pour Rome embarqueront porte vingt-deux et non porte quatorze, comme indiqué sur leur carte. L'heure de départ reste la même. Comptez dix minutes de marche."}
+    prompt: "Que doivent faire les passagers du vol pour Rome ?"
+    options: ["Attendre au restaurant", "Aller à une autre porte", "Récupérer leurs bagages", "Changer leur billet"]
+    answer: 1
+    evidence: "embarqueront porte vingt-deux et non porte quatorze"
+    explanation_vi: "Đổi sang cửa 22."
+
+  - id: ex-s-li-14
+    level: B1
+    split: exam
+    exam_form: S
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Ton fils joue encore ? Moi, j'interdirais tout ça."}
+      - {voice: f1, text: "J'ai essayé ! Puis j'ai remarqué qu'il a appris l'anglais en jouant, et qu'il s'est fait de vrais amis. On a fixé une limite : une heure par jour, pas plus."}
+    prompt: "Que pense la femme des jeux vidéo de son fils ?"
+    options: ["Ils coûtent trop cher", "Ils l'empêchent de dormir", "Ils ont aussi des avantages", "Ils le rendent violent"]
+    answer: 2
+    evidence: "il a appris l'anglais en jouant"
+    explanation_vi: "Cậu bé học được tiếng Anh nhờ chơi."
+
+  - id: ex-s-li-15
+    level: B1
+    split: exam
+    exam_form: S
+    topic: ville
+    format: news
+    script:
+      - {voice: f2, text: "Après deux ans de discussions, c'est décidé : la ville va transformer l'ancienne gare en marché couvert. Vingt producteurs s'y installeront au printemps. Une salle racontera aussi l'histoire du lieu, à la demande des anciens cheminots."}
+    prompt: "À quoi va servir l'ancienne gare ?"
+    options: ["À accueillir un marché couvert", "À exposer des trains", "À loger des étudiants", "À garer des voitures"]
+    answer: 0
+    evidence: "transformer l'ancienne gare en marché couvert"
+    explanation_vi: "Ga cũ thành chợ có mái che."
+
+  - id: ex-s-li-16
+    level: B1
+    split: exam
+    exam_form: S
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Je ne vois plus tes photos. On t'a piraté ?"}
+      - {voice: m1, text: "Non, je suis parti. Chaque soir, je trouvais ma vie nulle à côté de celle des autres. Maintenant, j'appelle mes amis, et ils ont les mêmes problèmes que moi !"}
+    prompt: "Pourquoi l'homme a-t-il quitté les réseaux sociaux ?"
+    options: ["C'était devenu payant", "Il n'avait plus d'amis", "On lui a volé son compte", "Il se comparait trop aux autres"]
+    answer: 3
+    evidence: "je trouvais ma vie nulle à côté de celle des autres"
+    explanation_vi: "Anh thấy đời mình tệ khi so sánh."
+
+  - id: ex-s-li-17
+    level: B1
+    split: exam
+    exam_form: S
+    topic: études
+    format: interview
+    script:
+      - {voice: f1, text: "Vous étiez contre l'idée que votre fils quitte le lycée pour apprendre un métier."}
+      - {voice: m1, text: "Complètement ! Pour moi, sans le bac, on n'était rien. Et puis il y a eu le soir où il m'a montré la table qu'il avait faite. Je ne l'avais jamais vu aussi fier. J'ai compris que je m'étais trompé."}
+    prompt: "Qu'est-ce qui a changé l'avis du père sur l'apprentissage ?"
+    options: ["La visite d'un lycée", "Un article de journal", "Le salaire proposé", "La fierté de son fils"]
+    answer: 3
+    evidence: "le soir où il m'a montré la table qu'il avait faite"
+    explanation_vi: "Ông đổi ý khi thấy con khoe cái bàn tự làm."
+
+  - id: ex-s-li-18
+    level: B1
+    split: exam
+    exam_form: S
+    topic: environnement
+    format: news
+    script:
+      - {voice: f2, text: "Vous les avez peut-être remarquées : des fleurs sauvages poussent le long de la départementale douze. Ce n'est pas un oubli des jardiniers. Le département ne coupe plus l'herbe avant septembre, afin d'offrir de la nourriture aux abeilles. Et cela coûte moins cher."}
+    prompt: "Pourquoi plante-t-on des fleurs au bord de cette route ?"
+    options: ["Pour ralentir les voitures", "Pour nourrir les abeilles", "Pour les vendre", "Pour décorer l'entrée du village"]
+    answer: 1
+    evidence: "offrir de la nourriture aux abeilles"
+    explanation_vi: "Trồng hoa cho ong có thức ăn."
+
+  - id: ex-s-li-19
+    level: B1
+    split: exam
+    exam_form: S
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as entendu ce qu'ils ont dit à la radio ce matin ?"}
+      - {voice: f2, text: "Je n'écoute plus que de la musique avant midi. Avec toutes ces mauvaises nouvelles, j'arrivais au travail avec l'envie de pleurer. Je lis le journal le soir, tranquillement."}
+    prompt: "Pourquoi la femme n'écoute-t-elle plus les informations le matin ?"
+    options: ["Elle se lève trop tard", "La radio est cassée", "Elle préfère la télévision", "Ça la rend triste"]
+    answer: 3
+    evidence: "j'arrivais au travail avec l'envie de pleurer"
+    explanation_vi: "Tin tức buồn làm chị muốn khóc."
+
+  - id: ex-s-li-20
+    level: B2
+    split: exam
+    exam_form: S
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Et ton application de méditation, toujours aussi contente ?"}
+      - {voice: f2, text: "Je l'ai supprimée. Dès que je saute un jour, je reçois un message qui me dit que je l'ai déçue ! J'avais commencé pour me détendre, je finissais par méditer de peur d'être grondée."}
+    prompt: "Que reproche la femme aux applications de bien-être ?"
+    options: ["Elles culpabilisent leurs utilisateurs", "Elles vendent leurs données", "Elles coûtent cher", "Elles sont imprécises"]
+    answer: 0
+    evidence: "je reçois un message qui me dit que je l'ai déçue"
+    explanation_vi: "Ứng dụng khiến chị thấy có lỗi."
+
+  - id: ex-s-li-21
+    level: B2
+    split: exam
+    exam_form: S
+    topic: environnement
+    format: news
+    script:
+      - {voice: m2, text: "L'idée paraissait absurde : pour garder un parc propre, retirer toutes les poubelles. Six mois plus tard, pourtant, la quantité de déchets ramassés au sol a diminué de moitié. Les promeneurs, prévenus à l'entrée, repartent avec leurs emballages. Selon les gardiens, une poubelle pleine attire les sacs, alors qu'un lieu sans poubelle responsabilise."}
+    prompt: "Quel est le résultat de la suppression des poubelles dans ce parc ?"
+    options: ["Le parc est devenu sale", "Les visiteurs sont moins nombreux", "Il y a moins de déchets par terre", "Les dépenses ont augmenté"]
+    answer: 2
+    evidence: "la quantité de déchets ramassés au sol a diminué de moitié"
+    explanation_vi: "Rác dưới đất giảm một nửa."
+
+  - id: ex-s-li-22
+    level: B2
+    split: exam
+    exam_form: S
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m1, text: "Abandonner les logiciels que tout le monde utilise, c'était risqué ?"}
+      - {voice: f1, text: "La première année a été pénible, je ne vais pas vous raconter d'histoires, et nous n'avons presque rien économisé. Mais une chose nous a surpris : ce que nous versions à l'étranger fait vivre quatre entreprises d'ici, qui assurent la maintenance. Et nos données ne voyagent plus."}
+    prompt: "Quel avantage inattendu la mairie trouve-t-elle aux logiciels libres ?"
+    options: ["Les citoyens sont plus nombreux", "Les employés travaillent moins", "L'argent reste dans la région", "Les pannes ont disparu"]
+    answer: 2
+    evidence: "ce que nous versions à l'étranger fait vivre quatre entreprises d'ici"
+    explanation_vi: "Tiền bản quyền giờ nuôi doanh nghiệp địa phương."
+
+  - id: ex-s-li-23
+    level: B2
+    split: exam
+    exam_form: S
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: m1, text: "Certains chefs interdisent les téléphones à table. Et vous ?"}
+      - {voice: f2, text: "J'y ai songé ! Ils montent sur la chaise, ils cherchent la lumière, le plat refroidit, et moi, je souffre. Mais je n'ai pas un centime pour la publicité. Le mois dernier, une photo de ma tarte m'a rempli la salle pendant dix jours. Alors je serre les dents."}
+    prompt: "Que pense la restauratrice des photos prises par ses clients ?"
+    options: ["Elle les interdit", "Elles l'agacent, mais elles sont utiles", "Elle les trouve laides", "Elle adore en prendre elle-même chaque jour"]
+    answer: 1
+    evidence: "le plat refroidit, et moi, je souffre"
+    explanation_vi: "Bà khó chịu vì món nguội nhưng nhờ đó đông khách."
+
+  - id: ex-s-li-24
+    level: B2
+    split: exam
+    exam_form: S
+    topic: culture
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as osé aller voir le film ! Toi qui connais le roman par cœur, tu as dû souffrir."}
+      - {voice: f2, text: "Je m'étais préparée au pire. Il manque deux personnages, et ils ont changé la fin, et pour une fois, c'est mieux. Ce n'est pas le livre, c'est autre chose, et ça tient debout."}
+    prompt: "Que pense la femme de l'adaptation du roman au cinéma ?"
+    options: ["Elle est différente, mais réussie", "Elle est ratée", "Elle est trop fidèle au texte du roman", "Elle est trop longue"]
+    answer: 0
+    evidence: "ils ont changé la fin, et pour une fois, c'est mieux"
+    explanation_vi: "Đổi kết thúc nhưng hay hơn."
+
+  - id: ex-s-li-25
+    level: B2
+    split: exam
+    exam_form: S
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m2, text: "« Neutralité carbone en 2050 » : vous devriez applaudir !"}
+      - {voice: f1, text: "J'applaudirai en 2050, si j'y suis. Voyez-vous, on fixe une date assez lointaine pour n'avoir de comptes à rendre à personne. Demandez-leur plutôt ce qu'ils feront d'ici à mardi prochain. En général, le silence est instructif."}
+    prompt: "Que pense la militante des grandes annonces climatiques ?"
+    options: ["Elles viennent trop tôt", "Elles font peur aux citoyens", "Elles sont trop modestes", "Elles ne sont pas suivies d'actes"]
+    answer: 3
+    evidence: "on fixe une date assez lointaine pour n'avoir de comptes à rendre à personne"
+    explanation_vi: "Mốc quá xa nên không ai phải chịu trách nhiệm."
+
+  - id: ex-s-li-26
+    level: C1
+    split: exam
+    exam_form: S
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "Au moins, hier soir, tous les points de vue étaient représentés."}
+      - {voice: m1, text: "Oui : un savant d'un côté, un fantaisiste de l'autre, et on appelle ça l'équilibre. Si l'un dit qu'il pleut et l'autre qu'il fait beau, le travail du présentateur n'est pas de leur donner dix minutes chacun, c'est d'ouvrir la fenêtre."}
+    prompt: "Que pense l'homme des débats télévisés ?"
+    options: ["Ils sont indispensables", "Ils mettent en scène de fausses symétries", "Ils sont trop techniques", "Ils se terminent trop tard dans la soirée"]
+    answer: 1
+    evidence: "un savant d'un côté, un fantaisiste de l'autre, et on appelle ça l'équilibre"
+    explanation_vi: "Đặt nhà khoa học ngang kẻ nói bừa rồi gọi là cân bằng."
+
+  - id: ex-s-li-27
+    level: C1
+    split: exam
+    exam_form: S
+    topic: technologie
+    format: news
+    script:
+      - {voice: f1, text: "Faute d'interprètes, nombre de soignants sortent leur téléphone. Une enquête conduite dans neuf hôpitaux évalue pour la première fois la qualité de ces échanges improvisés. Son verdict est nuancé : acceptables pour prendre un rendez-vous, ils deviennent périlleux lorsqu'il faut annoncer un diagnostic. Dans un cas sur huit, une négation avait disparu. Le patient, lui, hochait la tête."}
+    prompt: "Que conclut l'enquête sur les traducteurs automatiques à l'hôpital ?"
+    options: ["Ils remplacent les interprètes", "Ils sont interdits aux médecins", "Ils aident, mais ne suffisent pas pour les échanges graves", "Ils sont refusés par la grande majorité des patients étrangers"]
+    answer: 2
+    evidence: "acceptables pour prendre un rendez-vous, ils deviennent périlleux lorsqu'il faut annoncer un diagnostic"
+    explanation_vi: "Dùng để hẹn khám được, báo bệnh nặng thì nguy hiểm."
+
+  - id: ex-s-li-28
+    level: C1
+    split: exam
+    exam_form: S
+    topic: culture
+    format: interview
+    script:
+      - {voice: f2, text: "« Cette pièce évoque le deuil » : l'affiche à l'entrée vous a fait bondir."}
+      - {voice: m2, text: "J'ai surtout éclaté de rire, c'était Hamlet ! Je ne suis pas un vieux grognon : il y a dans la salle des gens qui ont connu la guerre, et prévenir d'un coup de feu, soit ; prévenir que la pièce est triste, c'est la jouer à ma place. On ne vient pas au théâtre pour être épargné."}
+    prompt: "Que pense le metteur en scène des avertissements avant les spectacles ?"
+    options: ["Ils se défendent, à condition de rester mesurés", "Il faut les supprimer", "Ils attirent le public", "Ils ont été imposés par les acteurs et leurs syndicats"]
+    answer: 0
+    evidence: "prévenir d'un coup de feu, soit ; prévenir que la pièce est triste, c'est la jouer à ma place"
+    explanation_vi: "Cảnh báo tiếng súng thì được, báo trước là buồn thì không."
+
+  - id: ex-s-li-29
+    level: C1
+    split: exam
+    exam_form: S
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Avec cette application, on découvre des sentiers que personne ne connaît !"}
+      - {voice: m2, text: "Voyons cela... « coin secret », quatre mille avis. Le dernier conseille d'arriver avant six heures pour se garer. Viens, je connais un chemin sans intérêt, sans panorama et sans étoiles : nous y serons merveilleusement seuls."}
+    prompt: "Que reproche l'homme aux applications de randonnée ?"
+    options: ["Elles sont réservées aux marcheurs très expérimentés", "Elles contiennent des erreurs", "Elles saturent les lieux qu'elles recommandent", "Elles vident la batterie"]
+    answer: 2
+    evidence: "« coin secret », quatre mille avis"
+    explanation_vi: "\"Góc bí mật\" mà có bốn nghìn đánh giá."

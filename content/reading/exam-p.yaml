@@ -1,0 +1,375 @@
+# Held-out mock exam, form P. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-p-re-01
+    level: A1
+    split: exam
+    exam_form: P
+    topic: relations
+    format: email
+    title: "Mon anniversaire"
+    text: |
+      Salut !
+      J'ai vingt ans samedi. Fête chez moi à 19 heures. Ne viens pas avec un cadeau, viens avec ta guitare !
+      Sami
+    questions:
+      - id: ex-p-re-01-q1
+        prompt: "Que veut Sami ?"
+        options: ["Un gâteau", "De la musique", "Un cadeau", "Une photo"]
+        answer: 1
+        evidence: "viens avec ta guitare"
+        explanation_vi: "Sami muốn bạn mang đàn ghi-ta đến."
+
+  - id: ex-p-re-02
+    level: A1
+    split: exam
+    exam_form: P
+    topic: transports
+    format: notice
+    title: "Arrêt de bus"
+    text: |
+      Le bus 12 ne s'arrête pas ici le dimanche.
+      Prenez le bus 8.
+    questions:
+      - id: ex-p-re-02-q1
+        prompt: "Quel bus prend-on ici le dimanche ?"
+        options: ["Le bus 4", "Le bus 12", "Le bus 8", "Le bus 20"]
+        answer: 2
+        evidence: "Prenez le bus 8"
+        explanation_vi: "Chủ nhật đi xe buýt số 8."
+
+  - id: ex-p-re-03
+    level: A1
+    split: exam
+    exam_form: P
+    topic: loisirs
+    format: email
+    title: "Dimanche ?"
+    text: |
+      Salut Anaïs,
+      Tu viens au musée dimanche ? C'est gratuit. Après, on mange une glace.
+      Ben
+    questions:
+      - id: ex-p-re-03-q1
+        prompt: "Où Ben veut-il aller ?"
+        options: ["Au musée", "Au stade", "Au marché", "À la plage"]
+        answer: 0
+        evidence: "Tu viens au musée dimanche"
+        explanation_vi: "Ben rủ đi bảo tàng."
+
+  - id: ex-p-re-04
+    level: A1
+    split: exam
+    exam_form: P
+    topic: études
+    format: notice
+    title: "Examen"
+    text: |
+      Examen de français : salle 205, à 8 h 30.
+      Dictionnaire interdit.
+    questions:
+      - id: ex-p-re-04-q1
+        prompt: "Que ne peut-on pas utiliser ?"
+        options: ["Une table", "Une montre", "Un stylo", "Un dictionnaire"]
+        answer: 3
+        evidence: "Dictionnaire interdit"
+        explanation_vi: "Cấm dùng từ điển."
+
+  - id: ex-p-re-05
+    level: A2
+    split: exam
+    exam_form: P
+    topic: logement
+    format: ad
+    title: "Échange d'appartements"
+    text: |
+      Famille de Lyon (quatre personnes) cherche appartement à Marseille du 1er au 15 août. En échange, nous vous laissons le nôtre : trois chambres, balcon, métro à deux minutes. Nous avons un chat très calme, il faut seulement le nourrir.
+    questions:
+      - id: ex-p-re-05-q1
+        prompt: "Que propose cette famille ?"
+        options: ["De louer une chambre", "De donner leur chat", "De vendre leur appartement", "D'échanger leur logement"]
+        answer: 3
+        evidence: "nous vous laissons le nôtre"
+        explanation_vi: "Đổi nhà cho nhau."
+      - id: ex-p-re-05-q2
+        prompt: "Que devront faire les autres personnes ?"
+        options: ["Partir avant le 10 août", "Donner à manger au chat", "Payer le métro", "Arroser les plantes"]
+        answer: 1
+        evidence: "il faut seulement le nourrir"
+        explanation_vi: "Cho mèo ăn."
+
+  - id: ex-p-re-06
+    level: A2
+    split: exam
+    exam_form: P
+    topic: consommation
+    format: article
+    title: "Le café des réparations"
+    text: |
+      Votre grille-pain ne marche plus ? Ne le jetez pas ! Le premier samedi du mois, des bénévoles réparent vos objets gratuitement à la maison de quartier. Vous restez avec eux, vous buvez un café et vous apprenez. « Six objets sur dix repartent en bon état », dit Lucien, 71 ans, ancien électricien.
+    questions:
+      - id: ex-p-re-06-q1
+        prompt: "Qui répare les objets ?"
+        options: ["Un magasin", "La mairie", "Des volontaires", "Des étudiants payés"]
+        answer: 2
+        evidence: "des bénévoles réparent vos objets"
+        explanation_vi: "Tình nguyện viên sửa."
+      - id: ex-p-re-06-q2
+        prompt: "Que se passe-t-il pour quatre objets sur dix ?"
+        options: ["On ne peut pas les réparer", "On les répare deux fois", "On les vend", "On les garde un mois"]
+        answer: 0
+        evidence: "Six objets sur dix repartent en bon état"
+        explanation_vi: "6/10 sửa được → 4/10 không sửa được."
+
+  - id: ex-p-re-07
+    level: A2
+    split: exam
+    exam_form: P
+    topic: santé
+    format: article
+    title: "Courir avec des inconnus"
+    text: |
+      Le dimanche matin, ils sont cent à courir cinq kilomètres au parc Borély. Pas de numéro, pas de gagnant, et c'est gratuit. Certains finissent en vingt minutes, d'autres marchent avec une poussette. « La première fois, je suis venue pour maigrir. Maintenant, je viens pour le café qu'on boit après », rit Samira.
+    questions:
+      - id: ex-p-re-07-q1
+        prompt: "Que sait-on de cette course ?"
+        options: ["Elle a lieu chaque matin", "Elle est payante", "Elle est réservée aux sportifs", "Elle est ouverte à tous"]
+        answer: 3
+        evidence: "d'autres marchent avec une poussette"
+        explanation_vi: "Ai cũng tham gia được."
+      - id: ex-p-re-07-q2
+        prompt: "Pourquoi Samira vient-elle maintenant ?"
+        options: ["Pour voir les autres", "Pour maigrir", "Pour gagner", "Pour promener son bébé"]
+        answer: 0
+        evidence: "je viens pour le café qu'on boit après"
+        explanation_vi: "Vì buổi cà phê cùng mọi người."
+
+  - id: ex-p-re-08
+    level: B1
+    split: exam
+    exam_form: P
+    topic: consommation
+    format: article
+    title: "Louer plutôt qu'acheter"
+    text: |
+      Une perceuse sert en moyenne douze minutes dans sa vie. Partant de ce constat, deux amies ont ouvert à Metz une « bibliothèque d'objets ». Pour quarante euros par an, on y emprunte une tente, un appareil à raclette ou une échelle. Le plus demandé reste le nettoyeur de tapis. « Les gens viennent pour économiser et reviennent pour discuter », observe l'une des fondatrices. Leur inquiétude : le local, prêté par la mairie, doit être vendu l'an prochain.
+    questions:
+      - id: ex-p-re-08-q1
+        prompt: "Pourquoi parle-t-on de la perceuse ?"
+        options: ["Elle est la plus empruntée", "Elle est souvent en panne", "Elle coûte trop cher", "Elle est très peu utilisée"]
+        answer: 3
+        evidence: "sert en moyenne douze minutes dans sa vie"
+        explanation_vi: "Chỉ dùng 12 phút cả đời."
+      - id: ex-p-re-08-q2
+        prompt: "Qu'est-ce qui menace le projet ?"
+        options: ["Le prix de l'abonnement", "Le vol d'objets", "La perte du local", "Le manque de clients"]
+        answer: 2
+        evidence: "doit être vendu l'an prochain"
+        explanation_vi: "Mặt bằng sắp bị bán."
+
+  - id: ex-p-re-09
+    level: B1
+    split: exam
+    exam_form: P
+    topic: travail
+    format: email
+    title: "Télétravail du vendredi"
+    text: |
+      Bonjour à toutes et à tous,
+      À partir de mars, vous pourrez travailler chez vous le vendredi, si votre poste le permet. Trois règles seulement : rester joignable de 10 h à 16 h, prévenir votre responsable avant le mercredi, et ne pas organiser de réunion ce jour-là. Ceux qui préfèrent venir au bureau restent évidemment les bienvenus. Nous testerons cette formule pendant six mois, puis nous vous demanderons votre avis avant de prendre une décision définitive.
+      Anne Perrot
+    questions:
+      - id: ex-p-re-09-q1
+        prompt: "Que doit faire un salarié pour travailler chez lui le vendredi ?"
+        options: ["Obtenir l'accord de ses collègues", "Avertir son chef avant mercredi", "Travailler six mois dans l'entreprise", "Organiser une réunion"]
+        answer: 1
+        evidence: "prévenir votre responsable avant le mercredi"
+        explanation_vi: "Báo quản lý trước thứ Tư."
+      - id: ex-p-re-09-q2
+        prompt: "Que sait-on de cette mesure ?"
+        options: ["Elle concerne tous les postes", "Elle est refusée par les salariés", "Elle est provisoire", "Elle est obligatoire"]
+        answer: 2
+        evidence: "Nous testerons cette formule pendant six mois"
+        explanation_vi: "Mới thử trong 6 tháng."
+
+  - id: ex-p-re-10
+    level: B1
+    split: exam
+    exam_form: P
+    topic: relations
+    format: article
+    title: "Le voisin qui écrivait"
+    text: |
+      Pendant le confinement, Lucien, 91 ans, a glissé une lettre sous la porte de chacun de ses dix-huit voisins. Il y racontait un souvenir et posait une question. Seize ont répondu. Cinq ans plus tard, la correspondance continue, alors que tous se croisent chaque jour dans l'escalier. « On ne se dit pas les mêmes choses par écrit », explique une habitante. Le facteur, lui, n'y a jamais gagné un timbre.
+    questions:
+      - id: ex-p-re-10-q1
+        prompt: "Comment les lettres sont-elles distribuées ?"
+        options: ["Par la poste", "Par le gardien", "Par courriel", "Directement entre voisins"]
+        answer: 3
+        evidence: "a glissé une lettre sous la porte"
+        explanation_vi: "Luồn thư dưới cửa."
+      - id: ex-p-re-10-q2
+        prompt: "Pourquoi les voisins continuent-ils à s'écrire ?"
+        options: ["Ils ne se voient jamais", "L'écrit permet des échanges différents", "Lucien l'exige", "Ils ne possèdent ni téléphone ni ordinateur"]
+        answer: 1
+        evidence: "On ne se dit pas les mêmes choses par écrit"
+        explanation_vi: "Viết thì nói những điều khác."
+
+  - id: ex-p-re-11
+    level: B1
+    split: exam
+    exam_form: P
+    topic: médias
+    format: notice
+    title: "Devenez témoin"
+    text: |
+      La chaîne locale prépare un documentaire sur les bals populaires des années 1960 et 1970. Vous y avez rencontré votre conjoint, joué dans l'orchestre ou simplement dansé ? Racontez-nous ! Nous cherchons aussi des photos et des films de famille, qui vous seront rendus après numérisation. Aucune expérience de la caméra n'est demandée, et vous pouvez témoigner sans montrer votre visage. Contactez Lise avant le 10 juin.
+    questions:
+      - id: ex-p-re-11-q1
+        prompt: "Que cherche la chaîne ?"
+        options: ["Des souvenirs de bals", "Des acteurs", "Un orchestre", "Des danseurs professionnels"]
+        answer: 0
+        evidence: "Vous y avez rencontré votre conjoint, joué dans l'orchestre ou simplement dansé"
+        explanation_vi: "Tìm ký ức về vũ hội."
+      - id: ex-p-re-11-q2
+        prompt: "Que deviendront les photos prêtées ?"
+        options: ["Elles resteront à la chaîne", "Elles seront exposées", "Elles seront copiées puis rendues", "Elles seront vendues"]
+        answer: 2
+        evidence: "vous seront rendus après numérisation"
+        explanation_vi: "Số hóa rồi trả lại."
+
+  - id: ex-p-re-12
+    level: B2
+    split: exam
+    exam_form: P
+    topic: transports
+    format: article
+    title: "Le paradoxe de la route élargie"
+    text: |
+      Une route est saturée ? On l'élargit. Pendant quelques mois, la circulation devient fluide, puis les bouchons reviennent, parfois pires qu'avant. Les ingénieurs connaissent ce phénomène depuis les années 1960 : une route plus rapide attire de nouveaux conducteurs, qui prenaient jusque-là le train ou renonçaient au trajet. Le raisonnement inverse se vérifie aussi. Lorsqu'un pont de Séoul a été détruit et remplacé par un parc, le chaos annoncé n'a pas eu lieu. Les embouteillages, conclut une urbaniste, sont une demande, pas une fatalité.
+    questions:
+      - id: ex-p-re-12-q1
+        prompt: "Que se passe-t-il quand on élargit une route ?"
+        options: ["Les accidents se multiplient", "Le trafic diminue durablement", "Les trains deviennent plus rapides", "De nouveaux automobilistes l'empruntent"]
+        answer: 3
+        evidence: "une route plus rapide attire de nouveaux conducteurs"
+        explanation_vi: "Thu hút thêm người lái xe."
+
+  - id: ex-p-re-13
+    level: B2
+    split: exam
+    exam_form: P
+    topic: travail
+    format: article
+    title: "La réunion debout"
+    text: |
+      L'idée paraissait lumineuse : supprimer les chaises pour raccourcir les réunions. De fait, elles durent un tiers de temps en moins. Mais une étude menée dans quatre entreprises nuance l'enthousiasme. Debout, les plus grands et les plus sûrs d'eux prennent davantage la parole ; les autres attendent que cela finisse. Les décisions sont plus rapides, et plus souvent remises en cause la semaine suivante. L'une des entreprises a rétabli les chaises et trouvé un autre moyen de gagner du temps : elle envoie l'ordre du jour la veille.
+    questions:
+      - id: ex-p-re-13-q1
+        prompt: "Quel est l'inconvénient des réunions debout ?"
+        options: ["Elles coûtent cher en mobilier", "Tout le monde ne s'y exprime pas également", "Elles fatiguent trop vite les dirigeants âgés", "Elles durent plus longtemps"]
+        answer: 1
+        evidence: "les plus grands et les plus sûrs d'eux prennent davantage la parole"
+        explanation_vi: "Người tự tin nói nhiều hơn."
+      - id: ex-p-re-13-q2
+        prompt: "Comment l'une des entreprises a-t-elle résolu le problème ?"
+        options: ["En préparant mieux les réunions", "En supprimant les réunions", "En achetant des chaises plus hautes", "En invitant moins de personnes"]
+        answer: 0
+        evidence: "elle envoie l'ordre du jour la veille"
+        explanation_vi: "Gửi chương trình trước một ngày."
+
+  - id: ex-p-re-14
+    level: B2
+    split: exam
+    exam_form: P
+    topic: société
+    format: article
+    title: "Voter, un geste qui s'hérite"
+    text: |
+      On naît rarement abstentionniste, on le devient, et souvent en famille. Une étude portant sur vingt mille électeurs montre que le premier vote est décisif : celui qui participe à dix-huit ans continuera probablement toute sa vie. Or les jeunes déménagent précisément à cet âge, et oublient de s'inscrire ailleurs. L'indifférence, si souvent dénoncée, serait donc pour une bonne part un problème de formulaire. Les pays où l'inscription est automatique gagnent jusqu'à dix points de participation. Il est vrai que la morale coûte moins cher qu'une réforme.
+    questions:
+      - id: ex-p-re-14-q1
+        prompt: "Selon l'étude, pourquoi les jeunes votent-ils peu ?"
+        options: ["Par opposition à leurs parents", "Par manque d'éducation", "En partie à cause des démarches", "Parce qu'ils n'aiment pas les candidats"]
+        answer: 2
+        evidence: "serait donc pour une bonne part un problème de formulaire"
+        explanation_vi: "Phần lớn do thủ tục đăng ký."
+      - id: ex-p-re-14-q2
+        prompt: "Que critique la dernière phrase ?"
+        options: ["On blâme les jeunes au lieu d'agir", "Les élections coûtent cher", "Les réformes sont trop nombreuses", "La morale est inutile"]
+        answer: 0
+        evidence: "la morale coûte moins cher qu'une réforme"
+        explanation_vi: "Chỉ trích dễ hơn cải cách."
+
+  - id: ex-p-re-15
+    level: B2
+    split: exam
+    exam_form: P
+    topic: médias
+    format: letter
+    title: "Au courrier des téléspectateurs"
+    text: |
+      Monsieur le Directeur,
+      Votre chaîne a consacré hier douze minutes à la tempête. J'y ai vu votre reporter, trempée, accrochée à un poteau, répéter qu'il fallait rester chez soi. Qu'a-t-elle appris à ceux qui la regardaient ? Ni quelles routes étaient coupées, ni où s'abriter, ni quand le vent tomberait. J'habite la zone touchée ; c'est la radio locale, avec ses trois employés, qui m'a renseigné. Je n'accuse pas cette jeune femme, qui a dû avoir froid. Je me demande seulement qui, chez vous, a jugé que son courage valait une information.
+      Yves Le Goff
+    questions:
+      - id: ex-p-re-15-q1
+        prompt: "Que reproche Yves Le Goff au reportage ?"
+        options: ["Il exagérait la tempête", "Il ne contenait pas de renseignements utiles", "Il a été diffusé beaucoup trop tard dans la soirée", "Il était trop court"]
+        answer: 1
+        evidence: "Ni quelles routes étaient coupées, ni où s'abriter"
+        explanation_vi: "Không có thông tin hữu ích."
+      - id: ex-p-re-15-q2
+        prompt: "À qui s'adresse sa critique ?"
+        options: ["Aux téléspectateurs", "À la radio locale", "À la reporter", "Aux responsables de la chaîne"]
+        answer: 3
+        evidence: "qui, chez vous, a jugé que son courage valait une information"
+        explanation_vi: "Phê bình ban lãnh đạo, không phải phóng viên."
+
+  - id: ex-p-re-16
+    level: C1
+    split: exam
+    exam_form: P
+    topic: transports
+    format: article
+    title: "Éloge de la lenteur ferroviaire"
+    text: |
+      Il fallait autrefois huit heures pour descendre à Marseille ; trois suffisent. Entre les deux, un pays a disparu. Les voyageurs d'alors voyaient changer les toits, du gris à l'ocre, et l'accent des vendeurs de sandwichs. Ceux d'aujourd'hui lèvent la tête à l'arrivée, un peu étonnés qu'il fasse chaud.
+      On aurait mauvaise grâce à réclamer le retour des banquettes de bois, et l'auteur de ces lignes, qui emprunte le rapide, s'en gardera. Mais le gain n'est pas pur. Les villes traversées sans arrêt l'ont appris à leurs dépens : la ligne qui devait rapprocher le pays les a éloignées de tout. Une carte se contracte rarement au profit de chacun.
+    questions:
+      - id: ex-p-re-16-q1
+        prompt: "Que regrette l'auteur ?"
+        options: ["Le confort des anciens trains", "La cuisine des wagons-restaurants", "La découverte progressive des paysages", "Le prix des anciens billets"]
+        answer: 2
+        evidence: "Les voyageurs d'alors voyaient changer les toits"
+        explanation_vi: "Không còn thấy cảnh vật đổi dần."
+      - id: ex-p-re-16-q2
+        prompt: "Quelle a été la conséquence pour certaines villes ?"
+        options: ["Elles ont obtenu une gare", "Elles sont devenues touristiques", "Elles ont grandi trop vite", "Elles se sont retrouvées isolées"]
+        answer: 3
+        evidence: "la ligne qui devait rapprocher le pays les a éloignées de tout"
+        explanation_vi: "Bị cô lập vì tàu không dừng."
+
+  - id: ex-p-re-17
+    level: C1
+    split: exam
+    exam_form: P
+    topic: travail
+    format: article
+    title: "Le jargon, langue de personne"
+    text: |
+      « Il nous faut impulser une dynamique afin d'adresser les enjeux. » Chacun, autour de la table, hoche la tête. Personne n'a compris, et c'est tout l'intérêt de la chose. On se méprend en raillant le jargon des entreprises comme une maladresse : il remplit son office à merveille, qui est de parler sans s'exposer.
+      Une phrase claire peut être fausse, donc contredite, donc reprochée. « Nous allons supprimer quarante postes » appelle une réponse ; « optimiser notre empreinte humaine » n'appelle qu'un café. Aussi n'est-ce pas un cours de français qu'il faudrait offrir aux dirigeants, qui le parlent fort bien en famille, mais un peu de ce courage que demande un verbe accompagné d'un sujet.
+    questions:
+      - id: ex-p-re-17-q1
+        prompt: "Quelle est la fonction du jargon, selon l'auteur ?"
+        options: ["Éviter d'assumer ce que l'on dit", "Impressionner les clients", "Simplifier des idées complexes", "Gagner du temps en réunion"]
+        answer: 0
+        evidence: "parler sans s'exposer"
+        explanation_vi: "Nói mà không phải chịu trách nhiệm."
+      - id: ex-p-re-17-q2
+        prompt: "Que manque-t-il aux dirigeants ?"
+        options: ["Le sens de l'humour", "Le courage d'être clairs", "La connaissance des chiffres", "La maîtrise du français"]
+        answer: 1
+        evidence: "un peu de ce courage que demande un verbe accompagné d'un sujet"
+        explanation_vi: "Thiếu can đảm nói rõ."

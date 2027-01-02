@@ -112,7 +112,7 @@ The shipped content is original or openly licensed (see [CREDITS](CREDITS.md)):
 | Reading texts | 210 (A1 12, A2 46, B1 67, B2 60, C1 25): 50 adapted from Service-Public.gouv.fr, 21 from Wikinews |
 | Dictations | 117 (A1 8, A2 23, B1 44, B2 26, C1 16), of which 6 recorded by a real speaker (Tatoeba) |
 | Vocabulary | about 1,260 words by theme; 563 also recorded by real speakers (Lingua Libre) |
-| Mock exams | Forms A, B, C and D, each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
+| Mock exams | 20 forms (A to T), each with 29 listening, 18 structures and 29 reading questions (A1–C1) |
 
 `content-local/` (not committed) can hold packs whose licence forbids redistribution, such as
 Tatoeba dictations recorded under CC BY-NC; `scripts/place_answers.py` moves the right answer

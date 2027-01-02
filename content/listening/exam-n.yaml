@@ -1,0 +1,430 @@
+# Held-out mock exam, form N. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-n-li-01
+    level: A1
+    split: exam
+    exam_form: N
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Vous êtes portugais ?"}
+      - {voice: m1, text: "Non. Je suis brésilien. Je viens de Rio."}
+    prompt: "D'où vient l'homme ?"
+    options: ["Du Brésil", "Du Portugal", "D'Espagne", "De France"]
+    answer: 0
+    evidence: "Je suis brésilien"
+    explanation_vi: "Anh là người Brazil."
+
+  - id: ex-n-li-02
+    level: A1
+    split: exam
+    exam_form: N
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Il y a un match dimanche ?"}
+      - {voice: m2, text: "Non, le match est samedi, à quinze heures."}
+    prompt: "Quand est le match ?"
+    options: ["Mercredi", "Dimanche", "Samedi", "Vendredi"]
+    answer: 2
+    evidence: "le match est samedi"
+    explanation_vi: "Trận đấu vào thứ Bảy."
+
+  - id: ex-n-li-03
+    level: A1
+    split: exam
+    exam_form: N
+    topic: loisirs
+    format: voicemail
+    script:
+      - {voice: f2, text: "Salut Hugo, c'est Lola. Rendez-vous devant la piscine, à deux heures. À tout à l'heure !"}
+    prompt: "Où est le rendez-vous ?"
+    options: ["Au café", "Devant la piscine", "Devant la gare", "À l'école"]
+    answer: 1
+    evidence: "Rendez-vous devant la piscine"
+    explanation_vi: "Hẹn nhau trước hồ bơi."
+
+  - id: ex-n-li-04
+    level: A1
+    split: exam
+    exam_form: N
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu es en vacances ?"}
+      - {voice: f1, text: "Oui, encore trois jours. L'école commence lundi."}
+    prompt: "Quand commence l'école ?"
+    options: ["Jeudi", "Mardi", "Lundi", "Dimanche"]
+    answer: 2
+    evidence: "L'école commence lundi"
+    explanation_vi: "Trường khai giảng thứ Hai."
+
+  - id: ex-n-li-05
+    level: A2
+    split: exam
+    exam_form: N
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour. J'ai perdu ma carte de bus."}
+      - {voice: f1, text: "Votre nom, s'il vous plaît ? Je vous en fais une nouvelle. C'est huit euros."}
+    prompt: "Qu'est-ce que l'homme a perdu ?"
+    options: ["Ses clés", "Son téléphone", "Son portefeuille", "Sa carte de transport"]
+    answer: 3
+    evidence: "J'ai perdu ma carte de bus"
+    explanation_vi: "Anh làm mất thẻ xe buýt."
+
+  - id: ex-n-li-06
+    level: A2
+    split: exam
+    exam_form: N
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Elle cuisine bien, ta mère !"}
+      - {voice: f2, text: "Ma mère ? Elle déteste ça ! C'est mon père qui cuisine."}
+    prompt: "Qui fait la cuisine chez eux ?"
+    options: ["La grand-mère", "La mère", "Le père", "Les enfants"]
+    answer: 2
+    evidence: "C'est mon père qui cuisine"
+    explanation_vi: "Bố nấu ăn."
+
+  - id: ex-n-li-07
+    level: A2
+    split: exam
+    exam_form: N
+    topic: loisirs
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour, c'est l'école de yoga. Jeudi, le cours commencera à dix-neuf heures et non à dix-huit heures. La salle est la même. À jeudi !"}
+    prompt: "Qu'est-ce qui change pour le cours de yoga ?"
+    options: ["Le jour", "La salle", "Le professeur", "L'heure"]
+    answer: 3
+    evidence: "le cours commencera à dix-neuf heures et non à dix-huit heures"
+    explanation_vi: "Giờ học đổi từ 18 sang 19 giờ."
+
+  - id: ex-n-li-08
+    level: A2
+    split: exam
+    exam_form: N
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Élodie, tu vis encore chez tes parents ?"}
+      - {voice: f1, text: "Non, depuis septembre, j'habite avec ma sœur. C'est moins cher que d'être seule."}
+    prompt: "Avec qui vit Élodie ?"
+    options: ["Avec sa sœur", "Avec ses parents", "Toute seule", "Avec une amie"]
+    answer: 0
+    evidence: "j'habite avec ma sœur"
+    explanation_vi: "Élodie sống với chị/em gái."
+
+  - id: ex-n-li-09
+    level: A2
+    split: exam
+    exam_form: N
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonsoir, excusez-moi. Vous pouvez baisser un peu la musique ? Ma fille a un examen demain."}
+      - {voice: f2, text: "Oh, pardon ! Tout de suite."}
+    prompt: "Qu'est-ce que le voisin demande ?"
+    options: ["De baisser la musique", "De venir à une fête", "De prêter une échelle", "De fermer la porte"]
+    answer: 0
+    evidence: "baisser un peu la musique"
+    explanation_vi: "Hàng xóm xin vặn nhỏ nhạc."
+
+  - id: ex-n-li-10
+    level: A2
+    split: exam
+    exam_form: N
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je voudrais louer deux vélos. Il faut laisser de l'argent ?"}
+      - {voice: f2, text: "Non, je garde seulement votre carte d'identité. Et c'est quinze euros la journée."}
+    prompt: "Que faut-il faire pour louer un vélo ?"
+    options: ["Payer 50 euros", "Réserver la veille", "Montrer une pièce d'identité", "Porter un casque"]
+    answer: 2
+    evidence: "je garde seulement votre carte d'identité"
+    explanation_vi: "Chỉ cần để lại giấy tờ tùy thân."
+
+  - id: ex-n-li-11
+    level: A2
+    split: exam
+    exam_form: N
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Vous avez trouvé un restaurant pour le mariage, Ahmed ?"}
+      - {voice: m2, text: "Non, tout était trop cher. On fera ça dans le jardin de mes parents."}
+    prompt: "Où Ahmed fête-t-il son mariage ?"
+    options: ["Dans un restaurant", "Dans un jardin", "Dans un château", "À la mairie"]
+    answer: 1
+    evidence: "dans le jardin de mes parents"
+    explanation_vi: "Tiệc cưới ở vườn nhà bố mẹ."
+
+  - id: ex-n-li-12
+    level: B1
+    split: exam
+    exam_form: N
+    topic: logement
+    format: interview
+    script:
+      - {voice: m1, text: "Louer une chambre à un inconnu, à soixante-quinze ans, c'est courageux ! Vous aviez besoin d'argent ?"}
+      - {voice: f2, text: "Pas vraiment, je demande très peu. Mais depuis le départ de mes enfants, le soir, la maison était trop silencieuse. Maintenant, on dîne ensemble, et il me raconte ses cours."}
+    prompt: "Pourquoi cette dame loue-t-elle une chambre à un étudiant ?"
+    options: ["Pour aider sa famille", "Pour ne plus être seule", "Pour payer son loyer", "Pour apprendre une langue"]
+    answer: 1
+    evidence: "le soir, la maison était trop silencieuse"
+    explanation_vi: "Nhà buổi tối quá im ắng."
+
+  - id: ex-n-li-13
+    level: B1
+    split: exam
+    exam_form: N
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu fais quinze kilomètres pour des œufs ? Ils sont donnés ?"}
+      - {voice: f1, text: "Au contraire, je les paie un peu plus cher. Mais je vois les poules, je connais le fermier. Au supermarché, je ne sais pas ce que j'achète."}
+    prompt: "Pourquoi la femme achète-t-elle directement à la ferme ?"
+    options: ["Parce que les légumes y sont moins chers", "Pour faire une promenade", "Pour savoir d'où viennent les produits", "Parce que c'est plus près"]
+    answer: 2
+    evidence: "je vois les poules, je connais le fermier"
+    explanation_vi: "Chị biết rõ nguồn gốc."
+
+  - id: ex-n-li-14
+    level: B1
+    split: exam
+    exam_form: N
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: m2, text: "Vous pourriez remplir des stades, et vous chantez dans des cafés !"}
+      - {voice: f1, text: "Les stades, j'ai connu. C'était impressionnant, mais dans le noir, je chantais devant un mur. Ici, si quelqu'un sourit ou s'ennuie, je le vois tout de suite, et ça change ma façon de chanter."}
+    prompt: "Pourquoi la chanteuse a-t-elle arrêté les grandes salles ?"
+    options: ["Elle était fatiguée de voyager", "Elle gagnait moins d'argent", "Elle ne voyait plus le public", "Elle a perdu sa voix"]
+    answer: 2
+    evidence: "dans le noir, je chantais devant un mur"
+    explanation_vi: "Cô không thấy khán giả."
+
+  - id: ex-n-li-15
+    level: B1
+    split: exam
+    exam_form: N
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m2, text: "Votre cantine jette deux fois moins qu'avant. Vous servez moins ?"}
+      - {voice: f2, text: "Non. Nous pesons la nourriture jetée devant les enfants, chaque midi, et on écrit le chiffre au tableau. C'est devenu un jeu : ils veulent battre leur record. Et ils demandent une petite ou une grande assiette."}
+    prompt: "Comment l'école a-t-elle réduit ses déchets ?"
+    options: ["En donnant des amendes", "En supprimant la viande", "En fermant la cantine", "En pesant les restes chaque jour"]
+    answer: 3
+    evidence: "Nous pesons la nourriture jetée devant les enfants"
+    explanation_vi: "Cân đồ thừa trước mặt học sinh."
+
+  - id: ex-n-li-16
+    level: B1
+    split: exam
+    exam_form: N
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Ma sœur se marie samedi et je suis de service, c'est une catastrophe."}
+      - {voice: m2, text: "Je travaille ton samedi et tu prends mon mardi, ça te va ?"}
+      - {voice: f1, text: "Tu me sauves la vie !"}
+    prompt: "Que propose l'homme à sa collègue ?"
+    options: ["De demander de l'aide au chef", "De déjeuner ensemble", "De finir plus tôt", "D'échanger leurs jours de travail"]
+    answer: 3
+    evidence: "Je travaille ton samedi et tu prends mon mardi"
+    explanation_vi: "Đổi ca thứ Bảy lấy thứ Ba."
+
+  - id: ex-n-li-17
+    level: B1
+    split: exam
+    exam_form: N
+    topic: santé
+    format: interview
+    script:
+      - {voice: m2, text: "Il y a deux ans, un accident a mis fin à votre carrière. Vous êtes en colère ?"}
+      - {voice: f2, text: "Je l'ai été, longtemps. Et puis j'ai compris une chose : avant, je ne savais pas m'arrêter. Je vois mes amis, je lis, j'enseigne la natation aux petits. Je ne dirai pas que c'était une chance, mais ce n'est pas une fin."}
+    prompt: "Que pense la nageuse de son accident ?"
+    options: ["Il a détruit sa vie", "Il lui a appris à ralentir", "Il était la faute d'un autre", "Il l'a rendue plus rapide"]
+    answer: 1
+    evidence: "avant, je ne savais pas m'arrêter"
+    explanation_vi: "Tai nạn dạy cô biết dừng lại."
+
+  - id: ex-n-li-18
+    level: B1
+    split: exam
+    exam_form: N
+    topic: voyage
+    format: news
+    script:
+      - {voice: m2, text: "Plus de bus à Roquebelle ! Ce village de deux cents personnes recevait jusqu'à trente cars par jour en été. Les commerçants étaient contents, mais les habitants mettaient une heure pour sortir de chez eux. Les visiteurs devront laisser leur véhicule dans la vallée et monter à pied ou en navette."}
+    prompt: "Pourquoi ce village refuse-t-il les bus de touristes ?"
+    options: ["Les habitants ne pouvaient plus circuler", "La route est dangereuse", "L'hôtel a fermé", "Les touristes n'achetaient rien"]
+    answer: 0
+    evidence: "les habitants mettaient une heure pour sortir de chez eux"
+    explanation_vi: "Dân mất cả tiếng mới ra được khỏi nhà."
+
+  - id: ex-n-li-19
+    level: B1
+    split: exam
+    exam_form: N
+    topic: culture
+    format: news
+    script:
+      - {voice: f1, text: "Fermée depuis quinze ans, l'église Saint-Paul accueillera vingt concerts par an. C'est un ingénieur de passage qui a lancé l'idée : en frappant dans ses mains, il a découvert que le son y est aussi bon que dans les grandes salles de la capitale. Premier rendez-vous le six octobre, avec un quatuor."}
+    prompt: "Pourquoi cette église devient-elle une salle de concert ?"
+    options: ["Elle a un son exceptionnel", "Elle allait être détruite", "Elle est très grande", "Elle a été achetée par un musicien"]
+    answer: 0
+    evidence: "le son y est aussi bon que dans les grandes salles"
+    explanation_vi: "Âm thanh ở đó rất hay."
+
+  - id: ex-n-li-20
+    level: B2
+    split: exam
+    exam_form: N
+    topic: études
+    format: news
+    script:
+      - {voice: f1, text: "Faut-il ranger les ordinateurs pendant les cours ? Des chercheurs ont fait suivre la même conférence à deux groupes d'étudiants. Au clavier, on note davantage, presque mot à mot. Pourtant, ceux qui avaient pris leurs notes au stylo s'en souvenaient mieux une semaine plus tard. Obligés de résumer, ils avaient déjà commencé à comprendre."}
+    prompt: "Que montre cette étude sur l'écriture à la main ?"
+    options: ["Elle fatigue les élèves", "Elle aide à mémoriser", "Elle est plus rapide", "Elle va disparaître"]
+    answer: 1
+    evidence: "ceux qui avaient pris leurs notes au stylo s'en souvenaient mieux une semaine plus tard"
+    explanation_vi: "Ghi tay nhớ lâu hơn."
+
+  - id: ex-n-li-21
+    level: B2
+    split: exam
+    exam_form: N
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m1, text: "Sortir seule en fauteuil roulant, avec ce froid... Je vous trouve tellement courageuse !"}
+      - {voice: f1, text: "C'est gentil. Mais je prends le bus, je ne monte pas l'Everest. Si vous voulez m'aider, écrivez plutôt à la mairie : la rampe est cassée depuis septembre."}
+    prompt: "Pourquoi la femme ne veut-elle pas être appelée « courageuse » ?"
+    options: ["Elle veut être traitée comme les autres", "Elle se trouve trop peureuse pour ce mot", "Elle n'aime pas ce mot", "Elle est modeste"]
+    answer: 0
+    evidence: "je prends le bus, je ne monte pas l'Everest"
+    explanation_vi: "Chị đi xe lăn, chỉ muốn được xem bình thường."
+
+  - id: ex-n-li-22
+    level: B2
+    split: exam
+    exam_form: N
+    topic: technologie
+    format: interview
+    script:
+      - {voice: m1, text: "Un salaire que beaucoup vous envieraient, et vous démissionnez ?"}
+      - {voice: f2, text: "Techniquement, c'était passionnant, et mes collègues étaient brillants. Mais le dernier projet consistait à augmenter le temps passé : on me demandait de rendre l'application plus difficile à quitter. J'ai deux adolescents. Un soir, en rentrant, je les ai regardés, et j'ai écrit ma lettre."}
+    prompt: "Pourquoi l'ingénieure a-t-elle quitté une grande entreprise numérique ?"
+    options: ["Elle était en désaccord avec ses méthodes", "Elle voulait enseigner dans une université", "Elle a été licenciée", "Elle était mal payée"]
+    answer: 0
+    evidence: "on me demandait de rendre l'application plus difficile à quitter"
+    explanation_vi: "Người ta yêu cầu cô khiến ứng dụng khó rời bỏ."
+
+  - id: ex-n-li-23
+    level: B2
+    split: exam
+    exam_form: N
+    topic: ville
+    format: news
+    script:
+      - {voice: f1, text: "Longue de deux kilomètres, une ligne verte serpente depuis lundi sur les trottoirs de Saint-Égrève. Le matin, les écoliers du quartier la suivent, seuls ou en groupe, et passent ainsi par les rues les plus sûres. Des commerçants volontaires, signalés par un autocollant, peuvent les aider. Devant les écoles, le nombre de voitures a déjà baissé d'un tiers."}
+    prompt: "Quel est le but de cette ligne verte peinte au sol ?"
+    options: ["Indiquer les pistes cyclables", "Guider les enfants jusqu'à l'école", "Montrer les monuments", "Décorer le quartier"]
+    answer: 1
+    evidence: "les écoliers du quartier la suivent, seuls ou en groupe"
+    explanation_vi: "Vạch xanh dẫn trẻ tự đi bộ đến trường."
+
+  - id: ex-n-li-24
+    level: B2
+    split: exam
+    exam_form: N
+    topic: voyage
+    format: news
+    script:
+      - {voice: m1, text: "Vingt millions de visiteurs pour moins d'un million d'habitants : Amsterdam dit stop. Désormais, un nouvel hôtel ne peut ouvrir que si un autre ferme, et le nombre de lits ne doit pas augmenter. Les professionnels du secteur redoutent que les touristes se logent simplement dans les communes voisines et que les trains, eux, débordent."}
+    prompt: "Quelle mesure Amsterdam a-t-elle prise contre le surtourisme, selon ce reportage ?"
+    options: ["Elle supprime les trains du week-end", "Elle ferme ses musées", "Elle limite la construction d'hôtels", "Elle interdit les vélos"]
+    answer: 2
+    evidence: "un nouvel hôtel ne peut ouvrir que si un autre ferme"
+    explanation_vi: "Khách sạn mới chỉ mở khi một cái khác đóng."
+
+  - id: ex-n-li-25
+    level: B2
+    split: exam
+    exam_form: N
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as rendez-vous avec la directrice ? Pas pour donner ta démission, j'espère !"}
+      - {voice: f2, text: "Mais non ! L'année dernière, je lui ai dit que je méritais mieux, elle a souri, et c'est tout. Cette fois, j'arrive avec des chiffres : trois clients gagnés, zéro perdu, et ce que gagnent les autres dans la branche."}
+    prompt: "Quelle est l'intention de la femme ?"
+    options: ["Prendre un congé", "Demander une augmentation", "Changer de service", "Démissionner"]
+    answer: 1
+    evidence: "Cette fois, j'arrive avec des chiffres"
+    explanation_vi: "Chị chuẩn bị số liệu để xin tăng lương."
+
+  - id: ex-n-li-26
+    level: C1
+    split: exam
+    exam_form: N
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f1, text: "On se dit après chaque drame : cette fois, rien ne sera plus comme avant."}
+      - {voice: f2, text: "On le dit, oui, et sincèrement. J'ai tenu un petit carnet après la crue de 2021 : trois semaines après la crue, on redemandait des permis de construire au bord de l'eau. N'y voyez pas de cynisme. L'oubli nous protège, il faut bien continuer à vivre. C'est pourquoi les règles doivent être écrites pendant qu'on a encore les pieds mouillés."}
+    prompt: "Selon la climatologue, pourquoi les catastrophes ne changent-elles pas les comportements ?"
+    options: ["Les médias en parlent peu", "Elles touchent trop peu de monde", "Les gens n'y croient pas", "L'émotion retombe très vite"]
+    answer: 3
+    evidence: "trois semaines après la crue, on redemandait des permis de construire au bord de l'eau"
+    explanation_vi: "Ba tuần sau lũ người ta lại xin xây nhà ven sông."
+
+  - id: ex-n-li-27
+    level: C1
+    split: exam
+    exam_form: N
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Cette fois, tu ne diras rien : c'est une veste recyclée !"}
+      - {voice: m1, text: "Montre l'étiquette... Ah, voilà : cinq pour cent recyclé, écrit en très petit sous une très grande feuille verte. Le reste est du polyester neuf comme le jour. Elle est jolie, cela dit. Prends-la parce qu'elle est jolie."}
+    prompt: "Pourquoi l'homme est-il sceptique face au vêtement « recyclé » ?"
+    options: ["Il vient de trop loin", "Il est mal coupé", "La part recyclée est infime", "Il est plus cher"]
+    answer: 2
+    evidence: "cinq pour cent recyclé, écrit en très petit sous une très grande feuille verte"
+    explanation_vi: "Chỉ 5 % tái chế nhưng in lá xanh to."
+
+  - id: ex-n-li-28
+    level: C1
+    split: exam
+    exam_form: N
+    topic: relations
+    format: news
+    script:
+      - {voice: f1, text: "Dans le train, nous dégainons un livre, un casque, n'importe quoi plutôt qu'un bonjour. À tort, suggère une expérience menée à Chicago puis à Londres. Des voyageurs, priés d'engager la conversation avec leur voisin, devaient dire à l'avance ce qu'ils en attendaient : tous prédisaient un moment pénible, presque tous en sont sortis ravis. Chacun croyait être seul à vouloir parler."}
+    prompt: "Que révèle l'étude sur les conversations entre inconnus ?"
+    options: ["Elles mettent mal à l'aise", "Elles sont plus fréquentes qu'avant", "Elles durent trop longtemps", "On sous-estime le plaisir qu'elles procurent"]
+    answer: 3
+    evidence: "tous prédisaient un moment pénible, presque tous en sont sortis ravis"
+    explanation_vi: "Ai cũng đoán là khó chịu nhưng hóa ra thích."
+
+  - id: ex-n-li-29
+    level: C1
+    split: exam
+    exam_form: N
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: f1, text: "« Comme le faisait grand-mère » : la formule se lit sur la moitié des cartes."}
+      - {voice: f2, text: "Et elle m'attendrit. Mais quelle grand-mère, au juste ? La mienne ouvrait des boîtes, avec enthousiasme, parce que cela la libérait de trois heures d'épluchage. Ces plats mijotés, on les servait le dimanche, chez ceux qui avaient une domestique. Nous avons collé sur le passé un tablier à carreaux. Le ragoût n'en est pas moins délicieux, notez bien."}
+    prompt: "Que pense l'historienne de la gastronomie « de grand-mère » ?"
+    options: ["Elle est en partie une invention récente", "Elle est meilleure que la cuisine actuelle", "Elle est oubliée", "Elle est trop grasse"]
+    answer: 0
+    evidence: "La mienne ouvrait des boîtes, avec enthousiasme"
+    explanation_vi: "Bà của bà ấy rất vui khi dùng đồ hộp."

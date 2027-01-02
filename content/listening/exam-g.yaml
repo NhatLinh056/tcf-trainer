@@ -1,0 +1,426 @@
+# Held-out mock exam, form G. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-g-li-01
+    level: A1
+    split: exam
+    exam_form: G
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu veux du poisson ou de la viande ?"}
+      - {voice: m1, text: "De la viande. Moi, je n'aime pas le poisson."}
+    prompt: "Qu'est-ce que l'homme n'aime pas ?"
+    options: ["Le poisson", "Le fromage", "Le riz", "La viande"]
+    answer: 0
+    evidence: "je n'aime pas le poisson"
+    explanation_vi: "Anh không thích cá."
+
+  - id: ex-g-li-02
+    level: A1
+    split: exam
+    exam_form: G
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Bonjour, je cherche monsieur Duval."}
+      - {voice: m2, text: "Monsieur Duval, c'est au deuxième étage, à droite."}
+    prompt: "À quel étage habite monsieur Duval ?"
+    options: ["Au premier", "Au troisième", "Au deuxième", "Au dixième"]
+    answer: 2
+    evidence: "c'est au deuxième étage"
+    explanation_vi: "Ông Duval ở tầng hai (không kể trệt)."
+
+  - id: ex-g-li-03
+    level: A1
+    split: exam
+    exam_form: G
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Claire n'est pas là ?"}
+      - {voice: f1, text: "Non, elle est malade. Elle est à la maison."}
+    prompt: "Pourquoi la femme ne vient pas ?"
+    options: ["Elle est en vacances", "Elle travaille", "Elle dort", "Elle est malade"]
+    answer: 3
+    evidence: "elle est malade"
+    explanation_vi: "Cô ấy bị ốm."
+
+  - id: ex-g-li-04
+    level: A1
+    split: exam
+    exam_form: G
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers clients, aujourd'hui seulement, toutes les chaussures sont à vingt euros ! C'est au premier étage."}
+    prompt: "Qu'est-ce qui est moins cher aujourd'hui ?"
+    options: ["Les livres", "Les chaussures", "Les robes", "Les sacs"]
+    answer: 1
+    evidence: "toutes les chaussures sont à vingt euros"
+    explanation_vi: "Hôm nay giày giảm còn 20 euro."
+
+  - id: ex-g-li-05
+    level: A2
+    split: exam
+    exam_form: G
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Monsieur, il fait quinze degrés chez moi !"}
+      - {voice: m2, text: "Je sais, madame. Un technicien passe demain matin. En attendant, je vous prête un radiateur."}
+    prompt: "Quand le chauffage sera-t-il réparé ?"
+    options: ["Demain matin", "Ce soir", "Lundi prochain", "Dans une semaine"]
+    answer: 0
+    evidence: "Un technicien passe demain matin"
+    explanation_vi: "Thợ đến sáng mai."
+
+  - id: ex-g-li-06
+    level: A2
+    split: exam
+    exam_form: G
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu pars en août, comme tout le monde ?"}
+      - {voice: m2, text: "Non, moi, je pars en septembre. C'est moins cher et il y a moins de monde."}
+    prompt: "Quand l'homme prend-il ses vacances ?"
+    options: ["En décembre", "En juillet", "En septembre", "En août"]
+    answer: 2
+    evidence: "moi, je pars en septembre"
+    explanation_vi: "Anh nghỉ tháng Chín vì rẻ hơn."
+
+  - id: ex-g-li-07
+    level: A2
+    split: exam
+    exam_form: G
+    topic: études
+    format: announcement
+    script:
+      - {voice: f2, text: "La bibliothèque ferme dans dix minutes. Si vous souhaitez emprunter des livres, présentez-vous à l'accueil maintenant. Bonne soirée."}
+    prompt: "Quand la bibliothèque va-t-elle fermer ?"
+    options: ["À midi", "Dans une heure", "Dans trente minutes", "Dans dix minutes"]
+    answer: 3
+    evidence: "La bibliothèque ferme dans dix minutes"
+    explanation_vi: "Thư viện đóng cửa sau 10 phút."
+
+  - id: ex-g-li-08
+    level: A2
+    split: exam
+    exam_form: G
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: f1, text: "Chers clients, en raison de travaux, notre magasin fermera aujourd'hui à dix-sept heures. Merci de vous diriger vers les caisses. Nous vous retrouvons demain à neuf heures."}
+    prompt: "Pourquoi le magasin ferme-t-il plus tôt ?"
+    options: ["À cause d'une grève", "À cause de travaux", "À cause du froid", "À cause d'une fête"]
+    answer: 1
+    evidence: "en raison de travaux"
+    explanation_vi: "Đóng cửa sớm vì sửa chữa."
+
+  - id: ex-g-li-09
+    level: A2
+    split: exam
+    exam_form: G
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je ne peux pas passer ? Il y a eu un accident ?"}
+      - {voice: f1, text: "Non, monsieur, c'est le jour de la course à pied. La rue ouvre à treize heures."}
+    prompt: "Pourquoi la rue est-elle fermée ?"
+    options: ["Il y a un marché", "Il y a des travaux", "Il y a un accident", "Il y a une course"]
+    answer: 3
+    evidence: "c'est le jour de la course à pied"
+    explanation_vi: "Đường chặn vì giải chạy bộ."
+
+  - id: ex-g-li-10
+    level: A2
+    split: exam
+    exam_form: G
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Un verre de vin avec votre viande ?"}
+      - {voice: m1, text: "J'aimerais bien, mais je conduis. De l'eau, s'il vous plaît."}
+    prompt: "Pourquoi l'homme ne prend-il pas de vin ?"
+    options: ["C'est trop cher", "Il n'aime pas ça", "Il conduit", "Il est malade"]
+    answer: 2
+    evidence: "je conduis"
+    explanation_vi: "Anh còn phải lái xe."
+
+  - id: ex-g-li-11
+    level: A2
+    split: exam
+    exam_form: G
+    topic: loisirs
+    format: news
+    script:
+      - {voice: f1, text: "Cette année encore, les musiciens du village jouent dans la rue le vingt et un juin. Vous chantez ? Vous jouez d'un instrument ? Inscrivez-vous avant le premier juin à la mairie."}
+    prompt: "Quand a lieu la fête de la musique du village ?"
+    options: ["Le 21 juin", "Le 1er juin", "Le 11 juin", "Le 21 juillet"]
+    answer: 0
+    evidence: "le vingt et un juin"
+    explanation_vi: "Ngày 21 tháng Sáu."
+
+  - id: ex-g-li-12
+    level: B1
+    split: exam
+    exam_form: G
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f1, text: "Salut Omar, c'est Mathilde. Mon train est bloqué à Tours et la réunion avec les Espagnols commence à quatorze heures. Est-ce que tu pourrais y aller à ma place ? Le rapport est prêt, il est dans le dossier partagé. Je t'en dois une !"}
+    prompt: "Qu'est-ce que Mathilde demande à son collègue ?"
+    options: ["De déplacer un rendez-vous", "De la remplacer à une réunion", "D'appeler un client", "De corriger un rapport"]
+    answer: 1
+    evidence: "Est-ce que tu pourrais y aller à ma place"
+    explanation_vi: "Cô nhờ đồng nghiệp họp thay."
+
+  - id: ex-g-li-13
+    level: B1
+    split: exam
+    exam_form: G
+    topic: transports
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour madame Simon, garage Renard. En changeant les pneus, nous avons vu qu'il faut aussi changer les freins, ce qui ajoute deux cents euros à la facture. Je ne fais rien sans votre accord, alors rappelez-moi avant midi."}
+    prompt: "Pourquoi le garage appelle-t-il madame Simon ?"
+    options: ["La réparation coûtera plus cher", "Le garage va fermer", "La voiture ne peut pas être réparée", "La voiture est prête"]
+    answer: 0
+    evidence: "il faut aussi changer les freins, ce qui ajoute deux cents euros"
+    explanation_vi: "Phải thay phanh, thêm 200 euro."
+
+  - id: ex-g-li-14
+    level: B1
+    split: exam
+    exam_form: G
+    topic: consommation
+    format: news
+    script:
+      - {voice: f2, text: "Tous les mardis matin, de neuf à dix heures, ce supermarché de Poitiers éteint la musique et baisse les lumières. La mesure a été pensée pour les personnes autistes, qui supportent mal le bruit. Résultat : beaucoup d'autres clients viennent maintenant à cette heure-là, pour faire leurs courses au calme."}
+    prompt: "Que va proposer ce supermarché ?"
+    options: ["Des produits sans emballage", "Une livraison gratuite", "Une heure sans musique ni lumière forte", "Une caisse réservée aux familles nombreuses"]
+    answer: 2
+    evidence: "éteint la musique et baisse les lumières"
+    explanation_vi: "Tắt nhạc, giảm đèn mỗi sáng thứ Ba."
+
+  - id: ex-g-li-15
+    level: B1
+    split: exam
+    exam_form: G
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Papa, tout le monde rentre à une heure du matin !"}
+      - {voice: m1, text: "Tu n'es pas tout le monde. D'habitude, c'est onze heures."}
+      - {voice: f1, text: "S'il te plaît, c'est la fin des examens..."}
+      - {voice: m1, text: "Minuit, d'accord, mais tu m'envoies un message en partant."}
+    prompt: "Qu'est-ce que le père accepte ?"
+    options: ["Que sa fille parte en voyage", "Que sa fille rentre plus tard", "Que sa fille prenne la voiture", "Que sa fille dorme chez une amie"]
+    answer: 1
+    evidence: "Minuit, d'accord, mais tu m'envoies un message en partant"
+    explanation_vi: "Bố cho về muộn đến nửa đêm."
+
+  - id: ex-g-li-16
+    level: B1
+    split: exam
+    exam_form: G
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je dois refaire mes papiers sur internet, je n'y comprends rien !"}
+      - {voice: f2, text: "Va à la bibliothèque le jeudi : une jeune femme t'aide à remplir tout sur l'ordinateur. Elle est patiente, et c'est gratuit. J'y suis allée trois fois."}
+    prompt: "Quel service la femme trouve-t-elle très utile ?"
+    options: ["Le transport vers la mairie", "La garde des enfants", "La traduction gratuite", "L'aide pour les démarches en ligne"]
+    answer: 3
+    evidence: "une jeune femme t'aide à remplir tout sur l'ordinateur"
+    explanation_vi: "Có người giúp điền hồ sơ trên máy."
+
+  - id: ex-g-li-17
+    level: B1
+    split: exam
+    exam_form: G
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu t'habitues à la vie française, Mei ?"}
+      - {voice: f1, text: "Oui ! Le fromage, j'adore. Mais dimanche, chez les parents de Paul... deux heures et demie pour un déjeuner de dimanche ! Chez moi, en vingt minutes, c'est fini."}
+    prompt: "Qu'est-ce qui étonne la femme en France ?"
+    options: ["Le temps passé à table", "Le prix des restaurants", "Le nombre de fromages", "L'heure du dîner"]
+    answer: 0
+    evidence: "deux heures et demie pour un déjeuner de dimanche"
+    explanation_vi: "Ăn trưa kéo dài hai tiếng rưỡi."
+
+  - id: ex-g-li-18
+    level: B1
+    split: exam
+    exam_form: G
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Pas d'argent pour partir cet été... On va passer deux semaines devant la télé."}
+      - {voice: m1, text: "Ou alors, on fait les touristes chez nous ! On n'est jamais montés à la cathédrale, tu te rends compte ?"}
+      - {voice: f1, text: "Et le bateau sur la rivière ! D'accord."}
+    prompt: "Que vont-ils faire pendant leurs vacances ?"
+    options: ["Repeindre la maison", "Visiter leur propre ville", "Partir à la campagne", "Travailler"]
+    answer: 1
+    evidence: "on fait les touristes chez nous"
+    explanation_vi: "Làm khách du lịch ngay tại thành phố mình."
+
+  - id: ex-g-li-19
+    level: B1
+    split: exam
+    exam_form: G
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m1, text: "Encore une grève à l'hôpital ! Ma consultation est annulée."}
+      - {voice: f1, text: "Moi, je les soutiens. Quand mon père y était, il y avait une seule infirmière pour trente malades, la nuit. Elle courait partout, la pauvre. Ta consultation peut attendre."}
+    prompt: "Pourquoi la femme soutient-elle la grève ?"
+    options: ["Elle déteste le directeur", "Les infirmières sont trop peu nombreuses", "Les infirmières veulent des vacances", "Son mari fait grève"]
+    answer: 1
+    evidence: "une seule infirmière pour trente malades"
+    explanation_vi: "Một y tá cho 30 bệnh nhân."
+
+  - id: ex-g-li-20
+    level: B2
+    split: exam
+    exam_form: G
+    topic: travail
+    format: news
+    script:
+      - {voice: f2, text: "Il y a quatre ans, l'imprimerie Solier devait disparaître. Faute de repreneur, les soixante ouvriers ont racheté leur entreprise, en y plaçant leurs indemnités de licenciement. Ils élisent aujourd'hui leur directrice et votent les salaires. L'activité reste fragile, reconnaissent-ils, mais le carnet de commandes est plein jusqu'à l'été."}
+    prompt: "Qu'est-ce qui distingue cette usine ?"
+    options: ["Elle vient de fermer", "Elle emploie surtout des robots", "Elle fonctionne sans électricité", "Les ouvriers la dirigent eux-mêmes"]
+    answer: 3
+    evidence: "les soixante ouvriers ont racheté leur entreprise"
+    explanation_vi: "60 công nhân mua lại nhà máy."
+
+  - id: ex-g-li-21
+    level: B2
+    split: exam
+    exam_form: G
+    topic: environnement
+    format: announcement
+    script:
+      - {voice: f1, text: "Communiqué de la préfecture. À la suite des pluies de la nuit, et par précaution, l'eau du robinet ne doit être ni bue ni utilisée pour la cuisine dans les communes de Lary et de Montbel. La douche reste possible. Des bouteilles seront distribuées dans les mairies à partir de quatorze heures. Un nouveau message vous sera adressé demain."}
+    prompt: "Que demande la préfecture aux habitants ?"
+    options: ["De ne pas utiliser l'eau du robinet pour boire", "D'évacuer leur maison", "De couper l'électricité avant de quitter la maison", "De rester chez eux"]
+    answer: 0
+    evidence: "l'eau du robinet ne doit être ni bue ni utilisée pour la cuisine"
+    explanation_vi: "Không uống, không nấu ăn bằng nước máy."
+
+  - id: ex-g-li-22
+    level: B2
+    split: exam
+    exam_form: G
+    topic: consommation
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour madame Hoarau, service sécurité de votre banque. Nous avons bloqué, à titre préventif, un achat de huit cents euros effectué cette nuit depuis l'étranger. S'il vient de vous, confirmez-le dans votre application. Je vous rappelle que nous ne demandons jamais votre code par téléphone ; en cas de doute, appelez le numéro inscrit au dos de votre carte."}
+    prompt: "Pourquoi la banque contacte-t-elle la cliente ?"
+    options: ["Son compte est vide", "Elle a gagné un prix", "Sa nouvelle carte est prête au guichet", "Un paiement lui semble suspect"]
+    answer: 3
+    evidence: "un achat de huit cents euros effectué cette nuit depuis l'étranger"
+    explanation_vi: "Ngân hàng nghi ngờ một khoản thanh toán lạ."
+
+  - id: ex-g-li-23
+    level: B2
+    split: exam
+    exam_form: G
+    topic: relations
+    format: news
+    script:
+      - {voice: f1, text: "Chaque matin, à dix heures, les tout-petits de la crèche traversent le couloir et viennent chanter avec les résidents. Réunir les deux établissements sous le même toit devait, au départ, réduire les frais. L'effet sur le moral a surpris tout le monde : les pensionnaires prennent moins de somnifères, et les enfants, eux, ont adopté des grands-parents."}
+    prompt: "Quelle est l'originalité de cette maison pour personnes âgées ?"
+    options: ["Elle est gérée par des étudiants", "Elle se trouve sur un bateau", "Elle partage ses locaux avec une crèche", "Elle accepte les animaux"]
+    answer: 2
+    evidence: "les tout-petits de la crèche traversent le couloir"
+    explanation_vi: "Nhà dưỡng lão chung với nhà trẻ."
+
+  - id: ex-g-li-24
+    level: B2
+    split: exam
+    exam_form: G
+    topic: sciences
+    format: news
+    script:
+      - {voice: m1, text: "Vos tomates se plaignent, et vous ne les entendez pas. À l'aide de micros très sensibles, une équipe a découvert qu'un plant de tomate qui manque d'eau produit une trentaine de « clics » par heure, contre un seul en temps normal. Trop aigus pour nous, ces sons pourraient servir à arroser les cultures au bon moment."}
+    prompt: "Qu'ont montré les chercheurs à propos des plantes ?"
+    options: ["Elles aiment la musique", "Elles dorment la nuit", "Elles émettent des sons quand elles ont soif", "Elles reconnaissent leur propriétaire"]
+    answer: 2
+    evidence: "un plant de tomate qui manque d'eau produit une trentaine de « clics » par heure"
+    explanation_vi: "Cây cà chua thiếu nước phát ra tiếng lách cách."
+
+  - id: ex-g-li-25
+    level: B2
+    split: exam
+    exam_form: G
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Deux euros la salade ! Au supermarché, c'est moitié prix, et franchement, c'est la même."}
+      - {voice: m2, text: "La même, oui. Mais mardi, le maraîcher a remarqué que je boitais, et il a gardé mon panier pendant que j'allais chez le médecin. Tu as déjà vu une caisse automatique faire ça ?"}
+    prompt: "Pourquoi l'homme achète-t-il ses légumes plus cher au marché ?"
+    options: ["Il veut aider un parent", "Ils sont plus frais", "Il n'y a pas de supermarché", "Il y trouve des échanges humains"]
+    answer: 3
+    evidence: "le maraîcher a remarqué que je boitais"
+    explanation_vi: "Người bán quan tâm hỏi han."
+
+  - id: ex-g-li-26
+    level: C1
+    split: exam
+    exam_form: G
+    topic: travail
+    format: news
+    script:
+      - {voice: f1, text: "Panacée pour les uns, caprice pour les autres, la semaine de quatre jours méritait mieux que des slogans. Le rapport remis hier compare une centaine d'entreprises et renvoie dos à dos enthousiastes et détracteurs : comprimer cinq jours en quatre épuise, réduire réellement la charge soulage. Sous une même étiquette, constatent les auteurs, coexistent deux réformes que tout oppose."}
+    prompt: "Quelle est la conclusion du rapport sur la semaine de quatre jours ?"
+    options: ["Elle améliore partout la santé", "Ses effets dépendent de la manière de l'appliquer", "Elle fait chuter la production", "Elle est rejetée par la majorité des salariés interrogés"]
+    answer: 1
+    evidence: "comprimer cinq jours en quatre épuise, réduire réellement la charge soulage"
+    explanation_vi: "Dồn việc thì mệt, giảm việc thật mới tốt."
+
+  - id: ex-g-li-27
+    level: C1
+    split: exam
+    exam_form: G
+    topic: santé
+    format: news
+    script:
+      - {voice: m1, text: "On croyait le mensonge indispensable à l'effet placebo. Une équipe américaine a pris le contre-pied : bien qu'avertis que les gélules ne contenaient que du sucre, les patients souffrant de maux de dos ont vu leur douleur baisser d'un tiers. Le rituel, l'attention, l'attente joueraient donc un rôle propre. De là à prescrire du sucre, il y a un pas que les auteurs, prudents, se gardent de franchir."}
+    prompt: "Quel résultat l'étude sur les placebos met-elle en évidence ?"
+    options: ["Ils agissent même lorsqu'on sait ce que c'est", "Ils sont plus efficaces que les vrais médicaments", "Ils n'ont aucun effet", "Ils sont dangereux"]
+    answer: 0
+    evidence: "bien qu'avertis que les gélules ne contenaient que du sucre"
+    explanation_vi: "Dù biết là giả dược, bệnh nhân vẫn đỡ."
+
+  - id: ex-g-li-28
+    level: C1
+    split: exam
+    exam_form: G
+    topic: sciences
+    format: interview
+    script:
+      - {voice: f1, text: "« La science a prouvé que... » : vous tressaillez chaque fois."}
+      - {voice: m2, text: "Un petit tic, pardon ! Comprenez-moi bien, il y a des résultats sur lesquels je parierais ma maison, et la Terre ne redeviendra pas plate. Mais la formule suggère un coffre qu'on referme. Or nous passons nos journées à chercher en quoi nous avons tort. C'est ce qui nous distingue des charlatans : eux n'ont jamais changé d'avis."}
+    prompt: "Que pense le physicien de la formule « la science a prouvé » ?"
+    options: ["Elle fait oublier que le savoir reste révisable", "Elle est toujours exacte", "Elle devrait être utilisée davantage dans les écoles", "Elle déplaît au public"]
+    answer: 0
+    evidence: "nous passons nos journées à chercher en quoi nous avons tort"
+    explanation_vi: "Khoa học luôn tìm chỗ mình sai."
+
+  - id: ex-g-li-29
+    level: C1
+    split: exam
+    exam_form: G
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: m2, text: "Pas de panique, ils ont mis en place une ligne d'urgence pour les locataires."}
+      - {voice: f2, text: "Je l'ai sous les yeux : une urgence du mardi au jeudi, de neuf heures à midi. J'ai prié la fuite de bien vouloir patienter jusqu'à demain. Elle y met de la mauvaise volonté."}
+    prompt: "Pourquoi la femme ironise-t-elle sur le numéro d'urgence ?"
+    options: ["Il a changé", "Il n'est joignable qu'aux heures de bureau", "Il est beaucoup trop long pour être retenu", "Il est payant"]
+    answer: 1
+    evidence: "une urgence du mardi au jeudi, de neuf heures à midi"
+    explanation_vi: "Số khẩn cấp chỉ nghe máy vài buổi sáng."

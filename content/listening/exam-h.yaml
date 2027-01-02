@@ -1,0 +1,434 @@
+# Held-out mock exam, form H. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-h-li-01
+    level: A1
+    split: exam
+    exam_form: H
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu vas au magasin ?"}
+      - {voice: f2, text: "Oui, on n'a plus de lait. Il y a du pain et du sucre."}
+    prompt: "Qu'est-ce qu'il n'y a plus ?"
+    options: ["Du pain", "Du sucre", "Du lait", "De l'eau"]
+    answer: 2
+    evidence: "on n'a plus de lait"
+    explanation_vi: "Nhà hết sữa."
+
+  - id: ex-h-li-02
+    level: A1
+    split: exam
+    exam_form: H
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Vous aimez les chaises, madame ?"}
+      - {voice: f1, text: "Non. Je vais prendre cette table, elle est belle."}
+    prompt: "Qu'est-ce que la femme achète ?"
+    options: ["Un lit", "Une lampe", "Une chaise", "Une table"]
+    answer: 3
+    evidence: "Je vais prendre cette table"
+    explanation_vi: "Chị mua cái bàn."
+
+  - id: ex-h-li-03
+    level: A1
+    split: exam
+    exam_form: H
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Prenez ces comprimés, deux par jour : un le matin et un le soir."}
+      - {voice: f2, text: "D'accord, merci."}
+    prompt: "Combien de comprimés par jour ?"
+    options: ["Deux", "Six", "Trois", "Un"]
+    answer: 0
+    evidence: "deux par jour"
+    explanation_vi: "Uống hai viên mỗi ngày."
+
+  - id: ex-h-li-04
+    level: A1
+    split: exam
+    exam_form: H
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Ça fait trente euros. En espèces ?"}
+      - {voice: f1, text: "Par carte, s'il vous plaît."}
+    prompt: "Comment la femme paie-t-elle ?"
+    options: ["Avec son téléphone", "En espèces", "Par carte", "Par chèque"]
+    answer: 2
+    evidence: "Par carte, s'il vous plaît"
+    explanation_vi: "Chị trả bằng thẻ."
+
+  - id: ex-h-li-05
+    level: A2
+    split: exam
+    exam_form: H
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, cette visite ?"}
+      - {voice: m1, text: "La cuisine est vieille et il n'y a pas d'ascenseur, mais il y a du soleil partout. J'adore !"}
+    prompt: "Qu'est-ce qui plaît à l'homme dans cet appartement ?"
+    options: ["L'ascenseur", "La lumière", "Le prix", "La cuisine"]
+    answer: 1
+    evidence: "il y a du soleil partout"
+    explanation_vi: "Anh thích vì nắng khắp nhà."
+
+  - id: ex-h-li-06
+    level: A2
+    split: exam
+    exam_form: H
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, ce nouveau travail ?"}
+      - {voice: f2, text: "J'apprends beaucoup, mais le soir, je suis morte de fatigue !"}
+    prompt: "Qu'est-ce que la femme pense de son nouveau travail ?"
+    options: ["Il est bien payé", "Il est trop loin", "Il est intéressant mais fatigant", "Il est facile mais ennuyeux"]
+    answer: 2
+    evidence: "J'apprends beaucoup, mais le soir, je suis morte de fatigue"
+    explanation_vi: "Thú vị nhưng mệt."
+
+  - id: ex-h-li-07
+    level: A2
+    split: exam
+    exam_form: H
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu parles très bien italien ! Ton mari est italien ?"}
+      - {voice: f1, text: "Non, il est belge. J'ai travaillé deux ans à Rome, avant de le connaître."}
+    prompt: "Où la femme a-t-elle appris l'italien ?"
+    options: ["Avec des cours en ligne", "En travaillant en Italie", "À l'école", "Sur internet"]
+    answer: 1
+    evidence: "J'ai travaillé deux ans à Rome"
+    explanation_vi: "Chị học nhờ làm việc ở Roma."
+
+  - id: ex-h-li-08
+    level: A2
+    split: exam
+    exam_form: H
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Des fleurs pour maman ?"}
+      - {voice: m2, text: "Encore ! Et le parfum, elle en a déjà trois."}
+      - {voice: f2, text: "Alors on lui prend le livre de cuisine."}
+    prompt: "Quel cadeau choisissent-ils ?"
+    options: ["Des fleurs", "Du parfum", "Un sac", "Un livre"]
+    answer: 3
+    evidence: "on lui prend le livre de cuisine"
+    explanation_vi: "Họ chọn sách nấu ăn."
+
+  - id: ex-h-li-09
+    level: A2
+    split: exam
+    exam_form: H
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f2, text: "Excusez-moi, comment je vais au théâtre ?"}
+      - {voice: m1, text: "Vous passez le pont, et c'est la deuxième rue à droite."}
+    prompt: "Que demande la femme ?"
+    options: ["Son chemin", "L'heure", "De l'aide pour sa valise", "De la monnaie"]
+    answer: 0
+    evidence: "comment je vais au théâtre"
+    explanation_vi: "Chị hỏi đường đến nhà hát."
+
+  - id: ex-h-li-10
+    level: A2
+    split: exam
+    exam_form: H
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, ma soupe ?"}
+      - {voice: m2, text: "Très bonne ! Elle manque un peu de sel, c'est tout."}
+    prompt: "Que manque-t-il dans la soupe ?"
+    options: ["De l'eau", "Du poivre", "Du sel", "Des légumes"]
+    answer: 2
+    evidence: "Elle manque un peu de sel"
+    explanation_vi: "Súp thiếu muối."
+
+  - id: ex-h-li-11
+    level: A2
+    split: exam
+    exam_form: H
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Vous avez cours tous les jours ?"}
+      - {voice: f1, text: "Non, le lundi, le mercredi et le vendredi : trois fois deux heures."}
+    prompt: "Combien d'heures de français ont-ils par semaine ?"
+    options: ["Quatre", "Deux", "Dix", "Six"]
+    answer: 3
+    evidence: "trois fois deux heures"
+    explanation_vi: "Ba buổi, mỗi buổi hai giờ: sáu giờ."
+
+  - id: ex-h-li-12
+    level: B1
+    split: exam
+    exam_form: H
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "De la publicité à l'aide à domicile, quel changement ! On t'a licenciée ?"}
+      - {voice: f2, text: "Non, et je gagne beaucoup moins. Mais j'avais l'impression que mon travail ne servait à personne. Maintenant, quand je rentre le soir, je sais ce que j'ai fait."}
+    prompt: "Pourquoi la femme a-t-elle changé de métier ?"
+    options: ["Elle voulait être plus utile", "Elle avait perdu son emploi", "Elle voulait gagner plus", "Elle avait des problèmes de santé"]
+    answer: 0
+    evidence: "j'avais l'impression que mon travail ne servait à personne"
+    explanation_vi: "Chị thấy việc cũ chẳng giúp được ai."
+
+  - id: ex-h-li-13
+    level: B1
+    split: exam
+    exam_form: H
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu arrêtes la fac ? Mais tu avais d'excellentes notes !"}
+      - {voice: f1, text: "J'arrête un an seulement. En fait, je ne sais plus si je veux être avocate. Je vais travailler, rencontrer des gens, et je déciderai après."}
+    prompt: "Pourquoi Camille fait-elle une pause dans ses études ?"
+    options: ["Parce qu'elle est malade", "Parce qu'elle a échoué", "Pour réfléchir à son avenir", "Pour voyager avec des amis"]
+    answer: 2
+    evidence: "je ne sais plus si je veux être avocate"
+    explanation_vi: "Cô không chắc còn muốn làm luật sư."
+
+  - id: ex-h-li-14
+    level: B1
+    split: exam
+    exam_form: H
+    topic: consommation
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour madame Perrin, magasin Décor et Maison. Votre paiement est bien arrivé, mais nous n'avons plus ce canapé en vert, et il ne sera plus fabriqué. Il nous reste le gris et le bleu. Dites-nous ce que vous préférez, sinon nous vous rembourserons."}
+    prompt: "Quel est le problème avec la commande ?"
+    options: ["La couleur choisie n'existe plus", "Le paiement a été refusé", "L'adresse est fausse", "Le livreur s'est perdu"]
+    answer: 0
+    evidence: "nous n'avons plus ce canapé en vert"
+    explanation_vi: "Hết ghế sofa màu xanh lá."
+
+  - id: ex-h-li-15
+    level: B1
+    split: exam
+    exam_form: H
+    topic: relations
+    format: news
+    script:
+      - {voice: f1, text: "Il est jaune, il est au milieu de la cour, et il change les récréations. Dans cette école de Metz, un enfant qui n'a personne avec qui jouer vient s'y asseoir. Les autres connaissent la règle : il faut aller le chercher. Il reste rarement seul plus d'une minute."}
+    prompt: "Quel est le but du « banc des amis » dans cette école ?"
+    options: ["Permettre aux parents d'attendre", "Faire lire les élèves", "Punir les élèves agités", "Aider les enfants qui sont seuls"]
+    answer: 3
+    evidence: "un enfant qui n'a personne avec qui jouer vient s'y asseoir"
+    explanation_vi: "Trẻ không có bạn chơi ngồi đó để được rủ."
+
+  - id: ex-h-li-16
+    level: B1
+    split: exam
+    exam_form: H
+    topic: société
+    format: interview
+    script:
+      - {voice: f1, text: "Vous avez vingt ans et vous passez vos mercredis avec des enfants du quartier. C'est bon pour le CV !"}
+      - {voice: m1, text: "Je n'y avais même pas pensé. Quand j'avais douze ans, c'est ici qu'on m'aidait à faire mes devoirs. Sans ça, je n'aurais pas eu mon bac. C'est mon tour, c'est tout."}
+    prompt: "Pourquoi le jeune homme est-il devenu bénévole ?"
+    options: ["Il avait lui-même reçu de l'aide", "Il s'ennuyait", "Un ami l'a emmené", "Il voulait enrichir son CV"]
+    answer: 0
+    evidence: "Quand j'avais douze ans, c'est ici qu'on m'aidait à faire mes devoirs"
+    explanation_vi: "Ngày nhỏ cậu từng được giúp ở đây."
+
+  - id: ex-h-li-17
+    level: B1
+    split: exam
+    exam_form: H
+    topic: alimentation
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour madame Costa, c'est Éric, le traiteur. Pour votre fête du dix, le menu est noté et j'ai l'adresse, il me faudrait juste le nombre d'invités, à une ou deux personnes près. J'achète les produits jeudi, alors dites-le-moi mercredi soir au plus tard."}
+    prompt: "Que demande le traiteur à la cliente ?"
+    options: ["Le choix du dessert", "Un paiement immédiat", "L'adresse de la salle", "Le nombre exact d'invités"]
+    answer: 3
+    evidence: "il me faudrait juste le nombre d'invités"
+    explanation_vi: "Cần biết số khách."
+
+  - id: ex-h-li-18
+    level: B1
+    split: exam
+    exam_form: H
+    topic: consommation
+    format: interview
+    script:
+      - {voice: m1, text: "Comment résister à la tentation d'acheter ?"}
+      - {voice: f1, text: "Ma règle tient en trois mots : attendez trois jours. Vous voyez une veste, vous la voulez ? Notez-la, et rentrez chez vous. Neuf fois sur dix, le troisième jour, vous avez oublié la couleur. La dixième fois, achetez-la, vous en avez vraiment envie !"}
+    prompt: "Quel conseil donne l'invitée pour dépenser moins ?"
+    options: ["Acheter en grande quantité", "Attendre avant d'acheter", "Faire les soldes", "Payer par carte"]
+    answer: 1
+    evidence: "attendez trois jours"
+    explanation_vi: "Chờ ba ngày trước khi mua."
+
+  - id: ex-h-li-19
+    level: B1
+    split: exam
+    exam_form: H
+    topic: société
+    format: interview
+    script:
+      - {voice: f2, text: "Le lundi, votre salon est fermé, et pourtant il est plein !"}
+      - {voice: m1, text: "Ce jour-là, je coiffe ceux qui cherchent du travail. Quand on a un entretien d'embauche, on a besoin de se sentir bien, et vingt euros, c'est parfois trop. Il y en a un, l'an dernier, qui est revenu avec des chocolats : il avait eu le poste."}
+    prompt: "Pourquoi le coiffeur coupe-t-il les cheveux gratuitement le lundi ?"
+    options: ["Pour former des apprentis", "Pour aider des gens à trouver du travail", "Pour remercier les voisins de leur fidélité", "Pour attirer des clients"]
+    answer: 1
+    evidence: "Quand on a un entretien d'embauche, on a besoin de se sentir bien"
+    explanation_vi: "Giúp người đi phỏng vấn tự tin."
+
+  - id: ex-h-li-20
+    level: B2
+    split: exam
+    exam_form: H
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "On reproche aux jeunes salariés d'être infidèles. Vous n'êtes pas d'accord ?"}
+      - {voice: m1, text: "Je leur donne plutôt raison de compter. J'ai comparé les augmentations : en restant, on gagne deux pour cent ; en partant, quinze. On appelle cela de l'impatience, moi j'y vois de l'arithmétique. Si les entreprises tiennent à la fidélité, qu'elles la paient."}
+    prompt: "Selon le sociologue, pourquoi les jeunes changent-ils souvent d'emploi ?"
+    options: ["Ils manquent de persévérance", "Ils s'ennuient vite", "C'est leur seule façon d'obtenir mieux", "Ils ne trouvent pas de contrats stables"]
+    answer: 2
+    evidence: "en restant, on gagne deux pour cent ; en partant, quinze"
+    explanation_vi: "Nhảy việc mới tăng lương đáng kể."
+
+  - id: ex-h-li-21
+    level: B2
+    split: exam
+    exam_form: H
+    topic: médias
+    format: interview
+    script:
+      - {voice: f2, text: "Beaucoup de journaux ont fermé leurs commentaires. Pas vous."}
+      - {voice: m2, text: "Nous avons failli ! C'était un défilé d'insultes. Puis nous avons tenté une expérience : un journaliste, une heure par jour, répond aux lecteurs, avec son nom. Ça coûte du temps, mais depuis que nous répondons, le ton a changé. On n'insulte pas aussi facilement quelqu'un qui vous dit bonjour."}
+    prompt: "Que pense le rédacteur en chef des commentaires en ligne ?"
+    options: ["Il faut les supprimer", "Ils ne sont lus par personne", "Ils sont toujours intelligents", "Ils demandent une vraie présence"]
+    answer: 3
+    evidence: "depuis que nous répondons, le ton a changé"
+    explanation_vi: "Khi tòa soạn trả lời, giọng điệu văn minh hơn."
+
+  - id: ex-h-li-22
+    level: B2
+    split: exam
+    exam_form: H
+    topic: consommation
+    format: interview
+    script:
+      - {voice: m1, text: "Louer des jouets ! Les enfants acceptent de les rendre ?"}
+      - {voice: f2, text: "Mieux que les parents ! Nous avons mesuré qu'un jouet passionne un enfant pendant cinq semaines en moyenne. Après, il dort dans un coffre. Chez nous, il repart, on le nettoie, on le répare. Chaque enfant peut en garder un par an, et ce n'est jamais le plus cher."}
+    prompt: "Pourquoi la créatrice de jouets a-t-elle choisi la location ?"
+    options: ["Les jouets sont fragiles", "Les enfants se lassent vite", "La vente était interdite", "Les parents sont pauvres"]
+    answer: 1
+    evidence: "un jouet passionne un enfant pendant cinq semaines en moyenne"
+    explanation_vi: "Trẻ chán đồ chơi sau khoảng năm tuần."
+
+  - id: ex-h-li-23
+    level: B2
+    split: exam
+    exam_form: H
+    topic: relations
+    format: interview
+    script:
+      - {voice: m2, text: "Un message arrive en une seconde. Pourquoi s'imposer le papier, le timbre ?"}
+      - {voice: f2, text: "Pour la lenteur, justement. J'envoie des messages comme tout le monde, pour dire que j'ai du retard. Mais entre ma lettre et la réponse, dix jours passent, et je pense à la personne. Elle aussi, j'espère ! On s'écrit encore après avoir posté."}
+    prompt: "Pourquoi la romancière écrit-elle encore des lettres ?"
+    options: ["Elles obligent à attendre", "Elle n'a pas d'ordinateur", "Elle veut les publier", "Son écriture est belle"]
+    answer: 0
+    evidence: "entre ma lettre et la réponse, dix jours passent, et je pense à la personne"
+    explanation_vi: "Sự chờ đợi khiến bà nghĩ về người kia."
+
+  - id: ex-h-li-24
+    level: B2
+    split: exam
+    exam_form: H
+    topic: sciences
+    format: dialogue
+    script:
+      - {voice: m2, text: "« Le chocolat rend plus intelligent » : enfin une bonne nouvelle !"}
+      - {voice: f1, text: "Tu es allé jusqu'au bout ? J'ai cherché l'étude : onze étudiants, tous du même cours, et l'un d'eux n'a pas fini le test. Avec ça, je te prouve aussi que les chaussettes rouges donnent de la mémoire."}
+    prompt: "Pourquoi la femme ne croit-elle pas à l'article sur la mémoire ?"
+    options: ["Le titre de l'article est beaucoup trop long", "L'auteur est inconnu", "L'étude porte sur trop peu de personnes", "Il est trop ancien"]
+    answer: 2
+    evidence: "onze étudiants, tous du même cours"
+    explanation_vi: "Nghiên cứu chỉ có 11 sinh viên."
+
+  - id: ex-h-li-25
+    level: B2
+    split: exam
+    exam_form: H
+    topic: ville
+    format: interview
+    script:
+      - {voice: f2, text: "Trois cents panneaux supprimés, et six cent mille euros de recettes en moins chaque année. Vous êtes fou ?"}
+      - {voice: m1, text: "On me l'a dit plus poliment ! L'argent, nous l'avons trouvé ailleurs, en réduisant le journal municipal. Et maintenant, levez la tête : on redécouvre des façades que personne n'avait vues depuis cinquante ans. Les gens nous remercient sans savoir pourquoi ils se sentent mieux."}
+    prompt: "Pourquoi le maire a-t-il fait enlever les panneaux publicitaires ?"
+    options: ["Parce qu'ils étaient dangereux", "Pour gagner de l'argent", "Pour rendre la ville plus belle", "Parce que la loi l'exigeait"]
+    answer: 2
+    evidence: "on redécouvre des façades que personne n'avait vues depuis cinquante ans"
+    explanation_vi: "Gỡ biển để thấy lại vẻ đẹp nhà cửa."
+
+  - id: ex-h-li-26
+    level: C1
+    split: exam
+    exam_form: H
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "Un comité qui vous suit comme un seul homme, c'est le rêve de tout patron."}
+      - {voice: f1, text: "C'était le mien, jusqu'à ce qu'une décision votée sans une objection nous coûte deux ans. J'ai découvert ensuite que quatre personnes avaient des doutes, et s'étaient tues, chacune se croyant seule. Depuis, quand tout le monde opine en moins de dix minutes, je renvoie la réunion au lendemain. Le silence n'est pas un accord, c'est parfois de la politesse."}
+    prompt: "Pourquoi la dirigeante se méfie-t-elle de l'unanimité ?"
+    options: ["Elle peut dissimuler des réserves", "Elle affaiblit son autorité", "Elle est impossible à obtenir", "Elle retarde les décisions"]
+    answer: 0
+    evidence: "quand tout le monde opine en moins de dix minutes, je renvoie la réunion au lendemain"
+    explanation_vi: "Đồng thuận quá nhanh là dấu hiệu có điều chưa nói."
+
+  - id: ex-h-li-27
+    level: C1
+    split: exam
+    exam_form: H
+    topic: santé
+    format: interview
+    script:
+      - {voice: f1, text: "Chaque soir, on vous applaudissait aux fenêtres. Quel souvenir en gardez-vous ?"}
+      - {voice: m1, text: "Un souvenir ému, je vous assure, ma rue entière s'y mettait, et il y avait une petite fille avec une casserole. Je n'en veux donc pas aux balcons. Mais ensuite, lorsque nous avons parlé d'effectifs et de salaires, on nous a remerciés derechef. Que voulez-vous, on ne règle pas un loyer avec des bravos."}
+    prompt: "Que pense l'infirmier des applaudissements reçus pendant l'épidémie ?"
+    options: ["Ils étaient organisés par l'État", "Ils n'ont pas été suivis de mesures", "Ils étaient déplacés", "Ils l'ont laissé indifférent"]
+    answer: 1
+    evidence: "on ne règle pas un loyer avec des bravos"
+    explanation_vi: "Tiếng vỗ tay không trả được tiền nhà."
+
+  - id: ex-h-li-28
+    level: C1
+    split: exam
+    exam_form: H
+    topic: sciences
+    format: dialogue
+    script:
+      - {voice: m2, text: "Il l'a affirmé au journal de vingt heures : d'ici dix ans, on soignera cette maladie."}
+      - {voice: f1, text: "J'aimerais de tout cœur le croire. Mais j'ai une bonne mémoire, c'est mon drame : « d'ici dix ans », il le disait déjà il y a dix ans. Entre-temps, il a obtenu deux laboratoires. Les malades, eux, tiennent un autre calendrier."}
+    prompt: "Que pense la femme de la prévision du chercheur ?"
+    options: ["Elle est mal traduite", "Elle est trop pessimiste pour les malades", "Elle est déjà démentie", "Elle est présentée avec trop d'assurance"]
+    answer: 3
+    evidence: "« d'ici dix ans », il le disait déjà il y a dix ans"
+    explanation_vi: "Mười năm trước ông ta cũng hứa y như vậy."
+
+  - id: ex-h-li-29
+    level: C1
+    split: exam
+    exam_form: H
+    topic: administration
+    format: news
+    script:
+      - {voice: f1, text: "Destinée aux foyers les plus modestes, la prime à la rénovation a rencontré un succès indéniable, et le ministère s'en félicite. L'audit rendu public ce matin refroidit l'enthousiasme. Sept bénéficiaires sur dix appartiennent aux classes moyennes supérieures. La raison tient en une ligne du règlement : pour prétendre à l'aide, il fallait avancer la totalité de la somme. On avait songé à tout, sauf à l'argent."}
+    prompt: "Quelle faille l'audit du dispositif d'aide a-t-il révélée ?"
+    options: ["Il a été détourné par des fraudeurs", "Il est inconnu des maires", "Il profite peu à ceux qu'il visait", "Il a coûté le double du budget"]
+    answer: 2
+    evidence: "pour prétendre à l'aide, il fallait avancer la totalité de la somme"
+    explanation_vi: "Phải ứng trước toàn bộ tiền nên người nghèo không tiếp cận được."

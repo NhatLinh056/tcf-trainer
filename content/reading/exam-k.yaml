@@ -1,0 +1,377 @@
+# Held-out mock exam, form K. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-k-re-01
+    level: A1
+    split: exam
+    exam_form: K
+    topic: transports
+    format: notice
+    title: "Gare de Tours"
+    text: |
+      Train pour Paris : voie 4.
+      Train pour Nantes : voie 7.
+    questions:
+      - id: ex-k-re-01-q1
+        prompt: "Sur quelle voie est le train pour Nantes ?"
+        options: ["Voie 11", "Voie 3", "Voie 7", "Voie 4"]
+        answer: 2
+        evidence: "Train pour Nantes : voie 7"
+        explanation_vi: "Tàu đi Nantes ở đường ray số 7."
+
+  - id: ex-k-re-02
+    level: A1
+    split: exam
+    exam_form: K
+    topic: transports
+    format: email
+    title: "Je suis en retard"
+    text: |
+      Léa,
+      Mon train a vingt minutes de retard. Attends-moi au café de la gare.
+      Tom
+    questions:
+      - id: ex-k-re-02-q1
+        prompt: "Où Léa doit-elle attendre ?"
+        options: ["Chez elle", "Dans le train", "Au café", "Au bureau"]
+        answer: 2
+        evidence: "Attends-moi au café de la gare"
+        explanation_vi: "Léa đợi ở quán cà phê nhà ga."
+
+  - id: ex-k-re-03
+    level: A1
+    split: exam
+    exam_form: K
+    topic: voyage
+    format: notice
+    title: "Camping du Pin"
+    text: |
+      Musique interdite après 22 heures.
+      Voitures : roulez doucement.
+    questions:
+      - id: ex-k-re-03-q1
+        prompt: "Que ne peut-on pas faire à 23 heures ?"
+        options: ["Dormir", "Boire de l'eau", "Écouter de la musique", "Lire sous la tente"]
+        answer: 2
+        evidence: "Musique interdite après 22 heures"
+        explanation_vi: "Sau 22 giờ cấm mở nhạc."
+
+  - id: ex-k-re-04
+    level: A1
+    split: exam
+    exam_form: K
+    topic: travail
+    format: ad
+    title: "Jardinier"
+    text: |
+      Je m'occupe de votre jardin : fleurs, arbres, herbe.
+      Libre tous les matins. Jean
+    questions:
+      - id: ex-k-re-04-q1
+        prompt: "Quel est le travail de Jean ?"
+        options: ["Médecin", "Cuisinier", "Chauffeur", "Jardinier"]
+        answer: 3
+        evidence: "Je m'occupe de votre jardin"
+        explanation_vi: "Jean làm vườn."
+
+  - id: ex-k-re-05
+    level: A2
+    split: exam
+    exam_form: K
+    topic: études
+    format: email
+    title: "Cours de français"
+    text: |
+      Chers étudiants,
+      La semaine prochaine, nous n'allons pas travailler en classe : nous allons au marché ! Chaque groupe aura 10 euros pour acheter de quoi préparer un plat. Vous devrez parler seulement français aux vendeurs. Ensuite, nous cuisinerons ensemble à l'école.
+      Rendez-vous mardi à 9 h devant la fontaine.
+      Agnès
+    questions:
+      - id: ex-k-re-05-q1
+        prompt: "Que feront les étudiants au marché ?"
+        options: ["Ils vendront des plats", "Ils mangeront au restaurant", "Ils prendront des photos", "Ils achèteront à manger"]
+        answer: 3
+        evidence: "acheter de quoi préparer un plat"
+        explanation_vi: "Mua nguyên liệu nấu ăn."
+      - id: ex-k-re-05-q2
+        prompt: "Quelle est la règle ?"
+        options: ["Il faut parler français", "Il faut rester seul", "Il faut arriver avant la professeure", "Il faut payer avec son argent"]
+        answer: 0
+        evidence: "parler seulement français aux vendeurs"
+        explanation_vi: "Chỉ nói tiếng Pháp."
+
+  - id: ex-k-re-06
+    level: A2
+    split: exam
+    exam_form: K
+    topic: consommation
+    format: notice
+    title: "Vide-grenier de l'école"
+    text: |
+      Vendez vos vieux jouets et vos livres ! Dimanche 18 mai dans la cour de l'école. Une table coûte 5 euros, et l'argent des tables paiera le voyage des CM2. Les vendeurs arrivent à 7 h, les acheteurs à 9 h. S'il pleut, nous serons dans le gymnase.
+    questions:
+      - id: ex-k-re-06-q1
+        prompt: "À quoi servira l'argent des tables ?"
+        options: ["À payer un voyage", "À acheter des jouets", "À acheter des livres", "À réparer le gymnase"]
+        answer: 0
+        evidence: "l'argent des tables paiera le voyage"
+        explanation_vi: "Trả cho chuyến đi của học sinh."
+      - id: ex-k-re-06-q2
+        prompt: "Que se passe-t-il s'il pleut ?"
+        options: ["La vente est annulée", "La vente a lieu à l'intérieur", "La vente commence plus tard", "Les tables sont gratuites"]
+        answer: 1
+        evidence: "S'il pleut, nous serons dans le gymnase"
+        explanation_vi: "Chuyển vào nhà thể thao."
+
+  - id: ex-k-re-07
+    level: A2
+    split: exam
+    exam_form: K
+    topic: relations
+    format: article
+    title: "Le banc de l'amitié"
+    text: |
+      Dans la cour de l'école Prévert, il y a un banc jaune. Un enfant seul peut s'y asseoir, et les autres savent qu'il cherche quelqu'un pour jouer. L'idée vient d'une élève de neuf ans, Maya, arrivée au milieu de l'année. « Personne n'y reste plus de deux minutes », assure la maîtresse.
+    questions:
+      - id: ex-k-re-07-q1
+        prompt: "Que signifie s'asseoir sur ce banc ?"
+        options: ["On attend l'arrivée de ses parents", "On veut jouer avec quelqu'un", "On est puni", "On est fatigué"]
+        answer: 1
+        evidence: "il cherche quelqu'un pour jouer"
+        explanation_vi: "Tìm bạn chơi."
+      - id: ex-k-re-07-q2
+        prompt: "Qui a eu l'idée ?"
+        options: ["La maîtresse", "La directrice", "Une élève", "Un parent"]
+        answer: 2
+        evidence: "L'idée vient d'une élève de neuf ans"
+        explanation_vi: "Một học sinh 9 tuổi."
+
+  - id: ex-k-re-08
+    level: B1
+    split: exam
+    exam_form: K
+    topic: loisirs
+    format: article
+    title: "Lire à voix haute"
+    text: |
+      Chaque jeudi, une dizaine d'adultes se réunissent dans une librairie de Bayonne pour se lire des histoires. Aucun n'est comédien. « On lit aux enfants, puis un jour on arrête, comme si le plaisir avait un âge limite », s'étonne Paulette, qui a lancé ces soirées après la mort de son mari. Il ne s'agit pas d'un club de lecture : on n'y donne pas son avis sur les livres. On écoute, c'est tout. Certains ferment les yeux, et il arrive qu'un participant s'endorme. Personne ne s'en vexe.
+    questions:
+      - id: ex-k-re-08-q1
+        prompt: "Que fait-on pendant ces soirées ?"
+        options: ["On écoute des textes lus par d'autres", "On joue une pièce", "On lit aux enfants", "On donne son avis sur un livre lu chez soi"]
+        answer: 0
+        evidence: "On écoute, c'est tout"
+        explanation_vi: "Chỉ nghe đọc."
+      - id: ex-k-re-08-q2
+        prompt: "Que regrette Paulette ?"
+        options: ["Que les gens s'endorment", "Que l'on cesse de lire à voix haute aux grands", "Que les livres soient chers et difficiles à trouver", "Que les enfants lisent peu"]
+        answer: 1
+        evidence: "comme si le plaisir avait un âge limite"
+        explanation_vi: "Như thể niềm vui có giới hạn tuổi."
+
+  - id: ex-k-re-09
+    level: B1
+    split: exam
+    exam_form: K
+    topic: voyage
+    format: article
+    title: "Le tour de France en stop"
+    text: |
+      Camille et Basile ont traversé la France sans dépenser un euro en transport. En six semaines, 143 conducteurs les ont pris dans leur voiture. « On nous avait dit que plus personne ne s'arrêtait. L'attente moyenne était de dix-huit minutes ! » Le profil des conducteurs les a surpris : beaucoup de femmes seules, et d'anciens auto-stoppeurs qui voulaient « rendre ce qu'on leur avait donné ». Ils préparent un livre où l'on n'entendra presque pas leur voix : ce seront les récits des conducteurs.
+    questions:
+      - id: ex-k-re-09-q1
+        prompt: "Qu'est-ce qui a étonné les voyageurs ?"
+        options: ["Les conducteurs parlaient peu", "Les voyages étaient chers", "Les femmes refusaient de s'arrêter", "Les gens s'arrêtaient facilement"]
+        answer: 3
+        evidence: "L'attente moyenne était de dix-huit minutes"
+        explanation_vi: "Chỉ chờ trung bình 18 phút."
+      - id: ex-k-re-09-q2
+        prompt: "De quoi parlera surtout leur livre ?"
+        options: ["De leurs impressions", "Des routes de France", "Du prix de l'essence", "De la vie des conducteurs"]
+        answer: 3
+        evidence: "ce seront les récits des conducteurs"
+        explanation_vi: "Chuyện của các tài xế."
+
+  - id: ex-k-re-10
+    level: B1
+    split: exam
+    exam_form: K
+    topic: environnement
+    format: email
+    title: "Compost de l'immeuble"
+    text: |
+      Chers voisins,
+      Le compost installé en mars fonctionne presque trop bien : nous avons déjà rempli deux bacs ! Malheureusement, quelqu'un y jette des sacs en plastique dits « biodégradables ». Ils ne se décomposent pas, ou seulement dans une usine. Merci de vider vos épluchures et de garder le sac. Pour fêter la première récolte, chacun pourra remplir un seau de terre samedi matin. Apportez vos pots, et pourquoi pas un café.
+      Le groupe Jardin
+    questions:
+      - id: ex-k-re-10-q1
+        prompt: "Quel est le problème signalé ?"
+        options: ["Des sacs sont jetés avec les déchets", "Les bacs ont été volés", "Les bacs sentent mauvais", "Personne n'utilise encore le compost"]
+        answer: 0
+        evidence: "quelqu'un y jette des sacs en plastique"
+        explanation_vi: "Có người vứt cả túi nhựa."
+      - id: ex-k-re-10-q2
+        prompt: "Que pourront faire les habitants samedi ?"
+        options: ["Visiter une usine", "Acheter des pots", "Prendre de la terre", "Installer un nouveau bac"]
+        answer: 2
+        evidence: "chacun pourra remplir un seau de terre"
+        explanation_vi: "Lấy một xô đất."
+
+  - id: ex-k-re-11
+    level: B1
+    split: exam
+    exam_form: K
+    topic: alimentation
+    format: email
+    title: "Annulation du banquet"
+    text: |
+      Chers amis du club,
+      Le traiteur vient de nous annoncer qu'il fermait définitivement. Plutôt que d'annuler la soirée du 20, je vous propose un repas où chacun apportera un plat salé ou sucré. Inscrivez-vous sur la liste jointe, pour que nous n'ayons pas vingt-cinq quiches comme en 2019 ! L'argent déjà versé vous sera rendu en chèque le soir même. Les boissons restent offertes par le club.
+      Monique
+    questions:
+      - id: ex-k-re-11-q1
+        prompt: "Pourquoi le programme change-t-il ?"
+        options: ["La salle est occupée", "Le traiteur cesse son activité", "Les quiches étaient mauvaises", "Il y a trop peu d'inscrits"]
+        answer: 1
+        evidence: "il fermait définitivement"
+        explanation_vi: "Người cung cấp tiệc đóng cửa hẳn."
+      - id: ex-k-re-11-q2
+        prompt: "À quoi sert la liste ?"
+        options: ["À compter les boissons", "À choisir la date", "À rembourser les membres", "À varier les plats"]
+        answer: 3
+        evidence: "pour que nous n'ayons pas vingt-cinq quiches"
+        explanation_vi: "Tránh trùng món."
+
+  - id: ex-k-re-12
+    level: B2
+    split: exam
+    exam_form: K
+    topic: consommation
+    format: article
+    title: "La date qui fait jeter"
+    text: |
+      « À consommer de préférence avant le... » : chaque année, cette formule envoie à la poubelle des tonnes de nourriture saine. Beaucoup la confondent avec la date limite, qui concerne, elle, les produits fragiles comme la viande. Un paquet de riz ou de biscuits reste bon des mois après la date indiquée ; il peut simplement perdre un peu de goût. Les industriels ont accepté d'ajouter la mention « souvent bon après ». Les associations s'en réjouissent, tout en notant que personne n'est pressé d'apprendre aux clients à acheter moins souvent.
+    questions:
+      - id: ex-k-re-12-q1
+        prompt: "Quelle confusion l'article dénonce-t-il ?"
+        options: ["Entre le goût et le prix", "Entre le riz et les biscuits", "Entre la viande et le poisson", "Entre deux sortes de dates"]
+        answer: 3
+        evidence: "Beaucoup la confondent avec la date limite"
+        explanation_vi: "Nhầm \"nên dùng trước\" với \"hạn dùng\"."
+
+  - id: ex-k-re-13
+    level: B2
+    split: exam
+    exam_form: K
+    topic: transports
+    format: article
+    title: "Le vélo cargo n'est pas un jouet"
+    text: |
+      On croyait les vélos cargos réservés à quelques parents militants. Ils livrent désormais des colis, des fleurs et même des machines à laver. Dans le centre de Strasbourg, une étude a comparé une camionnette et un vélo sur les mêmes tournées : le second a livré soixante pour cent de colis en plus par heure, faute d'avoir à se garer. L'avantage s'évanouit dès que l'on quitte le centre. Aussi les entreprises les plus avisées combinent-elles les deux, avec un entrepôt à la frontière. La difficulté n'est plus technique : c'est de trouver des entrepôts en ville.
+    questions:
+      - id: ex-k-re-13-q1
+        prompt: "Pourquoi le vélo est-il plus efficace au centre-ville ?"
+        options: ["Il ne perd pas de temps à se garer", "Il roule plus vite", "Il porte davantage de colis en une fois", "Il coûte moins cher"]
+        answer: 0
+        evidence: "faute d'avoir à se garer"
+        explanation_vi: "Không phải tìm chỗ đỗ."
+      - id: ex-k-re-13-q2
+        prompt: "Quel obstacle reste-t-il ?"
+        options: ["La formation des livreurs", "L'opposition des parents", "Le manque de locaux bien situés", "Le poids des colis"]
+        answer: 2
+        evidence: "c'est de trouver des entrepôts en ville"
+        explanation_vi: "Thiếu kho trong thành phố."
+
+  - id: ex-k-re-14
+    level: B2
+    split: exam
+    exam_form: K
+    topic: travail
+    format: article
+    title: "Le droit à l'ennui professionnel"
+    text: |
+      On parle beaucoup de ceux que le travail épuise, moins de ceux qu'il vide. Pierre Lannes a passé six ans dans un bureau où il n'avait, dit-il, « rien à faire, mais interdiction de le montrer ». Il remplissait des tableaux que personne ne lisait. L'entourage l'enviait. Lui a fini par consulter un médecin. Se plaindre de ne pas travailler assez paraît indécent, ce qui explique que l'on en sache si peu. Les rares études estiment qu'un salarié sur six est concerné. Payé à ne rien faire, conclut-il, on finit par croire qu'on ne vaut rien.
+    questions:
+      - id: ex-k-re-14-q1
+        prompt: "De quoi souffrait Pierre Lannes ?"
+        options: ["D'un conflit avec son chef", "D'un salaire trop bas", "De l'inutilité de son travail", "D'un excès de travail"]
+        answer: 2
+        evidence: "Il remplissait des tableaux que personne ne lisait"
+        explanation_vi: "Công việc vô ích."
+      - id: ex-k-re-14-q2
+        prompt: "Pourquoi ce problème est-il mal connu ?"
+        options: ["Les entreprises le cachent", "On n'ose pas s'en plaindre", "Les médecins le nient", "Il est très rare"]
+        answer: 1
+        evidence: "Se plaindre de ne pas travailler assez paraît indécent"
+        explanation_vi: "Than phiền bị coi là khó coi."
+
+  - id: ex-k-re-15
+    level: B2
+    split: exam
+    exam_form: K
+    topic: société
+    format: article
+    title: "Le prénom et le destin"
+    text: |
+      À diplôme égal, un candidat prénommé Mohamed doit envoyer deux fois plus de lettres qu'un Thomas pour obtenir un entretien. Ces expériences, répétées depuis vingt ans, donnent toujours le même résultat. Elles ne prouvent pas que les recruteurs soient racistes : la plupart se disent sincèrement surpris. C'est peut-être le plus inquiétant. On combat une intention, beaucoup moins facilement une habitude. Les formations morales ont peu d'effet ; imposer la même grille de questions à tous les candidats en a davantage. Il s'agit moins de changer les cœurs que les formulaires.
+    questions:
+      - id: ex-k-re-15-q1
+        prompt: "Que pense l'auteur de la surprise des recruteurs ?"
+        options: ["Elle montre que la discrimination est inconsciente", "Elle est feinte", "Elle prouve que ces recruteurs sont tous innocents", "Elle est rassurante"]
+        answer: 0
+        evidence: "On combat une intention, beaucoup moins facilement une habitude"
+        explanation_vi: "Phân biệt vô thức khó chống hơn."
+      - id: ex-k-re-15-q2
+        prompt: "Quelle solution est la plus efficace ?"
+        options: ["Changer de prénom", "Uniformiser les entretiens", "Punir les entreprises", "Former les recruteurs à la morale"]
+        answer: 1
+        evidence: "imposer la même grille de questions à tous les candidats"
+        explanation_vi: "Cùng một bộ câu hỏi cho mọi ứng viên."
+
+  - id: ex-k-re-16
+    level: C1
+    split: exam
+    exam_form: K
+    topic: consommation
+    format: article
+    title: "Le minimalisme a un prix"
+    text: |
+      Une table, une chaise, un vase : les magazines célèbrent ces intérieurs dépouillés où l'on croirait que personne ne mange. Posséder peu serait devenu le comble du raffinement. On ne saurait nier l'agrément d'un tiroir qui ferme. Mais l'historienne du quotidien Maud Serval invite à regarder l'étiquette de la chaise.
+      Jeter, observe-t-elle, suppose de pouvoir racheter. La grand-mère qui conservait ficelles et bocaux n'ignorait pas l'élégance, elle se souvenait de la pénurie. L'encombrement est souvent la prévoyance des pauvres, et le vide, l'assurance des riches. Ainsi va la mode : elle emprunte aux ascètes leur décor, en leur laissant le reste.
+    questions:
+      - id: ex-k-re-16-q1
+        prompt: "Que faut-il comprendre par « regarder l'étiquette de la chaise » ?"
+        options: ["Ce dépouillement est un luxe coûteux", "Les meubles sont mal fabriqués", "Le design est une affaire de goût", "Il faut acheter d'occasion"]
+        answer: 0
+        evidence: "invite à regarder l'étiquette de la chaise"
+        explanation_vi: "Chiếc ghế ấy rất đắt: tối giản là xa xỉ."
+      - id: ex-k-re-16-q2
+        prompt: "Pourquoi la grand-mère gardait-elle tout ?"
+        options: ["Par mauvais goût", "Par paresse", "Par crainte du manque", "Par avarice"]
+        answer: 2
+        evidence: "elle se souvenait de la pénurie"
+        explanation_vi: "Bà nhớ thời thiếu thốn."
+
+  - id: ex-k-re-17
+    level: C1
+    split: exam
+    exam_form: K
+    topic: transports
+    format: article
+    title: "Le klaxon et la démocratie"
+    text: |
+      L'automobile a ceci de singulier qu'elle transforme un voisin affable en ennemi. Enfermés chacun dans sa coque, nous ne voyons plus des visages, mais des plaques. Une psychologue a filmé les mêmes personnes poussant un chariot au supermarché, puis au volant : les premières s'effacent, s'excusent, sourient ; les secondes klaxonnent.
+      On incriminera le stress, l'heure, les travaux. Elle suggère une cause plus simple : nul ne peut demander pardon en voiture. Le code a prévu de signaler que l'on tourne, non que l'on regrette. D'où sa proposition, mi-plaisante, d'un troisième clignotant. Les constructeurs ont répondu que le marché n'était pas mûr. On les croit sur parole.
+    questions:
+      - id: ex-k-re-17-q1
+        prompt: "Qu'a montré l'expérience filmée ?"
+        options: ["Les conducteurs sont de mauvais clients", "La voiture rend les mêmes gens plus agressifs", "Les clients des magasins sont impolis", "Les chariots provoquent des accidents"]
+        answer: 1
+        evidence: "les premières s'effacent, s'excusent, sourient ; les secondes klaxonnent"
+        explanation_vi: "Cùng người đó, lên xe thì hung hăng hơn."
+      - id: ex-k-re-17-q2
+        prompt: "Quelle explication la psychologue avance-t-elle ?"
+        options: ["Le code de la route est trop sévère", "On ne peut pas exprimer de regrets en voiture", "Les embouteillages sont trop fréquents", "Les voitures sont trop rapides"]
+        answer: 1
+        evidence: "nul ne peut demander pardon en voiture"
+        explanation_vi: "Trong xe không thể xin lỗi."

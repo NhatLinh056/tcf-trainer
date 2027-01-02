@@ -1,0 +1,433 @@
+# Held-out mock exam, form J. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-j-li-01
+    level: A1
+    split: exam
+    exam_form: J
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonsoir. Une table pour deux, s'il vous plaît."}
+      - {voice: f2, text: "Bien sûr, monsieur. Voici la carte."}
+    prompt: "Où mangent-ils ?"
+    options: ["Au restaurant", "À la maison", "Au bureau", "Dans un parc"]
+    answer: 0
+    evidence: "Une table pour deux, s'il vous plaît"
+    explanation_vi: "Họ xin một bàn cho hai người ở nhà hàng."
+
+  - id: ex-j-li-02
+    level: A1
+    split: exam
+    exam_form: J
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Où est Emma ? Elle dort ?"}
+      - {voice: f1, text: "Non. Elle est sous la douche."}
+    prompt: "Que fait la fille ?"
+    options: ["Elle mange", "Elle regarde la télé", "Elle prend une douche", "Elle dort"]
+    answer: 2
+    evidence: "Elle est sous la douche"
+    explanation_vi: "Cô bé đang tắm."
+
+  - id: ex-j-li-03
+    level: A1
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Le sac rouge ou le sac noir ?"}
+      - {voice: f2, text: "Euh... je prends le noir."}
+    prompt: "De quelle couleur est le sac ?"
+    options: ["Bleu", "Rouge", "Blanc", "Noir"]
+    answer: 3
+    evidence: "je prends le noir"
+    explanation_vi: "Chị lấy cái túi màu đen."
+
+  - id: ex-j-li-04
+    level: A1
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Vous êtes ouverts ce soir ?"}
+      - {voice: m2, text: "Oui, madame. On ferme à dix-neuf heures."}
+    prompt: "Quand ferme le magasin ?"
+    options: ["À 9 heures", "À 19 heures", "À 17 heures", "À 20 heures"]
+    answer: 1
+    evidence: "On ferme à dix-neuf heures"
+    explanation_vi: "Cửa hàng đóng lúc 19 giờ."
+
+  - id: ex-j-li-05
+    level: A2
+    split: exam
+    exam_form: J
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Bonjour madame. Notre fils a cassé votre fenêtre avec son ballon. Nous allons payer la réparation."}
+      - {voice: f1, text: "Merci, c'est gentil. L'important, c'est que personne ne soit blessé."}
+    prompt: "Qui va payer la fenêtre cassée ?"
+    options: ["La voisine", "Le propriétaire", "L'assurance de l'immeuble", "Les parents du garçon"]
+    answer: 3
+    evidence: "Nous allons payer la réparation"
+    explanation_vi: "Bố mẹ cậu bé sẽ trả."
+
+  - id: ex-j-li-06
+    level: A2
+    split: exam
+    exam_form: J
+    topic: travail
+    format: announcement
+    script:
+      - {voice: f1, text: "Bonjour à tous. La formation de ce matin ne se fera pas salle deux : elle aura lieu salle quatre, au fond du couloir. Un café vous attend à la cantine à dix heures."}
+    prompt: "Où faut-il aller pour la formation ?"
+    options: ["Salle 2", "Salle 4", "À la cantine", "Au parking"]
+    answer: 1
+    evidence: "elle aura lieu salle quatre"
+    explanation_vi: "Lớp tập huấn ở phòng 4."
+
+  - id: ex-j-li-07
+    level: A2
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "J'ai acheté ce téléphone samedi et il ne s'allume plus."}
+      - {voice: f2, text: "Vous avez le ticket ? Alors je vous le change."}
+    prompt: "Pourquoi l'homme rapporte-t-il le téléphone ?"
+    options: ["Il ne s'allume plus", "Il est trop cher", "Il est trop petit", "Il n'aime pas la couleur"]
+    answer: 0
+    evidence: "il ne s'allume plus"
+    explanation_vi: "Điện thoại không bật lên được."
+
+  - id: ex-j-li-08
+    level: A2
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour madame Faure, librairie Le Point-Virgule. Votre commande est arrivée. Nous la gardons jusqu'à samedi. Nous sommes ouverts de dix heures à dix-neuf heures."}
+    prompt: "Que dit le message ?"
+    options: ["La commande est annulée", "Le produit est trop cher", "La commande est prête", "Le magasin déménage"]
+    answer: 2
+    evidence: "Votre commande est arrivée"
+    explanation_vi: "Hàng đặt đã về."
+
+  - id: ex-j-li-09
+    level: A2
+    split: exam
+    exam_form: J
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m1, text: "Ton ordinateur est cassé ?"}
+      - {voice: f1, text: "Non, il s'allume, mais il met dix minutes pour ouvrir un document !"}
+    prompt: "Quel est le problème de l'ordinateur ?"
+    options: ["L'écran est cassé", "Il ne s'allume pas", "Il est très lent", "Il fait du bruit"]
+    answer: 2
+    evidence: "il met dix minutes pour ouvrir un document"
+    explanation_vi: "Máy rất chậm."
+
+  - id: ex-j-li-10
+    level: A2
+    split: exam
+    exam_form: J
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tes photos sont superbes ! Tu devrais en faire un livre."}
+      - {voice: m1, text: "Pour l'instant, on expose mes photos à la bibliothèque, en mai. Tu viendras ?"}
+    prompt: "Que va faire l'homme avec ses photos ?"
+    options: ["Un livre", "Une exposition", "Un cadeau", "Un film"]
+    answer: 1
+    evidence: "on expose mes photos à la bibliothèque"
+    explanation_vi: "Ảnh được trưng bày ở thư viện."
+
+  - id: ex-j-li-11
+    level: A2
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu vends tes vêtements sur internet, toi aussi ?"}
+      - {voice: f1, text: "Non, ça prend trop de temps, je les donne à une association."}
+    prompt: "Que fait la femme avec ses vieux vêtements ?"
+    options: ["Elle les répare", "Elle les jette", "Elle les vend", "Elle les donne"]
+    answer: 3
+    evidence: "je les donne à une association"
+    explanation_vi: "Chị tặng cho hội từ thiện."
+
+  - id: ex-j-li-12
+    level: B1
+    split: exam
+    exam_form: J
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f2, text: "Hier, nous vous avons attendu pendant une heure."}
+      - {voice: m2, text: "Je suis désolé, ma voiture est tombée en panne."}
+      - {voice: f2, text: "Ça peut arriver à tout le monde. Mais un simple message aurait suffi."}
+    prompt: "Que reproche la directrice à l'employé ?"
+    options: ["De ne pas avoir prévenu", "De parler trop fort", "D'être souvent absent", "D'avoir fait une erreur"]
+    answer: 0
+    evidence: "un simple message aurait suffi"
+    explanation_vi: "Bà trách anh không báo trước."
+
+  - id: ex-j-li-13
+    level: B1
+    split: exam
+    exam_form: J
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je comprends les textes, mais quand les gens parlent, je suis perdu !"}
+      - {voice: f2, text: "J'ai eu le même problème en Allemagne. Un quart d'heure de radio chaque matin, même sans tout comprendre. Au bout de deux mois, ça a changé ma vie."}
+    prompt: "Que conseille la femme à l'étudiant étranger ?"
+    options: ["De changer d'école", "D'écouter la radio tous les jours", "De regarder des films sous-titrés", "De faire plus de grammaire"]
+    answer: 1
+    evidence: "Un quart d'heure de radio chaque matin"
+    explanation_vi: "Nghe đài 15 phút mỗi sáng."
+
+  - id: ex-j-li-14
+    level: B1
+    split: exam
+    exam_form: J
+    topic: relations
+    format: interview
+    script:
+      - {voice: m1, text: "« Mon fils ne me dit plus rien. » Que répondez-vous à ces parents ?"}
+      - {voice: f1, text: "Que c'est normal, et que les questions ferment les portes. Ne lui demandez pas dix fois ce qui ne va pas ; dites-lui seulement : je suis dans la cuisine si tu veux. Et restez-y vraiment !"}
+    prompt: "Selon la psychologue, que faut-il faire quand un adolescent se tait ?"
+    options: ["L'obliger à parler tous les soirs", "Lui montrer qu'on est disponible", "Le punir", "Appeler ses amis"]
+    answer: 1
+    evidence: "dites-lui seulement : je suis dans la cuisine si tu veux"
+    explanation_vi: "Cho con biết mình luôn sẵn sàng nghe."
+
+  - id: ex-j-li-15
+    level: B1
+    split: exam
+    exam_form: J
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f1, text: "Deux mille kilomètres à vélo ! Tu as dû voir des paysages incroyables."}
+      - {voice: m2, text: "Oui, mais ce n'est pas ce qui me reste. Quand tu arrives à vélo dans un village, on ne te laisse pas dormir dehors, on t'ouvre la porte. J'ai encore des nouvelles de dix familles."}
+    prompt: "Qu'est-ce que l'homme a aimé dans son voyage à vélo ?"
+    options: ["Les rencontres", "Le silence", "Les paysages", "Le sport"]
+    answer: 0
+    evidence: "on ne te laisse pas dormir dehors, on t'ouvre la porte"
+    explanation_vi: "Người ta mở cửa đón anh."
+
+  - id: ex-j-li-16
+    level: B1
+    split: exam
+    exam_form: J
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m2, text: "Six mois avec des personnes âgées, pour un garçon de dix-neuf ans, ce n'est pas un peu triste ?"}
+      - {voice: f1, text: "Je le craignais aussi. Mais tu ne le reconnaîtrais pas : il se lève tout seul et il s'inquiète pour les autres ! On ne lui a pas appris ça à l'école."}
+    prompt: "Que pense la femme du service civique de son fils ?"
+    options: ["Il a perdu son temps", "Il est trop peu payé", "Il travaille trop", "Il a mûri"]
+    answer: 3
+    evidence: "il se lève tout seul et il s'inquiète pour les autres"
+    explanation_vi: "Con trai bà đã trưởng thành."
+
+  - id: ex-j-li-17
+    level: B1
+    split: exam
+    exam_form: J
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu me rends mon roman ? Il t'a plu ?"}
+      - {voice: f2, text: "Il est très bien écrit, c'est le problème ! Le soir, je vérifiais trois fois si la porte était fermée. Je me suis arrêtée à la moitié."}
+    prompt: "Pourquoi la femme n'a-t-elle pas fini le livre ?"
+    options: ["L'histoire lui faisait peur", "Elle l'a perdu", "Il était trop long", "La traduction était mauvaise"]
+    answer: 0
+    evidence: "je vérifiais trois fois si la porte était fermée"
+    explanation_vi: "Truyện đáng sợ khiến chị kiểm tra cửa ba lần."
+
+  - id: ex-j-li-18
+    level: B1
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: announcement
+    script:
+      - {voice: f1, text: "Rappel important : le petit train en bois de la marque Toudou, vendu entre septembre et novembre, présente un danger pour les enfants de moins de trois ans. Les clients sont invités à rapporter ce produit dans l'un de nos magasins. Il leur sera remboursé, même sans ticket."}
+    prompt: "Que doivent faire les clients qui ont acheté ce jouet ?"
+    options: ["Le jeter", "Changer les piles", "Le rapporter au magasin", "Le laver"]
+    answer: 2
+    evidence: "rapporter ce produit dans l'un de nos magasins"
+    explanation_vi: "Mang trả đồ chơi vì nguy hiểm."
+
+  - id: ex-j-li-19
+    level: B1
+    split: exam
+    exam_form: J
+    topic: sciences
+    format: interview
+    script:
+      - {voice: m2, text: "Un oiseau de ville n'est-il pas le même qu'un oiseau de campagne ?"}
+      - {voice: f1, text: "La même espèce, oui, mais pas la même chanson ! Avec le bruit des voitures, ils chantent plus aigu et plus tôt, souvent avant l'aube. Ils ont trouvé l'heure où on peut les entendre."}
+    prompt: "Pourquoi la chercheuse étudie-t-elle les oiseaux des villes ?"
+    options: ["Ils sont malades", "Ils disparaissent", "Ils chantent différemment", "Ils sont plus gros"]
+    answer: 2
+    evidence: "ils chantent plus aigu et plus tôt"
+    explanation_vi: "Chim thành phố hót cao và sớm hơn."
+
+  - id: ex-j-li-20
+    level: B2
+    split: exam
+    exam_form: J
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f2, text: "Plus que deux mois ! Tu dois compter les jours."}
+      - {voice: m1, text: "Je les compte, oui, mais pas comme tu crois. Les dossiers, je m'en passerai. Seulement, qui va me demander où j'en suis le lundi matin ? Quarante ans qu'on m'attend quelque part..."}
+    prompt: "Quel est le sentiment de l'homme à l'approche de la retraite ?"
+    options: ["Il regrette ses choix professionnels", "Il est indifférent", "Il est impatient", "Il redoute de perdre ses repères"]
+    answer: 3
+    evidence: "qui va me demander où j'en suis le lundi matin ?"
+    explanation_vi: "Ông sợ hụt hẫng khi không ai cần đến."
+
+  - id: ex-j-li-21
+    level: B2
+    split: exam
+    exam_form: J
+    topic: médias
+    format: news
+    script:
+      - {voice: f1, text: "Une simple question peut-elle freiner les rumeurs ? Un réseau social affiche désormais ce message : « Voulez-vous lire l'article avant de le partager ? » Rien n'est interdit, il suffit de cliquer pour continuer. Pourtant, un utilisateur sur trois renonce alors à partager. La preuve, selon les chercheurs, que beaucoup réagissent au titre seul."}
+    prompt: "Quel effet a cette nouvelle règle sur les réseaux sociaux ?"
+    options: ["On publie moins de photos", "Les jeunes quittent le réseau", "On partage moins d'articles sans les lire", "Les journaux gagnent beaucoup plus d'argent"]
+    answer: 2
+    evidence: "« Voulez-vous lire l'article avant de le partager ? »"
+    explanation_vi: "Câu hỏi nhắc nhở giúp giảm chia sẻ mù quáng."
+
+  - id: ex-j-li-22
+    level: B2
+    split: exam
+    exam_form: J
+    topic: relations
+    format: interview
+    script:
+      - {voice: f1, text: "Il s'est excusé, et elle est encore plus fâchée. Comment l'expliquer ?"}
+      - {voice: m1, text: "Écoutez bien la phrase, le problème est souvent au milieu. « Je suis désolé, mais » : le « mais » efface tout. J'étais fatigué, tu m'avais provoqué... On vient demander pardon et on repart avec un avocat. Une bonne excuse tient en une ligne, puis on se tait."}
+    prompt: "D'après le psychologue, pourquoi les excuses échouent-elles souvent ?"
+    options: ["On cherche surtout à se justifier", "On les fait trop tard", "On les répète trop", "On les écrit au lieu de les dire"]
+    answer: 0
+    evidence: "« Je suis désolé, mais » : le « mais » efface tout"
+    explanation_vi: "Chữ \"nhưng\" làm hỏng lời xin lỗi."
+
+  - id: ex-j-li-23
+    level: B2
+    split: exam
+    exam_form: J
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu as refusé ? Lumineux, bien situé, à ce prix-là !"}
+      - {voice: m2, text: "J'avais le stylo à la main. Et puis j'ai lu la page quatre : le propriétaire pouvait entrer chez moi sans prévenir, « pour vérifier l'état du logement ». C'est illégal. S'il commence comme ça, imagine la suite."}
+    prompt: "Pourquoi l'homme a-t-il refusé de signer le bail ?"
+    options: ["Le quartier était bruyant", "Une condition était abusive", "Le loyer était trop élevé", "L'appartement était sale"]
+    answer: 1
+    evidence: "le propriétaire pouvait entrer chez moi sans prévenir"
+    explanation_vi: "Hợp đồng cho chủ nhà vào bất cứ lúc nào."
+
+  - id: ex-j-li-24
+    level: B2
+    split: exam
+    exam_form: J
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: f1, text: "Il suffit de remplir les cases, monsieur, tout le monde y arrive."}
+      - {voice: m2, text: "Je ne demande pas mieux. Mais il faut cocher « marié » ou « célibataire », et je suis veuf. Si je ne coche rien, la machine refuse. Alors, qu'est-ce que je suis, pour vous ?"}
+    prompt: "Que reproche l'homme au formulaire ?"
+    options: ["Il est trop long", "Il est rédigé en anglais seulement", "Il est payant", "Il ne prévoit pas sa situation"]
+    answer: 3
+    evidence: "il faut cocher « marié » ou « célibataire », et je suis veuf"
+    explanation_vi: "Mẫu đơn không có ô cho người góa vợ."
+
+  - id: ex-j-li-25
+    level: B2
+    split: exam
+    exam_form: J
+    topic: culture
+    format: news
+    script:
+      - {voice: f1, text: "Le rideau se lève à dix-sept heures, et la salle est comble. Ce théâtre de Limoges a déplacé la moitié de ses représentations en fin d'après-midi. On y voit revenir des retraités, des parents, des habitants des villages qui craignaient de rentrer de nuit. Les acteurs, réticents au début, apprécient finalement de dîner chez eux."}
+    prompt: "Pourquoi ce théâtre joue-t-il à dix-sept heures ?"
+    options: ["Pour permettre aux acteurs de dormir plus longtemps", "Pour éviter la concurrence", "Pour faire des économies", "Pour attirer un public qui ne sort pas le soir"]
+    answer: 3
+    evidence: "des retraités, des parents, des habitants des villages qui craignaient de rentrer de nuit"
+    explanation_vi: "Người già, cha mẹ, dân làng ngại về đêm."
+
+  - id: ex-j-li-26
+    level: C1
+    split: exam
+    exam_form: J
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f1, text: "Bon débarras ! Ce monsieur avait fait fortune dans la traite."}
+      - {voice: m1, text: "Je n'aurais pas déposé de fleurs à ses pieds, sois tranquille. Mais un socle vide n'apprend rien à personne. J'aurais scellé à côté une plaque énorme, avec le nombre de captifs et le nom des navires. Là, dans dix ans, plus un enfant ne demandera qui c'était."}
+    prompt: "Que pense l'homme de la statue déboulonnée ?"
+    options: ["Il se réjouit de sa disparition", "Il voudrait qu'on la remette vite à sa place", "Il aurait préféré l'expliquer que l'enlever", "Il ignore qui elle représentait"]
+    answer: 2
+    evidence: "un socle vide n'apprend rien à personne"
+    explanation_vi: "Nên giữ và giải thích, chứ bệ trống không dạy ai điều gì."
+
+  - id: ex-j-li-27
+    level: C1
+    split: exam
+    exam_form: J
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m1, text: "Votre étudiant reçoit la médaille, et vous restez au fond de la salle ! C'est vous qui l'avez formé."}
+      - {voice: f1, text: "Formé, comme vous y allez. Il arrivait en retard et il avait raison contre moi une fois sur deux. Non, j'ai surtout eu la bonne idée de ne pas le décourager, et croyez-moi, j'en ai vu d'autres s'y employer."}
+    prompt: "Que pense la femme du prix remis à son ancien étudiant ?"
+    options: ["Elle s'en réjouit sans s'en attribuer le mérite", "Elle en est jalouse", "Elle le trouve immérité et regrette son absence", "Elle l'avait prédit"]
+    answer: 0
+    evidence: "j'ai surtout eu la bonne idée de ne pas le décourager"
+    explanation_vi: "Bà chỉ khiêm tốn nhận là đã không làm anh nản."
+
+  - id: ex-j-li-28
+    level: C1
+    split: exam
+    exam_form: J
+    topic: sciences
+    format: interview
+    script:
+      - {voice: f2, text: "Chaque printemps depuis trente ans, le même chemin, les mêmes cinq minutes d'écoute. On vous imagine volontiers ailleurs."}
+      - {voice: m1, text: "Ma femme aussi ! Une matinée isolée ne vaut rien, c'est exact. Mais un jour, j'ai aligné mes carnets, et l'alouette avait fondu de moitié. Je passais là tous les ans, et je ne m'étais aperçu de rien. L'absence ne fait pas de bruit, il faut des colonnes de chiffres pour l'entendre."}
+    prompt: "Que répond l'ornithologue à ceux qui jugent son travail de comptage ennuyeux ?"
+    options: ["Les oiseaux sont toujours différents", "La répétition permet de voir les changements", "Le travail est bien payé", "Il sera bientôt automatisé"]
+    answer: 1
+    evidence: "L'absence ne fait pas de bruit, il faut des colonnes de chiffres pour l'entendre"
+    explanation_vi: "Chỉ nhờ số liệu dài hạn mới thấy loài đang mất đi."
+
+  - id: ex-j-li-29
+    level: C1
+    split: exam
+    exam_form: J
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Écoute ça : « Studio atypique, quartier en devenir, idéal bricoleur » !"}
+      - {voice: m1, text: "Je traduis. « atypique », ça veut dire qu'on se cogne la tête. « En devenir », qu'il n'y a pas un commerce. Et « idéal bricoleur », qu'il manque une fenêtre. S'ils ajoutent « cosy », on y dormira debout."}
+    prompt: "Que suggère l'homme à propos de l'annonce immobilière ?"
+    options: ["Son prix est intéressant", "Elle est rédigée par un ami", "Elle est trop courte", "Son vocabulaire embellit les défauts"]
+    answer: 3
+    evidence: "« atypique », ça veut dire qu'on se cogne la tête"
+    explanation_vi: "Từ hoa mỹ che giấu khuyết điểm."

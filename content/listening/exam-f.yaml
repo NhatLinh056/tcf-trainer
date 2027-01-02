@@ -1,0 +1,432 @@
+# Held-out mock exam, form F. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-f-li-01
+    level: A1
+    split: exam
+    exam_form: F
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Elles sont à combien, les fraises ?"}
+      - {voice: m2, text: "Trois euros la boîte, madame."}
+    prompt: "Combien coûtent les fraises ?"
+    options: ["5 euros", "3 euros", "2 euros", "13 euros"]
+    answer: 1
+    evidence: "Trois euros la boîte"
+    explanation_vi: "Dâu giá ba euro một hộp."
+
+  - id: ex-f-li-02
+    level: A1
+    split: exam
+    exam_form: F
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Le chat est dans le jardin ?"}
+      - {voice: f1, text: "Non, regarde ! Il dort sur le lit."}
+    prompt: "Où est le chat ?"
+    options: ["Dans le jardin", "Sous la table", "Dans la cuisine", "Sur le lit"]
+    answer: 3
+    evidence: "Il dort sur le lit"
+    explanation_vi: "Con mèo ngủ trên giường."
+
+  - id: ex-f-li-03
+    level: A1
+    split: exam
+    exam_form: F
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, je voudrais voir le docteur."}
+      - {voice: f2, text: "Oui... Jeudi à neuf heures, ça va ?"}
+      - {voice: m2, text: "Très bien, merci."}
+    prompt: "Quand est le rendez-vous ?"
+    options: ["Mardi matin", "Jeudi matin", "Jeudi soir", "Lundi matin"]
+    answer: 1
+    evidence: "Jeudi à neuf heures"
+    explanation_vi: "Hẹn sáng thứ Năm lúc 9 giờ."
+
+  - id: ex-f-li-04
+    level: A1
+    split: exam
+    exam_form: F
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "C'est combien, ce livre ?"}
+      - {voice: f1, text: "Douze euros, monsieur."}
+    prompt: "Combien paie l'homme ?"
+    options: ["12 euros", "20 euros", "10 euros", "2 euros"]
+    answer: 0
+    evidence: "Douze euros"
+    explanation_vi: "Anh trả 12 euro."
+
+  - id: ex-f-li-05
+    level: A2
+    split: exam
+    exam_form: F
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: f1, text: "Salut, c'est Inès, du troisième. Je pars dix jours et le chat vient avec moi. Tu peux aller arroser mes plantes ? Tu as déjà la clé. Merci !"}
+    prompt: "Que demande la voisine ?"
+    options: ["De fermer ses volets", "De garder ses clés", "De nourrir son chat", "D'arroser ses plantes"]
+    answer: 1
+    evidence: "Tu peux aller arroser mes plantes ?"
+    explanation_vi: "Hàng xóm nhờ tưới cây."
+
+  - id: ex-f-li-06
+    level: A2
+    split: exam
+    exam_form: F
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: m1, text: "Bonjour, c'est Bruno. Je suis bloqué sur la route, je serai là vers dix heures. Commencez la réunion sans moi, le dossier est sur mon bureau."}
+    prompt: "Quel est le problème de Bruno ?"
+    options: ["Il est malade", "Il a perdu son dossier", "Il sera en retard", "Il a oublié la réunion"]
+    answer: 2
+    evidence: "je serai là vers dix heures"
+    explanation_vi: "Bruno kẹt xe nên đến trễ."
+
+  - id: ex-f-li-07
+    level: A2
+    split: exam
+    exam_form: F
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Ta matière préférée, c'est le sport, je suppose ?"}
+      - {voice: m1, text: "J'aime bien le sport, mais ce que je préfère, c'est les sciences. On fait des expériences !"}
+    prompt: "Quelle matière l'enfant préfère-t-il ?"
+    options: ["Les sciences", "L'histoire", "Le sport", "Le dessin"]
+    answer: 0
+    evidence: "ce que je préfère, c'est les sciences"
+    explanation_vi: "Em thích nhất môn khoa học."
+
+  - id: ex-f-li-08
+    level: A2
+    split: exam
+    exam_form: F
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Ce manteau vous va très bien, madame."}
+      - {voice: f1, text: "Oui, mais cent quatre-vingts euros... Les soldes commencent dans deux semaines, je vais attendre."}
+    prompt: "Que décide la femme ?"
+    options: ["De chercher un autre magasin", "D'essayer une autre taille", "D'attendre les soldes", "D'acheter le manteau"]
+    answer: 2
+    evidence: "je vais attendre"
+    explanation_vi: "Chị chờ đợt giảm giá."
+
+  - id: ex-f-li-09
+    level: A2
+    split: exam
+    exam_form: F
+    topic: ville
+    format: announcement
+    script:
+      - {voice: f2, text: "Ce soir, fête de la ville ! Repas sur la place à vingt heures, bal à vingt et une heures trente et, pour finir, le feu d'artifice à vingt-trois heures."}
+    prompt: "À quelle heure commence le feu d'artifice ?"
+    options: ["À 21 heures", "À minuit", "À 20 heures", "À 23 heures"]
+    answer: 3
+    evidence: "le feu d'artifice à vingt-trois heures"
+    explanation_vi: "Pháo hoa lúc 23 giờ."
+
+  - id: ex-f-li-10
+    level: A2
+    split: exam
+    exam_form: F
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "Ce n'est pas triste, de travailler seule à la maison ?"}
+      - {voice: f1, text: "Un peu. Mais je gagne deux heures de transport par jour !"}
+    prompt: "Pourquoi la femme aime-t-elle travailler à la maison ?"
+    options: ["Elle peut dormir", "Elle perd moins de temps dans les transports", "Elle gagne plus", "Elle peut retrouver ses amis pendant la journée"]
+    answer: 1
+    evidence: "je gagne deux heures de transport"
+    explanation_vi: "Chị tiết kiệm hai giờ đi lại."
+
+  - id: ex-f-li-11
+    level: A2
+    split: exam
+    exam_form: F
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as le même mot de passe partout ?"}
+      - {voice: f2, text: "Surtout pas ! Ils sont tous différents, et j'ai un petit carnet à la maison."}
+    prompt: "Que fait la femme pour se souvenir de ses mots de passe ?"
+    options: ["Elle les écrit dans un carnet", "Elle les oublie", "Elle utilise toujours le même", "Elle les envoie à son mari"]
+    answer: 0
+    evidence: "j'ai un petit carnet à la maison"
+    explanation_vi: "Chị ghi trong sổ tay ở nhà."
+
+  - id: ex-f-li-12
+    level: B1
+    split: exam
+    exam_form: F
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "Vous passez douze heures par jour dans votre restaurant. Quel est votre meilleur moment ?"}
+      - {voice: f2, text: "On croit que c'est le soir, quand la salle est pleine. En fait, c'est le matin, quand je discute avec ceux qui cultivent mes légumes. Tout part de là."}
+    prompt: "Qu'est-ce que la cuisinière préfère dans son métier ?"
+    options: ["Les compliments des clients", "Le travail en équipe", "La préparation des desserts", "Le contact avec les producteurs"]
+    answer: 3
+    evidence: "c'est le matin, quand je discute avec ceux qui cultivent mes légumes"
+    explanation_vi: "Cô thích nhất lúc trò chuyện với người trồng rau."
+
+  - id: ex-f-li-13
+    level: B1
+    split: exam
+    exam_form: F
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f2, text: "Je t'ai vu dans le tram ! Tu n'as plus de voiture ?"}
+      - {voice: m2, text: "Si, mais on est trois familles à l'utiliser, dans l'immeuble. On partage l'assurance et l'essence, et chacun réserve sur un calendrier."}
+    prompt: "Qu'est-ce que l'homme a fait de sa voiture ?"
+    options: ["Il la loue à des touristes", "Il l'a vendue", "Il l'a donnée à son fils", "Il la partage avec ses voisins"]
+    answer: 3
+    evidence: "on est trois familles à l'utiliser"
+    explanation_vi: "Ba gia đình dùng chung một xe."
+
+  - id: ex-f-li-14
+    level: B1
+    split: exam
+    exam_form: F
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu commandes toujours tout sur internet ?"}
+      - {voice: m2, text: "J'ai arrêté. C'est trop facile : je clique, je clique, et le mois suivant, je me demande pourquoi j'ai acheté tout ça. En magasin, je réfléchis."}
+    prompt: "Que pense l'homme des achats sur internet ?"
+    options: ["Ça fait acheter trop de choses", "Les paiements ne sont pas assez sûrs", "C'est trop lent", "C'est plus cher"]
+    answer: 0
+    evidence: "je clique, je clique, et le mois suivant, je me demande pourquoi j'ai acheté tout ça"
+    explanation_vi: "Mua quá nhiều thứ không cần."
+
+  - id: ex-f-li-15
+    level: B1
+    split: exam
+    exam_form: F
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Trente ans sans nouvelles, et vous voilà réunies ! Comment tu as fait ?"}
+      - {voice: f2, text: "J'ai publié notre photo de classe sur un réseau social. En deux jours, sa fille l'a reconnue et m'a écrit. J'en ai pleuré."}
+    prompt: "Comment la femme a-t-elle retrouvé son amie d'enfance ?"
+    options: ["En écrivant à l'école", "Grâce à un voisin", "Par hasard, dans la rue", "Grâce à une vieille photo"]
+    answer: 3
+    evidence: "J'ai publié notre photo de classe"
+    explanation_vi: "Chị đăng ảnh lớp lên mạng."
+
+  - id: ex-f-li-16
+    level: B1
+    split: exam
+    exam_form: F
+    topic: administration
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour madame Nguyen, mairie de Vitry. Votre nouveau permis de conduire est arrivé, vous pouvez venir le retirer à l'accueil, du lundi au vendredi. N'oubliez pas l'ancien, nous devons le garder. Il n'y a rien à payer."}
+    prompt: "Que doit faire madame Nguyen pour avoir son permis ?"
+    options: ["Payer une taxe", "Envoyer une nouvelle photo par la poste", "Aller le chercher à la mairie", "Passer un examen"]
+    answer: 2
+    evidence: "vous pouvez venir le retirer à l'accueil"
+    explanation_vi: "Đến quầy tiếp tân lấy bằng lái."
+
+  - id: ex-f-li-17
+    level: B1
+    split: exam
+    exam_form: F
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: m1, text: "Vous achetez les légumes que les magasins refusent. Vos clients le savent ?"}
+      - {voice: f2, text: "C'est écrit sur la porte ! Personne ne s'est plaint : une carotte tordue a exactement le même goût qu'une belle. Et comme je la paie deux fois moins cher, le menu est à douze euros."}
+    prompt: "Pourquoi la chef cuisine-t-elle des légumes abîmés ?"
+    options: ["Elle les cultive", "Ils ont le même goût", "Ils sont plus jolis", "Les clients les demandent"]
+    answer: 1
+    evidence: "une carotte tordue a exactement le même goût qu'une belle"
+    explanation_vi: "Cà rốt xấu vẫn ngon như thường."
+
+  - id: ex-f-li-18
+    level: B1
+    split: exam
+    exam_form: F
+    topic: technologie
+    format: news
+    script:
+      - {voice: f1, text: "Il mesure un mètre vingt et s'appelle Léo. Depuis janvier, ce petit robot propose des chansons et des exercices aux résidents des Tilleuls. « Il ne remplace personne, précise la directrice. Pendant qu'il anime le groupe, mes employés peuvent passer du temps avec ceux qui restent dans leur chambre. »"}
+    prompt: "Que fait ce robot dans la maison de retraite ?"
+    options: ["Il surveille la nuit", "Il distribue les médicaments aux malades", "Il fait chanter et bouger les résidents", "Il prépare les repas"]
+    answer: 2
+    evidence: "propose des chansons et des exercices"
+    explanation_vi: "Robot rủ các cụ hát và tập."
+
+  - id: ex-f-li-19
+    level: B1
+    split: exam
+    exam_form: F
+    topic: administration
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je pars au Vietnam dans deux mois. J'aurai mon passeport à temps ?"}
+      - {voice: f1, text: "En ce moment, il faut compter un mois et demi. En juin, c'était trois mois, vous avez de la chance. Nous vous enverrons un message."}
+    prompt: "Combien de temps l'homme devra-t-il attendre son passeport ?"
+    options: ["Environ six semaines", "Trois mois", "Deux jours", "Une semaine tout au plus"]
+    answer: 0
+    evidence: "un mois et demi"
+    explanation_vi: "Một tháng rưỡi, tức khoảng sáu tuần."
+
+  - id: ex-f-li-20
+    level: B2
+    split: exam
+    exam_form: F
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "La direction est très satisfaite : tout est enfin clair, chacun connaît son rôle."}
+      - {voice: f1, text: "Ah, pour être clair, c'est clair : pour commander une ampoule, il me faut trois signatures. Hier, j'en ai apporté une de chez moi, ça allait plus vite."}
+    prompt: "Que sous-entend la femme à propos de la nouvelle organisation ?"
+    options: ["Elle est bien acceptée", "Elle complique les choses simples", "Elle fait gagner du temps", "Elle a été imposée par la loi"]
+    answer: 1
+    evidence: "pour commander une ampoule, il me faut trois signatures"
+    explanation_vi: "Ngay việc mua bóng đèn cũng cần ba chữ ký."
+
+  - id: ex-f-li-21
+    level: B2
+    split: exam
+    exam_form: F
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu défends le loup, toi qui as grandi chez des bergers ?"}
+      - {voice: m2, text: "Et je comprends leur colère, mon oncle a perdu douze brebis. Il faut les indemniser, et mieux. Mais va voir la forêt : depuis qu'il est là, les cerfs ne mangent plus toutes les jeunes pousses, et elle repousse."}
+    prompt: "Pourquoi l'homme est-il favorable au retour du loup ?"
+    options: ["Il le juge utile à la forêt", "Il veut attirer des touristes", "Il le trouve beau", "Il ne possède pas d'animaux"]
+    answer: 0
+    evidence: "les cerfs ne mangent plus toutes les jeunes pousses"
+    explanation_vi: "Sói hạn chế hươu ăn cây non."
+
+  - id: ex-f-li-22
+    level: B2
+    split: exam
+    exam_form: F
+    topic: consommation
+    format: news
+    script:
+      - {voice: m2, text: "S'abonner en un clic, mais devoir envoyer une lettre recommandée pour partir : cette pratique vit ses dernières heures. À partir de juin, tout client devra pouvoir résilier aussi simplement qu'il s'est inscrit, grâce à un bouton visible sur le site. Les entreprises qui dissimulent cette fonction s'exposent à une amende pouvant atteindre soixante-quinze mille euros."}
+    prompt: "Que va changer la nouvelle règle sur les abonnements ?"
+    options: ["Ils dureront un an", "Ils seront interdits aux mineurs", "Ils seront moins chers", "On pourra les arrêter plus facilement"]
+    answer: 3
+    evidence: "résilier aussi simplement qu'il s'est inscrit"
+    explanation_vi: "Hủy gói dễ như lúc đăng ký."
+
+  - id: ex-f-li-23
+    level: B2
+    split: exam
+    exam_form: F
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Alors, ta fille est bien arrivée à Oslo ?"}
+      - {voice: m2, text: "Oui, elle a déjà trouvé des amis, elle est épatante. L'appartement est très calme. Je l'ai tellement aidée à partir que je ne peux pas me plaindre, n'est-ce pas ? Hier, j'ai mis deux assiettes sur la table."}
+    prompt: "Quel sentiment exprime le père ?"
+    options: ["De la fierté mêlée de tristesse", "De la colère et de la déception", "De la jalousie", "De la colère"]
+    answer: 0
+    evidence: "Je l'ai tellement aidée à partir que je ne peux pas me plaindre"
+    explanation_vi: "Ông vừa tự hào vừa buồn khi con đi xa."
+
+  - id: ex-f-li-24
+    level: B2
+    split: exam
+    exam_form: F
+    topic: sciences
+    format: interview
+    script:
+      - {voice: f1, text: "Prix internationaux, conférences... et chaque mois, une classe d'école primaire. Pourquoi ?"}
+      - {voice: m2, text: "Parce que mes collègues me demandent quel instrument j'utilise. Une petite fille, mardi, m'a demandé : « Et avant le début, il y avait quoi ? » J'ai répondu que je n'en savais rien. Elle a eu l'air très contente, comme si je lui laissais du travail."}
+    prompt: "Pourquoi l'astronome aime-t-il parler aux enfants ?"
+    options: ["Ils n'ont pas peur du noir", "Ils deviendront ses élèves", "Ils l'écoutent en silence", "Ils posent les vraies questions"]
+    answer: 3
+    evidence: "« Et avant le début, il y avait quoi ? »"
+    explanation_vi: "Trẻ hỏi những câu cốt lõi nhất."
+
+  - id: ex-f-li-25
+    level: B2
+    split: exam
+    exam_form: F
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Vos amis doivent être déçus. Ils avaient cassé quelque chose ?"}
+      - {voice: f1, text: "Jamais, et ils faisaient même le ménage ! Mais cette année, on ne m'a pas demandé si c'était possible, on m'a donné les dates. J'ai compris que mon cadeau était devenu un service."}
+    prompt: "Pourquoi la femme ne prête-t-elle plus sa maison de vacances ?"
+    options: ["Elle s'y est installée avec toute sa famille", "On y a causé des dégâts", "Ses amis la considéraient comme un dû", "Elle va la vendre"]
+    answer: 2
+    evidence: "cette année, on ne m'a pas demandé si c'était possible, on m'a donné les dates"
+    explanation_vi: "Bạn bè coi việc mượn nhà là đương nhiên."
+
+  - id: ex-f-li-26
+    level: C1
+    split: exam
+    exam_form: F
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bertrand directeur adjoint ! Il a dû se surpasser cette année."}
+      - {voice: f2, text: "Oh, il ne faut pas minimiser ses mérites : il a le talent rare de déjeuner avec les bonnes personnes. Le dossier qu'on lui attribue, c'est Nora qui l'a monté, mais Nora mange un sandwich à son bureau."}
+    prompt: "Que laisse entendre la femme sur la promotion de Bertrand ?"
+    options: ["Il l'a obtenue trop tard", "Il la doit à ses relations", "Il la mérite amplement", "Il va la refuser"]
+    answer: 1
+    evidence: "il a le talent rare de déjeuner avec les bonnes personnes"
+    explanation_vi: "Mỉa mai: thăng chức nhờ quan hệ."
+
+  - id: ex-f-li-27
+    level: C1
+    split: exam
+    exam_form: F
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f2, text: "Trois jours de jus de céleri, et toutes les toxines s'en vont ! Tu devrais essayer, soixante-dix euros la cure."}
+      - {voice: m2, text: "C'est tentant, mais j'ai déjà un foie, et il fait ça gratuitement depuis cinquante ans. Quelles toxines, au juste ? Ils donnent les noms, sur la bouteille ?"}
+    prompt: "Que sous-entend l'homme à propos du « détox » de sa collègue ?"
+    options: ["Il lui a fait perdre du poids", "Ses bienfaits sont illusoires", "Il est trop sévère", "Il est recommandé par les médecins"]
+    answer: 1
+    evidence: "j'ai déjà un foie, et il fait ça gratuitement depuis cinquante ans"
+    explanation_vi: "Gan đã tự thải độc miễn phí."
+
+  - id: ex-f-li-28
+    level: C1
+    split: exam
+    exam_form: F
+    topic: culture
+    format: interview
+    script:
+      - {voice: m1, text: "« Challenge », « brief », « meeting » : le français se meurt-il ?"}
+      - {voice: f2, text: "Il se porte assez bien pour que nous nous disputions à son sujet depuis trois siècles. Et puis, ces voyageurs ont souvent un passeport français : « budget » nous revient d'Angleterre, où il était parti sous le nom de « bougette ». Certains emplois m'agacent, je vous l'accorde, surtout lorsqu'ils servent à intimider. Mais ce qui me gêne alors, ce n'est pas l'anglais, c'est l'intimidation."}
+    prompt: "Que dit la linguiste des mots anglais dans le français ?"
+    options: ["Ils devraient être taxés", "Ils menacent la langue", "Le phénomène est ancien et souvent réciproque", "Ils sont trop difficiles à prononcer"]
+    answer: 2
+    evidence: "« budget » nous revient d'Angleterre, où il était parti sous le nom de « bougette »"
+    explanation_vi: "Từ \"budget\" vốn gốc Pháp rồi quay về."
+
+  - id: ex-f-li-29
+    level: C1
+    split: exam
+    exam_form: F
+    topic: administration
+    format: interview
+    script:
+      - {voice: f1, text: "Après quarante ans de service, vous voilà pourfendeur de la paperasse. N'en avez-vous pas produit ?"}
+      - {voice: m1, text: "Des tonnes, et je plaide coupable. Les règles protègent le faible, je n'en démords pas. Mais j'ai fini par apprendre à les lire à l'envers : derrière chaque formulaire superflu, il y a quelqu'un qui n'a pas voulu signer. On exige une pièce de plus, et la décision passe au bureau d'à côté. La complexité, c'est du courage en moins."}
+    prompt: "Que regrette l'ancien préfet ?"
+    options: ["Les fonctionnaires sont trop nombreux", "On multiplie les règles pour éviter de décider", "Les lois sont trop courtes", "Les citoyens n'obéissent plus"]
+    answer: 1
+    evidence: "derrière chaque formulaire superflu, il y a quelqu'un qui n'a pas voulu signer"
+    explanation_vi: "Mỗi giấy tờ thừa là một người né trách nhiệm."

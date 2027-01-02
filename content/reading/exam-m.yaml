@@ -1,0 +1,376 @@
+# Held-out mock exam, form M. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-m-re-01
+    level: A1
+    split: exam
+    exam_form: M
+    topic: travail
+    format: email
+    title: "Bienvenue"
+    text: |
+      Bonjour Nora,
+      Vous commencez lundi à 9 heures. Votre bureau est au deuxième étage.
+      M. Petit
+    questions:
+      - id: ex-m-re-01-q1
+        prompt: "Où est le bureau de Nora ?"
+        options: ["Au rez-de-chaussée", "Au premier étage", "Au deuxième étage", "Au neuvième étage"]
+        answer: 2
+        evidence: "au deuxième étage"
+        explanation_vi: "Văn phòng ở tầng hai (tính kiểu Pháp)."
+
+  - id: ex-m-re-02
+    level: A1
+    split: exam
+    exam_form: M
+    topic: ville
+    format: notice
+    title: "Parc des Roses"
+    text: |
+      Ouvert de 8 h à 20 h.
+      Les chiens sont interdits.
+    questions:
+      - id: ex-m-re-02-q1
+        prompt: "Qui ne peut pas entrer ?"
+        options: ["Les vélos", "Les enfants", "Les chiens", "Les personnes âgées"]
+        answer: 2
+        evidence: "Les chiens sont interdits"
+        explanation_vi: "Cấm chó."
+
+  - id: ex-m-re-03
+    level: A1
+    split: exam
+    exam_form: M
+    topic: consommation
+    format: ad
+    title: "Table à donner"
+    text: |
+      Je donne une table en bois et quatre chaises.
+      Il faut venir avec une voiture.
+    questions:
+      - id: ex-m-re-03-q1
+        prompt: "Combien coûte la table ?"
+        options: ["Dix euros", "Rien", "Cent euros", "Quatre euros"]
+        answer: 1
+        evidence: "Je donne une table"
+        explanation_vi: "Cho không, không mất tiền."
+
+  - id: ex-m-re-04
+    level: A1
+    split: exam
+    exam_form: M
+    topic: relations
+    format: ad
+    title: "Cherche ami"
+    text: |
+      J'ai douze ans et je parle espagnol. Je cherche un ami français pour écrire des lettres.
+      Diego
+    questions:
+      - id: ex-m-re-04-q1
+        prompt: "Que cherche Diego ?"
+        options: ["Un travail", "Un professeur", "Une école", "Un correspondant"]
+        answer: 3
+        evidence: "un ami français pour écrire des lettres"
+        explanation_vi: "Tìm bạn qua thư."
+
+  - id: ex-m-re-05
+    level: A2
+    split: exam
+    exam_form: M
+    topic: alimentation
+    format: article
+    title: "Un restaurant sans menu"
+    text: |
+      Au restaurant L'Ardoise, à Dijon, il n'y a pas de menu. La cuisinière, Maud, va au marché à six heures, puis elle décide. Les clients découvrent leur assiette quand elle arrive sur la table. « On me demande seulement si on est allergique », explique-t-elle. Le repas coûte 18 euros pour tout le monde.
+    questions:
+      - id: ex-m-re-05-q1
+        prompt: "Quand Maud choisit-elle les plats ?"
+        options: ["Quand les clients arrivent", "Après le marché", "Une fois par mois", "La veille"]
+        answer: 1
+        evidence: "va au marché à six heures, puis elle décide"
+        explanation_vi: "Đi chợ xong mới quyết định."
+      - id: ex-m-re-05-q2
+        prompt: "Que doivent dire les clients ?"
+        options: ["S'ils ont une allergie", "Leur nom", "Ce qu'ils veulent manger", "Combien ils veulent payer"]
+        answer: 0
+        evidence: "si on est allergique"
+        explanation_vi: "Chỉ hỏi có dị ứng không."
+
+  - id: ex-m-re-06
+    level: A2
+    split: exam
+    exam_form: M
+    topic: alimentation
+    format: ad
+    title: "Paniers de la ferme"
+    text: |
+      Chaque jeudi, recevez un panier de légumes de saison, cueillis le matin même. Petit panier : 9 euros. Grand panier : 15 euros. Vous ne choisissez pas les légumes, mais nous donnons toujours une recette ! Vous partez en vacances ? Prévenez-nous une semaine avant.
+    questions:
+      - id: ex-m-re-06-q1
+        prompt: "Que trouve-t-on avec le panier ?"
+        options: ["Une carte de la ferme", "Un livre", "Un fruit offert", "Une idée pour cuisiner"]
+        answer: 3
+        evidence: "nous donnons toujours une recette"
+        explanation_vi: "Kèm công thức nấu."
+      - id: ex-m-re-06-q2
+        prompt: "Qu'est-ce que le client ne peut pas faire ?"
+        options: ["Choisir les légumes", "Arrêter pendant les vacances", "Prendre un petit panier", "Recevoir son panier le jeudi"]
+        answer: 0
+        evidence: "Vous ne choisissez pas les légumes"
+        explanation_vi: "Không được chọn rau."
+
+  - id: ex-m-re-07
+    level: A2
+    split: exam
+    exam_form: M
+    topic: loisirs
+    format: email
+    title: "Notre randonnée"
+    text: |
+      Bonjour à tous,
+      Rendez-vous samedi à 8 h au parking du lac. Nous marcherons environ cinq heures, avec une pause à midi. Prenez un pique-nique, un pull et de l'eau. Pas de chiens cette fois : nous traverserons des prés avec des vaches. Si la météo est mauvaise, je vous écris vendredi soir.
+      Bernard
+    questions:
+      - id: ex-m-re-07-q1
+        prompt: "Pourquoi les chiens ne peuvent-ils pas venir ?"
+        options: ["La marche est trop longue", "Il fera trop chaud", "Il y aura des vaches", "Le parking est petit"]
+        answer: 2
+        evidence: "nous traverserons des prés avec des vaches"
+        explanation_vi: "Đi qua đồng cỏ có bò."
+      - id: ex-m-re-07-q2
+        prompt: "Quand saura-t-on si la sortie est annulée ?"
+        options: ["Samedi matin", "À midi", "La veille au soir", "Dimanche"]
+        answer: 2
+        evidence: "je vous écris vendredi soir"
+        explanation_vi: "Tối thứ Sáu."
+
+  - id: ex-m-re-08
+    level: B1
+    split: exam
+    exam_form: M
+    topic: ville
+    format: notice
+    title: "Budget participatif : votez !"
+    text: |
+      Cette année encore, la ville réserve 300 000 euros aux projets imaginés par les habitants. Douze idées ont été retenues parmi cent quarante propositions. Vous pouvez voter dès l'âge de onze ans, que vous soyez français ou non, à condition d'habiter la commune. Chacun dispose de trois voix, à répartir sur trois projets différents. Les votes se font en ligne ou à la bibliothèque jusqu'au 30 novembre. Les projets gagnants seront réalisés dans les dix-huit mois.
+    questions:
+      - id: ex-m-re-08-q1
+        prompt: "Qui peut voter ?"
+        options: ["Les adultes seulement", "Les auteurs des projets", "Tous les habitants de plus de onze ans", "Uniquement les habitants français majeurs"]
+        answer: 2
+        evidence: "dès l'âge de onze ans, que vous soyez français ou non"
+        explanation_vi: "Mọi cư dân từ 11 tuổi."
+      - id: ex-m-re-08-q2
+        prompt: "Comment utilise-t-on ses trois voix ?"
+        options: ["Pour un seul projet", "Avec sa famille", "En trois fois", "Pour trois projets distincts"]
+        answer: 3
+        evidence: "à répartir sur trois projets différents"
+        explanation_vi: "Ba phiếu cho ba dự án khác nhau."
+
+  - id: ex-m-re-09
+    level: B1
+    split: exam
+    exam_form: M
+    topic: société
+    format: email
+    title: "Appel aux bénévoles"
+    text: |
+      Bonjour,
+      Notre association distribue des repas chauds le soir, près de la gare. Contrairement à ce que l'on imagine, nous ne manquons pas de nourriture : les commerçants sont généreux. Ce qui nous fait défaut, ce sont des conducteurs, entre 18 h et 20 h. Inutile de vous engager pour l'année ; une soirée par mois nous soulagerait déjà beaucoup. Une réunion d'information aura lieu le 9. Venez même si vous hésitez, c'est fait pour cela.
+      Romane Gillet
+    questions:
+      - id: ex-m-re-09-q1
+        prompt: "De quoi l'association a-t-elle besoin ?"
+        options: ["D'une cuisine", "De nourriture et de vêtements", "D'argent", "De personnes pour conduire"]
+        answer: 3
+        evidence: "ce sont des conducteurs, entre 18 h et 20 h"
+        explanation_vi: "Thiếu người lái xe."
+      - id: ex-m-re-09-q2
+        prompt: "Quel engagement est demandé ?"
+        options: ["Une année entière", "Une soirée par mois suffit", "Deux heures par jour", "Tous les soirs"]
+        answer: 1
+        evidence: "une soirée par mois nous soulagerait déjà beaucoup"
+        explanation_vi: "Mỗi tháng một tối là đủ."
+
+  - id: ex-m-re-10
+    level: B1
+    split: exam
+    exam_form: M
+    topic: logement
+    format: letter
+    title: "Lettre au propriétaire"
+    text: |
+      Monsieur,
+      Je loue votre studio depuis quatre ans et j'en suis satisfait. Comme vous le savez, les fenêtres laissent passer l'air, et ma facture de chauffage a doublé l'hiver dernier. Je vous propose un arrangement : j'installerais moi-même de nouveaux joints, ce que je sais faire, et vous paieriez le matériel, environ 120 euros. Ce serait une première étape avant le remplacement des fenêtres, dont nous avions parlé. Qu'en pensez-vous ?
+      Bruno Lacaze
+    questions:
+      - id: ex-m-re-10-q1
+        prompt: "Que propose Bruno ?"
+        options: ["De baisser le chauffage", "De faire lui-même les réparations", "De quitter le studio", "De payer les nouvelles fenêtres"]
+        answer: 1
+        evidence: "j'installerais moi-même de nouveaux joints"
+        explanation_vi: "Tự lắp ron cửa."
+      - id: ex-m-re-10-q2
+        prompt: "Que demande-t-il au propriétaire ?"
+        options: ["De payer les fournitures", "De rembourser sa facture", "De baisser le loyer", "De venir l'aider"]
+        answer: 0
+        evidence: "vous paieriez le matériel"
+        explanation_vi: "Chủ nhà trả tiền vật liệu."
+
+  - id: ex-m-re-11
+    level: B1
+    split: exam
+    exam_form: M
+    topic: consommation
+    format: notice
+    title: "Garantie : ce qu'il faut savoir"
+    text: |
+      Votre appareil tombe en panne moins de deux ans après l'achat ? Le vendeur doit le réparer ou le remplacer sans frais, et c'est à vous de choisir, sauf si l'une des solutions coûte beaucoup trop cher. Vous n'avez pas à prouver que le défaut existait déjà. Ne vous laissez pas renvoyer vers le fabricant : c'est bien le magasin qui est responsable. Conservez votre facture, une simple photo suffit. Les dégâts causés par une chute ne sont pas couverts.
+    questions:
+      - id: ex-m-re-11-q1
+        prompt: "À qui faut-il s'adresser ?"
+        options: ["Au magasin", "Au fabricant", "À la banque", "À la mairie"]
+        answer: 0
+        evidence: "c'est bien le magasin qui est responsable"
+        explanation_vi: "Cửa hàng chịu trách nhiệm."
+      - id: ex-m-re-11-q2
+        prompt: "Dans quel cas la garantie ne fonctionne-t-elle pas ?"
+        options: ["Si l'on ne peut rien prouver", "Si l'on n'a qu'une photo de la facture", "Si l'appareil a un an", "Si l'appareil est tombé"]
+        answer: 3
+        evidence: "Les dégâts causés par une chute ne sont pas couverts"
+        explanation_vi: "Rơi vỡ không được bảo hành."
+
+  - id: ex-m-re-12
+    level: B2
+    split: exam
+    exam_form: M
+    topic: études
+    format: article
+    title: "Les notes, un mal nécessaire ?"
+    text: |
+      Une vingtaine d'écoles ont supprimé les notes au profit d'appréciations détaillées. Les élèves en difficulté y gagnent en confiance, c'est établi. Les bons élèves, eux, s'y ennuient parfois, privés d'un repère auquel ils tenaient. Mais la vraie surprise est venue des parents : ce sont eux qui réclament les chiffres, et certains les calculent eux-mêmes à partir des commentaires. « Nous avons changé l'école », soupire une directrice, « il nous reste à changer les dîners en famille. »
+    questions:
+      - id: ex-m-re-12-q1
+        prompt: "Qui s'oppose le plus à la réforme ?"
+        options: ["Les directeurs", "Les élèves en difficulté", "Les parents", "Les professeurs"]
+        answer: 2
+        evidence: "ce sont eux qui réclament les chiffres"
+        explanation_vi: "Chính phụ huynh đòi điểm số."
+
+  - id: ex-m-re-13
+    level: B2
+    split: exam
+    exam_form: M
+    topic: logement
+    format: article
+    title: "La colocation des quadragénaires"
+    text: |
+      La colocation évoque les pâtes et la vaisselle sale. Elle concerne pourtant de plus en plus d'adultes installés : en dix ans, le nombre de colocataires de plus de quarante ans a triplé. Le prix des loyers et les séparations l'expliquent en partie. Mais ceux qui restent, alors qu'ils pourraient partir, avancent une autre raison : ne plus dîner seul. Le droit, lui, n'a pas suivi. Les contrats sont pensés pour des étudiants ou des couples, et les banques regardent ces foyers comme une étape, non comme un choix.
+    questions:
+      - id: ex-m-re-13-q1
+        prompt: "Pourquoi certains restent-ils en colocation sans y être obligés ?"
+        options: ["Pour la compagnie", "Pour le confort", "Pour garder leurs enfants", "Pour faire des économies"]
+        answer: 0
+        evidence: "ne plus dîner seul"
+        explanation_vi: "Để không phải ăn tối một mình."
+      - id: ex-m-re-13-q2
+        prompt: "Que reproche l'article au droit ?"
+        options: ["De favoriser les adultes", "D'interdire la colocation aux plus âgés", "De limiter les loyers", "D'ignorer ces nouvelles façons de vivre"]
+        answer: 3
+        evidence: "Les contrats sont pensés pour des étudiants ou des couples"
+        explanation_vi: "Luật chưa theo kịp."
+
+  - id: ex-m-re-14
+    level: B2
+    split: exam
+    exam_form: M
+    topic: technologie
+    format: article
+    title: "Mot de passe : un casse-tête inutile ?"
+    text: |
+      Une majuscule, un chiffre, un signe, et à changer tous les trois mois : ces consignes ont empoisonné la vie des salariés pendant quinze ans. Leur auteur, un ingénieur aujourd'hui retraité, a fait amende honorable. Obligés d'inventer sans cesse, les gens choisissent des variantes prévisibles, « Printemps1! » devenant « Été2! », ou collent un papier sous l'écran. Une suite de quatre mots sans rapport est à la fois plus sûre et plus facile à retenir. La plupart des entreprises n'ont pourtant rien changé : une mauvaise règle rassure davantage que pas de règle du tout.
+    questions:
+      - id: ex-m-re-14-q1
+        prompt: "Qu'a reconnu l'auteur des consignes ?"
+        options: ["Elles étaient contre-productives", "Elles devaient être plus strictes", "Elles n'étaient pas de lui", "Elles étaient trop simples"]
+        answer: 0
+        evidence: "les gens choisissent des variantes prévisibles"
+        explanation_vi: "Người dùng chọn biến thể dễ đoán."
+      - id: ex-m-re-14-q2
+        prompt: "Pourquoi les entreprises les conservent-elles ?"
+        options: ["Elles coûtent peu", "Elles donnent une impression de sécurité", "Elles plaisent beaucoup à leurs salariés", "Elles sont obligatoires"]
+        answer: 1
+        evidence: "une mauvaise règle rassure davantage que pas de règle du tout"
+        explanation_vi: "Quy tắc dở vẫn gây yên tâm."
+
+  - id: ex-m-re-15
+    level: B2
+    split: exam
+    exam_form: M
+    topic: ville
+    format: article
+    title: "Nommer les rues"
+    text: |
+      Dans cette ville moyenne, sur quatre cents rues portant un nom de personne, treize honorent une femme. La municipalité a voulu corriger le déséquilibre dans un quartier neuf. Les critiques n'ont pas tardé : n'y avait-il rien de plus urgent ? L'historienne consultée en sourit. L'argument de l'urgence, note-t-elle, n'est jamais opposé à la rue d'un général. Elle met cependant en garde contre la facilité : baptiser dix impasses en périphérie ne vaut pas un boulevard. Une plaque n'instruit que si l'on passe devant.
+    questions:
+      - id: ex-m-re-15-q1
+        prompt: "Que répond l'historienne aux critiques ?"
+        options: ["Les habitants ont raison", "Il y a des problèmes plus graves", "On ne fait pas ce reproche pour les hommes", "Les généraux sont oubliés"]
+        answer: 2
+        evidence: "n'est jamais opposé à la rue d'un général"
+        explanation_vi: "Không ai phàn nàn khi đặt tên tướng."
+      - id: ex-m-re-15-q2
+        prompt: "Quelle est sa réserve ?"
+        options: ["Les femmes choisies sont inconnues", "Les rues choisies doivent être visibles", "Les noms sont trop longs", "Les plaques coûtent cher"]
+        answer: 1
+        evidence: "baptiser dix impasses en périphérie ne vaut pas un boulevard"
+        explanation_vi: "Phải là đường dễ thấy, không phải ngõ cụt."
+
+  - id: ex-m-re-16
+    level: C1
+    split: exam
+    exam_form: M
+    topic: études
+    format: article
+    title: "Le mérite en question"
+    text: |
+      « Quand on veut, on peut » : la devise orne encore les discours de remise des prix. Elle a pour elle la politesse, puisqu'elle félicite les lauréats, et contre elle les statistiques, puisqu'un enfant d'enseignant a quatre fois plus de chances qu'un enfant d'ouvrier d'entrer dans une grande école. Le talent serait-il à ce point héréditaire ?
+      Nul ne songe à nier l'effort de ceux qui réussissent. Mais l'effort ne dit rien de la pente. Deux cyclistes peuvent pédaler avec une égale ardeur, l'un dans la côte, l'autre dans la descente ; il serait étrange de ne chronométrer que l'arrivée. Le mérite n'est pas une imposture. C'est une vérité à laquelle on a coupé le début.
+    questions:
+      - id: ex-m-re-16-q1
+        prompt: "À quoi sert l'image des deux cyclistes ?"
+        options: ["À encourager les élèves à fournir plus d'efforts", "À montrer l'inégalité des conditions de départ", "À critiquer la paresse de certains", "À vanter la compétition"]
+        answer: 1
+        evidence: "l'effort ne dit rien de la pente"
+        explanation_vi: "Cùng cố gắng nhưng độ dốc khác nhau."
+      - id: ex-m-re-16-q2
+        prompt: "Quelle est la position de l'auteur sur le mérite ?"
+        options: ["C'est une affaire d'hérédité", "C'est un mensonge", "C'est la seule mesure juste", "C'est une notion vraie, mais incomplète"]
+        answer: 3
+        evidence: "C'est une vérité à laquelle on a coupé le début"
+        explanation_vi: "Đúng nhưng thiếu phần đầu."
+
+  - id: ex-m-re-17
+    level: C1
+    split: exam
+    exam_form: M
+    topic: logement
+    format: article
+    title: "Habiter le provisoire"
+    text: |
+      Le logement d'urgence devait durer une saison ; on y fête des anniversaires. À la lisière de la ville, des modules blancs, posés en 2009, ont vu naître des enfants qui savent lire. Le provisoire a cette commodité administrative qu'il n'a pas à être digne, puisqu'il va finir.
+      Les habitants ont percé des jardinières, peint des portes, baptisé une allée. On les en a d'abord réprimandés : rien ne devait être fixé au sol. Puis l'on a fermé les yeux, ce qui est encore une manière de ne pas décider. Une association a proposé d'inscrire la date de démontage sur chaque façade, comme sur un yaourt. La préfecture a trouvé l'idée provocante. Elle l'était.
+    questions:
+      - id: ex-m-re-17-q1
+        prompt: "Pourquoi le provisoire est-il « commode » pour l'administration ?"
+        options: ["Il dispense d'offrir de bonnes conditions", "Il coûte moins cher à construire", "Il plaît aux habitants", "Il est facile à peindre"]
+        answer: 0
+        evidence: "il n'a pas à être digne, puisqu'il va finir"
+        explanation_vi: "Vì tạm nên không cần tử tế."
+      - id: ex-m-re-17-q2
+        prompt: "Quel était le but de la proposition de l'association ?"
+        options: ["Décorer les façades", "Accélérer la construction de nouveaux logements neufs", "Vendre des yaourts", "Mettre l'administration face à ses contradictions"]
+        answer: 3
+        evidence: "La préfecture a trouvé l'idée provocante. Elle l'était"
+        explanation_vi: "Buộc chính quyền đối mặt sự mâu thuẫn."

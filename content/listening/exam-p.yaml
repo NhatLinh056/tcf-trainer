@@ -1,0 +1,431 @@
+# Held-out mock exam, form P. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-p-li-01
+    level: A1
+    split: exam
+    exam_form: P
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: m1, text: "Allô Sophie ? C'est Paul. Bon anniversaire ! Bonne journée et à samedi !"}
+    prompt: "Pourquoi Paul téléphone-t-il ?"
+    options: ["Pour inviter au cinéma", "Pour demander l'heure", "Pour dire au revoir", "Pour dire bon anniversaire"]
+    answer: 3
+    evidence: "Bon anniversaire"
+    explanation_vi: "Paul gọi để chúc mừng sinh nhật."
+
+  - id: ex-p-li-02
+    level: A1
+    split: exam
+    exam_form: P
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu prends le bus pour aller au travail ?"}
+      - {voice: f1, text: "Non, j'y vais à vélo. C'est rapide."}
+    prompt: "Comment la femme va-t-elle au travail ?"
+    options: ["En voiture", "À vélo", "En bus", "À pied"]
+    answer: 1
+    evidence: "j'y vais à vélo"
+    explanation_vi: "Chị đi làm bằng xe đạp."
+
+  - id: ex-p-li-03
+    level: A1
+    split: exam
+    exam_form: P
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alice est professeure ?"}
+      - {voice: f2, text: "Non, infirmière. Elle travaille à l'hôpital."}
+    prompt: "Où travaille Alice ?"
+    options: ["À l'école", "À la banque", "À l'hôpital", "Au marché"]
+    answer: 2
+    evidence: "Elle travaille à l'hôpital"
+    explanation_vi: "Alice làm ở bệnh viện."
+
+  - id: ex-p-li-04
+    level: A1
+    split: exam
+    exam_form: P
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour, vous avez une réservation ?"}
+      - {voice: f1, text: "Oui, au nom de Diaz. Pour trois nuits."}
+    prompt: "Combien de nuits reste la femme ?"
+    options: ["Quatre", "Sept", "Trois", "Deux"]
+    answer: 2
+    evidence: "Pour trois nuits"
+    explanation_vi: "Chị ở ba đêm."
+
+  - id: ex-p-li-05
+    level: A2
+    split: exam
+    exam_form: P
+    topic: transports
+    format: voicemail
+    script:
+      - {voice: f2, text: "Simon, c'est Anna. Il n'y a plus de bus à cette heure-ci. S'il te plaît, viens me chercher à la gare à onze heures. Merci !"}
+    prompt: "Que doit faire Simon ?"
+    options: ["Acheter un billet", "Attendre Anna à la maison ce soir", "Appeler un taxi", "Aller chercher Anna à la gare"]
+    answer: 3
+    evidence: "viens me chercher à la gare"
+    explanation_vi: "Simon phải ra ga đón Anna."
+
+  - id: ex-p-li-06
+    level: A2
+    split: exam
+    exam_form: P
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as l'air fatiguée. Trop de café ?"}
+      - {voice: f1, text: "Je n'en bois jamais. Mais je travaille sur l'ordinateur jusqu'à minuit, et après, impossible de dormir."}
+    prompt: "Pourquoi la femme dort-elle mal ?"
+    options: ["Elle travaille tard", "Il fait trop chaud", "Elle boit du café", "Son voisin fait du bruit"]
+    answer: 0
+    evidence: "je travaille sur l'ordinateur jusqu'à minuit"
+    explanation_vi: "Chị làm máy tính đến nửa đêm."
+
+  - id: ex-p-li-07
+    level: A2
+    split: exam
+    exam_form: P
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu joues toujours du piano ?"}
+      - {voice: f2, text: "Non, je l'ai vendu. Maintenant, je prends des cours de guitare. C'est plus facile à transporter !"}
+    prompt: "Qu'est-ce que la femme apprend ?"
+    options: ["La danse", "Le chant", "La guitare", "Le piano"]
+    answer: 2
+    evidence: "je prends des cours de guitare"
+    explanation_vi: "Chị học guitar."
+
+  - id: ex-p-li-08
+    level: A2
+    split: exam
+    exam_form: P
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "On court ensemble dimanche ?"}
+      - {voice: f1, text: "Dimanche, je déjeune chez mes grands-parents. Samedi, si tu veux."}
+    prompt: "Que va faire la femme dimanche ?"
+    options: ["Faire du sport avec ses amis", "Voir ses grands-parents", "Travailler", "Rester seule"]
+    answer: 1
+    evidence: "je déjeune chez mes grands-parents"
+    explanation_vi: "Chủ nhật chị ăn trưa với ông bà."
+
+  - id: ex-p-li-09
+    level: A2
+    split: exam
+    exam_form: P
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Ta nouvelle cuisine est finie ?"}
+      - {voice: f2, text: "Presque. J'ai le frigo, la table et les chaises, il me manque seulement un four."}
+    prompt: "Que va acheter la femme pour sa cuisine ?"
+    options: ["Un frigo", "Des chaises", "Une table", "Un four"]
+    answer: 3
+    evidence: "il me manque seulement un four"
+    explanation_vi: "Chỉ còn thiếu lò nướng."
+
+  - id: ex-p-li-10
+    level: A2
+    split: exam
+    exam_form: P
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Mon avion part à huit heures."}
+      - {voice: m1, text: "Et il faut arriver deux heures avant ! Tu vas te lever très tôt."}
+    prompt: "À quelle heure la femme doit-elle être à l'aéroport ?"
+    options: ["À 6 heures", "À 10 heures", "À 8 heures", "À 4 heures"]
+    answer: 0
+    evidence: "il faut arriver deux heures avant"
+    explanation_vi: "Bay lúc 8 giờ, đến trước hai tiếng: 6 giờ."
+
+  - id: ex-p-li-11
+    level: A2
+    split: exam
+    exam_form: P
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Deux entrées, s'il vous plaît."}
+      - {voice: f1, text: "La dernière visite a commencé il y a cinq minutes, il faut revenir demain. Nous ouvrons à neuf heures."}
+    prompt: "Que doit faire le touriste pour visiter le château ?"
+    options: ["Attendre une heure", "Trouver un guide", "Revenir demain", "Payer en ligne"]
+    answer: 2
+    evidence: "il faut revenir demain"
+    explanation_vi: "Đã hết giờ tham quan hôm nay."
+
+  - id: ex-p-li-12
+    level: B1
+    split: exam
+    exam_form: P
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu es fâchée ? C'est à cause de la fête de samedi ?"}
+      - {voice: f1, text: "Pas du tout, elle était très bien. Mais ça fait trois semaines que je nettoie la cuisine toute seule !"}
+      - {voice: m1, text: "Tu as raison. Je m'en occupe ce soir."}
+    prompt: "Que reproche la femme à son colocataire ?"
+    options: ["Il mange ses provisions", "Il ne fait jamais le ménage", "Il invite trop d'amis", "Il paie en retard"]
+    answer: 1
+    evidence: "ça fait trois semaines que je nettoie la cuisine toute seule"
+    explanation_vi: "Chị dọn bếp một mình suốt ba tuần."
+
+  - id: ex-p-li-13
+    level: B1
+    split: exam
+    exam_form: P
+    topic: santé
+    format: announcement
+    script:
+      - {voice: f1, text: "Mesdames et messieurs, les visites sont autorisées de quatorze à dix-neuf heures. Pour le repos des malades, nous acceptons deux visiteurs par chambre, pas plus. Les enfants sont les bienvenus. Les fleurs sont interdites dans le service du troisième étage."}
+    prompt: "Que demande l'hôpital aux visiteurs ?"
+    options: ["De ne pas amener d'enfants", "De porter un masque", "D'apporter des fleurs", "De venir à deux au maximum"]
+    answer: 3
+    evidence: "deux visiteurs par chambre, pas plus"
+    explanation_vi: "Tối đa hai người thăm mỗi phòng."
+
+  - id: ex-p-li-14
+    level: B1
+    split: exam
+    exam_form: P
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f1, text: "Chers lecteurs, le quatorze mars, à dix-huit heures, la bibliothèque recevra la romancière Aminata Sow. Elle lira des passages de son dernier livre et répondra à vos questions. L'entrée est libre, mais pensez à réserver, car la salle ne compte que cinquante places."}
+    prompt: "Que propose la bibliothèque ce mois-ci ?"
+    options: ["Une vente de livres", "Un cours d'écriture", "Une rencontre avec une auteure", "Un concours de poésie"]
+    answer: 2
+    evidence: "recevra la romancière Aminata Sow"
+    explanation_vi: "Gặp gỡ nữ nhà văn Aminata Sow."
+
+  - id: ex-p-li-15
+    level: B1
+    split: exam
+    exam_form: P
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Votre jardin est tout jaune, madame Roche ! Vous êtes malade ?"}
+      - {voice: f1, text: "Je vais bien, merci. Mais il n'a pas plu depuis avril, la rivière est presque vide. Je garde l'eau pour mes tomates. L'herbe, elle repoussera."}
+    prompt: "Pourquoi la femme n'arrose-t-elle plus sa pelouse ?"
+    options: ["Elle n'a plus le temps", "L'eau manque dans la région", "L'eau est trop chère", "Elle veut la supprimer"]
+    answer: 1
+    evidence: "il n'a pas plu depuis avril, la rivière est presque vide"
+    explanation_vi: "Hạn hán, sông gần cạn."
+
+  - id: ex-p-li-16
+    level: B1
+    split: exam
+    exam_form: P
+    topic: logement
+    format: interview
+    script:
+      - {voice: f1, text: "Vivre sur un bateau, c'est pour partir quand vous voulez ?"}
+      - {voice: m1, text: "On nous le demande toujours ! En réalité, il n'a pas bougé depuis six ans, et il coûte aussi cher qu'un appartement. Mais on voulait se réveiller avec les canards, et c'est ce qu'on a."}
+    prompt: "Pourquoi ce couple vit-il sur un bateau ?"
+    options: ["Ils aiment voyager", "Ils voulaient vivre près de la nature", "Ils n'avaient pas assez d'argent pour une maison", "Ils ont hérité du bateau"]
+    answer: 1
+    evidence: "on voulait se réveiller avec les canards"
+    explanation_vi: "Họ muốn sống gần thiên nhiên."
+
+  - id: ex-p-li-17
+    level: B1
+    split: exam
+    exam_form: P
+    topic: transports
+    format: interview
+    script:
+      - {voice: f2, text: "Votre ligne est devenue célèbre : vous racontez des blagues au micro !"}
+      - {voice: m2, text: "Au début, j'annonçais seulement les arrêts. Un matin de pluie, tout le monde avait l'air si triste que j'ai essayé. Maintenant, si trois personnes lèvent la tête et sourient, ma journée est réussie."}
+    prompt: "Pourquoi le conducteur de bus parle-t-il au micro ?"
+    options: ["Pour donner des informations", "Pour appeler la police", "Pour faire sourire les voyageurs", "Pour rester éveillé"]
+    answer: 2
+    evidence: "si trois personnes lèvent la tête et sourient, ma journée est réussie"
+    explanation_vi: "Anh muốn làm hành khách cười."
+
+  - id: ex-p-li-18
+    level: B1
+    split: exam
+    exam_form: P
+    topic: voyage
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Blanc, hôtel des Arènes. Il y a eu une fuite d'eau dans la chambre que vous aviez réservée pour demain. Rassurez-vous, nous vous donnerons une suite, sans supplément, avec vue sur la place. Si cela ne vous convient pas, appelez-nous."}
+    prompt: "Que propose l'hôtel à monsieur Blanc ?"
+    options: ["Une chambre plus grande au même prix", "Une autre date", "Un dîner gratuit", "Le remboursement complet de son séjour"]
+    answer: 0
+    evidence: "nous vous donnerons une suite, sans supplément"
+    explanation_vi: "Được đổi phòng lớn hơn, không thêm tiền."
+
+  - id: ex-p-li-19
+    level: B1
+    split: exam
+    exam_form: P
+    topic: culture
+    format: dialogue
+    script:
+      - {voice: m1, text: "On prend les audioguides ? C'est compris dans le billet."}
+      - {voice: f2, text: "Sans moi. Je viens au musée pour en parler avec toi, et avec ça, chacun est seul avec sa voix dans l'oreille. On lira les panneaux."}
+    prompt: "Que pense la femme des audioguides ?"
+    options: ["Ils tombent en panne", "Ils sont très utiles", "Ils sont trop chers", "Ils empêchent de discuter"]
+    answer: 3
+    evidence: "chacun est seul avec sa voix dans l'oreille"
+    explanation_vi: "Mỗi người một tai nghe, không trò chuyện được."
+
+  - id: ex-p-li-20
+    level: B2
+    split: exam
+    exam_form: P
+    topic: études
+    format: dialogue
+    script:
+      - {voice: m2, text: "Un an, maman, juste un an ! J'ai économisé, je ne te demande pas un centime."}
+      - {voice: f1, text: "Ce n'est pas une question d'argent. Ton oncle aussi devait s'arrêter un an. C'était en 1994."}
+      - {voice: m2, text: "Je ne suis pas lui !"}
+    prompt: "Pourquoi la mère est-elle contre l'année de césure ?"
+    options: ["Elle craint que son fils ne reprenne jamais", "Elle pense que son fils est encore trop jeune", "Elle trouve cela trop cher", "Elle veut qu'il travaille"]
+    answer: 0
+    evidence: "Ton oncle aussi devait s'arrêter un an"
+    explanation_vi: "Bà sợ con không quay lại như ông cậu."
+
+  - id: ex-p-li-21
+    level: B2
+    split: exam
+    exam_form: P
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu cours sans montre, maintenant ? Tu ne sauras plus si tu progresses !"}
+      - {voice: m2, text: "Justement. Ces derniers mois, je ne savais plus si j'avais aimé ma sortie avant d'avoir regardé les chiffres. Dimanche, j'ai vu un héron. Avec la montre, je ne l'aurais même pas remarqué."}
+    prompt: "Pourquoi l'homme a-t-il arrêté de courir avec une montre ?"
+    options: ["Il ne prenait plus de plaisir", "Il l'a perdue", "Elle était inexacte", "Son médecin le lui a demandé"]
+    answer: 0
+    evidence: "je ne savais plus si j'avais aimé ma sortie avant d'avoir regardé les chiffres"
+    explanation_vi: "Ông lệ thuộc vào con số, mất niềm vui."
+
+  - id: ex-p-li-22
+    level: B2
+    split: exam
+    exam_form: P
+    topic: technologie
+    format: news
+    script:
+      - {voice: f2, text: "Payer son pain en pièces devient un défi. Dans certaines capitales du Nord, un commerce sur quatre refuse désormais les espèces. Pratique et sûr, disent les partisans du tout-numérique. Mais les associations alertent : personnes âgées, sans-abri, victimes d'une panne... pour eux, c'est l'accès aux achats les plus simples qui se ferme. La Suède envisage de faire marche arrière."}
+    prompt: "Quel problème pose la disparition des billets de banque ?"
+    options: ["Elle exclut une partie de la population", "Elle ralentit les paiements", "Elle favorise le vol", "Elle coûte trop cher aux petites banques"]
+    answer: 0
+    evidence: "un commerce sur quatre refuse désormais les espèces"
+    explanation_vi: "Nhiều người không có thẻ bị loại ra."
+
+  - id: ex-p-li-23
+    level: B2
+    split: exam
+    exam_form: P
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: f1, text: "Des grillons dans mon assiette ? Vous n'êtes pas sérieux !"}
+      - {voice: m1, text: "Vous mangez bien des crevettes... Je ne prétends pas que ce soit délicieux, la farine n'a presque aucun goût. Mais pour les produire, il faut dix fois moins d'eau que pour la même quantité de bœuf. En Europe, l'obstacle n'est pas la bouche, c'est la tête."}
+    prompt: "Pourquoi le chercheur défend-il les insectes dans l'alimentation ?"
+    options: ["Leur goût est excellent", "Leur goût plaît déjà à la plupart des gens", "Leur production demande peu de ressources", "Ils sont à la mode"]
+    answer: 2
+    evidence: "dix fois moins d'eau que pour la même quantité de bœuf"
+    explanation_vi: "Cần ít nước hơn bò mười lần."
+
+  - id: ex-p-li-24
+    level: B2
+    split: exam
+    exam_form: P
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Encore quarante minutes de retard ! À ta place, je prendrais la voiture."}
+      - {voice: m1, text: "Pour tenir un volant ? Là, j'ai corrigé toutes mes copies, et j'ai regardé la mer. Trois heures sans que personne ne m'appelle, tu imagines ? Le retard, je t'avoue, je ne l'ai pas vu passer."}
+    prompt: "Pourquoi l'homme prend-il encore le train malgré les retards ?"
+    options: ["C'est moins cher", "Il n'a pas le permis", "Il y travaille tranquillement", "C'est plus rapide"]
+    answer: 2
+    evidence: "Trois heures sans que personne ne m'appelle, tu imagines ?"
+    explanation_vi: "Ba tiếng yên tĩnh không ai gọi."
+
+  - id: ex-p-li-25
+    level: B2
+    split: exam
+    exam_form: P
+    topic: santé
+    format: interview
+    script:
+      - {voice: f1, text: "Vos jeunes patients arrivent au bloc en klaxonnant. Expliquez-nous !"}
+      - {voice: m2, text: "Avant, on les couchait sur un brancard et ils pleuraient, c'est une position où l'on subit. Maintenant, ils vont au bloc au volant d'une petite voiture électrique. Ce n'est pas un gadget : nous donnons deux fois moins de calmants. Un enfant qui conduit n'est plus tout à fait un malade."}
+    prompt: "Que propose le chirurgien pour réduire l'angoisse des enfants ?"
+    options: ["Les opérer plus vite", "Les laisser conduire une petite voiture", "Leur donner un somnifère", "Leur raconter une histoire avant l'opération"]
+    answer: 1
+    evidence: "ils vont au bloc au volant d'une petite voiture électrique"
+    explanation_vi: "Trẻ tự lái xe điện vào phòng mổ."
+
+  - id: ex-p-li-26
+    level: C1
+    split: exam
+    exam_form: P
+    topic: environnement
+    format: news
+    script:
+      - {voice: f2, text: "Forêts, tourbières, machines géantes : les dispositifs censés piéger le carbone occupent une place grandissante dans les engagements officiels. Nul ne conteste qu'ils seront nécessaires. Mais plusieurs chercheurs s'alarment d'un glissement : la promesse d'absorber demain autorise à émettre aujourd'hui. Or les surfaces à planter pour honorer l'ensemble des annonces équivaudraient, selon leurs calculs, à la superficie des terres cultivées du globe."}
+    prompt: "Quelle critique formule-t-on contre les « puits de carbone » ?"
+    options: ["Ils sont mal financés", "Ils dispensent de réduire les émissions", "Ils sont trop rares", "Ils détruisent les forêts les plus anciennes"]
+    answer: 1
+    evidence: "la promesse d'absorber demain autorise à émettre aujourd'hui"
+    explanation_vi: "Hứa hấp thụ ngày mai để tiếp tục xả hôm nay."
+
+  - id: ex-p-li-27
+    level: C1
+    split: exam
+    exam_form: P
+    topic: médias
+    format: interview
+    script:
+      - {voice: f2, text: "Les critiques vous ont souvent malmené. Leur déclin doit vous laisser de marbre."}
+      - {voice: m2, text: "J'en ai rêvé, autrefois ! L'un d'eux avait comparé mon deuxième roman à un meuble en kit. C'était cruel, et c'était juste : j'ai resserré tous les suivants. Aujourd'hui, on m'aime, on me le dit avec des cœurs, et je n'apprends rien. Croyez-moi, un éreintement argumenté valait mieux que cent petits cœurs."}
+    prompt: "Que dit l'écrivain de la disparition des critiques littéraires ?"
+    options: ["Il s'en réjouit", "Il la croit provisoire", "Il l'attribue aux libraires trop pressés", "Il regrette des adversaires exigeants"]
+    answer: 3
+    evidence: "un éreintement argumenté valait mieux que cent petits cœurs"
+    explanation_vi: "Bài chê có lý lẽ quý hơn trăm lượt thích."
+
+  - id: ex-p-li-28
+    level: C1
+    split: exam
+    exam_form: P
+    topic: ville
+    format: interview
+    script:
+      - {voice: f1, text: "École, médecin, travail à quinze minutes à pied : qui pourrait être contre ?"}
+      - {voice: m1, text: "Personne, et je vis moi-même dans un quartier qui y ressemble. Seulement, si tout est à quinze minutes de chez soi, encore faut-il regarder où est ce « chez soi ». Dans certaines banlieues, quinze minutes vous mènent à un parking et à une pharmacie fermée. La ville, c'est aussi le droit d'aller ailleurs. Gardons-nous d'offrir de charmants villages aux uns, et aux autres, un périmètre."}
+    prompt: "Que craint l'urbaniste au sujet de la « ville du quart d'heure » ?"
+    options: ["Une perte d'espaces verts", "Une hausse rapide de la pollution de l'air", "Un excès de transports", "Un enfermement des quartiers pauvres"]
+    answer: 3
+    evidence: "si tout est à quinze minutes de chez soi, encore faut-il regarder où est ce « chez soi »"
+    explanation_vi: "Khu nghèo sẽ bị nhốt trong sự thiếu thốn của nó."
+
+  - id: ex-p-li-29
+    level: C1
+    split: exam
+    exam_form: P
+    topic: alimentation
+    format: news
+    script:
+      - {voice: f2, text: "Une petite casserole coiffée d'un toit : ce logo devait rassurer le client. Dix ans plus tard, l'enquête d'une association de consommateurs tempère les espoirs. Les fraudes franches demeurent rares. En revanche, un plat cuisiné sur place à partir de légumes surgelés peut légalement s'en prévaloir, tout comme celui du chef qui revient du marché. Le mot dit vrai, mais il ne dit pas tout."}
+    prompt: "Que nuance l'enquête sur le « fait maison » ?"
+    options: ["Le terme recouvre des pratiques très inégales", "Le terme est réservé aux grands restaurants", "Le terme a disparu des cartes", "Le terme est contrôlé chaque semaine"]
+    answer: 0
+    evidence: "un plat cuisiné sur place à partir de légumes surgelés peut légalement s'en prévaloir"
+    explanation_vi: "Dùng rau đông lạnh vẫn được gọi là \"fait maison\"."

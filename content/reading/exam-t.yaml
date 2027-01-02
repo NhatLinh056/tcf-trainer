@@ -1,0 +1,373 @@
+# Held-out mock exam, form T. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-t-re-01
+    level: A1
+    split: exam
+    exam_form: T
+    topic: loisirs
+    format: notice
+    title: "Cinéma Rex"
+    text: |
+      Ce soir : un film à 18 h et un film à 21 h.
+      Places à 7 euros.
+    questions:
+      - id: ex-t-re-01-q1
+        prompt: "À quelle heure est le deuxième film ?"
+        options: ["À 18 heures", "À 21 heures", "À 20 heures", "À 7 heures"]
+        answer: 1
+        evidence: "un film à 21 h"
+        explanation_vi: "Phim thứ hai lúc 21 giờ."
+
+  - id: ex-t-re-02
+    level: A1
+    split: exam
+    exam_form: T
+    topic: travail
+    format: notice
+    title: "Boulangerie Martin"
+    text: |
+      Nous cherchons une vendeuse pour le samedi et le dimanche.
+      Entrez et demandez Pierre.
+    questions:
+      - id: ex-t-re-02-q1
+        prompt: "Quand la vendeuse travaille-t-elle ?"
+        options: ["Le matin", "La semaine", "La nuit", "Le week-end"]
+        answer: 3
+        evidence: "pour le samedi et le dimanche"
+        explanation_vi: "Làm việc thứ Bảy và Chủ nhật."
+
+  - id: ex-t-re-03
+    level: A1
+    split: exam
+    exam_form: T
+    topic: santé
+    format: ad
+    title: "Club de marche"
+    text: |
+      Marchez avec nous le jeudi matin !
+      Rendez-vous devant la mairie. Mettez de bonnes chaussures.
+    questions:
+      - id: ex-t-re-03-q1
+        prompt: "Où est le rendez-vous ?"
+        options: ["Devant la mairie", "Au magasin de chaussures", "À la montagne", "Au club de tennis"]
+        answer: 0
+        evidence: "Rendez-vous devant la mairie"
+        explanation_vi: "Hẹn trước tòa thị chính."
+
+  - id: ex-t-re-04
+    level: A1
+    split: exam
+    exam_form: T
+    topic: ville
+    format: ad
+    title: "Fête du quartier"
+    text: |
+      Samedi, rue Victor : musique, jeux et repas.
+      Chacun apporte un plat.
+    questions:
+      - id: ex-t-re-04-q1
+        prompt: "Que doit-on apporter ?"
+        options: ["Une chaise", "Un jeu", "De la musique", "À manger"]
+        answer: 3
+        evidence: "Chacun apporte un plat"
+        explanation_vi: "Mỗi người mang một món ăn."
+
+  - id: ex-t-re-05
+    level: A2
+    split: exam
+    exam_form: T
+    topic: santé
+    format: notice
+    title: "Don du sang"
+    text: |
+      Mardi 12 mars, salle des fêtes, de 14 h à 19 h. Vous avez entre 18 et 70 ans et vous êtes en bonne santé ? Venez ! Mangez et buvez bien avant. Cela prend quarante-cinq minutes, repos et goûter compris. N'oubliez pas votre carte d'identité.
+    questions:
+      - id: ex-t-re-05-q1
+        prompt: "Qui peut donner son sang ?"
+        options: ["Un enfant de 12 ans", "Une personne de 80 ans qui a bien mangé", "Une personne de 30 ans en bonne santé", "Une personne malade"]
+        answer: 2
+        evidence: "entre 18 et 70 ans"
+        explanation_vi: "Từ 18 đến 70 tuổi, khỏe mạnh."
+      - id: ex-t-re-05-q2
+        prompt: "Que faut-il faire avant de venir ?"
+        options: ["Courir un peu", "Manger", "Téléphoner", "Dormir une heure"]
+        answer: 1
+        evidence: "Mangez et buvez bien avant"
+        explanation_vi: "Ăn uống đầy đủ trước."
+
+  - id: ex-t-re-06
+    level: A2
+    split: exam
+    exam_form: T
+    topic: transports
+    format: email
+    title: "Covoiturage"
+    text: |
+      Bonjour Farid,
+      Je suis d'accord pour partager ma voiture avec vous. Je pars chaque matin à 7 h 15 de la place du Marché. Vous payez l'essence une semaine sur deux, et je ne veux pas d'argent en plus. Une seule chose : je n'attends pas, car je commence à 8 heures !
+      Catherine
+    questions:
+      - id: ex-t-re-06-q1
+        prompt: "Que demande Catherine ?"
+        options: ["De payer l'essence parfois", "De payer dix euros", "De venir la chercher", "De conduire chaque jour"]
+        answer: 0
+        evidence: "Vous payez l'essence une semaine sur deux"
+        explanation_vi: "Trả tiền xăng cách tuần."
+      - id: ex-t-re-06-q2
+        prompt: "Qu'est-ce qui est important pour elle ?"
+        options: ["L'heure", "La propreté", "La musique", "Le silence"]
+        answer: 0
+        evidence: "je n'attends pas"
+        explanation_vi: "Phải đúng giờ."
+
+  - id: ex-t-re-07
+    level: A2
+    split: exam
+    exam_form: T
+    topic: ville
+    format: ad
+    title: "Visites insolites"
+    text: |
+      Découvrez Bordeaux la nuit, avec une lampe ! Notre guide, Solène, raconte les histoires de fantômes du vieux port. Durée : 1 h 30. Départ à 22 h, pont de Pierre. À partir de 10 ans : les plus petits pourraient avoir peur. 12 euros, réservation obligatoire.
+    questions:
+      - id: ex-t-re-07-q1
+        prompt: "De quoi parle la guide ?"
+        options: ["De bateaux modernes", "Du prix des maisons", "D'histoires de fantômes", "De cuisine locale"]
+        answer: 2
+        evidence: "raconte les histoires de fantômes"
+        explanation_vi: "Chuyện ma."
+      - id: ex-t-re-07-q2
+        prompt: "Pourquoi les petits enfants ne peuvent-ils pas venir ?"
+        options: ["Ils ne marchent pas assez vite", "C'est trop cher", "Le pont est dangereux", "Cela peut les effrayer"]
+        answer: 3
+        evidence: "les plus petits pourraient avoir peur"
+        explanation_vi: "Có thể sợ."
+
+  - id: ex-t-re-08
+    level: B1
+    split: exam
+    exam_form: T
+    topic: loisirs
+    format: notice
+    title: "Concours de nouvelles"
+    text: |
+      La bibliothèque organise son dixième concours d'écriture sur le thème « La porte d'à côté ». Votre texte, inédit et écrit en français, ne doit pas dépasser quatre pages. N'écrivez pas votre nom dessus : il sera inscrit à part, dans une enveloppe fermée, pour que le jury reste impartial. Un seul texte par personne. Le premier prix est un week-end d'écriture en Bourgogne ; les dix meilleures nouvelles seront publiées. Date limite : 31 janvier.
+    questions:
+      - id: ex-t-re-08-q1
+        prompt: "Pourquoi ne faut-il pas signer son texte ?"
+        options: ["Pour gagner de la place", "Pour protéger les mineurs", "Pour pouvoir envoyer deux textes différents", "Pour que le jury juge sans savoir qui écrit"]
+        answer: 3
+        evidence: "pour que le jury reste impartial"
+        explanation_vi: "Để giám khảo công bằng."
+      - id: ex-t-re-08-q2
+        prompt: "Quel texte sera refusé ?"
+        options: ["Un texte de trois pages", "Un texte déjà publié", "Un texte d'un débutant", "Un texte drôle"]
+        answer: 1
+        evidence: "inédit et écrit en français"
+        explanation_vi: "Phải chưa từng xuất bản."
+
+  - id: ex-t-re-09
+    level: B1
+    split: exam
+    exam_form: T
+    topic: études
+    format: letter
+    title: "Lettre aux futurs élèves"
+    text: |
+      Cher nouvel élève,
+      L'an dernier, j'étais à ta place, et j'avais mal au ventre. Voici ce que j'aurais aimé savoir. Un : tout le monde se perd le premier jour, même ceux qui font semblant que non. Deux : Madame Brun a l'air sévère, mais c'est elle qui m'a le plus aidé. Trois : ne reste pas avec tes copains du primaire par habitude. J'ai rencontré mon meilleur ami parce que je m'étais trompé de table à la cantine.
+      Un élève de cinquième
+    questions:
+      - id: ex-t-re-09-q1
+        prompt: "Que dit l'élève de Madame Brun ?"
+        options: ["Elle est injuste", "Elle se perd souvent", "Elle est plus gentille qu'elle n'en a l'air", "Elle surveille aussi les élèves à la cantine le midi"]
+        answer: 2
+        evidence: "a l'air sévère, mais c'est elle qui m'a le plus aidé"
+        explanation_vi: "Trông nghiêm nhưng giúp nhiều nhất."
+      - id: ex-t-re-09-q2
+        prompt: "Que conseille-t-il ?"
+        options: ["De rencontrer de nouvelles personnes", "De manger seul", "De rester avec ses anciens amis", "De cacher sa peur"]
+        answer: 0
+        evidence: "ne reste pas avec tes copains du primaire par habitude"
+        explanation_vi: "Nên kết bạn mới."
+
+  - id: ex-t-re-10
+    level: B1
+    split: exam
+    exam_form: T
+    topic: technologie
+    format: article
+    title: "Un robot dans les vignes"
+    text: |
+      Il s'appelle Ted, mesure deux mètres et arrache les mauvaises herbes sans produit chimique. Chez les Fournier, près de Cognac, le robot travaille de nuit, seul, guidé par satellite. « Je dors, il désherbe », s'amuse Paul Fournier. L'investissement est lourd : 120 000 euros, partagés entre six exploitations. Les ouvriers ont-ils perdu leur emploi ? « Non, parce que plus personne ne voulait faire ce travail », répond le viticulteur.
+    questions:
+      - id: ex-t-re-10-q1
+        prompt: "Comment les Fournier ont-ils pu acheter le robot ?"
+        options: ["En licenciant des ouvriers", "En vendant une vigne", "En le partageant avec d'autres", "Grâce à l'État"]
+        answer: 2
+        evidence: "partagés entre six exploitations"
+        explanation_vi: "Chia tiền giữa sáu trang trại."
+      - id: ex-t-re-10-q2
+        prompt: "Que dit Paul des emplois ?"
+        options: ["Il cherche de nouveaux ouvriers", "Le robot coûte plus cher qu'un ouvrier", "Plusieurs ouvriers sont partis", "Le robot fait une tâche que tous refusaient"]
+        answer: 3
+        evidence: "plus personne ne voulait faire ce travail"
+        explanation_vi: "Không ai muốn làm việc đó."
+
+  - id: ex-t-re-11
+    level: B1
+    split: exam
+    exam_form: T
+    topic: études
+    format: notice
+    title: "Tutorat : devenez parrain"
+    text: |
+      Vous êtes en deuxième ou troisième année ? Parrainez un nouvel étudiant ! Il ne s'agit pas de faire ses devoirs, mais de répondre aux questions qu'il n'ose pas poser aux professeurs : où manger, comment organiser ses révisions, à qui s'adresser en cas de problème. Comptez deux heures par mois. En échange, vous recevrez des points pour votre diplôme. Une formation d'une demi-journée est obligatoire. Les binômes seront formés selon les centres d'intérêt, pas selon les filières.
+    questions:
+      - id: ex-t-re-11-q1
+        prompt: "Quel est le rôle du parrain ?"
+        options: ["Donner des cours", "Conseiller sur la vie étudiante", "Remplacer les professeurs", "Corriger les devoirs"]
+        answer: 1
+        evidence: "répondre aux questions qu'il n'ose pas poser aux professeurs"
+        explanation_vi: "Trả lời những câu hỏi sinh viên mới không dám hỏi."
+      - id: ex-t-re-11-q2
+        prompt: "Comment les étudiants sont-ils associés ?"
+        options: ["D'après leur âge", "D'après leurs notes", "D'après leurs études", "D'après leurs goûts"]
+        answer: 3
+        evidence: "selon les centres d'intérêt, pas selon les filières"
+        explanation_vi: "Ghép theo sở thích."
+
+  - id: ex-t-re-12
+    level: B2
+    split: exam
+    exam_form: T
+    topic: sciences
+    format: article
+    title: "Les chercheurs du dimanche"
+    text: |
+      Compter les papillons de son jardin, signaler une plante rare, écouter des enregistrements de chauves-souris : des milliers d'amateurs participent ainsi à de vraies recherches. Les scientifiques ont d'abord douté de la qualité des données. Vérification faite, les erreurs existent, mais elles se compensent quand les observations sont nombreuses. Aucun laboratoire n'aurait les moyens d'envoyer vingt mille personnes dans les jardins. Une seule précaution s'impose : il faut demander aux volontaires de noter aussi les jours où ils n'ont rien vu, ce qui les amuse beaucoup moins.
+    questions:
+      - id: ex-t-re-12-q1
+        prompt: "Pourquoi les données des amateurs sont-elles fiables ?"
+        options: ["Elles sont toutes vérifiées sur place", "Les amateurs sont formés longtemps", "Leur nombre corrige les erreurs", "Elles portent sur des espèces connues"]
+        answer: 2
+        evidence: "elles se compensent quand les observations sont nombreuses"
+        explanation_vi: "Số lượng lớn bù trừ sai sót."
+
+  - id: ex-t-re-13
+    level: B2
+    split: exam
+    exam_form: T
+    topic: culture
+    format: article
+    title: "Le livre le plus abandonné"
+    text: |
+      Les liseuses électroniques savent à quelle page nous renonçons. On a ainsi appris que certains succès de librairie sont très achetés, très cités et très peu terminés : un célèbre essai d'économie serait lu, en moyenne, jusqu'à la vingt-sixième page. Faut-il en avoir honte ? Le romancier Daniel Pennac rangeait le droit de ne pas finir parmi les droits du lecteur. Ce qui devrait nous troubler, c'est moins notre paresse que le regard posé par-dessus notre épaule : lire était l'une des dernières activités que personne ne mesurait.
+    questions:
+      - id: ex-t-re-13-q1
+        prompt: "Qu'ont révélé les liseuses ?"
+        options: ["Des livres célèbres sont rarement lus en entier", "Les essais se vendent mal", "Les romans sont trop longs", "Les lecteurs lisent beaucoup trop vite sur un écran"]
+        answer: 0
+        evidence: "très achetés, très cités et très peu terminés"
+        explanation_vi: "Mua nhiều, trích nhiều, ít ai đọc hết."
+      - id: ex-t-re-13-q2
+        prompt: "Qu'est-ce qui inquiète vraiment l'auteur ?"
+        options: ["La paresse des lecteurs", "La surveillance de nos lectures", "Le prix des liseuses", "La disparition des livres en papier"]
+        answer: 1
+        evidence: "le regard posé par-dessus notre épaule"
+        explanation_vi: "Việc bị theo dõi khi đọc."
+
+  - id: ex-t-re-14
+    level: B2
+    split: exam
+    exam_form: T
+    topic: relations
+    format: article
+    title: "Les mots qu'on n'envoie pas"
+    text: |
+      Nous écrivons des messages, puis nous les effaçons. Une équipe de linguistes a demandé à deux cents volontaires de conserver pendant un mois ces brouillons abandonnés. Surprise : la colère n'y est pas majoritaire. On efface surtout des excuses, des compliments et des « tu me manques », par crainte d'en faire trop. Interrogés à la fin, les destinataires auraient, dans leur immense majorité, aimé recevoir ces phrases. Nous passons ainsi beaucoup de temps à protéger les autres de ce qui leur aurait fait plaisir.
+    questions:
+      - id: ex-t-re-14-q1
+        prompt: "Que contiennent surtout ces messages effacés ?"
+        options: ["Des mensonges", "Des reproches", "Des paroles affectueuses", "Des informations inutiles"]
+        answer: 2
+        evidence: "On efface surtout des excuses, des compliments"
+        explanation_vi: "Chủ yếu lời xin lỗi, lời khen."
+      - id: ex-t-re-14-q2
+        prompt: "Que pensent les destinataires ?"
+        options: ["Ils se sentent trahis par leurs proches", "Ils sont soulagés", "Ils s'en doutaient", "Ils auraient été contents de les lire"]
+        answer: 3
+        evidence: "aimé recevoir ces phrases"
+        explanation_vi: "Họ muốn được nhận."
+
+  - id: ex-t-re-15
+    level: B2
+    split: exam
+    exam_form: T
+    topic: voyage
+    format: article
+    title: "Le carnet contre l'écran"
+    text: |
+      Une psychologue a envoyé deux groupes visiter le même musée, l'un avec un appareil photo, l'autre avec un carnet de croquis. Le lendemain, les photographes se rappelaient moins d'œuvres et moins de détails, comme si l'appareil s'était souvenu à leur place. Une nuance, toutefois : ceux qui avaient zoomé sur un élément précis le retenaient fort bien. Ce n'est donc pas la photo qui fait oublier, c'est le geste machinal. Les dessinateurs, pour leur part, avaient vu six tableaux au lieu de trente. Aucun ne s'en est plaint.
+    questions:
+      - id: ex-t-re-15-q1
+        prompt: "Pourquoi les photographes retiennent-ils moins ?"
+        options: ["Ils sont moins nombreux", "Ils comptent sur l'appareil", "Ils visitent trop lentement", "Ils préfèrent dessiner"]
+        answer: 1
+        evidence: "comme si l'appareil s'était souvenu à leur place"
+        explanation_vi: "Ỷ lại vào máy ảnh."
+      - id: ex-t-re-15-q2
+        prompt: "Quelle nuance l'étude apporte-t-elle ?"
+        options: ["Les dessins sont souvent ratés", "Une photo réfléchie aide à se souvenir", "Les photos floues sont inutiles", "Le musée était trop grand"]
+        answer: 1
+        evidence: "ceux qui avaient zoomé sur un élément précis le retenaient fort bien"
+        explanation_vi: "Chụp có chủ ý vẫn nhớ tốt."
+
+  - id: ex-t-re-16
+    level: C1
+    split: exam
+    exam_form: T
+    topic: sciences
+    format: article
+    title: "Ce que l'on ne cherche pas"
+    text: |
+      Chacun connaît l'histoire de la pénicilline, découverte sur une culture oubliée avant les vacances. On en tire une morale commode : laissons les savants rêver, le hasard fera le reste. Les responsables de budgets en tirent une autre : pourquoi financer ce qui arrive tout seul ?
+      Les deux lisent mal l'anecdote. Des moisissures, bien des chercheurs en avaient vu avant Fleming, et les avaient jetées. Le hasard ne favorise, disait Pasteur, que les esprits préparés, autrement dit payés pendant des années à regarder des choses sans intérêt. L'imprévu ne se commande pas, mais il exige des lieux où l'on ait le loisir de s'étonner. Ce sont d'ordinaire les premiers que l'on ferme, au motif qu'on n'y trouve rien.
+    questions:
+      - id: ex-t-re-16-q1
+        prompt: "Pourquoi la découverte de Fleming n'est-elle pas un simple hasard ?"
+        options: ["Il a su voir ce que d'autres négligeaient", "Il l'avait prévue depuis longtemps", "Il disposait d'un budget énorme", "Il avait copié ses collègues"]
+        answer: 0
+        evidence: "bien des chercheurs en avaient vu avant Fleming, et les avaient jetées"
+        explanation_vi: "Người khác thấy mà vứt đi."
+      - id: ex-t-re-16-q2
+        prompt: "Que défend l'auteur ?"
+        options: ["La réduction des budgets", "La fermeture définitive des laboratoires les plus anciens", "Le financement d'une recherche sans but immédiat", "La recherche purement utilitaire"]
+        answer: 2
+        evidence: "il exige des lieux où l'on ait le loisir de s'étonner"
+        explanation_vi: "Cần nơi để được ngạc nhiên."
+
+  - id: ex-t-re-17
+    level: C1
+    split: exam
+    exam_form: T
+    topic: culture
+    format: article
+    title: "Les classiques, ces inconnus"
+    text: |
+      Un classique, plaisantait Mark Twain, est un livre que tout le monde voudrait avoir lu et que personne ne veut lire. On le salue de loin, comme un oncle fortuné. L'école y a sa part, qui le sert à quinze ans, découpé en extraits, avec un questionnaire. Combien de lecteurs Flaubert a-t-il perdus entre la question quatre et la question cinq ?
+      Il serait injuste, cependant, de condamner l'institution sans laquelle beaucoup n'auraient jamais entendu son nom. Peut-être faudrait-il simplement dire aux élèves ce qu'on leur cache avec tant de soin : que ces livres furent des scandales, qu'on y rit, et qu'il est permis de les reprendre à trente ans. Un vaccin trop faible, on le sait, protège durablement de la maladie.
+    questions:
+      - id: ex-t-re-17-q1
+        prompt: "Que signifie la comparaison avec le vaccin ?"
+        options: ["Il faut lire les classiques avant l'âge de quinze ans", "La lecture améliore la santé", "Les classiques rendent malades", "Une lecture scolaire ratée détourne des classiques"]
+        answer: 3
+        evidence: "Un vaccin trop faible, on le sait, protège durablement de la maladie"
+        explanation_vi: "Học qua loa khiến \"miễn nhiễm\" với tác phẩm."
+      - id: ex-t-re-17-q2
+        prompt: "Quelle est l'attitude de l'auteur envers l'école ?"
+        options: ["Il la critique sans la condamner", "Il la défend sans réserve", "Il lui est entièrement hostile", "Il la juge inutile"]
+        answer: 0
+        evidence: "Il serait injuste, cependant, de condamner l'institution"
+        explanation_vi: "Phê bình nhưng không lên án."
