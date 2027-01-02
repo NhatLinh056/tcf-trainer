@@ -1,0 +1,371 @@
+# Held-out mock exam, form L. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-l-re-01
+    level: A1
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: ad
+    title: "Chez Lulu"
+    text: |
+      Plat du jour : poulet et riz, 11 euros.
+      Le café est gratuit.
+    questions:
+      - id: ex-l-re-01-q1
+        prompt: "Qu'est-ce qui est gratuit ?"
+        options: ["Le riz", "Le poulet", "Le café", "Le dessert"]
+        answer: 2
+        evidence: "Le café est gratuit"
+        explanation_vi: "Cà phê miễn phí."
+
+  - id: ex-l-re-02
+    level: A1
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: notice
+    title: "Cantine"
+    text: |
+      Mardi : poisson et légumes.
+      Mercredi : pâtes. Dessert : une pomme.
+    questions:
+      - id: ex-l-re-02-q1
+        prompt: "Que mange-t-on le mardi ?"
+        options: ["De la viande", "Une pizza", "Des pâtes", "Du poisson"]
+        answer: 3
+        evidence: "Mardi : poisson et légumes"
+        explanation_vi: "Thứ Ba ăn cá và rau."
+
+  - id: ex-l-re-03
+    level: A1
+    split: exam
+    exam_form: L
+    topic: relations
+    format: email
+    title: "Une petite fille !"
+    text: |
+      Chers amis,
+      Notre fille est née hier. Elle s'appelle Rose. Maman va bien.
+      Éric et Sonia
+    questions:
+      - id: ex-l-re-03-q1
+        prompt: "Quelle est la nouvelle ?"
+        options: ["Un bébé est né", "Ils se marient", "Ils partent en voyage", "Ils déménagent"]
+        answer: 0
+        evidence: "Notre fille est née hier"
+        explanation_vi: "Con gái họ vừa chào đời."
+
+  - id: ex-l-re-04
+    level: A1
+    split: exam
+    exam_form: L
+    topic: voyage
+    format: email
+    title: "Bien arrivés"
+    text: |
+      Coucou Maman,
+      Nous sommes à Dakar. Il fait 32 degrés ! Demain, nous allons à la plage.
+      Awa
+    questions:
+      - id: ex-l-re-04-q1
+        prompt: "Où est Awa ?"
+        options: ["À Paris", "Chez sa mère", "Dans l'avion", "À Dakar"]
+        answer: 3
+        evidence: "Nous sommes à Dakar"
+        explanation_vi: "Awa đang ở Dakar."
+
+  - id: ex-l-re-05
+    level: A2
+    split: exam
+    exam_form: L
+    topic: transports
+    format: notice
+    title: "Ligne B : travaux d'été"
+    text: |
+      Du 15 juillet au 20 août, le métro B ne circule pas entre Gare et Université. Des bus gratuits le remplacent toutes les dix minutes. Attention : le trajet dure environ quinze minutes de plus. Le reste de la ligne fonctionne normalement.
+    questions:
+      - id: ex-l-re-05-q1
+        prompt: "Comment aller de Gare à Université en août ?"
+        options: ["En prenant le métro B", "En prenant un bus", "En attendant septembre", "En prenant un taxi gratuit"]
+        answer: 1
+        evidence: "Des bus gratuits le remplacent"
+        explanation_vi: "Xe buýt miễn phí thay thế."
+      - id: ex-l-re-05-q2
+        prompt: "Qu'est-ce qui change pour les voyageurs ?"
+        options: ["Le billet est plus cher", "La ligne entière est fermée", "Le voyage est plus long", "Il y a moins d'arrêts"]
+        answer: 2
+        evidence: "le trajet dure environ quinze minutes de plus"
+        explanation_vi: "Lâu hơn 15 phút."
+
+  - id: ex-l-re-06
+    level: A2
+    split: exam
+    exam_form: L
+    topic: études
+    format: article
+    title: "Apprendre à tout âge"
+    text: |
+      À 67 ans, Fatou vient d'avoir son bac. Elle a quitté l'école à quatorze ans pour travailler. « Je révisais le soir avec ma petite-fille, qui passait le même examen ! » Toutes les deux ont réussi. Et maintenant ? Sa petite-fille part à l'université. Fatou aussi : elle veut étudier l'histoire.
+    questions:
+      - id: ex-l-re-06-q1
+        prompt: "Pourquoi Fatou a-t-elle quitté l'école ?"
+        options: ["Pour se marier", "Parce qu'elle était malade", "Parce qu'elle n'aimait pas l'école", "Pour travailler"]
+        answer: 3
+        evidence: "quitté l'école à quatorze ans pour travailler"
+        explanation_vi: "Nghỉ học để đi làm."
+      - id: ex-l-re-06-q2
+        prompt: "Que veut-elle faire maintenant ?"
+        options: ["Se reposer", "Continuer ses études", "Devenir professeure", "Travailler avec sa petite-fille"]
+        answer: 1
+        evidence: "elle veut étudier l'histoire"
+        explanation_vi: "Học tiếp ngành lịch sử."
+
+  - id: ex-l-re-07
+    level: A2
+    split: exam
+    exam_form: L
+    topic: logement
+    format: notice
+    title: "Assemblée des habitants"
+    text: |
+      Jeudi à 18 h 30, dans le hall, nous parlerons de trois sujets : la porte d'entrée qui ferme mal, les vélos dans l'escalier et la couleur des murs. Si vous ne pouvez pas venir, donnez votre avis par écrit à Mme Roux, appartement 12, avant mercredi soir.
+    questions:
+      - id: ex-l-re-07-q1
+        prompt: "Quel est l'un des problèmes de l'immeuble ?"
+        options: ["La porte d'entrée", "L'ascenseur", "Le chauffage", "Le bruit des vélos"]
+        answer: 0
+        evidence: "la porte d'entrée qui ferme mal"
+        explanation_vi: "Cửa ra vào đóng không kín."
+      - id: ex-l-re-07-q2
+        prompt: "Que peut faire une personne absente jeudi ?"
+        options: ["Téléphoner au gardien", "Écrire à Mme Roux", "Venir mercredi", "Choisir une autre date"]
+        answer: 1
+        evidence: "donnez votre avis par écrit à Mme Roux"
+        explanation_vi: "Gửi ý kiến bằng văn bản."
+
+  - id: ex-l-re-08
+    level: B1
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: article
+    title: "Le défi du repas à deux euros"
+    text: |
+      Peut-on bien manger pour deux euros ? Un cuisinier de Toulouse a relevé le défi pendant un mois et publié ses recettes en ligne. Ses secrets : des lentilles, des légumes de saison et surtout de l'organisation. « Le plus cher, ce n'est pas la viande, c'est ce qu'on jette », affirme-t-il. Il reconnaît pourtant une limite : il dispose d'une cuisine équipée et de temps. « Pour une mère seule qui rentre à vingt heures, mes conseils sont faciles à donner, moins à suivre. »
+    questions:
+      - id: ex-l-re-08-q1
+        prompt: "Selon le cuisinier, qu'est-ce qui coûte le plus cher ?"
+        options: ["La viande", "Les légumes", "Le gaspillage", "L'équipement"]
+        answer: 2
+        evidence: "c'est ce qu'on jette"
+        explanation_vi: "Thứ đắt nhất là đồ bỏ đi."
+      - id: ex-l-re-08-q2
+        prompt: "Que reconnaît-il ?"
+        options: ["Sa méthode ne convient pas à tous", "Il a abandonné avant la fin", "Il n'aime pas les lentilles", "Ses recettes sont trop chères"]
+        answer: 0
+        evidence: "faciles à donner, moins à suivre"
+        explanation_vi: "Lời khuyên dễ nói, khó làm với người ít thời gian."
+
+  - id: ex-l-re-09
+    level: B1
+    split: exam
+    exam_form: L
+    topic: médias
+    format: article
+    title: "La radio des cuisines"
+    text: |
+      Radio Cocotte n'émet que de onze heures à treize heures, et elle ne parle que de cuisine. Les auditeurs appellent pour sauver une sauce ou remplacer un ingrédient, et d'autres auditeurs leur répondent en direct. Pas de grand chef, donc. « Un chef dirait la bonne réponse. Chez nous, il y en a cinq », plaisante l'animatrice. L'émission, lancée pendant une grève des cantines, devait durer une semaine. Elle fête ses onze ans.
+    questions:
+      - id: ex-l-re-09-q1
+        prompt: "Qui répond aux questions ?"
+        options: ["Un chef célèbre", "L'animatrice", "Un médecin", "Les autres auditeurs"]
+        answer: 3
+        evidence: "d'autres auditeurs leur répondent en direct"
+        explanation_vi: "Thính giả khác trả lời."
+      - id: ex-l-re-09-q2
+        prompt: "Que sait-on des débuts de l'émission ?"
+        options: ["Elle devait être temporaire", "Elle était présentée par un chef", "Elle n'avait aucun succès", "Elle passait le soir"]
+        answer: 0
+        evidence: "devait durer une semaine"
+        explanation_vi: "Dự kiến chỉ một tuần."
+
+  - id: ex-l-re-10
+    level: B1
+    split: exam
+    exam_form: L
+    topic: santé
+    format: article
+    title: "Des lunettes dans un distributeur"
+    text: |
+      Dans ce village de Lozère, le premier opticien se trouve à une heure de route. Depuis janvier, une machine installée à la mairie mesure la vue en six minutes, et les résultats sont envoyés à un spécialiste, qui appelle le patient. Les lunettes arrivent par la poste. « Cela ne remplace pas un examen complet », prévient le docteur Amat. Sur trois cents habitants testés, la machine a tout de même repéré onze maladies graves de l'œil.
+    questions:
+      - id: ex-l-re-10-q1
+        prompt: "Que fait la machine ?"
+        options: ["Elle remplace la poste", "Elle soigne les yeux", "Elle évalue la vue des habitants", "Elle fabrique des lunettes"]
+        answer: 2
+        evidence: "mesure la vue en six minutes"
+        explanation_vi: "Đo thị lực trong 6 phút."
+      - id: ex-l-re-10-q2
+        prompt: "Que pense le docteur Amat de la machine ?"
+        options: ["Elle est trop chère", "Elle est dangereuse", "Elle est parfaite", "Elle est utile, mais limitée"]
+        answer: 3
+        evidence: "Cela ne remplace pas un examen complet"
+        explanation_vi: "Không thay được khám đầy đủ."
+
+  - id: ex-l-re-11
+    level: B1
+    split: exam
+    exam_form: L
+    topic: ville
+    format: article
+    title: "Dessine-moi un passage piéton"
+    text: |
+      À l'entrée d'une école de Poitiers, le passage piéton semble flotter au-dessus du sol. C'est une illusion : des bandes peintes en trois dimensions, imaginées par une artiste locale. Surpris, les conducteurs freinent. Leur vitesse moyenne est passée de 47 à 31 kilomètres à l'heure. Reste une question : que se passera-t-il quand ils seront habitués ? Dans une ville voisine, l'effet avait disparu au bout d'un an. La mairie prévoit donc de changer le dessin chaque printemps.
+    questions:
+      - id: ex-l-re-11-q1
+        prompt: "Pourquoi les conducteurs ralentissent-ils ?"
+        options: ["Les enfants traversent", "Le dessin les étonne", "La route est abîmée", "Un policier les surveille"]
+        answer: 1
+        evidence: "Surpris, les conducteurs freinent"
+        explanation_vi: "Ngạc nhiên nên phanh."
+      - id: ex-l-re-11-q2
+        prompt: "Pourquoi la mairie changera-t-elle le dessin ?"
+        options: ["Parce que la peinture s'efface", "Parce que les parents le demandent", "Pour aider l'artiste", "Pour que l'effet dure"]
+        answer: 3
+        evidence: "l'effet avait disparu au bout d'un an"
+        explanation_vi: "Hiệu ứng mất sau một năm nên phải đổi."
+
+  - id: ex-l-re-12
+    level: B2
+    split: exam
+    exam_form: L
+    topic: ville
+    format: article
+    title: "Le silence, nouveau luxe"
+    text: |
+      Les annonces immobilières vantaient autrefois la vue ou la lumière. Un argument les supplante : le calme. À Paris, un logement situé dans une rue silencieuse se vend en moyenne onze pour cent plus cher que son équivalent sur un boulevard. Ce qui relevait de la chance devient un privilège que l'on achète. Or le bruit n'est pas qu'une gêne : il abrège le sommeil, fatigue le cœur et pénalise les enfants à l'école. Autrement dit, ceux qui ne peuvent pas payer le silence le paient autrement.
+    questions:
+      - id: ex-l-re-12-q1
+        prompt: "Que signifie la dernière phrase ?"
+        options: ["Les plus modestes y perdent leur santé", "Les enfants font trop de bruit", "Les boulevards coûtent plus cher", "Les loyers sont trop élevés partout"]
+        answer: 0
+        evidence: "ceux qui ne peuvent pas payer le silence le paient autrement"
+        explanation_vi: "Người nghèo trả giá bằng sức khỏe."
+
+  - id: ex-l-re-13
+    level: B2
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: article
+    title: "La cantine, école du goût ?"
+    text: |
+      À trois ans, un enfant accepte presque tout ; à quatre, il refuse le vert. Cette méfiance est naturelle, et elle passe, à condition que l'aliment revienne. Il faut, selon les chercheurs, le présenter jusqu'à dix fois. À la maison, les parents abandonnent après trois essais, par lassitude ou par crainte de jeter. La cantine dispose d'un atout inattendu : les camarades. Un enfant qui voit son voisin manger des épinards y goûte deux fois plus souvent que celui à qui un adulte explique que c'est bon.
+    questions:
+      - id: ex-l-re-13-q1
+        prompt: "Pourquoi les enfants refusent-ils souvent un aliment longtemps ?"
+        options: ["Leurs parents ne l'aiment pas", "On ne le leur propose pas assez de fois", "Il est mal préparé", "Il coûte trop cher"]
+        answer: 1
+        evidence: "les parents abandonnent après trois essais"
+        explanation_vi: "Bố mẹ bỏ cuộc quá sớm."
+      - id: ex-l-re-13-q2
+        prompt: "Qu'est-ce qui les convainc le mieux de goûter ?"
+        options: ["La promesse d'un dessert", "Les explications des adultes", "L'exemple des autres enfants", "La couleur du plat"]
+        answer: 2
+        evidence: "Un enfant qui voit son voisin manger des épinards y goûte deux fois plus souvent"
+        explanation_vi: "Gương của bạn bè."
+
+  - id: ex-l-re-14
+    level: B2
+    split: exam
+    exam_form: L
+    topic: environnement
+    format: article
+    title: "Le retour du castor"
+    text: |
+      Chassé pour sa fourrure, le castor avait presque disparu de France. Ils sont aujourd'hui quinze mille, et leurs barrages divisent. Les agriculteurs voient leurs champs inondés ; les hydrologues constatent que l'eau, ralentie, recharge les nappes et que les rivières aménagées par l'animal résistent mieux à la sécheresse. Un département de l'Ouest a choisi de ne pas trancher : il dédommage les exploitants et laisse faire. L'opération coûte moins cher que les retenues d'eau artificielles qu'il avait prévu de construire. « On a embauché l'ingénieur le moins exigeant du pays », plaisante un technicien.
+    questions:
+      - id: ex-l-re-14-q1
+        prompt: "Quel est le bénéfice des barrages de castors ?"
+        options: ["Ils protègent les champs", "Ils nettoient les rivières", "Ils attirent les touristes", "Ils conservent l'eau"]
+        answer: 3
+        evidence: "les rivières aménagées par l'animal résistent mieux à la sécheresse"
+        explanation_vi: "Giữ nước, chống hạn."
+      - id: ex-l-re-14-q2
+        prompt: "Qu'a décidé ce département ?"
+        options: ["D'indemniser les agriculteurs et de garder les castors", "De déplacer les champs", "De construire ses propres barrages à la place des castors", "De chasser les castors"]
+        answer: 0
+        evidence: "il dédommage les exploitants et laisse faire"
+        explanation_vi: "Bồi thường nông dân, để hải ly yên."
+
+  - id: ex-l-re-15
+    level: B2
+    split: exam
+    exam_form: L
+    topic: consommation
+    format: article
+    title: "Réparer, un droit tout neuf"
+    text: |
+      Depuis peu, un indice de réparabilité, noté sur dix, accompagne les appareils électroniques. Le consommateur peut ainsi préférer un téléphone qui s'ouvre à un téléphone qui se jette. L'idée est excellente, l'application perfectible : les fabricants calculent eux-mêmes leur note, et peu de vendeurs savent l'expliquer. Surtout, un appareil peut être réparable et sa réparation ruineuse. Changer un écran coûte souvent la moitié du prix du neuf. Une association réclame donc que l'on note aussi le prix des pièces. Un droit que l'on n'a pas les moyens d'exercer ressemble beaucoup à un conseil.
+    questions:
+      - id: ex-l-re-15-q1
+        prompt: "Quel défaut présente l'indice ?"
+        options: ["Il est noté sur vingt", "Les fabricants s'évaluent eux-mêmes", "Il n'est pas affiché", "Il concerne trop d'appareils"]
+        answer: 1
+        evidence: "les fabricants calculent eux-mêmes leur note"
+        explanation_vi: "Nhà sản xuất tự chấm điểm."
+      - id: ex-l-re-15-q2
+        prompt: "Que réclame l'association ?"
+        options: ["La formation des clients", "La baisse du prix du neuf", "La prise en compte du coût des pièces", "La suppression pure et simple de l'indice"]
+        answer: 2
+        evidence: "que l'on note aussi le prix des pièces"
+        explanation_vi: "Tính cả giá linh kiện."
+
+  - id: ex-l-re-16
+    level: C1
+    split: exam
+    exam_form: L
+    topic: ville
+    format: article
+    title: "La ville intelligente et ses habitants"
+    text: |
+      Des capteurs mesurent le bruit, des caméras comptent les passants, les poubelles avertissent qu'elles sont pleines. La « ville intelligente » promet de se gérer comme un tableau de bord. L'ambition séduit d'autant mieux qu'elle semble apolitique : qui s'opposerait à des feux mieux réglés ?
+      C'est négliger qu'un capteur ne voit que ce que l'on a décidé de mesurer. On saura à la seconde près combien de voitures franchissent le pont ; on ignorera que la vieille dame du troisième n'est pas descendue depuis mardi. La concierge, elle, le savait. On l'a remplacée par un code et une boîte à colis. Il serait piquant que, pour rendre la ville intelligente, l'on ait commencé par congédier ceux qui la connaissaient.
+    questions:
+      - id: ex-l-re-16-q1
+        prompt: "Quelle limite l'auteur attribue-t-il aux capteurs ?"
+        options: ["Ils tombent souvent en panne", "Ils sont mal acceptés par la plupart des habitants", "Ils coûtent trop cher aux villes", "Ils ne révèlent que ce qu'on choisit d'observer"]
+        answer: 3
+        evidence: "un capteur ne voit que ce que l'on a décidé de mesurer"
+        explanation_vi: "Chỉ thấy điều ta chọn đo."
+      - id: ex-l-re-16-q2
+        prompt: "Que représente la concierge dans le texte ?"
+        options: ["Une connaissance humaine du quartier", "Un obstacle au progrès", "Une surveillance excessive", "Un métier inutile"]
+        answer: 0
+        evidence: "La concierge, elle, le savait"
+        explanation_vi: "Hiểu biết của con người về khu phố."
+
+  - id: ex-l-re-17
+    level: C1
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: article
+    title: "La faim des autres"
+    text: |
+      Nous produisons de quoi nourrir dix milliards d'humains, et nous sommes huit. L'arithmétique est implacable, et pourtant la question revient, intacte, à chaque conférence : comment produire davantage ? C'est que l'on répond plus volontiers à une question technique qu'à une question gênante.
+      On n'a pas faim parce que la nourriture manque, rappelait l'économiste Amartya Sen, mais parce qu'on n'a pas les moyens d'y accéder. Lors de certaines famines, des bateaux chargés de grain quittaient le port sous les yeux des affamés. De nouvelles semences rendront sans doute des services. Elles ont surtout l'avantage de ne demander à personne de céder quoi que ce soit.
+    questions:
+      - id: ex-l-re-17-q1
+        prompt: "Quelle est la cause de la faim, selon le texte ?"
+        options: ["La mauvaise qualité des semences vendues aux paysans", "Le manque de production", "La pauvreté et l'inégal accès à la nourriture", "La croissance de la population"]
+        answer: 2
+        evidence: "on n'a pas les moyens d'y accéder"
+        explanation_vi: "Không có khả năng tiếp cận lương thực."
+      - id: ex-l-re-17-q2
+        prompt: "Pourquoi préfère-t-on les solutions techniques ?"
+        options: ["Elles ont déjà réussi partout", "Elles n'obligent personne à des sacrifices", "Elles sont exigées par les affamés", "Elles sont les moins chères"]
+        answer: 1
+        evidence: "ne demander à personne de céder quoi que ce soit"
+        explanation_vi: "Không ai phải nhường gì."

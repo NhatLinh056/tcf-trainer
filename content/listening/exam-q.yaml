@@ -1,0 +1,433 @@
+# Held-out mock exam, form Q. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-q-li-01
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Marie, ton frère est petit, comme toi ?"}
+      - {voice: f1, text: "Ah non, il est très grand ! Et il est brun."}
+    prompt: "Comment est le frère de Marie ?"
+    options: ["Grand", "Petit", "Vieux", "Blond"]
+    answer: 0
+    evidence: "il est très grand"
+    explanation_vi: "Anh của Marie rất cao."
+
+  - id: ex-q-li-02
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f2, text: "Pardon monsieur, la pharmacie ?"}
+      - {voice: m1, text: "À la banque, tournez à gauche. C'est là."}
+    prompt: "Où est la pharmacie ?"
+    options: ["Derrière la gare", "À droite", "Tout droit", "À gauche"]
+    answer: 3
+    evidence: "tournez à gauche"
+    explanation_vi: "Hiệu thuốc ở bên trái."
+
+  - id: ex-q-li-03
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "La réunion, c'est à dix heures ?"}
+      - {voice: m1, text: "Non, à quatorze heures, après le déjeuner."}
+    prompt: "À quelle heure commence la réunion ?"
+    options: ["À 4 heures", "À 10 heures", "À 14 heures", "À 12 heures"]
+    answer: 2
+    evidence: "à quatorze heures"
+    explanation_vi: "Họp lúc 14 giờ."
+
+  - id: ex-q-li-04
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m1, text: "Voici votre clé. C'est la chambre quinze."}
+      - {voice: f2, text: "La vingt-cinq ?"}
+      - {voice: m1, text: "Non, quinze."}
+    prompt: "Quel est le numéro de la chambre ?"
+    options: ["5", "15", "25", "50"]
+    answer: 1
+    evidence: "la chambre quinze"
+    explanation_vi: "Phòng số 15."
+
+  - id: ex-q-li-05
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Dix heures de train ! Il y a un avion pas cher, pourtant."}
+      - {voice: f1, text: "Je sais, mais l'avion me fait peur."}
+    prompt: "Pourquoi la femme ne prend pas l'avion ?"
+    options: ["Elle a peur", "L'aéroport est loin", "Il n'y a plus de place", "C'est trop cher"]
+    answer: 0
+    evidence: "l'avion me fait peur"
+    explanation_vi: "Chị sợ đi máy bay."
+
+  - id: ex-q-li-06
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "J'ai passé la journée à la plage, regardez mon dos !"}
+      - {voice: f2, text: "Ah oui, c'est bien rouge. Prenez cette crème, trois fois par jour."}
+    prompt: "Que va acheter l'homme ?"
+    options: ["Des lunettes", "De la crème", "Un chapeau", "Des comprimés"]
+    answer: 1
+    evidence: "Prenez cette crème"
+    explanation_vi: "Dược sĩ đưa kem bôi."
+
+  - id: ex-q-li-07
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f2, text: "Ce mercredi, le musée propose un atelier de peinture pour les enfants à partir de huit ans. Les places sont limitées à douze : inscrivez-vous à l'accueil."}
+    prompt: "À partir de quel âge peut-on participer ?"
+    options: ["6 ans", "12 ans", "8 ans", "18 ans"]
+    answer: 2
+    evidence: "pour les enfants à partir de huit ans"
+    explanation_vi: "Từ tám tuổi."
+
+  - id: ex-q-li-08
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Quatre-vingts euros la nuit. Le petit-déjeuner est compris."}
+      - {voice: m2, text: "Et le parking ?"}
+      - {voice: f2, text: "Ah non, c'est dix euros en plus."}
+    prompt: "Qu'est-ce qui est compris dans le prix ?"
+    options: ["La piscine", "Le dîner", "Le parking de l'hôtel", "Le petit-déjeuner"]
+    answer: 3
+    evidence: "Le petit-déjeuner est compris"
+    explanation_vi: "Giá gồm bữa sáng."
+
+  - id: ex-q-li-09
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: voyage
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Lang, hôtel du Lac. Je vous confirme votre réservation : une chambre double, pour deux nuits, à partir du cinq mai. L'entrée est possible dès quinze heures."}
+    prompt: "Que confirme l'hôtel ?"
+    options: ["Un remboursement", "Une chambre pour une nuit", "Une chambre pour deux nuits", "Un dîner"]
+    answer: 2
+    evidence: "une chambre double, pour deux nuits"
+    explanation_vi: "Đặt phòng đôi hai đêm."
+
+  - id: ex-q-li-10
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Vous avez mal depuis longtemps ?"}
+      - {voice: f2, text: "Depuis trois jours. Dimanche, j'ai aidé mon frère à déménager."}
+    prompt: "Depuis quand la femme a-t-elle mal au dos ?"
+    options: ["Depuis une semaine", "Depuis hier", "Depuis un mois", "Depuis trois jours"]
+    answer: 3
+    evidence: "Depuis trois jours"
+    explanation_vi: "Đau từ ba hôm nay, sau khi chuyển nhà."
+
+  - id: ex-q-li-11
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f2, text: "Vous avez réservé un hôtel ?"}
+      - {voice: m1, text: "Non, cette année, on prend la tente ! Les enfants sont ravis."}
+    prompt: "Comment la famille va-t-elle dormir en vacances ?"
+    options: ["Sous une tente", "Chez des amis", "À l'hôtel", "Dans un appartement"]
+    answer: 0
+    evidence: "on prend la tente"
+    explanation_vi: "Cả nhà mang lều đi cắm trại."
+
+  - id: ex-q-li-12
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: logement
+    format: news
+    script:
+      - {voice: f2, text: "Quarante familles ont reçu hier les clés de leur appartement dans le quartier des Saules. Construits en bois et très bien isolés, ces immeubles sont une première dans la région : les habitants paieront moins de vingt euros de chauffage par mois. Seul regret, l'absence de commerces à proximité."}
+    prompt: "Quel est l'avantage de ces nouveaux logements ?"
+    options: ["Ils sont proches du centre", "Ils consomment peu d'énergie", "Ils sont gratuits pour les étudiants", "Ils sont très grands"]
+    answer: 1
+    evidence: "les habitants paieront moins de vingt euros de chauffage par mois"
+    explanation_vi: "Tiền sưởi dưới 20 euro một tháng."
+
+  - id: ex-q-li-13
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: santé
+    format: news
+    script:
+      - {voice: m2, text: "Pas envie de courir ? Jardinez ! Des médecins ont suivi cinq cents retraités pendant deux ans. Ceux qui s'occupaient d'un jardin avaient un cœur en meilleure santé. L'explication est simple : on se baisse, on marche, on porte, sans avoir l'impression de faire du sport."}
+    prompt: "Pourquoi les médecins recommandent-ils le jardinage ?"
+    options: ["Il fait bouger sans y penser", "Il remplace les médicaments", "Il permet de mieux manger", "Il coûte peu cher"]
+    answer: 0
+    evidence: "on se baisse, on marche, on porte, sans avoir l'impression de faire du sport"
+    explanation_vi: "Vận động mà không cảm thấy đang tập."
+
+  - id: ex-q-li-14
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Ces portraits sont magnifiques ! Tu as fait une école de photo ?"}
+      - {voice: f2, text: "Jamais. C'est un hasard : dans la cave de mon grand-père, il y avait un appareil de 1960. J'ai voulu voir s'il marchait encore, et je n'ai plus arrêté."}
+    prompt: "Comment la femme a-t-elle commencé la photo ?"
+    options: ["On lui a offert un cours", "Elle travaillait pour un journal", "Elle a trouvé un vieil appareil", "Elle a suivi son mari"]
+    answer: 2
+    evidence: "dans la cave de mon grand-père, il y avait un appareil de 1960"
+    explanation_vi: "Chị tìm thấy máy ảnh cũ của ông."
+
+  - id: ex-q-li-15
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: ville
+    format: interview
+    script:
+      - {voice: m1, text: "Le bus gratuit, c'est pour l'écologie ?"}
+      - {voice: f2, text: "Tant mieux si l'air est plus propre, mais soyons honnêtes : les commerces du centre mouraient. Tout le monde allait au centre commercial, où l'on se gare facilement. Depuis un an, cinq magasins ont rouvert."}
+    prompt: "Que voulait la maire en créant ce bus gratuit ?"
+    options: ["Réduire la pollution de l'air près des écoles", "Faire revenir les clients dans le centre", "Gagner des voix", "Aider les touristes"]
+    answer: 1
+    evidence: "les commerces du centre mouraient"
+    explanation_vi: "Cửa hàng trung tâm đang chết dần."
+
+  - id: ex-q-li-16
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m2, text: "Mamie, tu te sers de l'ordinateur qu'on t'a offert ?"}
+      - {voice: f2, text: "Plus que vous ! Tous les après-midi, je joue aux cartes avec une dame de Québec et un monsieur de Genève. Mais pour les nouvelles, je garde mon journal."}
+    prompt: "Comment la grand-mère utilise-t-elle internet ?"
+    options: ["Pour parler à ses petits-enfants", "Pour faire ses courses", "Pour lire les nouvelles", "Pour jouer aux cartes avec des amis"]
+    answer: 3
+    evidence: "Tous les après-midi, je joue aux cartes avec une dame de Québec"
+    explanation_vi: "Bà chơi bài trực tuyến với bạn ở Québec."
+
+  - id: ex-q-li-17
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Le train pour l'aéroport, c'est douze euros par personne."}
+      - {voice: f2, text: "Et un taxi, cinquante. Donc à quatre, ce n'est pas plus cher que le train, et on part de la maison."}
+      - {voice: m1, text: "Parfait, je l'appelle."}
+    prompt: "Que décident-ils pour aller à l'aéroport ?"
+    options: ["De demander à un ami", "De prendre un taxi", "De prendre le train", "De partir en voiture"]
+    answer: 1
+    evidence: "à quatre, ce n'est pas plus cher que le train"
+    explanation_vi: "Bốn người đi taxi bằng giá tàu."
+
+  - id: ex-q-li-18
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Ils annoncent de la pluie tout le week-end. Notre pique-nique est fichu !"}
+      - {voice: m2, text: "Enfin ! Mes salades meurent de soif. On le fera dans le garage, ton pique-nique."}
+    prompt: "Que pense l'homme de la pluie annoncée ?"
+    options: ["Il en a peur", "Il est déçu", "Ça lui est égal", "Il en est heureux"]
+    answer: 3
+    evidence: "Enfin ! Mes salades meurent de soif"
+    explanation_vi: "Anh mừng vì rau đang khát nước."
+
+  - id: ex-q-li-19
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: sciences
+    format: news
+    script:
+      - {voice: f1, text: "Votre chat ne vient pas quand vous l'appelez ? Il vous a pourtant compris. Des chercheurs ont lu des listes de mots à une centaine de chats : ils bougeaient les oreilles seulement en entendant leur nom. Ils savent donc très bien qu'on leur parle, mais ils ne jugent pas utile de répondre."}
+    prompt: "Qu'ont découvert les chercheurs sur les chats ?"
+    options: ["Ils reconnaissent leur nom", "Ils comprennent la musique", "Ils rêvent beaucoup", "Ils voient les couleurs"]
+    answer: 0
+    evidence: "bougeaient les oreilles seulement en entendant leur nom"
+    explanation_vi: "Mèo phản ứng với tên mình."
+
+  - id: ex-q-li-20
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: santé
+    format: interview
+    script:
+      - {voice: f2, text: "Vos patients sont-ils déçus quand ils repartent sans ordonnance ?"}
+      - {voice: m2, text: "Souvent ! Ils ont l'impression que je ne les ai pas pris au sérieux. Alors je leur répète la vieille plaisanterie : un rhume soigné dure sept jours, et sans soins, une semaine. Ce qu'il me faut, c'est cinq minutes pour expliquer. Écrire une ordonnance en prend une, voilà le problème."}
+    prompt: "Pourquoi le médecin refuse-t-il parfois de prescrire ?"
+    options: ["Les médicaments manquent", "Les patients n'obéissent pas", "Certains maux guérissent seuls", "La loi l'interdit"]
+    answer: 2
+    evidence: "un rhume soigné dure sept jours, et sans soins, une semaine"
+    explanation_vi: "Cảm lạnh chữa hay không cũng bảy ngày."
+
+  - id: ex-q-li-21
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour monsieur Delmas, service de cardiologie. Votre test d'effort est maintenu lundi à dix heures. Vous pouvez déjeuner légèrement, ce n'est pas un problème. En revanche, le docteur vous demande d'arrêter votre médicament contre la tension la veille au soir, et seulement celui-là. Prévoyez des chaussures de sport."}
+    prompt: "Que doit faire le patient avant l'examen ?"
+    options: ["Arriver à jeun", "Boire beaucoup d'eau", "Apporter ses radios", "Interrompre un traitement"]
+    answer: 3
+    evidence: "arrêter votre médicament contre la tension la veille au soir"
+    explanation_vi: "Ngừng thuốc huyết áp từ tối hôm trước."
+
+  - id: ex-q-li-22
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f1, text: "Une machine a composé une chanson dans votre style. L'avez-vous écoutée ?"}
+      - {voice: m2, text: "Deux fois ! C'est assez vexant, le refrain est meilleur que certains des miens. Il n'y a rien à interdire. Simplement, elle imite une chanson de rupture, mais personne ne l'a quittée. Quand mes auditeurs m'écrivent, ils me demandent toujours si c'est vrai. Ça compte encore."}
+    prompt: "Que pense le musicien de la musique créée par intelligence artificielle ?"
+    options: ["Elle devrait être interdite", "Elle est inaudible", "Elle ne remplace pas une histoire vécue", "Elle est meilleure que la sienne"]
+    answer: 2
+    evidence: "elle imite une chanson de rupture, mais personne ne l'a quittée"
+    explanation_vi: "Máy bắt chước nhạc chia tay nhưng chưa từng bị bỏ."
+
+  - id: ex-q-li-23
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Regarde, même une actrice le recommande !"}
+      - {voice: m2, text: "On l'a sûrement payée pour ça. Dix kilos en deux semaines, sans effort : à ce prix-là, on me vend aussi la tour Eiffel ! Tu marches une demi-heure avec moi demain ?"}
+    prompt: "Pourquoi l'homme ne croit-il pas à ce régime ?"
+    options: ["Son médecin le lui a interdit", "Ses promesses sont irréalistes", "Il est trop cher", "Il l'a déjà essayé"]
+    answer: 1
+    evidence: "Dix kilos en deux semaines, sans effort : à ce prix-là, on me vend aussi la tour Eiffel"
+    explanation_vi: "Lời hứa quá khó tin."
+
+  - id: ex-q-li-24
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: loisirs
+    format: news
+    script:
+      - {voice: m2, text: "On le croyait réservé aux retraités du square. Porté par une série à succès puis par les vidéos en ligne, le jeu d'échecs séduit une nouvelle génération : en quatre ans, le nombre de licenciés de moins de vingt ans a triplé. Les clubs manquent désormais de salles, et surtout de formateurs, souvent plus à l'aise avec l'échiquier qu'avec des adolescents."}
+    prompt: "Quel phénomène touche les clubs d'échecs ?"
+    options: ["Les jeunes s'y inscrivent en masse", "Ils accueillent des robots", "Ils ferment les uns après les autres", "Ils deviennent payants"]
+    answer: 0
+    evidence: "le nombre de licenciés de moins de vingt ans a triplé"
+    explanation_vi: "Người trẻ tham gia tăng gấp ba."
+
+  - id: ex-q-li-25
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as démissionné ? Ils disent pourtant qu'ils manquent de jeunes."}
+      - {voice: f1, text: "De jeunes qui portent les chaises, oui ! Je proposais un concert, un repas différent... on écoutait poliment, et on refaisait comme l'année d'avant. Au bout de trois ans, j'ai compris."}
+    prompt: "Pourquoi la femme a-t-elle quitté le comité des fêtes ?"
+    options: ["Le comité a été supprimé", "On ne tenait pas compte de ses idées", "Elle s'est disputée avec le maire", "Elle n'avait plus le temps"]
+    answer: 1
+    evidence: "on écoutait poliment, et on refaisait comme l'année d'avant"
+    explanation_vi: "Họ nghe lịch sự rồi vẫn làm như cũ."
+
+  - id: ex-q-li-26
+    level: C1
+    split: exam
+    exam_form: Q
+    topic: environnement
+    format: interview
+    script:
+      - {voice: m1, text: "Un jardin public envahi d'orties et de coquelicots : vous avez reçu des lettres."}
+      - {voice: m2, text: "Une pleine boîte ! Et je les comprends, on nous a appris qu'un jardin, c'était une pelouse au garde-à-vous. Qu'on ne croie pas que je me repose, c'est plus délicat à conduire qu'un massif de géraniums. Mais il y a du mouvement : on m'écrivait « c'est sale », on m'écrit maintenant « comment s'appelle la bleue ? »."}
+    prompt: "Que défend le jardinier en laissant pousser les « mauvaises herbes » ?"
+    options: ["Une autre idée de la beauté", "Une tradition locale", "Une réduction de son travail", "Une méthode plus productive"]
+    answer: 0
+    evidence: "on m'écrivait « c'est sale », on m'écrit maintenant « comment s'appelle la bleue ? »"
+    explanation_vi: "Người ta dần thấy cỏ dại đẹp."
+
+  - id: ex-q-li-27
+    level: C1
+    split: exam
+    exam_form: Q
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f1, text: "Un logiciel qui annonce l'issue probable d'un procès : n'est-ce pas un gain de sécurité ?"}
+      - {voice: m1, text: "Pour un litige de voisinage, pourquoi pas, cela évitera des chicanes. Je songe aux grandes décisions, celles dont nous sommes fiers : toutes étaient, statistiquement, des anomalies. Or si chacun se règle sur la moyenne passée, plus aucun juge n'osera être le premier. Une justice qui ne surprend jamais, ce n'est plus tout à fait une justice."}
+    prompt: "Selon le juriste, quel danger présente la justice prédictive ?"
+    options: ["Elle est illégale", "Elle risque de figer le droit", "Elle favorise les avocats", "Elle est trop lente"]
+    answer: 1
+    evidence: "si chacun se règle sur la moyenne passée, plus aucun juge n'osera être le premier"
+    explanation_vi: "Dựa vào trung bình quá khứ thì luật không tiến bộ."
+
+  - id: ex-q-li-28
+    level: C1
+    split: exam
+    exam_form: Q
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f2, text: "Un prix d'architecture, tout de même ! Reconnais que c'est élégant."}
+      - {voice: m2, text: "Très. On dirait le dessin. Avant, il y avait trois platanes et des disputes de boules ; il y a du granit et des photographes. Même les pigeons ont l'air de demander l'autorisation."}
+    prompt: "Que reproche l'homme à la rénovation de la place ?"
+    options: ["Elle a fait disparaître ce qui la rendait vivante", "Elle a duré bien plus longtemps que ce qui était prévu", "Elle manque de modernité", "Elle a coûté trop cher"]
+    answer: 0
+    evidence: "il y avait trois platanes et des disputes de boules ; il y a du granit et des photographes"
+    explanation_vi: "Không còn sức sống, chỉ còn đá và người chụp ảnh."
+
+  - id: ex-q-li-29
+    level: C1
+    split: exam
+    exam_form: Q
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Nouveau nom, nouvelles couleurs : ils ont l'air de vouloir repartir du bon pied."}
+      - {voice: f2, text: "Les couleurs sont seyantes, je n'en disconviens pas. Il n'empêche que le train de sept heures douze s'appelle autrement, et il est toujours supprimé. À leur place, j'aurais commencé par la locomotive."}
+    prompt: "Que pense la femme du nouveau nom de la compagnie ferroviaire ?"
+    options: ["Il est facile à retenir", "Il est difficile à prononcer", "Il détourne l'attention des vrais problèmes", "Il rappelle trop de mauvais souvenirs aux usagers"]
+    answer: 2
+    evidence: "le train de sept heures douze s'appelle autrement, et il est toujours supprimé"
+    explanation_vi: "Đổi tên nhưng tàu vẫn bị hủy."

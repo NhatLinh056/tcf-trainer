@@ -1,0 +1,434 @@
+# Held-out mock exam, form K. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-k-li-01
+    level: A1
+    split: exam
+    exam_form: K
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Il est beau, votre bébé ! Il a quel âge ?"}
+      - {voice: m2, text: "Il a six mois."}
+    prompt: "Quel âge a le bébé ?"
+    options: ["Six mois", "Un an", "Dix mois", "Deux mois"]
+    answer: 0
+    evidence: "Il a six mois"
+    explanation_vi: "Em bé sáu tháng tuổi."
+
+  - id: ex-k-li-02
+    level: A1
+    split: exam
+    exam_form: K
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "J'ai froid. Tu peux fermer la fenêtre, s'il te plaît ?"}
+      - {voice: f2, text: "Oui, bien sûr."}
+    prompt: "Qu'est-ce que l'homme demande ?"
+    options: ["D'ouvrir la porte", "De fermer la fenêtre", "D'écouter la radio", "De faire un café"]
+    answer: 1
+    evidence: "Tu peux fermer la fenêtre"
+    explanation_vi: "Anh nhờ đóng cửa sổ vì lạnh."
+
+  - id: ex-k-li-03
+    level: A1
+    split: exam
+    exam_form: K
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "Il est bien, ton livre ?"}
+      - {voice: m1, text: "Ce n'est pas un livre, je lis le journal."}
+    prompt: "Qu'est-ce que l'homme lit ?"
+    options: ["Un menu", "Un roman", "Un journal", "Une lettre"]
+    answer: 2
+    evidence: "je lis le journal"
+    explanation_vi: "Anh đang đọc báo."
+
+  - id: ex-k-li-04
+    level: A1
+    split: exam
+    exam_form: K
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Bonjour à tous ! Ouvrez votre livre, page dix."}
+      - {voice: m1, text: "Page six, madame ?"}
+      - {voice: f2, text: "Non, page dix."}
+    prompt: "Que doit faire l'élève ?"
+    options: ["Écrire son nom", "Écouter la musique", "Fermer la porte", "Ouvrir son livre"]
+    answer: 3
+    evidence: "Ouvrez votre livre"
+    explanation_vi: "Cô giáo bảo mở sách."
+
+  - id: ex-k-li-05
+    level: A2
+    split: exam
+    exam_form: K
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Sept cents euros pour un studio, c'est trop !"}
+      - {voice: m2, text: "Je paie pareil. On pourrait prendre un grand appartement à deux, non ?"}
+    prompt: "Que propose l'homme ?"
+    options: ["De changer de quartier", "De faire une fête", "De vendre des meubles", "De partager le loyer"]
+    answer: 3
+    evidence: "On pourrait prendre un grand appartement à deux"
+    explanation_vi: "Anh đề nghị ở chung chia tiền nhà."
+
+  - id: ex-k-li-06
+    level: A2
+    split: exam
+    exam_form: K
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu nous fais ta soupe ce soir ?"}
+      - {voice: m2, text: "Avec cette chaleur ? Non, je fais une grande salade."}
+    prompt: "Que va préparer l'homme ?"
+    options: ["Des pâtes", "Un gâteau", "Une salade", "Une soupe"]
+    answer: 2
+    evidence: "je fais une grande salade"
+    explanation_vi: "Trời nóng nên làm salad."
+
+  - id: ex-k-li-07
+    level: A2
+    split: exam
+    exam_form: K
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Restaurant La Cigale, bonjour."}
+      - {voice: f2, text: "Bonjour, je voudrais une table pour six, demain à midi et demi."}
+      - {voice: m2, text: "En terrasse ?"}
+      - {voice: f2, text: "Oui, parfait."}
+    prompt: "Pour quand la femme réserve-t-elle ?"
+    options: ["Pour demain midi", "Pour samedi", "Pour demain soir", "Pour ce soir"]
+    answer: 0
+    evidence: "demain à midi et demi"
+    explanation_vi: "Đặt bàn trưa mai."
+
+  - id: ex-k-li-08
+    level: A2
+    split: exam
+    exam_form: K
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu connais ton mari depuis l'école ?"}
+      - {voice: f2, text: "Non, depuis huit ans. On travaillait dans le même hôpital."}
+    prompt: "Comment se sont-ils rencontrés ?"
+    options: ["Sur internet", "Au travail", "En vacances", "À l'école"]
+    answer: 1
+    evidence: "On travaillait dans le même hôpital"
+    explanation_vi: "Họ làm cùng bệnh viện."
+
+  - id: ex-k-li-09
+    level: A2
+    split: exam
+    exam_form: K
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je n'arrive pas à me connecter."}
+      - {voice: f2, text: "C'est gratuit, mais il faut un mot de passe : demandez le code au bar."}
+    prompt: "Que doit faire l'homme pour avoir internet ?"
+    options: ["Demander le code", "Changer de place", "Appeler un technicien", "Payer 2 euros"]
+    answer: 0
+    evidence: "demandez le code au bar"
+    explanation_vi: "Hỏi mật khẩu ở quầy."
+
+  - id: ex-k-li-10
+    level: A2
+    split: exam
+    exam_form: K
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu ne joues plus au tennis ? Tu n'as plus le temps ?"}
+      - {voice: f2, text: "Si, mais mon bras me fait trop mal. Je vais essayer la natation."}
+    prompt: "Pourquoi la femme arrête-t-elle le tennis ?"
+    options: ["Elle n'aime plus ça", "Elle a mal au bras", "C'est trop cher", "Elle n'a plus le temps"]
+    answer: 1
+    evidence: "mon bras me fait trop mal"
+    explanation_vi: "Chị đau tay."
+
+  - id: ex-k-li-11
+    level: A2
+    split: exam
+    exam_form: K
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Le quarante vous va ?"}
+      - {voice: m1, text: "Non, c'est trop petit, il me faut du quarante-deux."}
+    prompt: "Quelle est la taille de l'homme ?"
+    options: ["42", "44", "38", "40"]
+    answer: 0
+    evidence: "il me faut du quarante-deux"
+    explanation_vi: "Anh mặc cỡ 42."
+
+  - id: ex-k-li-12
+    level: B1
+    split: exam
+    exam_form: K
+    topic: travail
+    format: interview
+    script:
+      - {voice: f1, text: "Vous recrutez depuis vingt ans. Qu'est-ce qui fait la différence ?"}
+      - {voice: m1, text: "Pas la cravate ! Les candidats récitent leur CV, que j'ai déjà lu. Moi, un candidat qui ne me demande rien, je l'oublie. Celui qui veut savoir comment on travaille chez nous, je le rappelle."}
+    prompt: "Quel conseil donne l'invité pour un entretien ?"
+    options: ["Arriver très en avance", "Poser des questions sur l'entreprise", "Parler de ses défauts", "Apprendre un texte par cœur"]
+    answer: 1
+    evidence: "un candidat qui ne me demande rien, je l'oublie"
+    explanation_vi: "Ứng viên không hỏi gì sẽ bị quên."
+
+  - id: ex-k-li-13
+    level: B1
+    split: exam
+    exam_form: K
+    topic: études
+    format: news
+    script:
+      - {voice: f1, text: "Une heure de sommeil en plus : depuis la rentrée, au lycée Monge, la première heure de cours est passée de huit à neuf heures. Les professeurs constatent moins de retards et plus d'attention. Les parents qui travaillent tôt, en revanche, sont moins enthousiastes."}
+    prompt: "Qu'est-ce qui change dans ce lycée ?"
+    options: ["Les téléphones sont interdits", "La cantine est gratuite", "Les élèves ont moins de devoirs", "Les cours commencent plus tard"]
+    answer: 3
+    evidence: "la première heure de cours est passée de huit à neuf heures"
+    explanation_vi: "Giờ học đầu dời từ 8 lên 9 giờ."
+
+  - id: ex-k-li-14
+    level: B1
+    split: exam
+    exam_form: K
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "Seize personnes samedi ! On ne va jamais y arriver."}
+      - {voice: m2, text: "On commande des pizzas ?"}
+      - {voice: f1, text: "Pour un anniversaire ? Non... On demande à chacun d'apporter quelque chose, et nous, on fait le gâteau."}
+    prompt: "Que décident-ils pour le repas de samedi ?"
+    options: ["Ils commanderont des pizzas", "Ils iront au restaurant", "Chaque invité apportera un plat", "L'homme fera tout"]
+    answer: 2
+    evidence: "On demande à chacun d'apporter quelque chose"
+    explanation_vi: "Mỗi người mang một món."
+
+  - id: ex-k-li-15
+    level: B1
+    split: exam
+    exam_form: K
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m1, text: "L'Italie avec un groupe, c'était bien ?"}
+      - {voice: f2, text: "Sept villes en huit jours ! Le guide était charmant, l'hôtel très bien, mais à Florence, on avait quarante minutes. Je n'ai rien vu, j'ai seulement pris des photos."}
+    prompt: "Pourquoi la femme regrette-t-elle son voyage organisé ?"
+    options: ["Le guide était désagréable", "L'hôtel était loin", "Tout allait trop vite", "Il faisait trop chaud"]
+    answer: 2
+    evidence: "Sept villes en huit jours"
+    explanation_vi: "Đi bảy thành phố trong tám ngày."
+
+  - id: ex-k-li-16
+    level: B1
+    split: exam
+    exam_form: K
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu ne manges rien ? C'est ton nouveau chef qui t'inquiète ?"}
+      - {voice: f2, text: "Lui, il est adorable. Non, c'est la conférence de demain. Cent personnes dans la salle, et moi sur la scène !"}
+    prompt: "Pourquoi la femme est-elle stressée ?"
+    options: ["Elle a trop de dossiers", "Elle risque de perdre son emploi bientôt", "Elle a un nouveau chef", "Elle doit parler devant cent personnes"]
+    answer: 3
+    evidence: "Cent personnes dans la salle, et moi sur la scène"
+    explanation_vi: "Chị phải nói trước 100 người."
+
+  - id: ex-k-li-17
+    level: B1
+    split: exam
+    exam_form: K
+    topic: loisirs
+    format: news
+    script:
+      - {voice: f1, text: "Trois cents coureurs étaient au départ hier à Saint-Rémy. Dans cette course créée par deux amies, le dernier arrivé repart avec le même panier de produits locaux que le premier. « On voulait applaudir ceux qui mettent deux heures », expliquent-elles. Cette année, c'était Roger, quatre-vingt-un ans."}
+    prompt: "Pourquoi la course de Saint-Rémy est-elle particulière ?"
+    options: ["Elle se court la nuit", "Le dernier gagne aussi un prix", "Elle dure deux jours", "Elle est réservée aux enfants"]
+    answer: 1
+    evidence: "le dernier arrivé repart avec le même panier de produits locaux que le premier"
+    explanation_vi: "Người về cuối cũng có quà như người về nhất."
+
+  - id: ex-k-li-18
+    level: B1
+    split: exam
+    exam_form: K
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Ta mère a l'air en pleine forme. Elle marche plus vite que moi !"}
+      - {voice: f2, text: "C'est vrai. Mais deux fois cette semaine, elle a laissé le gaz allumé. Et hier, elle cherchait le prénom de mon fils. Je voudrais qu'elle voie un médecin."}
+    prompt: "Qu'est-ce qui inquiète la femme ?"
+    options: ["Sa mère oublie des choses", "Sa mère est triste", "Sa mère vit seule", "Sa mère conduit trop vite"]
+    answer: 0
+    evidence: "deux fois cette semaine, elle a laissé le gaz allumé"
+    explanation_vi: "Mẹ chị hay quên tắt bếp ga."
+
+  - id: ex-k-li-19
+    level: B1
+    split: exam
+    exam_form: K
+    topic: sciences
+    format: news
+    script:
+      - {voice: m1, text: "Il cherchait des coquillages, il a trouvé un trésor pour les scientifiques. Nathan, neuf ans, a ramassé samedi, sur une plage de Normandie, l'os d'un animal disparu depuis cent mille ans, un mammouth. Le musée de Caen l'exposera avec le nom du jeune garçon."}
+    prompt: "Qu'a trouvé un enfant sur la plage ?"
+    options: ["Une pièce d'or", "Une bouteille avec un message", "Un os d'animal très ancien", "Un coquillage rare"]
+    answer: 2
+    evidence: "l'os d'un animal disparu depuis cent mille ans"
+    explanation_vi: "Xương con vật tuyệt chủng 100.000 năm."
+
+  - id: ex-k-li-20
+    level: B2
+    split: exam
+    exam_form: K
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "Un stage de six mois, n'est-ce pas le temps nécessaire pour apprendre ?"}
+      - {voice: f1, text: "Dans certains métiers, sans doute. Je demande simplement à voir qui était là avant. Quand le troisième stagiaire occupe le même bureau, ce n'est plus de la formation, c'est un poste qu'on ne veut pas payer. Et la loi est très claire là-dessus."}
+    prompt: "Qu'est-ce que l'avocate reproche aux « stages » trop longs ?"
+    options: ["Ils sont mal organisés", "Ils cachent de vrais emplois", "Ils découragent les entreprises", "Ils sont réservés aux riches"]
+    answer: 1
+    evidence: "Quand le troisième stagiaire occupe le même bureau, ce n'est plus de la formation"
+    explanation_vi: "Người thực tập thứ ba ngồi cùng bàn = thay nhân viên thật."
+
+  - id: ex-k-li-21
+    level: B2
+    split: exam
+    exam_form: K
+    topic: médias
+    format: interview
+    script:
+      - {voice: m1, text: "Deux heures dans une cantine scolaire, et pas un mot de votre part. C'est déroutant."}
+      - {voice: f2, text: "Tant mieux, si cela dérange un peu ! J'ai constaté que dès qu'une voix explique, on cesse de regarder. Certains spectateurs voient dans mon film un hommage aux cuisinières, d'autres une critique du système. Je me garde bien de les départager."}
+    prompt: "Pourquoi la documentariste filme-t-elle sans commentaire ?"
+    options: ["Pour laisser le spectateur juger", "Parce que sa voix lui déplaît", "Pour vendre le film à l'étranger", "Par manque de moyens"]
+    answer: 0
+    evidence: "dès qu'une voix explique, on cesse de regarder"
+    explanation_vi: "Khi có lời bình, người xem thôi quan sát."
+
+  - id: ex-k-li-22
+    level: B2
+    split: exam
+    exam_form: K
+    topic: société
+    format: interview
+    script:
+      - {voice: f2, text: "On dit que la famille est en crise. Vous souriez ?"}
+      - {voice: f1, text: "On le disait déjà en 1880 ! Les familles séparées, recomposées, il y en avait énormément, à cause des décès. Non, la vraie nouveauté est ailleurs : autrefois, l'enfant se taisait à table ; aujourd'hui, on lui demande où partir en vacances. C'est une révolution silencieuse, enfin, pas si silencieuse."}
+    prompt: "Selon l'historienne, qu'est-ce qui a vraiment changé dans les familles ?"
+    options: ["Le nombre de divorces", "La taille des logements", "Le rôle des grands-parents", "La place accordée aux enfants"]
+    answer: 3
+    evidence: "autrefois, l'enfant se taisait à table ; aujourd'hui, on lui demande où partir en vacances"
+    explanation_vi: "Ngày nay người ta hỏi ý kiến trẻ em."
+
+  - id: ex-k-li-23
+    level: B2
+    split: exam
+    exam_form: K
+    topic: logement
+    format: news
+    script:
+      - {voice: f2, text: "Une maison pour le prix d'un café ! L'annonce de cette petite ville du Nord a fait le tour du monde. Sur les vingt habitations proposées, neuf seulement ont été attribuées. C'est que l'acheteur doit s'engager à les rénover en trois ans, pour un coût d'au moins soixante mille euros, et à y vivre. Beaucoup de rêveurs ont alors raccroché."}
+    prompt: "Pourquoi ces maisons à un euro n'ont-elles pas toutes trouvé d'acheteur ?"
+    options: ["Elles sont hantées", "La publicité était insuffisante", "Elles sont trop petites", "Les travaux sont obligatoires et coûteux"]
+    answer: 3
+    evidence: "s'engager à les rénover en trois ans, pour un coût d'au moins soixante mille euros"
+    explanation_vi: "Phải cải tạo ít nhất 60.000 euro."
+
+  - id: ex-k-li-24
+    level: B2
+    split: exam
+    exam_form: K
+    topic: administration
+    format: news
+    script:
+      - {voice: f2, text: "Oublier une case ne coûtera plus forcément cent cinquante euros. Selon un texte adopté hier, un citoyen de bonne foi ne sera plus puni dès la première erreur : il pourra rectifier sa déclaration, à condition de le faire dans les trente jours. Les récidivistes et les fraudeurs, précise le ministère, ne sont évidemment pas concernés."}
+    prompt: "Que pourront faire les citoyens à partir de l'an prochain ?"
+    options: ["Changer de nom sans passer par un tribunal", "Voter par internet", "Corriger une erreur sans être sanctionnés", "Ne plus payer d'impôts"]
+    answer: 2
+    evidence: "ne sera plus puni dès la première erreur"
+    explanation_vi: "Lỗi lần đầu sẽ không bị phạt."
+
+  - id: ex-k-li-25
+    level: B2
+    split: exam
+    exam_form: K
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f2, text: "On devrait interdire toutes ces photos retouchées. Ma nièce se trouve laide à treize ans !"}
+      - {voice: m1, text: "Interdire, c'est compliqué : où commence la retouche ? Une lumière, c'en est déjà une. Mais si on a allongé les jambes de la dame, qu'on l'écrive à côté, en lettres lisibles. Pas en gris clair au bord de la page."}
+    prompt: "Que pense l'homme des photos retouchées dans les magazines ?"
+    options: ["Il faudrait les interdire", "Il faudrait les signaler clairement", "Elles sont plus belles", "Elles ne trompent personne"]
+    answer: 1
+    evidence: "qu'on l'écrive à côté, en lettres lisibles"
+    explanation_vi: "Nên ghi rõ ảnh đã chỉnh sửa."
+
+  - id: ex-k-li-26
+    level: C1
+    split: exam
+    exam_form: K
+    topic: société
+    format: news
+    script:
+      - {voice: m2, text: "Qu'est-ce qui nous exaspère dans une file d'attente ? Le temps perdu, répondrait-on spontanément. Des psychologues ont observé des milliers de clients, et leurs résultats invitent à nuancer : une file unique, pourtant pas plus rapide, est jugée bien plus supportable que plusieurs files parallèles. C'est qu'on n'y voit personne arrivé après nous servi avant. Le client ne compte pas les minutes, il surveille la justice."}
+    prompt: "Que met en lumière l'étude sur les files d'attente ?"
+    options: ["Les Français sont impatients", "L'attente rend malade", "Les caisses sont trop peu nombreuses", "L'injustice irrite plus que la durée"]
+    answer: 3
+    evidence: "une file unique, pourtant pas plus rapide, est jugée bien plus supportable"
+    explanation_vi: "Người ta ghét bất công hơn là chờ lâu."
+
+  - id: ex-k-li-27
+    level: C1
+    split: exam
+    exam_form: K
+    topic: études
+    format: news
+    script:
+      - {voice: f1, text: "Le mémoire de trente pages aura-t-il vécu ? Depuis que les logiciels rédigent à la demande, nul ne peut plus garantir qui, de l'étudiant ou de la machine, tient la plume. Plusieurs facultés réhabilitent donc une vieille épreuve : vingt minutes, deux chaises, des questions. Chronophage, objectent les enseignants, et redoutable pour les timides. Mais l'on n'a rien trouvé de mieux, ironise un doyen, depuis Socrate."}
+    prompt: "Pourquoi certaines universités reviennent-elles à l'examen oral ?"
+    options: ["Il coûte moins cher", "Les étudiants écrivent trop mal", "Les textes rendus ne prouvent plus rien", "Les professeurs le préfèrent"]
+    answer: 2
+    evidence: "nul ne peut plus garantir qui, de l'étudiant ou de la machine, tient la plume"
+    explanation_vi: "Không biết sinh viên hay máy viết bài."
+
+  - id: ex-k-li-28
+    level: C1
+    split: exam
+    exam_form: K
+    topic: consommation
+    format: interview
+    script:
+      - {voice: m2, text: "Vos clients souhaitent sans doute que le tableau soit comme au premier jour."}
+      - {voice: f1, text: "Tous, et je passe le premier rendez-vous à leur expliquer pourquoi ils ne l'auront pas. Je stabilise, je nettoie. Mais ce portrait-là, si j'effaçais la fêlure, j'effacerais aussi l'incendie auquel il a survécu. Nous vivons entourés d'objets sans une ride, jetés avant d'en avoir. Laissons à quelques-uns le droit de faire leur âge."}
+    prompt: "Que pense la restauratrice de tableaux de l'obsession du neuf ?"
+    options: ["Le neuf est toujours préférable", "Les objets anciens sont trop chers", "Il faut tout restaurer", "Une trace d'usure a aussi sa valeur"]
+    answer: 3
+    evidence: "si j'effaçais la fêlure, j'effacerais aussi l'incendie auquel il a survécu"
+    explanation_vi: "Vết nứt kể lại lịch sử bức tranh."
+
+  - id: ex-k-li-29
+    level: C1
+    split: exam
+    exam_form: K
+    topic: voyage
+    format: interview
+    script:
+      - {voice: f1, text: "Vos lecteurs vous demandent des adresses où il n'y a pas de touristes."}
+      - {voice: f2, text: "Et ils seront deux mille à s'y rendre ! C'est assez comique, moi comprise, car j'ai cherché la même chose toute ma vie. On veut voir les gens tels qu'ils sont quand nous n'y sommes pas. Alors ils s'adaptent, ils ont de bonnes manières : le village devient authentique à heures fixes, pour l'arrivée du car. Je conseille désormais d'aller quelque part pour une raison, n'importe laquelle."}
+    prompt: "Que pense l'écrivaine du « voyage authentique » ?"
+    options: ["Il exige une préparation longue et coûteuse", "Le chercher, c'est déjà le faire disparaître", "Il coûte moins cher", "Il est réservé aux riches"]
+    answer: 1
+    evidence: "le village devient authentique à heures fixes, pour l'arrivée du car"
+    explanation_vi: "Làng \"diễn\" sự chân thật theo giờ xe khách đến."

@@ -1,0 +1,426 @@
+# Held-out mock exam, form I. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-i-li-01
+    level: A1
+    split: exam
+    exam_form: I
+    topic: alimentation
+    format: announcement
+    script:
+      - {voice: f1, text: "Bonjour à tous ! Aujourd'hui, le plat du jour est le poulet au citron. Et en dessert, une tarte."}
+    prompt: "Quel est le plat du jour ?"
+    options: ["Le poulet", "La pizza", "La soupe", "Le poisson"]
+    answer: 0
+    evidence: "le plat du jour est le poulet au citron"
+    explanation_vi: "Món trong ngày là gà nấu chanh."
+
+  - id: ex-i-li-02
+    level: A1
+    split: exam
+    exam_form: I
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Elle est grande, ta maison ?"}
+      - {voice: m1, text: "Non, elle est petite, mais il y a un jardin."}
+    prompt: "Comment est la maison ?"
+    options: ["Vieille", "Blanche", "Grande", "Petite"]
+    answer: 3
+    evidence: "elle est petite"
+    explanation_vi: "Căn nhà nhỏ."
+
+  - id: ex-i-li-03
+    level: A1
+    split: exam
+    exam_form: I
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as faim, ma chérie ?"}
+      - {voice: f1, text: "Non, j'ai soif. Papa, je voudrais de l'eau."}
+    prompt: "Que veut la petite fille ?"
+    options: ["Du lait", "De l'eau", "Un gâteau", "Une pomme"]
+    answer: 1
+    evidence: "je voudrais de l'eau"
+    explanation_vi: "Bé gái khát và muốn nước."
+
+  - id: ex-i-li-04
+    level: A1
+    split: exam
+    exam_form: I
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Je peux vous aider ?"}
+      - {voice: m1, text: "Oui. Je cherche un cadeau pour ma mère."}
+    prompt: "Que cherche l'homme ?"
+    options: ["Un restaurant", "Un cadeau", "Un travail", "Des lunettes"]
+    answer: 1
+    evidence: "Je cherche un cadeau pour ma mère"
+    explanation_vi: "Anh tìm quà cho mẹ."
+
+  - id: ex-i-li-05
+    level: A2
+    split: exam
+    exam_form: I
+    topic: logement
+    format: announcement
+    script:
+      - {voice: f2, text: "Chers voisins, lundi, des arbres vont être coupés. Merci de ne pas garer votre voiture dans la cour entre huit heures et midi."}
+    prompt: "Que doivent faire les habitants ?"
+    options: ["Sortir leurs poubelles", "Fermer l'eau", "Rester chez eux", "Déplacer leur voiture"]
+    answer: 3
+    evidence: "Merci de ne pas garer votre voiture dans la cour"
+    explanation_vi: "Không đỗ xe trong sân hôm đó."
+
+  - id: ex-i-li-06
+    level: A2
+    split: exam
+    exam_form: I
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "On se voit samedi matin ?"}
+      - {voice: m1, text: "Impossible, le samedi matin, je vends des légumes au marché avec mon père."}
+    prompt: "Que fait l'homme le samedi ?"
+    options: ["Il dort", "Il étudie", "Il travaille au marché", "Il fait du sport"]
+    answer: 2
+    evidence: "le samedi matin, je vends des légumes au marché"
+    explanation_vi: "Thứ Bảy anh bán rau ở chợ."
+
+  - id: ex-i-li-07
+    level: A2
+    split: exam
+    exam_form: I
+    topic: études
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour, c'est madame Blanc, la maîtresse. Demain, nous allons au château. La cantine est fermée, alors n'oubliez pas le pique-nique de Lucas. Merci !"}
+    prompt: "Que doit apporter Lucas demain ?"
+    options: ["Un pique-nique", "Un maillot de bain", "De l'argent", "Un cahier"]
+    answer: 0
+    evidence: "n'oubliez pas le pique-nique de Lucas"
+    explanation_vi: "Cần mang đồ ăn trưa dã ngoại."
+
+  - id: ex-i-li-08
+    level: A2
+    split: exam
+    exam_form: I
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "J'ai quarante euros d'achats. La livraison, c'est combien ?"}
+      - {voice: f1, text: "Normalement cinq euros, mais à partir de trente euros, vous ne payez pas la livraison."}
+    prompt: "Combien coûte la livraison ?"
+    options: ["Cinq euros", "Dix euros", "Elle est gratuite", "Trente euros"]
+    answer: 2
+    evidence: "à partir de trente euros, vous ne payez pas la livraison"
+    explanation_vi: "Trên 30 euro thì giao hàng miễn phí."
+
+  - id: ex-i-li-09
+    level: A2
+    split: exam
+    exam_form: I
+    topic: ville
+    format: news
+    script:
+      - {voice: m2, text: "Pour avoir plus d'ombre en été, la mairie va planter deux cents arbres dans le centre-ville. Une partie du parking de la gare va disparaître."}
+    prompt: "Que va faire la mairie ?"
+    options: ["Fermer une école", "Construire un parking", "Changer les bus", "Planter des arbres"]
+    answer: 3
+    evidence: "va planter deux cents arbres"
+    explanation_vi: "Trồng 200 cây."
+
+  - id: ex-i-li-10
+    level: A2
+    split: exam
+    exam_form: I
+    topic: alimentation
+    format: announcement
+    script:
+      - {voice: m1, text: "Venez découvrir le nouveau marché bio, place des Fleurs, tous les samedis, de sept heures à treize heures. Fruits, légumes, pain et fromages de la région !"}
+    prompt: "Jusqu'à quand le marché est-il ouvert ?"
+    options: ["Jusqu'à 12 heures", "Jusqu'à 18 heures", "Jusqu'à 13 heures", "Jusqu'à 20 heures"]
+    answer: 2
+    evidence: "de sept heures à treize heures"
+    explanation_vi: "Chợ mở 7 giờ đến 13 giờ."
+
+  - id: ex-i-li-11
+    level: A2
+    split: exam
+    exam_form: I
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu veux changer de groupe ? Le professeur n'est pas bon ?"}
+      - {voice: m1, text: "Si, il est super. Mais je connais déjà tout ça. J'ai besoin de plus difficile."}
+    prompt: "Pourquoi l'étudiant change-t-il de groupe ?"
+    options: ["Le cours est trop facile", "Il travaille le soir", "Le cours est trop tôt", "Il n'aime pas le professeur"]
+    answer: 0
+    evidence: "je connais déjà tout ça"
+    explanation_vi: "Lớp quá dễ với anh."
+
+  - id: ex-i-li-12
+    level: B1
+    split: exam
+    exam_form: I
+    topic: travail
+    format: news
+    script:
+      - {voice: f1, text: "Dormir au bureau ne sera plus un problème chez Bertin. L'entreprise vient d'ouvrir une pièce sombre avec six fauteuils-lits, accessible de treize à quinze heures. Selon la direction, vingt minutes de repos rendent les équipes plus efficaces l'après-midi."}
+    prompt: "Que propose cette entreprise à ses employés ?"
+    options: ["Une journée de congé en plus", "Un repas gratuit", "Une salle pour faire la sieste", "Des cours de sport"]
+    answer: 2
+    evidence: "une pièce sombre avec six fauteuils-lits"
+    explanation_vi: "Phòng tối có ghế nằm để ngủ trưa."
+
+  - id: ex-i-li-13
+    level: B1
+    split: exam
+    exam_form: I
+    topic: études
+    format: interview
+    script:
+      - {voice: f2, text: "Vos élèves lisent trois fois plus qu'avant. Quel est votre secret ?"}
+      - {voice: m2, text: "J'ai arrêté d'imposer un titre à toute la classe. Je leur ai dit : prenez ce que vous voulez, même une bande dessinée, même un livre de cuisine. Au début, ils ne me croyaient pas !"}
+    prompt: "Comment le professeur a-t-il intéressé ses élèves à la lecture ?"
+    options: ["En lisant avec eux à voix haute", "En les laissant choisir leurs livres", "En invitant des écrivains", "En supprimant les notes"]
+    answer: 1
+    evidence: "Je leur ai dit : prenez ce que vous voulez"
+    explanation_vi: "Cho học sinh tự chọn sách."
+
+  - id: ex-i-li-14
+    level: B1
+    split: exam
+    exam_form: I
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu n'as pas invité Kévin ?"}
+      - {voice: m2, text: "Je lui ai prêté trois cents euros en janvier. Tu me connais, ce n'est pas la somme, c'est qu'il fait semblant d'avoir oublié."}
+    prompt: "Pourquoi l'homme ne parle-t-il plus à son ami ?"
+    options: ["Son ami a menti à tout le monde", "Ils aiment la même femme", "Son ami a déménagé", "Son ami ne lui a pas rendu son argent"]
+    answer: 3
+    evidence: "ce n'est pas la somme, c'est qu'il fait semblant d'avoir oublié"
+    explanation_vi: "Bạn vay tiền rồi giả vờ quên."
+
+  - id: ex-i-li-15
+    level: B1
+    split: exam
+    exam_form: I
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonsoir Jacques, c'est Hélène. Je suis désolée pour vendredi. Ma fille m'a confié les deux petits, son mari est à l'hôpital, rien de grave. J'avais pourtant envie de goûter ton poisson ! Invite-moi une autre fois ?"}
+    prompt: "Pourquoi Hélène ne viendra-t-elle pas au dîner ?"
+    options: ["Elle est fâchée", "Elle garde ses petits-enfants", "Elle a trop de travail en ce moment", "Elle est malade"]
+    answer: 1
+    evidence: "Ma fille m'a confié les deux petits"
+    explanation_vi: "Bà phải trông cháu."
+
+  - id: ex-i-li-16
+    level: B1
+    split: exam
+    exam_form: I
+    topic: société
+    format: news
+    script:
+      - {voice: f1, text: "Prêter un costume, préparer un entretien, téléphoner avec vous : l'association Coup de Pouce fête ses dix ans. Grâce à ses bénévoles, quatre cents personnes ont retrouvé un emploi. Elle cherche aujourd'hui un local plus grand."}
+    prompt: "Quel est le succès de cette association ?"
+    options: ["Elle a trouvé du travail à des centaines de personnes", "Elle a ouvert un restaurant dans chaque quartier de la ville", "Elle a reçu un prix", "Elle a construit une école"]
+    answer: 0
+    evidence: "quatre cents personnes ont retrouvé un emploi"
+    explanation_vi: "400 người tìm lại được việc làm."
+
+  - id: ex-i-li-17
+    level: B1
+    split: exam
+    exam_form: I
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: f2, text: "Vous êtes comptable et, le soir, vous jouez Molière. Quel rapport ?"}
+      - {voice: m1, text: "Aucun, et c'est ce qui me plaît ! Mais je dois reconnaître une chose : pendant dix ans, je n'ai pas dit un mot au bureau. Aujourd'hui, je prends la parole en réunion, et mes collègues n'en reviennent pas."}
+    prompt: "Qu'est-ce que le théâtre a apporté à cet homme ?"
+    options: ["Il a rencontré sa femme", "Il a trouvé un métier", "Il est moins timide", "Il a une meilleure mémoire"]
+    answer: 2
+    evidence: "Aujourd'hui, je prends la parole en réunion"
+    explanation_vi: "Anh hết nhút nhát."
+
+  - id: ex-i-li-18
+    level: B1
+    split: exam
+    exam_form: I
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je vais prendre celui-ci, le plus cher. C'est sûrement le meilleur."}
+      - {voice: f2, text: "Il est excellent, mais pour photographier vos petits-enfants... vous utiliserez trois boutons sur quarante ! Celui-là est plus simple, et vous ferez de plus belles photos."}
+    prompt: "Pourquoi la vendeuse déconseille-t-elle cet appareil ?"
+    options: ["Il est trop compliqué pour le client", "Il est trop cher", "Il est de bien plus mauvaise qualité", "Il est trop lourd"]
+    answer: 0
+    evidence: "vous utiliserez trois boutons sur quarante"
+    explanation_vi: "Khách chỉ cần vài chức năng."
+
+  - id: ex-i-li-19
+    level: B1
+    split: exam
+    exam_form: I
+    topic: société
+    format: news
+    script:
+      - {voice: f2, text: "Un réfrigérateur sur le trottoir : l'idée surprend, mais elle marche. Rue des Lilas, chacun peut y déposer ce qu'il ne mangera pas, et se servir librement. Des bénévoles le nettoient tous les jours. En un an, deux tonnes de nourriture ont été sauvées."}
+    prompt: "Que peuvent faire les habitants avec ce frigo installé dans la rue ?"
+    options: ["Acheter des boissons à bas prix pour l'été", "Vendre des légumes", "Donner et prendre de la nourriture", "Garder leurs courses"]
+    answer: 2
+    evidence: "chacun peut y déposer ce qu'il ne mangera pas, et se servir librement"
+    explanation_vi: "Ai cũng có thể cho và lấy đồ ăn."
+
+  - id: ex-i-li-20
+    level: B2
+    split: exam
+    exam_form: I
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour madame Ferreira, Yves Keller. Le poste d'assistante que vous aviez demandé a été pourvu en interne, et je tenais à vous le dire moi-même. Toutefois, votre expérience en langues nous a marqués et nous avons pensé à vous pour une fonction qui n'était pas encore annoncée. Pourrions-nous en parler jeudi ?"}
+    prompt: "Pourquoi monsieur Keller rappelle-t-il la candidate ?"
+    options: ["Pour avancer l'entretien", "Pour lui demander ses diplômes", "Pour refuser sa candidature", "Pour lui proposer un autre poste"]
+    answer: 3
+    evidence: "nous avons pensé à vous pour une fonction qui n'était pas encore annoncée"
+    explanation_vi: "Ông đề nghị cô một vị trí khác."
+
+  - id: ex-i-li-21
+    level: B2
+    split: exam
+    exam_form: I
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as vu le ministre hier soir ? Il s'en est bien sorti."}
+      - {voice: f1, text: "On l'a bien aidé ! Trois fois il a évité la question, trois fois on est passé à autre chose. Je ne demande pas qu'on lui crie dessus, seulement qu'on la lui repose."}
+    prompt: "Pourquoi la femme est-elle déçue par l'interview ?"
+    options: ["L'émission était trop courte", "Le journaliste n'a pas insisté", "L'invité a menti", "Le sujet était sans intérêt"]
+    answer: 1
+    evidence: "Trois fois il a évité la question, trois fois on est passé à autre chose"
+    explanation_vi: "Nhà báo không ép khi khách né câu hỏi."
+
+  - id: ex-i-li-22
+    level: B2
+    split: exam
+    exam_form: I
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu n'as pas répondu à Sabine. Elle est pourtant toujours là, elle t'appelle tous les jours."}
+      - {voice: f1, text: "Oui, pour me raconter ses histoires ! Jeudi, elle a parlé pendant une heure. Quand j'ai voulu lui parler de mon père, elle a regardé l'heure. Ce jour-là, j'ai compris que je n'étais qu'une oreille."}
+    prompt: "Que reproche la femme à son amie Sabine ?"
+    options: ["De parler seulement d'elle", "De ne jamais appeler", "D'être trop curieuse", "De l'avoir trahie"]
+    answer: 0
+    evidence: "Quand j'ai voulu lui parler de mon père, elle a regardé l'heure"
+    explanation_vi: "Sabine không hề lắng nghe."
+
+  - id: ex-i-li-23
+    level: B2
+    split: exam
+    exam_form: I
+    topic: logement
+    format: interview
+    script:
+      - {voice: f1, text: "Il manque des logements, et pourtant vous refusez de construire ?"}
+      - {voice: m1, text: "Je refuse de commencer par là. Promenez-vous dans ma ville le soir : depuis le télétravail, des milliers de mètres carrés de bureaux ne servent plus à personne. Les transformer, ce n'est pas simple, il faut amener l'eau, la lumière. Mais c'est plus rapide, et on ne sacrifie pas un seul champ."}
+    prompt: "Que propose l'architecte pour résoudre la crise du logement ?"
+    options: ["Construire davantage de tours", "Bâtir à la campagne", "Construire des tours", "Transformer des bureaux vides"]
+    answer: 3
+    evidence: "des milliers de mètres carrés de bureaux ne servent plus à personne"
+    explanation_vi: "Cải tạo văn phòng bỏ trống thành nhà ở."
+
+  - id: ex-i-li-24
+    level: B2
+    split: exam
+    exam_form: I
+    topic: administration
+    format: interview
+    script:
+      - {voice: f2, text: "Vous recevez cent mille plaintes par an. Que vous disent-elles ?"}
+      - {voice: m1, text: "Rarement qu'une règle est injuste. Le plus souvent, les gens ne savent plus à qui parler. La semaine dernière, un citoyen m'a montré quatorze réponses automatiques, toutes signées « ne pas répondre ». Son erreur tenait à une lettre dans son nom. Un employé l'a corrigée en deux minutes, une fois qu'on l'a trouvé."}
+    prompt: "Que dénonce le médiateur ?"
+    options: ["La lenteur et le coût de la justice", "L'absence d'interlocuteur humain", "Le nombre de lois", "Le prix des démarches"]
+    answer: 1
+    evidence: "un citoyen m'a montré quatorze réponses automatiques, toutes signées « ne pas répondre »"
+    explanation_vi: "Người dân chỉ nhận thư tự động."
+
+  - id: ex-i-li-25
+    level: B2
+    split: exam
+    exam_form: I
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m1, text: "Un téléphone fixe ! Tu sais que plus personne ne s'en sert ?"}
+      - {voice: f2, text: "Plus personne, sauf une. Quand il sonne, je sais que c'est maman, et je m'assieds. Sur le portable, je lui répondrais en marchant, en pensant à autre chose. Ça vaut bien douze euros par mois."}
+    prompt: "Pourquoi la femme garde-t-elle son vieux téléphone fixe ?"
+    options: ["Seule sa mère l'appelle dessus", "Elle n'aime pas les portables", "Il est gratuit", "Il marche mieux"]
+    answer: 0
+    evidence: "Quand il sonne, je sais que c'est maman"
+    explanation_vi: "Chỉ có mẹ gọi vào số đó."
+
+  - id: ex-i-li-26
+    level: C1
+    split: exam
+    exam_form: I
+    topic: société
+    format: interview
+    script:
+      - {voice: f2, text: "Être tolérant, c'est bien respecter toutes les opinions ?"}
+      - {voice: m2, text: "Permettez-moi de chipoter. Ce qui m'est égal ou ce qui me plaît, je n'ai aucun mérite à l'admettre. Je ne tolère que ce qui, au fond, me contrarie. La tolérance n'est donc pas ce sentiment tiède qu'on nous vend, mais un effort, et un effort qui a des bornes. Celui qui prétend tout accepter n'a probablement rien écouté."}
+    prompt: "Quelle est la position du philosophe sur la tolérance ?"
+    options: ["Elle conduit à l'indifférence", "Elle est dépassée", "Elle suppose un désaccord réel", "Elle consiste à tout accepter"]
+    answer: 2
+    evidence: "Je ne tolère que ce qui, au fond, me contrarie"
+    explanation_vi: "Chỉ khoan dung với điều mình không đồng tình."
+
+  - id: ex-i-li-27
+    level: C1
+    split: exam
+    exam_form: I
+    topic: études
+    format: interview
+    script:
+      - {voice: m2, text: "Nos enfants apprennent les causes de la guerre de 1914 en trois points. Cela vous hérisse ?"}
+      - {voice: f2, text: "Les trois points sont exacts, je les enseigne. Mais l'élève en retire l'idée que tout cela devait arriver. Or en juin, personne ne savait qu'il y aurait un mois d'août. Je leur fais lire des agendas de l'époque : on y réserve des vacances. Alors seulement, ils comprennent qu'une catastrophe peut commencer un jour de beau temps."}
+    prompt: "Que dénonce l'historienne dans les manuels scolaires ?"
+    options: ["Ils présentent le passé comme inévitable", "Ils négligent les guerres", "Ils contiennent trop de dates", "Ils sont écrits par des hommes politiques"]
+    answer: 0
+    evidence: "en juin, personne ne savait qu'il y aurait un mois d'août"
+    explanation_vi: "Người đương thời không biết trước kết cục."
+
+  - id: ex-i-li-28
+    level: C1
+    split: exam
+    exam_form: I
+    topic: sciences
+    format: news
+    script:
+      - {voice: m1, text: "Une épée, deux boucliers, deux chevaux sacrifiés : pendant plus d'un siècle, nul n'avait songé à s'interroger sur le sexe du grand guerrier de Birka, en Suède. L'analyse génétique est formelle : il s'agissait d'une femme. Certains spécialistes ont alors soudain jugé que les armes ne prouvaient peut-être pas le métier du défunt. L'argument est recevable, note une archéologue, mais on ne l'avait jamais entendu auparavant."}
+    prompt: "Pourquoi cette découverte archéologique bouscule-t-elle les idées reçues ?"
+    options: ["Le squelette était en réalité celui d'un enfant", "Le village était plus récent", "Les armes étaient en or", "La tombe du guerrier était celle d'une femme"]
+    answer: 3
+    evidence: "L'analyse génétique est formelle : il s'agissait d'une femme"
+    explanation_vi: "ADN khẳng định chiến binh là phụ nữ."
+
+  - id: ex-i-li-29
+    level: C1
+    split: exam
+    exam_form: I
+    topic: logement
+    format: interview
+    script:
+      - {voice: m2, text: "Trois Français sur quatre rêvent d'une maison avec jardin. Faut-il les détromper ?"}
+      - {voice: f2, text: "Au nom de quoi ? J'y ai grandi, et j'y ai été heureuse. Je voudrais seulement que l'addition figure au menu. Le jardin est privé, mais la route, les tuyaux et le ramassage scolaire sont à tout le monde. Le pavillon paraît moins cher parce que le voisin du centre-ville en règle une partie sans le savoir. Une fois cela posé, rêvons, mais en connaissance de cause."}
+    prompt: "Que pense l'économiste du rêve de la maison individuelle ?"
+    options: ["Il est ridicule", "Il profite à tout le monde", "Il est en voie de disparition chez les jeunes ménages", "Il est légitime, mais son coût collectif est caché"]
+    answer: 3
+    evidence: "Le jardin est privé, mais la route, les tuyaux et le ramassage scolaire sont à tout le monde"
+    explanation_vi: "Chi phí hạ tầng do cả cộng đồng gánh."

@@ -1,0 +1,373 @@
+# Held-out mock exam, form G. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-g-re-01
+    level: A1
+    split: exam
+    exam_form: G
+    topic: consommation
+    format: ad
+    title: "Vélo à vendre"
+    text: |
+      Vélo bleu pour enfant de six ans. 40 euros.
+      Appelez Martine le soir.
+    questions:
+      - id: ex-g-re-01-q1
+        prompt: "Pour qui est ce vélo ?"
+        options: ["Pour une dame", "Pour un enfant", "Pour un sportif", "Pour un bébé"]
+        answer: 1
+        evidence: "Vélo bleu pour enfant"
+        explanation_vi: "Xe đạp cho trẻ 6 tuổi."
+
+  - id: ex-g-re-02
+    level: A1
+    split: exam
+    exam_form: G
+    topic: études
+    format: notice
+    title: "Rentrée"
+    text: |
+      Lundi 2 septembre : rentrée des petits.
+      Mardi 3 septembre : rentrée des grands.
+    questions:
+      - id: ex-g-re-02-q1
+        prompt: "Quand les grands vont-ils à l'école ?"
+        options: ["Le mardi", "Le jeudi", "Le lundi", "Le samedi"]
+        answer: 0
+        evidence: "Mardi 3 septembre : rentrée des grands"
+        explanation_vi: "Lớp lớn đi học thứ Ba."
+
+  - id: ex-g-re-03
+    level: A1
+    split: exam
+    exam_form: G
+    topic: relations
+    format: letter
+    title: "Pour Papa"
+    text: |
+      Papa,
+      Je suis chez Lucas pour faire mes devoirs. Sa mère me ramène à 18 heures.
+      Nathan
+    questions:
+      - id: ex-g-re-03-q1
+        prompt: "Que fait Nathan chez Lucas ?"
+        options: ["Il joue au football", "Il dort", "Il travaille pour l'école", "Il regarde la télévision"]
+        answer: 2
+        evidence: "pour faire mes devoirs"
+        explanation_vi: "Nathan làm bài tập."
+
+  - id: ex-g-re-04
+    level: A1
+    split: exam
+    exam_form: G
+    topic: transports
+    format: email
+    title: "Ta voiture"
+    text: |
+      Salut Max,
+      Ta voiture est réparée. Tu peux venir demain matin. Ça fait 90 euros.
+      Garage Simon
+    questions:
+      - id: ex-g-re-04-q1
+        prompt: "Que peut faire Max demain ?"
+        options: ["Acheter une voiture", "Prendre sa voiture", "Laver sa voiture", "Vendre sa voiture"]
+        answer: 1
+        evidence: "Ta voiture est réparée"
+        explanation_vi: "Xe sửa xong, mai đến lấy."
+
+  - id: ex-g-re-05
+    level: A2
+    split: exam
+    exam_form: G
+    topic: travail
+    format: notice
+    title: "Nouveaux horaires"
+    text: |
+      À partir du 1er octobre, les bureaux ouvrent à 8 h au lieu de 9 h. Les employés peuvent donc partir une heure plus tôt. La cantine, elle, ne change rien : elle sert toujours de 12 h à 14 h. Si cet horaire vous pose un problème, parlez-en à Sonia Merle avant le 20 septembre.
+    questions:
+      - id: ex-g-re-05-q1
+        prompt: "Qu'est-ce qui change ?"
+        options: ["L'heure du déjeuner", "Le menu et les horaires de la cantine", "Le nombre d'employés", "L'heure d'ouverture des bureaux"]
+        answer: 3
+        evidence: "les bureaux ouvrent à 8 h au lieu de 9 h"
+        explanation_vi: "Giờ mở cửa văn phòng thay đổi."
+      - id: ex-g-re-05-q2
+        prompt: "Que doit faire un employé qui n'est pas d'accord ?"
+        options: ["Changer de bureau", "Parler à Sonia Merle", "Écrire à la cantine", "Rester chez lui"]
+        answer: 1
+        evidence: "parlez-en à Sonia Merle"
+        explanation_vi: "Nói chuyện với Sonia Merle."
+
+  - id: ex-g-re-06
+    level: A2
+    split: exam
+    exam_form: G
+    topic: logement
+    format: article
+    title: "Vivre à deux âges"
+    text: |
+      Odette, 82 ans, a une grande maison vide. Kévin, 20 ans, étudiant, cherchait une chambre pas chère. Depuis septembre, il habite chez elle. Il ne paie pas de loyer, mais il dîne avec elle quatre soirs par semaine et fait les courses lourdes. « Il m'apprend internet, et moi, je lui apprends à cuisiner », sourit Odette.
+    questions:
+      - id: ex-g-re-06-q1
+        prompt: "Combien Kévin paie-t-il de loyer ?"
+        options: ["Rien", "La moitié", "82 euros", "Le prix des courses"]
+        answer: 0
+        evidence: "Il ne paie pas de loyer"
+        explanation_vi: "Không trả tiền thuê."
+      - id: ex-g-re-06-q2
+        prompt: "Que fait Kévin en échange ?"
+        options: ["Il conduit la voiture", "Il répare la maison", "Il passe du temps avec Odette", "Il cuisine chaque jour"]
+        answer: 2
+        evidence: "il dîne avec elle quatre soirs par semaine"
+        explanation_vi: "Ăn tối cùng bà bốn tối/tuần."
+
+  - id: ex-g-re-07
+    level: A2
+    split: exam
+    exam_form: G
+    topic: logement
+    format: email
+    title: "Recherche colocataire"
+    text: |
+      Bonjour Noé,
+      La chambre est toujours libre. Elle est petite, mais claire, et il y a un grand salon. Nous sommes trois : deux étudiantes et un infirmier qui travaille la nuit, donc pas de bruit le matin ! Si tu veux, viens dîner mercredi, comme ça, tout le monde te connaîtra.
+      Agathe
+    questions:
+      - id: ex-g-re-07-q1
+        prompt: "Pourquoi faut-il être silencieux le matin ?"
+        options: ["Il y a un bébé", "Les murs sont neufs", "Les étudiantes révisent", "Un colocataire dort"]
+        answer: 3
+        evidence: "un infirmier qui travaille la nuit"
+        explanation_vi: "Y tá làm đêm nên sáng ngủ."
+      - id: ex-g-re-07-q2
+        prompt: "Pourquoi Agathe invite-t-elle Noé à dîner ?"
+        options: ["Pour fêter son anniversaire", "Pour qu'il paie la chambre", "Pour qu'il rencontre les autres", "Pour qu'il cuisine"]
+        answer: 2
+        evidence: "tout le monde te connaîtra"
+        explanation_vi: "Để mọi người làm quen."
+
+  - id: ex-g-re-08
+    level: B1
+    split: exam
+    exam_form: G
+    topic: santé
+    format: article
+    title: "La sieste au bureau"
+    text: |
+      Vingt minutes, pas une de plus : c'est la durée de la sieste proposée aux employés d'une entreprise de Nantes. Une petite salle sombre, équipée de quatre fauteuils, a été installée près de l'accueil. Au début, personne n'osait y entrer, de peur de passer pour un paresseux. Tout a changé le jour où la directrice s'y est endormie. Depuis, il faut réserver. Selon l'entreprise, les erreurs commises l'après-midi ont diminué d'un quart.
+    questions:
+      - id: ex-g-re-08-q1
+        prompt: "Pourquoi les employés n'utilisaient-ils pas la salle au début ?"
+        options: ["Ils craignaient d'être mal vus", "Elle était réservée à la directrice", "Ils n'étaient pas fatigués", "Elle était trop éloignée"]
+        answer: 0
+        evidence: "de peur de passer pour un paresseux"
+        explanation_vi: "Sợ bị coi là lười."
+      - id: ex-g-re-08-q2
+        prompt: "Quel est l'effet de la sieste selon l'entreprise ?"
+        options: ["On arrive plus tôt", "On travaille plus longtemps", "On se trompe moins", "On est moins souvent malade"]
+        answer: 2
+        evidence: "les erreurs commises l'après-midi ont diminué d'un quart"
+        explanation_vi: "Sai sót buổi chiều giảm 1/4."
+
+  - id: ex-g-re-09
+    level: B1
+    split: exam
+    exam_form: G
+    topic: alimentation
+    format: notice
+    title: "Cantine : du nouveau"
+    text: |
+      À la rentrée, la cantine servira un menu végétarien deux fois par semaine, le mardi et le jeudi. Les autres jours, les élèves choisiront entre deux plats. Les enfants pourront aussi demander une « petite faim » ou une « grande faim » : l'an dernier, un tiers de la nourriture a été jeté. Le prix ne change pas. Les parents d'enfants allergiques doivent remettre un nouveau certificat médical, celui de l'année passée n'étant plus valable.
+    questions:
+      - id: ex-g-re-09-q1
+        prompt: "Pourquoi propose-t-on deux tailles de repas ?"
+        options: ["Pour baisser le prix", "Pour éviter le gaspillage", "Pour servir plus vite", "Pour les enfants allergiques"]
+        answer: 1
+        evidence: "un tiers de la nourriture a été jeté"
+        explanation_vi: "Một phần ba đồ ăn bị bỏ đi."
+      - id: ex-g-re-09-q2
+        prompt: "Que doivent faire certains parents ?"
+        options: ["Choisir le menu du mardi", "Fournir un document récent", "Apporter le repas", "Payer davantage"]
+        answer: 1
+        evidence: "doivent remettre un nouveau certificat médical"
+        explanation_vi: "Nộp giấy y tế mới."
+
+  - id: ex-g-re-10
+    level: B1
+    split: exam
+    exam_form: G
+    topic: société
+    format: article
+    title: "Le café suspendu"
+    text: |
+      Payer deux cafés, n'en boire qu'un : la tradition vient de Naples. Le second est offert à quelqu'un qui n'a pas les moyens, et qui entre en demandant simplement : « Y a-t-il un café suspendu ? » À Strasbourg, une boulangère a étendu l'idée au pain, puis un coiffeur à la coupe de cheveux. « Celui qui donne ne sait pas à qui, celui qui reçoit ne sait pas de qui. Personne n'a à dire merci », souligne la boulangère. C'est, selon elle, ce qui explique le succès.
+    questions:
+      - id: ex-g-re-10-q1
+        prompt: "Qu'est-ce qu'un « café suspendu » ?"
+        options: ["Un café moins cher", "Un café servi dehors, comme à Naples", "Un café bu debout", "Un café payé d'avance pour un inconnu"]
+        answer: 3
+        evidence: "Le second est offert à quelqu'un qui n'a pas les moyens"
+        explanation_vi: "Cà phê trả trước cho người khó khăn."
+      - id: ex-g-re-10-q2
+        prompt: "Pourquoi cela fonctionne-t-il, selon la boulangère ?"
+        options: ["Les clients se connaissent", "Le café est excellent", "La ville paie une partie", "Le don reste anonyme"]
+        answer: 3
+        evidence: "Personne n'a à dire merci"
+        explanation_vi: "Cho và nhận đều ẩn danh."
+
+  - id: ex-g-re-11
+    level: B1
+    split: exam
+    exam_form: G
+    topic: logement
+    format: article
+    title: "Habiter une église"
+    text: |
+      Les églises de campagne sont trop nombreuses et trop chères à entretenir ; certaines sont donc vendues. Aude et Loïc en ont acheté une pour le prix d'un petit appartement. Ils y ont installé trois chambres, mais n'ont pas touché aux vitraux ni à la cloche, que les villageois avaient demandé à conserver. Chauffer huit mètres de hauteur est un cauchemar, reconnaît Loïc. Chaque 15 août, ils ouvrent la porte à tous. « C'était la condition, et c'est devenu notre plus belle journée. »
+    questions:
+      - id: ex-g-re-11-q1
+        prompt: "Qu'ont exigé les villageois ?"
+        options: ["Que certains éléments soient gardés", "Que le prix soit baissé", "Que les chambres soient louées", "Que l'église soit détruite"]
+        answer: 0
+        evidence: "que les villageois avaient demandé à conserver"
+        explanation_vi: "Giữ kính màu và chuông."
+      - id: ex-g-re-11-q2
+        prompt: "Quel est l'inconvénient de la maison ?"
+        options: ["Elle est trop sombre", "Elle est bruyante", "Elle est difficile à chauffer", "Elle est trop petite pour trois"]
+        answer: 2
+        evidence: "Chauffer huit mètres de hauteur est un cauchemar"
+        explanation_vi: "Khó sưởi ấm."
+
+  - id: ex-g-re-12
+    level: B2
+    split: exam
+    exam_form: G
+    topic: technologie
+    format: article
+    title: "Le client fait le travail"
+    text: |
+      Nous scannons nos courses, enregistrons nos bagages, imprimons nos billets. Ces tâches, autrefois confiées à des salariés, nous les accomplissons gratuitement, et parfois avec fierté. Les enseignes y voient un gain de temps pour tous. Le sociologue Marc Duval parle plutôt de « travail invisible » : l'attente n'a pas disparu, elle est devenue active, ce qui la rend supportable. Il ne plaide pas pour le retour en arrière, mais pour une remise à la caisse automatique, puisque le client y est, de fait, employé.
+    questions:
+      - id: ex-g-re-12-q1
+        prompt: "Que suggère Marc Duval ?"
+        options: ["De rendre l'attente plus longue", "De supprimer les machines", "D'embaucher les clients", "De payer moins quand on se sert soi-même"]
+        answer: 3
+        evidence: "une remise à la caisse automatique"
+        explanation_vi: "Giảm giá khi khách tự thanh toán."
+
+  - id: ex-g-re-13
+    level: B2
+    split: exam
+    exam_form: G
+    topic: ville
+    format: article
+    title: "Des toilettes et des hommes"
+    text: |
+      La question fait sourire, elle ne devrait pas. Dans une grande ville française, on compte en moyenne une toilette publique pour six mille habitants, et les deux tiers des équipements gratuits sont des urinoirs. Les conséquences sont documentées : des femmes qui boivent moins, des personnes âgées qui renoncent à sortir, des chauffeurs-livreurs qui s'arrangent comme ils peuvent. Un équipement aussi modeste décide donc de qui peut passer la journée dehors. Une élue l'a dit sans détour : on juge une ville à ce qu'elle n'ose pas inscrire à son programme.
+    questions:
+      - id: ex-g-re-13-q1
+        prompt: "Pourquoi le sujet est-il sérieux, selon l'article ?"
+        options: ["Il coûte cher aux communes", "Il limite la liberté de certains habitants", "Il provoque des maladies graves chez les enfants", "Il nuit au tourisme"]
+        answer: 1
+        evidence: "des personnes âgées qui renoncent à sortir"
+        explanation_vi: "Có người không dám ra ngoài."
+      - id: ex-g-re-13-q2
+        prompt: "Que critique l'élue ?"
+        options: ["Le silence des responsables politiques", "Le manque d'argent", "La saleté des rues", "Le manque de respect de certains habitants"]
+        answer: 0
+        evidence: "on juge une ville à ce qu'elle n'ose pas inscrire à son programme"
+        explanation_vi: "Chính quyền né tránh chủ đề."
+
+  - id: ex-g-re-14
+    level: B2
+    split: exam
+    exam_form: G
+    topic: alimentation
+    format: article
+    title: "Le vin sans alcool cherche son nom"
+    text: |
+      Longtemps moqué, le vin sans alcool gagne les tables et les concours. Les vignerons se divisent. Les uns y voient une trahison : sans alcool, disent-ils, ce n'est plus du vin, et la loi devrait interdire de l'appeler ainsi. Les autres observent que la consommation a baissé de soixante pour cent en soixante ans et qu'il vaut mieux accompagner le mouvement que le bouder. Reste un problème que l'on mentionne peu : retirer l'alcool demande beaucoup d'énergie, puis l'on ajoute souvent du sucre pour compenser. La bouteille vertueuse l'est un peu moins de près.
+    questions:
+      - id: ex-g-re-14-q1
+        prompt: "Pourquoi certains vignerons acceptent-ils ce produit ?"
+        options: ["La loi les y oblige", "Les habitudes des clients changent", "Il est plus facile à produire", "Il gagne tous les concours"]
+        answer: 1
+        evidence: "la consommation a baissé de soixante pour cent en soixante ans"
+        explanation_vi: "Tiêu thụ rượu giảm mạnh."
+      - id: ex-g-re-14-q2
+        prompt: "Quelle réserve l'auteur formule-t-il ?"
+        options: ["Le produit n'est pas si sain ni si écologique", "Le prix reste trop élevé pour les familles modestes", "Le nom est trop long", "Le goût est mauvais"]
+        answer: 0
+        evidence: "retirer l'alcool demande beaucoup d'énergie"
+        explanation_vi: "Tốn năng lượng và thêm đường."
+
+  - id: ex-g-re-15
+    level: B2
+    split: exam
+    exam_form: G
+    topic: environnement
+    format: article
+    title: "Le bruit sous la mer"
+    text: |
+      On imagine les océans silencieux. Ils sont devenus aussi bruyants qu'une avenue. Les moteurs des cargos couvrent les sons par lesquels les baleines se retrouvent à des centaines de kilomètres. En 2020, lorsque le trafic s'est brusquement réduit, des biologistes ont vu baisser les hormones de stress chez les animaux étudiés. La solution est connue, et presque gratuite : en ralentissant de dix pour cent, un navire divise son bruit par deux et consomme moins. Mais un bateau qui arrive plus tard perd sa place au port, et nul ne veut lever le pied le premier.
+    questions:
+      - id: ex-g-re-15-q1
+        prompt: "Que s'est-il passé en 2020 ?"
+        options: ["Les baleines ont disparu", "Les cargos ont changé de moteur", "Les animaux étaient moins stressés", "Le trafic a augmenté"]
+        answer: 2
+        evidence: "vu baisser les hormones de stress"
+        explanation_vi: "Động vật bớt căng thẳng."
+      - id: ex-g-re-15-q2
+        prompt: "Pourquoi les navires ne ralentissent-ils pas ?"
+        options: ["La technique n'existe pas", "Les ports l'interdisent", "Cela consomme plus", "Aucun ne veut être désavantagé"]
+        answer: 3
+        evidence: "nul ne veut lever le pied le premier"
+        explanation_vi: "Không ai muốn chịu thiệt trước."
+
+  - id: ex-g-re-16
+    level: C1
+    split: exam
+    exam_form: G
+    topic: technologie
+    format: article
+    title: "La fin de l'attente"
+    text: |
+      Nous n'attendons plus : nous consultons. Le quai de gare, l'ascenseur, la salle du dentiste, ces interstices où l'esprit vagabondait, ont été comblés. Nul ne regrettera sérieusement les vieux magazines aux pages collées. Et pourtant, quelque chose s'est perdu qui n'avait pas de nom, puisque nul n'aurait songé à le défendre.
+      Les neurologues lui en ont trouvé un, assez laid, « réseau par défaut » : livré à lui-même, le cerveau ne se repose pas, il trie, relie, prépare. L'idée que l'on cherchait depuis le matin survient sous la douche, dernier lieu, jusqu'à nouvel ordre, où le téléphone craint l'eau. Les fabricants y travaillent.
+    questions:
+      - id: ex-g-re-16-q1
+        prompt: "Qu'est-ce qui s'est perdu, selon l'auteur ?"
+        options: ["Le goût de la lecture", "La politesse dans les lieux publics", "Le repos du cerveau", "Des moments de rêverie utiles"]
+        answer: 3
+        evidence: "ces interstices où l'esprit vagabondait, ont été comblés"
+        explanation_vi: "Khoảnh khắc để tâm trí lang thang."
+      - id: ex-g-re-16-q2
+        prompt: "Quel est le ton de la dernière phrase ?"
+        options: ["Ironique et inquiet", "Enthousiaste", "Neutre et technique", "Admiratif"]
+        answer: 0
+        evidence: "Les fabricants y travaillent"
+        explanation_vi: "Mỉa mai: nơi cuối cùng rồi cũng bị chiếm."
+
+  - id: ex-g-re-17
+    level: C1
+    split: exam
+    exam_form: G
+    topic: ville
+    format: article
+    title: "Le patrimoine du laid"
+    text: |
+      Une barre de béton de 1962, décrépite, balayée par le vent : la mairie veut l'abattre, des architectes réclament son classement. Les voisins n'en croient pas leurs oreilles. Qu'on se rappelle pourtant que la tour Eiffel fut traitée de chandelier, et que l'on rasa sans un soupir, dans les années 1970, des halles que l'on pleure aujourd'hui.
+      L'argument a ses limites : de ce que l'on a méconnu des chefs-d'œuvre, il ne suit pas que tout ce que l'on méconnaît en soit un. La question la plus pertinente a été posée par une locataire, qui y vit depuis quarante ans. « Vous voulez protéger les murs. Et le chauffage, il est classé ? »
+    questions:
+      - id: ex-g-re-17-q1
+        prompt: "Quelle erreur de raisonnement l'auteur signale-t-il ?"
+        options: ["Les anciens bâtiments sont toujours plus beaux que les neufs", "Être critiqué ne prouve pas que l'on a de la valeur", "La tour Eiffel n'est pas un chef-d'œuvre", "Les architectes ignorent l'histoire"]
+        answer: 1
+        evidence: "il ne suit pas que tout ce que l'on méconnaît en soit un"
+        explanation_vi: "Bị chê không có nghĩa là kiệt tác."
+      - id: ex-g-re-17-q2
+        prompt: "Que souligne la remarque de la locataire ?"
+        options: ["Le bâtiment est déjà protégé par une loi ancienne", "On oublie les conditions de vie des habitants", "Elle souhaite déménager", "Les murs sont en bon état"]
+        answer: 1
+        evidence: "Vous voulez protéger les murs. Et le chauffage, il est classé ?"
+        explanation_vi: "Quên điều kiện sống của cư dân."

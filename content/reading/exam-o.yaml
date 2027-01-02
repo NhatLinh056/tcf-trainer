@@ -1,0 +1,373 @@
+# Held-out mock exam, form O. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-o-re-01
+    level: A1
+    split: exam
+    exam_form: O
+    topic: ville
+    format: notice
+    title: "Piscine municipale"
+    text: |
+      Fermée le lundi.
+      Enfants de moins de 10 ans : avec un adulte.
+    questions:
+      - id: ex-o-re-01-q1
+        prompt: "Quel jour la piscine est-elle fermée ?"
+        options: ["Le dimanche", "Le lundi", "Le samedi", "Le vendredi"]
+        answer: 1
+        evidence: "Fermée le lundi"
+        explanation_vi: "Hồ bơi đóng cửa thứ Hai."
+
+  - id: ex-o-re-02
+    level: A1
+    split: exam
+    exam_form: O
+    topic: travail
+    format: letter
+    title: "Petit mot au bureau"
+    text: |
+      Julie,
+      Les stylos neufs sont dans l'armoire. Je suis en réunion jusqu'à 16 heures.
+      Denis
+    questions:
+      - id: ex-o-re-02-q1
+        prompt: "Où est Denis ?"
+        options: ["À la maison", "En vacances", "En réunion", "Dans l'armoire"]
+        answer: 2
+        evidence: "Je suis en réunion jusqu'à 16 heures"
+        explanation_vi: "Denis đang họp."
+
+  - id: ex-o-re-03
+    level: A1
+    split: exam
+    exam_form: O
+    topic: études
+    format: letter
+    title: "Mot de la maîtresse"
+    text: |
+      Chers parents,
+      Vendredi, nous visitons la ferme. Votre enfant a besoin de bottes.
+      Mme Lopez
+    questions:
+      - id: ex-o-re-03-q1
+        prompt: "De quoi l'enfant a-t-il besoin ?"
+        options: ["D'argent", "D'un ballon", "De bottes", "D'un livre"]
+        answer: 2
+        evidence: "Votre enfant a besoin de bottes"
+        explanation_vi: "Trẻ cần mang ủng."
+
+  - id: ex-o-re-04
+    level: A1
+    split: exam
+    exam_form: O
+    topic: logement
+    format: notice
+    title: "Poubelles"
+    text: |
+      Poubelle jaune : papier et plastique.
+      Poubelle verte : verre.
+    questions:
+      - id: ex-o-re-04-q1
+        prompt: "Où met-on une bouteille en verre ?"
+        options: ["Dans la rue", "Dans la poubelle verte", "Dans la poubelle jaune", "Dans la cuisine"]
+        answer: 1
+        evidence: "Poubelle verte : verre"
+        explanation_vi: "Thủy tinh bỏ thùng xanh."
+
+  - id: ex-o-re-05
+    level: A2
+    split: exam
+    exam_form: O
+    topic: relations
+    format: email
+    title: "Samedi, finalement..."
+    text: |
+      Salut Driss,
+      Je suis désolée, mais je ne peux pas venir au restaurant samedi : ma sœur arrive de Montréal, je ne l'ai pas vue depuis un an ! Tu veux venir dîner chez moi avec elle ? Je fais mon couscous, et elle apporte du sirop d'érable, bien sûr.
+      Salma
+    questions:
+      - id: ex-o-re-05-q1
+        prompt: "Pourquoi Salma annule-t-elle le restaurant ?"
+        options: ["Le restaurant est fermé", "Sa sœur vient la voir", "Elle est malade", "Elle part à Montréal"]
+        answer: 1
+        evidence: "ma sœur arrive de Montréal"
+        explanation_vi: "Em/chị gái từ Montréal đến."
+      - id: ex-o-re-05-q2
+        prompt: "Que propose-t-elle à Driss ?"
+        options: ["De choisir un autre jour", "D'aller à l'aéroport", "D'apporter un dessert", "De manger chez elle"]
+        answer: 3
+        evidence: "Tu veux venir dîner chez moi"
+        explanation_vi: "Mời đến nhà ăn tối."
+
+  - id: ex-o-re-06
+    level: A2
+    split: exam
+    exam_form: O
+    topic: transports
+    format: article
+    title: "Le bus des écoliers à pied"
+    text: |
+      À Angers, trente enfants vont à l'école en « pédibus ». Ce n'est pas un vrai bus : deux parents marchent avec eux, toujours par le même chemin, et s'arrêtent devant des panneaux pour prendre les autres. « Avant, il y avait vingt voitures devant l'école. Maintenant, il y en a cinq », dit la directrice.
+    questions:
+      - id: ex-o-re-06-q1
+        prompt: "Qu'est-ce que le « pédibus » ?"
+        options: ["Un vélo à plusieurs places", "Une voiture partagée", "Un petit bus électrique", "Un groupe d'enfants qui marchent"]
+        answer: 3
+        evidence: "deux parents marchent avec eux"
+        explanation_vi: "Nhóm trẻ đi bộ cùng phụ huynh."
+      - id: ex-o-re-06-q2
+        prompt: "Quel est le résultat ?"
+        options: ["Il y a moins de voitures", "L'école a plus d'élèves", "Les parents sont payés", "Les enfants arrivent plus tard"]
+        answer: 0
+        evidence: "Maintenant, il y en a cinq"
+        explanation_vi: "Chỉ còn 5 xe thay vì 20."
+
+  - id: ex-o-re-07
+    level: A2
+    split: exam
+    exam_form: O
+    topic: voyage
+    format: notice
+    title: "Auberge de jeunesse"
+    text: |
+      Les chambres ferment de 11 h à 15 h pour le ménage. Vous pouvez laisser vos sacs à l'accueil. La cuisine est ouverte à tous : lavez ce que vous utilisez ! Après 22 h 30, silence, s'il vous plaît. Vélos à louer : 8 euros la journée.
+    questions:
+      - id: ex-o-re-07-q1
+        prompt: "Que peut-on faire à 13 heures ?"
+        options: ["Laisser ses bagages à l'accueil", "Dormir", "Se reposer dans sa chambre", "Écouter de la musique dans la chambre"]
+        answer: 0
+        evidence: "Vous pouvez laisser vos sacs à l'accueil"
+        explanation_vi: "Gửi túi ở quầy lễ tân."
+      - id: ex-o-re-07-q2
+        prompt: "Que faut-il faire après avoir cuisiné ?"
+        options: ["Fermer la cuisine", "Appeler l'accueil", "La vaisselle", "Payer 8 euros"]
+        answer: 2
+        evidence: "lavez ce que vous utilisez"
+        explanation_vi: "Rửa đồ đã dùng."
+
+  - id: ex-o-re-08
+    level: B1
+    split: exam
+    exam_form: O
+    topic: technologie
+    format: article
+    title: "Une semaine sans téléphone"
+    text: |
+      Trente collégiens de Limoges ont déposé leur téléphone dans une boîte pendant une semaine. Un adolescent sur trois a abandonné avant la fin. Les autres racontent des choses inattendues : l'une a découvert qu'elle mettait douze minutes, et non vingt, pour aller au collège ; un autre a appris le prénom de son voisin de bus. Le plus difficile ? Pas les réseaux sociaux, mais le réveil : la moitié de la classe est arrivée en retard le premier jour.
+    questions:
+      - id: ex-o-re-08-q1
+        prompt: "Combien d'élèves ont tenu toute la semaine ?"
+        options: ["Tous", "Quinze", "Environ vingt", "Environ dix"]
+        answer: 2
+        evidence: "Un adolescent sur trois a abandonné avant la fin"
+        explanation_vi: "Một phần ba bỏ cuộc → còn khoảng 20."
+      - id: ex-o-re-08-q2
+        prompt: "Qu'est-ce qui a posé problème le premier jour ?"
+        options: ["Parler aux voisins", "Se lever à l'heure", "Faire ses devoirs", "Trouver le chemin"]
+        answer: 1
+        evidence: "la moitié de la classe est arrivée en retard"
+        explanation_vi: "Không có báo thức nên đi trễ."
+
+  - id: ex-o-re-09
+    level: B1
+    split: exam
+    exam_form: O
+    topic: travail
+    format: article
+    title: "Un métier sous les pieds"
+    text: |
+      Entre deux et cinq heures du matin, Malika inspecte les rails du métro parisien, lampe au front. Elle cherche des fissures de quelques millimètres. Dans son équipe de quarante personnes, elles sont trois femmes. « On me demande si j'ai peur du noir. Non, j'ai peur de rater quelque chose. » Elle a choisi la nuit pour pouvoir conduire sa fille à l'école. Le plus étrange, dit-elle, c'est de prendre le premier métro avec des gens qui commencent leur journée.
+    questions:
+      - id: ex-o-re-09-q1
+        prompt: "En quoi consiste le travail de Malika ?"
+        options: ["À surveiller les voyageurs", "À conduire le métro", "À nettoyer les stations", "À contrôler l'état des rails"]
+        answer: 3
+        evidence: "Elle cherche des fissures de quelques millimètres"
+        explanation_vi: "Kiểm tra vết nứt đường ray."
+      - id: ex-o-re-09-q2
+        prompt: "Pourquoi travaille-t-elle la nuit ?"
+        options: ["Pour accompagner sa fille le matin", "Parce qu'elle aime le noir", "Parce qu'on l'y oblige", "Pour gagner plus"]
+        answer: 0
+        evidence: "pour pouvoir conduire sa fille à l'école"
+        explanation_vi: "Để đưa con đi học."
+
+  - id: ex-o-re-10
+    level: B1
+    split: exam
+    exam_form: O
+    topic: transports
+    format: notice
+    title: "Vélos en libre-service : mode d'emploi"
+    text: |
+      Inscrivez-vous sur l'application ou à l'une des vingt bornes de la ville. La première demi-heure est gratuite ; au-delà, comptez un euro par demi-heure. Si la station d'arrivée est pleine, signalez-le à la borne : quinze minutes gratuites vous seront accordées pour en rejoindre une autre. Un vélo non rendu dans les vingt-quatre heures est considéré comme volé. Le casque, obligatoire pour les moins de douze ans, n'est pas fourni.
+    questions:
+      - id: ex-o-re-10-q1
+        prompt: "Que faire si la station est pleine ?"
+        options: ["Attendre vingt-quatre heures", "L'indiquer à la borne", "Payer un euro", "Laisser le vélo dans la rue"]
+        answer: 1
+        evidence: "signalez-le à la borne"
+        explanation_vi: "Báo tại trụ."
+      - id: ex-o-re-10-q2
+        prompt: "Que doit apporter un enfant de dix ans ?"
+        options: ["Un casque", "Une autorisation", "Un cadenas", "Une carte d'identité"]
+        answer: 0
+        evidence: "n'est pas fourni"
+        explanation_vi: "Mũ bắt buộc dưới 12 tuổi và không được cấp."
+
+  - id: ex-o-re-11
+    level: B1
+    split: exam
+    exam_form: O
+    topic: voyage
+    format: article
+    title: "Dormir chez l'habitant, autrement"
+    text: |
+      Sur ce site, on ne paie pas sa nuit : on la gagne en travaillant deux heures chez son hôte. Peindre un volet, garder un enfant, traduire une lettre. Nadia, 41 ans, a ainsi traversé l'Espagne. « J'ai cueilli des olives avec un ancien juge. Jamais je ne l'aurais rencontré à l'hôtel. » Tout n'est pas parfait : certains hôtes cherchent surtout de la main-d'œuvre gratuite. Le site conseille de lire les avis et de fixer les tâches avant d'arriver.
+    questions:
+      - id: ex-o-re-11-q1
+        prompt: "Comment paie-t-on son logement ?"
+        options: ["En écrivant des avis", "En invitant son hôte", "En euros", "En rendant service"]
+        answer: 3
+        evidence: "on la gagne en travaillant deux heures"
+        explanation_vi: "Làm việc hai giờ cho chủ nhà."
+      - id: ex-o-re-11-q2
+        prompt: "Quel est le risque ?"
+        options: ["Tomber sur des hôtes qui exploitent", "Ne trouver aucun logement en Espagne", "Dépenser trop", "Rencontrer un juge"]
+        answer: 0
+        evidence: "certains hôtes cherchent surtout de la main-d'œuvre gratuite"
+        explanation_vi: "Chủ nhà lợi dụng lao động."
+
+  - id: ex-o-re-12
+    level: B2
+    split: exam
+    exam_form: O
+    topic: médias
+    format: article
+    title: "L'erreur en bas de page"
+    text: |
+      Quand un journal se trompe, il publie un rectificatif. Encore faut-il le trouver : l'erreur s'étalait en première page, la correction tient en trois lignes, page vingt-deux. Un quotidien régional a décidé de rompre avec cet usage et de donner à ses corrections la même place qu'aux fautes. La rédaction craignait d'y perdre sa réputation. Les lecteurs, interrogés un an plus tard, déclarent lui faire davantage confiance. Il semble qu'on pardonne mieux à ceux qui avouent à voix haute.
+    questions:
+      - id: ex-o-re-12-q1
+        prompt: "Qu'a changé ce quotidien ?"
+        options: ["Le choix de ses sujets", "La visibilité de ses corrections", "Le prix de ses abonnements", "Le nombre de ses pages"]
+        answer: 1
+        evidence: "donner à ses corrections la même place qu'aux fautes"
+        explanation_vi: "Đính chính được đặt nổi bật như lỗi."
+
+  - id: ex-o-re-13
+    level: B2
+    split: exam
+    exam_form: O
+    topic: sciences
+    format: article
+    title: "Le poulpe et nous"
+    text: |
+      Il ouvre des bocaux, reconnaît les visages et s'ennuie en captivité : le poulpe fascine. Ses neurones sont répartis dans ses huit bras, qui prennent des décisions sans consulter la tête. À force de chercher des traces d'une intelligence semblable à la nôtre, explique la biologiste Inès Carrel, on a longtemps manqué la sienne. Son travail a des conséquences pratiques : plusieurs pays ont accordé au poulpe la protection réservée aux vertébrés. Au même moment, le premier élevage industriel cherchait un port pour s'installer.
+    questions:
+      - id: ex-o-re-13-q1
+        prompt: "Qu'est-ce qui a retardé la compréhension du poulpe ?"
+        options: ["On le comparait trop à l'homme", "On le trouvait trop rarement", "On n'avait pas d'argent", "On le croyait dangereux"]
+        answer: 0
+        evidence: "À force de chercher des traces d'une intelligence semblable à la nôtre"
+        explanation_vi: "So sánh quá nhiều với con người."
+      - id: ex-o-re-13-q2
+        prompt: "Quelle contradiction la fin du texte montre-t-elle ?"
+        options: ["On l'admire et on le craint", "On l'interdit et on le mange", "On le protège et on veut l'élever en masse", "On l'étudie beaucoup sans le connaître vraiment"]
+        answer: 2
+        evidence: "le premier élevage industriel cherchait un port pour s'installer"
+        explanation_vi: "Vừa bảo vệ vừa nuôi công nghiệp."
+
+  - id: ex-o-re-14
+    level: B2
+    split: exam
+    exam_form: O
+    topic: culture
+    format: article
+    title: "Le public qui filme"
+    text: |
+      « Rangez vos téléphones » : au premier rappel de la chanteuse, mille écrans se sont éteints. La soirée, disent les spectateurs, a changé de nature. On chantait, on se regardait. D'autres artistes remettent à l'entrée une pochette verrouillée. La mesure est saluée, mais elle a ses victimes : une mère qui doit rester joignable, un jeune sourd qui lit les paroles sur son téléphone. Interdire à tous ce dont certains ont besoin, est-ce encore du respect ? La chanteuse, pour sa part, laisse filmer une chanson, la dernière, « pour ceux qui n'ont pas pu venir ».
+    questions:
+      - id: ex-o-re-14-q1
+        prompt: "Quel effet a eu l'absence de téléphones ?"
+        options: ["Le public est parti plus tôt", "Le concert a été plus court", "La chanteuse a mieux chanté", "Le public a davantage participé"]
+        answer: 3
+        evidence: "On chantait, on se regardait"
+        explanation_vi: "Khán giả hòa mình hơn."
+      - id: ex-o-re-14-q2
+        prompt: "Quelle objection l'article soulève-t-il ?"
+        options: ["Les vidéos font de la publicité", "Les spectateurs refusent souvent d'obéir", "Les pochettes sont trop chères", "Le téléphone est indispensable à certains"]
+        answer: 3
+        evidence: "Interdire à tous ce dont certains ont besoin"
+        explanation_vi: "Có người thật sự cần điện thoại."
+
+  - id: ex-o-re-15
+    level: B2
+    split: exam
+    exam_form: O
+    topic: relations
+    format: article
+    title: "Éloge du malentendu"
+    text: |
+      Nous rêvons de nous comprendre parfaitement. La linguiste Ève Marchal y verrait plutôt un cauchemar. Un mot aussi banal que « bientôt » désigne demain pour l'un, la semaine prochaine pour l'autre ; nous nous entendons parce que nous acceptons ce flou. Ses enregistrements de conversations ordinaires révèlent une petite confusion toutes les deux minutes, presque toujours réparée d'un « comment ? » ou d'un sourire. Les échanges qui tournent mal ne sont pas ceux qui en comptent le plus. Ce sont ceux où plus personne ne demande « qu'est-ce que tu veux dire ? ».
+    questions:
+      - id: ex-o-re-15-q1
+        prompt: "Que révèlent les enregistrements ?"
+        options: ["Les conversations sont trop longues", "Les malentendus sont fréquents et vite réglés", "Les mots simples sont les plus clairs", "Les gens se comprennent parfaitement"]
+        answer: 1
+        evidence: "une petite confusion toutes les deux minutes, presque toujours réparée"
+        explanation_vi: "Hiểu lầm thường xuyên và được sửa ngay."
+      - id: ex-o-re-15-q2
+        prompt: "Quand une conversation échoue-t-elle, selon la linguiste ?"
+        options: ["Quand les mots sont trop compliqués", "Quand on sourit trop", "Quand on cesse de demander des précisions", "Quand il y a trop de confusions"]
+        answer: 2
+        evidence: "ceux où plus personne ne demande « qu'est-ce que tu veux dire ? »"
+        explanation_vi: "Khi không ai hỏi lại nữa."
+
+  - id: ex-o-re-16
+    level: C1
+    split: exam
+    exam_form: O
+    topic: médias
+    format: article
+    title: "L'expert permanent"
+    text: |
+      Il commente la guerre le lundi, l'inflation le mercredi, et le dimanche, s'il reste du temps, la natation. L'expert de plateau possède une qualité que les savants n'ont pas : il est libre à dix-neuf heures. On se tromperait pourtant en lui reprochant son incompétence, car ce n'est pas un savoir qu'on lui demande, c'est une assurance.
+      Une chaîne avait invité une chercheuse à se prononcer sur un virus. Elle répondit trois fois « nous ne le savons pas encore ». Ce fut sans doute, de toute la soirée, la seule information exacte. On ne l'a pas rappelée. Le doute, à l'écran, ressemble trop à un silence, et le silence, chacun le sait, profite à la chaîne d'à côté.
+    questions:
+      - id: ex-o-re-16-q1
+        prompt: "Quelle est la principale qualité de « l'expert », selon l'auteur ?"
+        options: ["Il connaît un seul sujet", "Il est disponible et sûr de lui", "Il est modeste", "Il est très savant"]
+        answer: 1
+        evidence: "ce n'est pas un savoir qu'on lui demande, c'est une assurance"
+        explanation_vi: "Rảnh và tự tin, không cần hiểu biết."
+      - id: ex-o-re-16-q2
+        prompt: "Pourquoi la chercheuse n'a-t-elle pas été réinvitée ?"
+        options: ["Ses réponses prudentes convenaient mal à la télévision", "Ses réponses étaient fausses", "Elle avait refusé de répondre à toutes les questions posées", "Elle critiquait la chaîne"]
+        answer: 0
+        evidence: "Le doute, à l'écran, ressemble trop à un silence"
+        explanation_vi: "Sự thận trọng không hợp truyền hình."
+
+  - id: ex-o-re-17
+    level: C1
+    split: exam
+    exam_form: O
+    topic: sciences
+    format: article
+    title: "Le nom des choses"
+    text: |
+      Baptiser une espèce est un privilège étrange : on met un mot là où il n'y avait qu'une vie. Les naturalistes du dix-neuvième siècle y glissaient le nom d'un protecteur, d'une épouse, parfois d'un rival, réservé de préférence à un parasite. Certains de ces hommages sont devenus embarrassants, lorsque le protecteur s'avère avoir été un trafiquant d'esclaves.
+      Faut-il rebaptiser ? Les uns craignent la confusion dans les catalogues, les autres rappellent que les oiseaux concernés avaient déjà un nom, dans la langue des gens qui vivaient auprès d'eux. Le débat paraît byzantin. Il l'est moins si l'on songe que l'on ne protège guère ce que l'on ne sait pas nommer, et que l'on nomme d'ordinaire ce que l'on croit posséder.
+    questions:
+      - id: ex-o-re-17-q1
+        prompt: "Pourquoi donnait-on parfois le nom d'un rival à un parasite ?"
+        options: ["Pour se moquer de lui", "Pour lui rendre hommage", "Pour obtenir de l'argent", "Pour éviter la confusion"]
+        answer: 0
+        evidence: "parfois d'un rival, réservé de préférence à un parasite"
+        explanation_vi: "Để chế giễu đối thủ."
+      - id: ex-o-re-17-q2
+        prompt: "Quel argument soutient le changement de noms ?"
+        options: ["Les noms actuels sont trop difficiles à écrire et à prononcer", "Les espèces ont disparu", "Les catalogues sont trop anciens", "Ces animaux étaient déjà nommés par les populations locales"]
+        answer: 3
+        evidence: "les oiseaux concernés avaient déjà un nom"
+        explanation_vi: "Người bản địa đã có tên cho chúng."

@@ -1,0 +1,433 @@
+# Held-out mock exam, form T. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-t-li-01
+    level: A1
+    split: exam
+    exam_form: T
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f2, text: "Votre attention, s'il vous plaît. Le train de Paris arrive voie deux. Voie deux, merci."}
+    prompt: "Où arrive le train de Paris ?"
+    options: ["Voie 3", "Voie 2", "Voie 10", "Voie 12"]
+    answer: 1
+    evidence: "arrive voie deux"
+    explanation_vi: "Tàu vào đường ray số 2."
+
+  - id: ex-t-li-02
+    level: A1
+    split: exam
+    exam_form: T
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Le bus quatre va à la plage ?"}
+      - {voice: m2, text: "Non, madame. C'est le six."}
+    prompt: "Quel bus va à la plage ?"
+    options: ["Le 10", "Le 4", "Le 6", "Le 16"]
+    answer: 2
+    evidence: "C'est le six"
+    explanation_vi: "Xe số 6 đi ra biển."
+
+  - id: ex-t-li-03
+    level: A1
+    split: exam
+    exam_form: T
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Vous travaillez tous les jours ?"}
+      - {voice: f2, text: "Pas le mercredi. Je suis avec mes enfants."}
+    prompt: "Quel jour la femme ne travaille-t-elle pas ?"
+    options: ["Le lundi", "Le jeudi", "Le mercredi", "Le vendredi"]
+    answer: 2
+    evidence: "Pas le mercredi"
+    explanation_vi: "Chị không làm thứ Tư."
+
+  - id: ex-t-li-04
+    level: A1
+    split: exam
+    exam_form: T
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Allô Zoé ? Ça va, les vacances ?"}
+      - {voice: f1, text: "Oh oui ! C'est magnifique ici. Il y a du soleil."}
+    prompt: "Comment sont les vacances de Zoé ?"
+    options: ["Belles", "Tristes", "Courtes", "Chères"]
+    answer: 0
+    evidence: "C'est magnifique ici"
+    explanation_vi: "Zoé thấy kỳ nghỉ tuyệt đẹp."
+
+  - id: ex-t-li-05
+    level: A2
+    split: exam
+    exam_form: T
+    topic: santé
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour, cabinet du docteur Roy. Je vous appelle parce que le docteur est absent vendredi. Est-ce que vous pouvez venir lundi, à la même heure ?"}
+    prompt: "Pourquoi le cabinet appelle-t-il ?"
+    options: ["Pour demander un paiement", "Pour trouver un médecin", "Pour donner un résultat", "Pour changer un rendez-vous"]
+    answer: 3
+    evidence: "le docteur est absent vendredi. Est-ce que vous pouvez venir lundi"
+    explanation_vi: "Bác sĩ vắng thứ Sáu, dời sang thứ Hai."
+
+  - id: ex-t-li-06
+    level: A2
+    split: exam
+    exam_form: T
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Nadia, c'est vrai que tu pars ? Tu as un problème avec le chef ?"}
+      - {voice: f1, text: "Pas du tout ! En mai, j'ouvre mon restaurant. C'est mon rêve."}
+    prompt: "Pourquoi Nadia quitte-t-elle son travail ?"
+    options: ["Elle va ouvrir un restaurant", "Elle va avoir un bébé", "Elle part à l'étranger", "Elle n'aime pas son chef"]
+    answer: 0
+    evidence: "j'ouvre mon restaurant"
+    explanation_vi: "Nadia nghỉ để mở nhà hàng."
+
+  - id: ex-t-li-07
+    level: A2
+    split: exam
+    exam_form: T
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as l'air heureux, Sami !"}
+      - {voice: m2, text: "J'ai eu quinze sur vingt à l'examen ! Je n'y croyais pas."}
+    prompt: "Pourquoi Sami est-il content ?"
+    options: ["Il a trouvé un stage", "Il a un nouveau professeur", "Il a réussi son examen", "Il est en vacances"]
+    answer: 2
+    evidence: "J'ai eu quinze sur vingt à l'examen"
+    explanation_vi: "Sami được 15/20 điểm thi."
+
+  - id: ex-t-li-08
+    level: A2
+    split: exam
+    exam_form: T
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Bonjour. Je cherche l'office de tourisme."}
+      - {voice: f1, text: "C'est sur la place du château, à côté de la poste. Mais ça ouvre à deux heures."}
+    prompt: "Où l'homme veut-il aller ?"
+    options: ["À la plage la plus proche", "À la gare", "Au château", "À l'office de tourisme"]
+    answer: 3
+    evidence: "Je cherche l'office de tourisme"
+    explanation_vi: "Ông tìm văn phòng du lịch."
+
+  - id: ex-t-li-09
+    level: A2
+    split: exam
+    exam_form: T
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as vendu ta voiture ? Elle marchait bien, pourtant."}
+      - {voice: f1, text: "Je ne la prenais plus. Avec le tram devant chez moi, à quoi bon ?"}
+    prompt: "Pourquoi la femme a-t-elle vendu sa voiture ?"
+    options: ["Elle n'en avait plus besoin", "Elle avait besoin d'argent", "Elle était trop petite", "Elle était en panne"]
+    answer: 0
+    evidence: "Je ne la prenais plus"
+    explanation_vi: "Chị không dùng tới xe nữa."
+
+  - id: ex-t-li-10
+    level: A2
+    split: exam
+    exam_form: T
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alice, on a un gros client demain. Tu peux rester jusqu'à dix-neuf heures ce soir ?"}
+      - {voice: f1, text: "D'accord, mais demain, je pars à seize heures."}
+    prompt: "Qu'est-ce que le chef demande à Alice ?"
+    options: ["De venir samedi", "De changer de bureau", "De rester plus tard", "De former un collègue"]
+    answer: 2
+    evidence: "Tu peux rester jusqu'à dix-neuf heures ce soir ?"
+    explanation_vi: "Sếp nhờ Alice ở lại đến 19 giờ."
+
+  - id: ex-t-li-11
+    level: A2
+    split: exam
+    exam_form: T
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Comment tu fais pour payer si peu d'eau ?"}
+      - {voice: m1, text: "C'est simple, je prends une douche de trois minutes, avec un réveil !"}
+    prompt: "Comment l'homme économise-t-il de l'eau ?"
+    options: ["Il fait la vaisselle à la main", "Il prend des douches courtes", "Il utilise l'eau de pluie", "Il ne lave plus sa voiture"]
+    answer: 1
+    evidence: "je prends une douche de trois minutes"
+    explanation_vi: "Anh tắm chỉ ba phút."
+
+  - id: ex-t-li-12
+    level: B1
+    split: exam
+    exam_form: T
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu seras seule chez toi, après l'opération ? Au quatrième étage sans ascenseur !"}
+      - {voice: f2, text: "Non, j'irai chez ma sœur pendant deux semaines. Elle a une chambre au rez-de-chaussée. Le travail attendra."}
+    prompt: "Que va faire la femme après son opération ?"
+    options: ["Partir en vacances", "Habiter chez sa sœur", "Reprendre vite le travail", "Rester à l'hôpital"]
+    answer: 1
+    evidence: "j'irai chez ma sœur"
+    explanation_vi: "Chị về ở nhà chị/em gái hai tuần."
+
+  - id: ex-t-li-13
+    level: B1
+    split: exam
+    exam_form: T
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m1, text: "Quarante minutes de bus ! En métro, tu mettrais un quart d'heure."}
+      - {voice: f1, text: "Je sais. Mais par la fenêtre, je regarde les gens, les vitrines, les arbres. Sous terre, je m'endors."}
+    prompt: "Pourquoi la femme préfère-t-elle le bus au métro ?"
+    options: ["C'est moins cher", "Il passe plus souvent", "Elle voit la ville", "C'est plus rapide"]
+    answer: 2
+    evidence: "par la fenêtre, je regarde les gens, les vitrines"
+    explanation_vi: "Chị thích ngắm phố qua cửa sổ."
+
+  - id: ex-t-li-14
+    level: B1
+    split: exam
+    exam_form: T
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je vous appelle pour la table. Elle est arrivée à l'heure et en bon état, mais sur votre site, la table était en bois, et là, c'est du plastique !"}
+      - {voice: f2, text: "C'est une erreur de notre part, monsieur. Nous venons la reprendre et nous vous remboursons."}
+    prompt: "Pourquoi le client veut-il un remboursement ?"
+    options: ["Le produit est cassé", "Le colis est arrivé deux semaines trop tard", "La taille ne convient pas", "Le produit ne correspond pas à la photo"]
+    answer: 3
+    evidence: "sur votre site, la table était en bois, et là, c'est du plastique"
+    explanation_vi: "Trên web là gỗ, thực tế là nhựa."
+
+  - id: ex-t-li-15
+    level: B1
+    split: exam
+    exam_form: T
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "Un téléphone à touches, en 2026 ! Ta fille n'est pas trop fâchée ?"}
+      - {voice: m1, text: "Un peu, au début. Mais elle a onze ans. Avec ça, elle peut nous appeler, et c'est tout. Le reste attendra."}
+    prompt: "Pourquoi le père a-t-il acheté un téléphone simple à sa fille ?"
+    options: ["Parce que c'est le modèle le moins cher", "Parce qu'elle perd tout", "Pour qu'elle puisse seulement appeler", "Parce qu'elle l'a demandé"]
+    answer: 2
+    evidence: "elle peut nous appeler, et c'est tout"
+    explanation_vi: "Chỉ để gọi điện cho bố mẹ."
+
+  - id: ex-t-li-16
+    level: B1
+    split: exam
+    exam_form: T
+    topic: médias
+    format: news
+    script:
+      - {voice: m2, text: "« Le Petit Curieux » fête son premier anniversaire. La particularité de ce mensuel vendu deux euros ? Tous les articles sont écrits par des élèves de dix à quatorze ans. Des journalistes professionnels les aident à vérifier leurs informations, mais ce sont les jeunes qui choisissent les sujets."}
+    prompt: "Quelle est la nouveauté de ce journal ?"
+    options: ["Il est écrit par des enfants", "Il ne contient pas de photos", "Il est gratuit", "Il paraît une fois par an"]
+    answer: 0
+    evidence: "Tous les articles sont écrits par des élèves de dix à quatorze ans"
+    explanation_vi: "Bài do học sinh 10-14 tuổi viết."
+
+  - id: ex-t-li-17
+    level: B1
+    split: exam
+    exam_form: T
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Monsieur, je n'avance plus. J'ai trop de documents !"}
+      - {voice: m2, text: "Ça ne m'étonne pas. « L'histoire de la ville », c'est cinq mémoires, pas un. Prenez une seule rue, et racontez-la bien."}
+    prompt: "Pourquoi l'étudiante veut-elle changer de sujet de mémoire ?"
+    options: ["Il manque de livres", "Il est ennuyeux", "Un autre l'a déjà choisi", "Il est trop large"]
+    answer: 3
+    evidence: "« L'histoire de la ville », c'est cinq mémoires, pas un"
+    explanation_vi: "Đề tài quá rộng."
+
+  - id: ex-t-li-18
+    level: B1
+    split: exam
+    exam_form: T
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: m1, text: "Partir à la campagne, toi qui adores les théâtres ! C'est pour ton mari ?"}
+      - {voice: f1, text: "Il me suit, lui ! Ici, je cours du matin au soir, même quand je n'ai rien à faire. Les théâtres, je reviendrai les voir en train."}
+    prompt: "Pourquoi la femme quitte-t-elle la grande ville ?"
+    options: ["Elle veut un rythme plus calme", "Elle a perdu son travail", "Elle n'aime pas ses voisins", "Elle suit son mari"]
+    answer: 0
+    evidence: "je cours du matin au soir, même quand je n'ai rien à faire"
+    explanation_vi: "Chị mệt vì nhịp sống hối hả."
+
+  - id: ex-t-li-19
+    level: B1
+    split: exam
+    exam_form: T
+    topic: médias
+    format: interview
+    script:
+      - {voice: f1, text: "Vos invités semblent toujours à l'aise. Comment faites-vous ?"}
+      - {voice: m2, text: "La veille, je prends un café avec chaque invité. On ne parle pas de l'émission, on parle de ses enfants, de son chien. Le lendemain, devant le micro, il connaît déjà ma voix. Ça vaut dix pages de questions."}
+    prompt: "Comment l'animateur prépare-t-il son émission ?"
+    options: ["Il n'écrit rien", "Il rencontre ses invités avant", "Il copie d'autres émissions", "Il lit tous les journaux"]
+    answer: 1
+    evidence: "je prends un café avec chaque invité"
+    explanation_vi: "Anh uống cà phê với khách mời trước."
+
+  - id: ex-t-li-20
+    level: B2
+    split: exam
+    exam_form: T
+    topic: santé
+    format: interview
+    script:
+      - {voice: m1, text: "Un jour, le café nous protège ; le lendemain, il nous tue. Qui croire ?"}
+      - {voice: f1, text: "Personne trop vite. On observe que les amateurs de café vivent un peu plus longtemps, c'est exact. Mais les buveurs de café sont aussi ceux qui travaillent et qui sortent ; les malades, eux, ont souvent arrêté. Alors, est-ce la tasse qui protège, ou la bonne santé qui donne envie d'une tasse ?"}
+    prompt: "D'après la chercheuse, que faut-il retenir des études sur le café ?"
+    options: ["Il ne faut plus les financer", "Il faut se méfier des conclusions rapides", "Le café fait vivre plus longtemps", "Le café est dangereux"]
+    answer: 1
+    evidence: "les buveurs de café sont aussi ceux qui travaillent et qui sortent"
+    explanation_vi: "Người uống cà phê có thể khỏe vì lý do khác."
+
+  - id: ex-t-li-21
+    level: B2
+    split: exam
+    exam_form: T
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Attention, le couvercle, c'est dans l'autre poubelle !"}
+      - {voice: f2, text: "Tu sais que je t'adore ? Tu tries tes yaourts et tu passes le week-end à Marrakech."}
+      - {voice: m1, text: "Ce n'est pas pareil..."}
+      - {voice: f2, text: "Ah ça, non, ce n'est pas le même poids !"}
+    prompt: "Que pense la femme des voyages en avion de son ami ?"
+    options: ["Il devrait voyager plus", "Il a raison de voyager", "Ses contradictions sont amusantes", "Il ment sur ses voyages"]
+    answer: 2
+    evidence: "Tu tries tes yaourts et tu passes le week-end à Marrakech"
+    explanation_vi: "Chị trêu sự mâu thuẫn: phân loại rác nhưng đi máy bay cuối tuần."
+
+  - id: ex-t-li-22
+    level: B2
+    split: exam
+    exam_form: T
+    topic: consommation
+    format: interview
+    script:
+      - {voice: f2, text: "J'entre pour du lait, je sors avec six articles. Je manque de volonté ?"}
+      - {voice: m2, text: "Rassurez-vous, des gens très compétents ont travaillé contre vous ! Ce n'est pas un hasard si le lait est toujours au fond du magasin. Vous traversez tout, vous êtes tenté dix fois. Une liste et un petit panier, c'est la meilleure défense que je connaisse."}
+    prompt: "Selon le spécialiste, pourquoi finit-on par trop acheter au supermarché ?"
+    options: ["Les clients ont faim", "Les prix sont trop bas", "Les produits sont trop petits", "Le parcours est pensé pour cela"]
+    answer: 3
+    evidence: "le lait est toujours au fond du magasin"
+    explanation_vi: "Sữa để tận cuối để khách đi ngang mọi thứ."
+
+  - id: ex-t-li-23
+    level: B2
+    split: exam
+    exam_form: T
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: m2, text: "Cent mètres du sommet, et vous faites demi-tour. Comment trouve-t-on cette force ?"}
+      - {voice: f1, text: "En regardant sa montre ! Il était quatorze heures, le vent se levait. J'étais en forme, et c'est un piège, parce que le sommet n'est que la moitié du chemin. J'ai pleuré pendant une heure en descendant. Mais j'en ai parlé à mes enfants le soir même, au téléphone."}
+    prompt: "Pourquoi l'alpiniste a-t-elle renoncé près du sommet ?"
+    options: ["La descente serait devenue dangereuse", "Elle était malade", "Son matériel était cassé depuis la veille", "Elle avait peur du vide"]
+    answer: 0
+    evidence: "le sommet n'est que la moitié du chemin"
+    explanation_vi: "Lên đỉnh mới là nửa đường, còn phải xuống."
+
+  - id: ex-t-li-24
+    level: B2
+    split: exam
+    exam_form: T
+    topic: culture
+    format: news
+    script:
+      - {voice: f1, text: "Cent trente ans plus tard, vingt-six statues retrouvent leur pays. Exposées à Paris, elles avaient été emportées par des soldats en 1892, lors de la prise du palais royal. La cérémonie a réuni plusieurs milliers de personnes. Reste une question que se posent désormais tous les grands musées d'Europe : combien d'autres objets devront suivre ?"}
+    prompt: "Pourquoi ce musée rend-il des objets à un pays africain ?"
+    options: ["Ils étaient faux", "Ils avaient été pris pendant la colonisation", "Ils avaient été prêtés pour une exposition universelle", "Il manquait de place"]
+    answer: 1
+    evidence: "emportées par des soldats en 1892"
+    explanation_vi: "Bị lính lấy đi năm 1892."
+
+  - id: ex-t-li-25
+    level: B2
+    split: exam
+    exam_form: T
+    topic: travail
+    format: news
+    script:
+      - {voice: f1, text: "Plus concentrés, moins fatigués : les salariés expérimentés plébiscitent le travail à domicile, et leurs résultats leur donnent raison. Mais l'enquête menée auprès de quarante entreprises révèle un perdant inattendu : les débutants, privés des conversations de couloir, mettent deux fois plus de temps à devenir autonomes. Certaines sociétés imposent désormais aux anciens deux jours de présence, pour eux."}
+    prompt: "Quel est le défaut du télétravail selon l'enquête ?"
+    options: ["Les frais augmentent", "Les clients se plaignent", "Les nouveaux apprennent moins bien", "Les salariés travaillent moins"]
+    answer: 2
+    evidence: "les débutants, privés des conversations de couloir, mettent deux fois plus de temps à devenir autonomes"
+    explanation_vi: "Người mới học việc chậm hơn."
+
+  - id: ex-t-li-26
+    level: C1
+    split: exam
+    exam_form: T
+    topic: médias
+    format: news
+    script:
+      - {voice: f1, text: "Meurtres, disparitions, procès : le récit criminel caracole en tête des écoutes. Qui l'écoute ? À rebours des idées reçues, les femmes, qui redoutent le plus ces violences, composent les trois quarts du public. Goût du macabre ? Les chercheurs avancent une hypothèse moins triviale : connaître les ruses de l'agresseur, c'est apprivoiser sa peur. Reste que des familles de victimes découvrent, parfois en faisant la vaisselle, leur drame entre deux publicités."}
+    prompt: "Quel est le paradoxe relevé à propos des podcasts d'histoires criminelles ?"
+    options: ["Ils font baisser la criminalité dans la plupart des grandes villes", "Les victimes potentielles en sont les premières auditrices", "Ils sont produits par la police", "Ils sont interdits aux mineurs"]
+    answer: 1
+    evidence: "les femmes, qui redoutent le plus ces violences, composent les trois quarts du public"
+    explanation_vi: "Phụ nữ, người sợ bạo lực nhất, lại nghe nhiều nhất."
+
+  - id: ex-t-li-27
+    level: C1
+    split: exam
+    exam_form: T
+    topic: technologie
+    format: interview
+    script:
+      - {voice: f2, text: "Certains de vos patients se confient à un personnage virtuel. Devez-vous les en dissuader ?"}
+      - {voice: m2, text: "Je m'en garderais bien. Pour qui n'a parlé à personne depuis des semaines, c'est une béquille. Mais considérez les qualités qu'on lui prête : toujours disponible, toujours d'accord. Il ne se vexe jamais, et c'est bien là ce qui m'inquiète. C'est à force de froisser les gens que nous avons appris à les ménager."}
+    prompt: "Que pense le psychologue des compagnons virtuels ?"
+    options: ["Ils sont dangereux pour tous", "Ils guérissent la solitude", "Ils amusent surtout les enfants et les adolescents", "Ils épargnent l'effort qu'exige une relation"]
+    answer: 3
+    evidence: "Il ne se vexe jamais, et c'est bien là ce qui m'inquiète"
+    explanation_vi: "Nó không bao giờ giận, nên ta không học được cách ứng xử."
+
+  - id: ex-t-li-28
+    level: C1
+    split: exam
+    exam_form: T
+    topic: culture
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, le prix de l'année ? Tu l'as lu en deux jours !"}
+      - {voice: f1, text: "Il n'y a pas une faute de goût, pas un adjectif de trop. On admire chaque phrase, et on referme le livre sans regretter personne. C'est une maison d'architecte : splendide, et on n'a pas envie d'y dormir."}
+    prompt: "Comment la femme juge-t-elle le roman primé ?"
+    options: ["Brillant mais sans émotion", "Parfaitement réussi", "Mal écrit mais touchant", "Trop long et confus"]
+    answer: 0
+    evidence: "On admire chaque phrase, et on referme le livre sans regretter personne"
+    explanation_vi: "Văn hay nhưng nhân vật không lay động."
+
+  - id: ex-t-li-29
+    level: C1
+    split: exam
+    exam_form: T
+    topic: justice
+    format: interview
+    script:
+      - {voice: m1, text: "On vous demande sans cesse comment vous pouvez défendre de tels individus."}
+      - {voice: f1, text: "Dans les dîners, entre le fromage et le dessert. Je réponds que je dors bien. L'homme d'hier est coupable, il l'a dit, et il sera puni. Mais je ne plaide pas pour ce qu'il a fait, je plaide pour que nous restions dignes de le juger. Le jour où l'on n'aura plus besoin de défendre les monstres, c'est qu'on aura cessé de vérifier qui en est un."}
+    prompt: "Que défend l'avocate en plaidant pour des coupables ?"
+    options: ["Le droit de chacun à être jugé équitablement", "La suppression des prisons", "L'innocence de tous les clients qu'elle accepte", "La réduction de ses honoraires"]
+    answer: 0
+    evidence: "je ne plaide pas pour ce qu'il a fait, je plaide pour que nous restions dignes de le juger"
+    explanation_vi: "Bảo vệ tính công bằng của việc xét xử."

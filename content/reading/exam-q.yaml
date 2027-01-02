@@ -1,0 +1,375 @@
+# Held-out mock exam, form Q. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-q-re-01
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: consommation
+    format: notice
+    title: "Magasin Belle Mode"
+    text: |
+      Aujourd'hui, toutes les jupes sont à 15 euros.
+      Les manteaux ne changent pas de prix.
+    questions:
+      - id: ex-q-re-01-q1
+        prompt: "Combien coûte une jupe ?"
+        options: ["25 euros", "15 euros", "50 euros", "5 euros"]
+        answer: 1
+        evidence: "toutes les jupes sont à 15 euros"
+        explanation_vi: "Váy giá 15 euro."
+
+  - id: ex-q-re-02
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: alimentation
+    format: letter
+    title: "Liste de courses"
+    text: |
+      Paul,
+      Achète du lait, six œufs et du fromage. Nous avons déjà du beurre.
+      Merci ! Emma
+    questions:
+      - id: ex-q-re-02-q1
+        prompt: "Qu'est-ce que Paul ne doit pas acheter ?"
+        options: ["Du beurre", "Du lait", "Des œufs", "Du fromage"]
+        answer: 0
+        evidence: "Nous avons déjà du beurre"
+        explanation_vi: "Đã có bơ nên không cần mua."
+
+  - id: ex-q-re-03
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: transports
+    format: notice
+    title: "Taxi"
+    text: |
+      Attendez le taxi ici.
+      Quatre personnes maximum.
+    questions:
+      - id: ex-q-re-03-q1
+        prompt: "Combien de personnes peuvent monter ?"
+        options: ["Huit", "Cinq", "Quatre", "Six"]
+        answer: 2
+        evidence: "Quatre personnes maximum"
+        explanation_vi: "Tối đa bốn người."
+
+  - id: ex-q-re-04
+    level: A1
+    split: exam
+    exam_form: Q
+    topic: loisirs
+    format: letter
+    title: "Invitation"
+    text: |
+      Chère Lola,
+      Mes photos sont au café Bleu. Viens les voir vendredi soir !
+      Gabriel
+    questions:
+      - id: ex-q-re-04-q1
+        prompt: "Que peut-on voir au café Bleu ?"
+        options: ["Des danseurs", "Des photos", "Une pièce de théâtre", "Un film"]
+        answer: 1
+        evidence: "Mes photos sont au café Bleu"
+        explanation_vi: "Xem triển lãm ảnh."
+
+  - id: ex-q-re-05
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: loisirs
+    format: article
+    title: "La ronde des livres"
+    text: |
+      À Saint-Jean, une ancienne cabine téléphonique est devenue une bibliothèque. On prend un livre, on en laisse un autre, et personne ne surveille. « Au début, j'avais peur des vols », raconte le maire. « Mais aujourd'hui, il y a plus de livres que le premier jour ! » Le seul problème : il manque des bandes dessinées.
+    questions:
+      - id: ex-q-re-05-q1
+        prompt: "Comment fonctionne cette bibliothèque ?"
+        options: ["On échange des livres", "On lit sur place", "On achète des livres", "On s'inscrit à la mairie"]
+        answer: 0
+        evidence: "On prend un livre, on en laisse un autre"
+        explanation_vi: "Lấy một cuốn, để lại một cuốn."
+      - id: ex-q-re-05-q2
+        prompt: "Qu'est-ce qui a surpris le maire ?"
+        options: ["Les livres sont volés", "La cabine est trop petite", "Personne ne vient", "Le nombre de livres augmente"]
+        answer: 3
+        evidence: "il y a plus de livres que le premier jour"
+        explanation_vi: "Số sách nhiều hơn ngày đầu."
+
+  - id: ex-q-re-06
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: études
+    format: ad
+    title: "Jeune fille au pair"
+    text: |
+      Famille à Genève cherche une étudiante pour s'occuper de deux enfants (5 et 8 ans) après l'école. Chambre, repas et cours de français offerts, plus 400 francs par mois. Vous êtes libre le matin et le week-end. Il faut savoir nager et aimer les jeux !
+    questions:
+      - id: ex-q-re-06-q1
+        prompt: "Quand l'étudiante travaille-t-elle ?"
+        options: ["Le matin", "Le samedi et le dimanche", "L'après-midi en semaine", "La nuit"]
+        answer: 2
+        evidence: "après l'école"
+        explanation_vi: "Sau giờ tan học."
+      - id: ex-q-re-06-q2
+        prompt: "Que doit-elle savoir faire ?"
+        options: ["Parler allemand", "Nager", "Conduire", "Cuisiner"]
+        answer: 1
+        evidence: "Il faut savoir nager"
+        explanation_vi: "Phải biết bơi."
+
+  - id: ex-q-re-07
+    level: A2
+    split: exam
+    exam_form: Q
+    topic: consommation
+    format: email
+    title: "Mon aspirateur"
+    text: |
+      Bonjour,
+      J'ai acheté un aspirateur chez vous il y a trois semaines. Il fait un bruit terrible et il ne prend plus la poussière. J'ai encore le ticket et la boîte. Je ne veux pas d'un autre appareil du même modèle : je préfère être remboursé.
+      Merci d'avance, Georges Lambert
+    questions:
+      - id: ex-q-re-07-q1
+        prompt: "Que veut Georges ?"
+        options: ["Recevoir le même appareil", "Acheter une boîte", "Faire réparer l'appareil", "Récupérer son argent"]
+        answer: 3
+        evidence: "je préfère être remboursé"
+        explanation_vi: "Muốn hoàn tiền."
+      - id: ex-q-re-07-q2
+        prompt: "Quand a-t-il acheté l'aspirateur ?"
+        options: ["Hier", "Il y a trois mois", "Il y a trois semaines", "L'année dernière"]
+        answer: 2
+        evidence: "il y a trois semaines"
+        explanation_vi: "Ba tuần trước."
+
+  - id: ex-q-re-08
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: voyage
+    format: letter
+    title: "Lettre de Lisbonne"
+    text: |
+      Chère Hélène,
+      Voilà trois mois que je vis ici, et je comprends enfin les gens quand ils parlent lentement, c'est-à-dire jamais. Au bureau, tout va bien, on m'a confié un projet intéressant. C'est le week-end que je me sens seule : mes collègues sont adorables, mais ils ont leurs familles. Alors je me suis inscrite à un cours de céramique. Mes bols sont affreux, mais on rit beaucoup. Viens en mai, je t'en offrirai un !
+      Ta cousine Flore
+    questions:
+      - id: ex-q-re-08-q1
+        prompt: "Quelle est la difficulté de Flore ?"
+        options: ["Ses collègues sont désagréables", "Son travail est ennuyeux", "Elle manque de compagnie le week-end", "Son logement est trop petit"]
+        answer: 2
+        evidence: "C'est le week-end que je me sens seule"
+        explanation_vi: "Cuối tuần cô đơn."
+      - id: ex-q-re-08-q2
+        prompt: "Qu'a-t-elle fait pour y remédier ?"
+        options: ["Elle a changé de bureau", "Elle a commencé une activité", "Elle a invité ses collègues", "Elle est rentrée en France"]
+        answer: 1
+        evidence: "je me suis inscrite à un cours de céramique"
+        explanation_vi: "Đăng ký lớp gốm."
+
+  - id: ex-q-re-09
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: environnement
+    format: article
+    title: "Les hirondelles font déménager un chantier"
+    text: |
+      À Cahors, la rénovation d'une école a été suspendue pendant deux mois à cause d'un nid. Ou plutôt de dix-sept nids d'hirondelles, découverts sous le toit le jour du début des travaux. La loi interdit de les détruire. Le maire, d'abord furieux, en a fait une leçon de sciences : une caméra a permis aux élèves de suivre la naissance des petits. Les ouvriers ont repris en septembre, après avoir installé des nids artificiels pour l'année suivante.
+    questions:
+      - id: ex-q-re-09-q1
+        prompt: "Pourquoi les travaux ont-ils été arrêtés ?"
+        options: ["Les nids sont protégés par la loi", "L'argent manquait", "Les élèves étaient en classe", "Les ouvriers étaient malades"]
+        answer: 0
+        evidence: "La loi interdit de les détruire"
+        explanation_vi: "Luật cấm phá tổ."
+      - id: ex-q-re-09-q2
+        prompt: "Comment le maire a-t-il réagi finalement ?"
+        options: ["Il a fait enlever les nids pendant la nuit", "Il a puni les ouvriers", "Il a annulé les travaux", "Il en a profité pour instruire les élèves"]
+        answer: 3
+        evidence: "en a fait une leçon de sciences"
+        explanation_vi: "Biến thành bài học khoa học."
+
+  - id: ex-q-re-10
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: alimentation
+    format: article
+    title: "Le retour de la gamelle"
+    text: |
+      Trop cher, le restaurant ; trop triste, le sandwich. De plus en plus de salariés apportent leur repas au travail. Selon un sondage, ils sont désormais un sur deux, contre un sur quatre il y a dix ans. Le prix est la première raison, mais la santé arrive juste derrière. Les entreprises s'adaptent : certaines remplacent la cantine par une cuisine commune. « On découvre ce que mangent les autres, et on échange », raconte Hugo, comptable, converti au curry d'une collègue.
+    questions:
+      - id: ex-q-re-10-q1
+        prompt: "Pourquoi les salariés apportent-ils d'abord leur repas ?"
+        options: ["Pour éviter leurs collègues", "Pour dépenser moins", "Pour manger plus vite", "Parce que la cantine est fermée"]
+        answer: 1
+        evidence: "Le prix est la première raison"
+        explanation_vi: "Lý do đầu tiên là giá cả."
+      - id: ex-q-re-10-q2
+        prompt: "Quel autre avantage Hugo y trouve-t-il ?"
+        options: ["Il découvre de nouveaux plats", "Il mange seul", "Il gagne une heure chaque jour", "Il maigrit"]
+        answer: 0
+        evidence: "On découvre ce que mangent les autres"
+        explanation_vi: "Khám phá món của người khác."
+
+  - id: ex-q-re-11
+    level: B1
+    split: exam
+    exam_form: Q
+    topic: société
+    format: article
+    title: "Les enfants conseillent la ville"
+    text: |
+      Le conseil municipal des enfants de Dole ne fait pas de la figuration : il dispose de dix mille euros par an. Ses vingt membres, élus par leurs camarades, ont d'abord voulu une piscine à vagues. « Nous leur avons donné les chiffres, et ils ont calculé qu'il faudrait six cents ans », sourit l'adjointe au maire. Ils ont finalement choisi des bancs à l'ombre et une boîte à jouets partagée. « On a appris à dire non à nos propres idées », résume Lilou, dix ans.
+    questions:
+      - id: ex-q-re-11-q1
+        prompt: "Pourquoi les enfants ont-ils renoncé à la piscine ?"
+        options: ["Leurs camarades ont voté contre", "Elle existait déjà", "La maire l'a interdite", "Elle coûtait beaucoup trop cher"]
+        answer: 3
+        evidence: "ils ont calculé qu'il faudrait six cents ans"
+        explanation_vi: "Tính ra mất 600 năm ngân sách."
+      - id: ex-q-re-11-q2
+        prompt: "Qu'ont-ils appris, selon Lilou ?"
+        options: ["À se faire élire", "À nager", "À toujours obéir aux adultes", "À renoncer à certains projets"]
+        answer: 3
+        evidence: "On a appris à dire non à nos propres idées"
+        explanation_vi: "Học cách từ chối ý tưởng của chính mình."
+
+  - id: ex-q-re-12
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: alimentation
+    format: article
+    title: "Le sucre se cache bien"
+    text: |
+      On le cherche dans les bonbons, il se trouve dans la soupe. Une association a analysé deux cents plats préparés salés : trois sur quatre contenaient du sucre ajouté, présent sous une vingtaine de noms différents. Les fabricants invoquent le goût et la conservation. L'association avance une explication moins flatteuse : le sucre masque la pauvreté des ingrédients. Une sauce tomate qui contient assez de tomates, rappelle-t-elle, n'a pas besoin d'être adoucie. Lire l'étiquette ne suffit donc pas, il faut aussi savoir la traduire.
+    questions:
+      - id: ex-q-re-12-q1
+        prompt: "Pourquoi ajoute-t-on du sucre, selon l'association ?"
+        options: ["Pour mieux conserver les plats", "Pour plaire aux enfants", "Pour cacher des ingrédients médiocres", "Pour réduire la quantité de sel"]
+        answer: 2
+        evidence: "le sucre masque la pauvreté des ingrédients"
+        explanation_vi: "Đường che giấu nguyên liệu kém."
+
+  - id: ex-q-re-13
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: environnement
+    format: article
+    title: "L'avion des uns, le chauffage des autres"
+    text: |
+      Prendre l'avion fait honte, paraît-il. Les chiffres sont plus embarrassants encore : chaque année, neuf habitants de la planète sur dix ne volent pas du tout, tandis qu'un pour cent de la population produit la moitié des émissions du secteur. D'où la proposition d'une taxe progressive : le premier vol annuel serait épargné, le cinquième coûterait très cher. Les compagnies crient à l'injustice. L'économiste qui défend le projet répond que l'injustice existe déjà, et qu'elle a simplement l'habitude de voyager en classe affaires.
+    questions:
+      - id: ex-q-re-13-q1
+        prompt: "Quel est le principe de la taxe proposée ?"
+        options: ["Tous paient la même somme", "Plus on vole, plus on paie", "Le premier vol est le plus cher", "Seules les compagnies paient"]
+        answer: 1
+        evidence: "le premier vol annuel serait épargné, le cinquième coûterait très cher"
+        explanation_vi: "Bay càng nhiều càng đóng nhiều."
+      - id: ex-q-re-13-q2
+        prompt: "Que sous-entend l'économiste ?"
+        options: ["Les compagnies vont disparaître", "La taxe est injuste", "La classe affaires est devenue beaucoup trop chère", "Les plus riches profitent du système actuel"]
+        answer: 3
+        evidence: "elle a simplement l'habitude de voyager en classe affaires"
+        explanation_vi: "Bất công hiện có lợi cho người giàu."
+
+  - id: ex-q-re-14
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: consommation
+    format: article
+    title: "La seconde main n'est pas toujours verte"
+    text: |
+      Acheter d'occasion passe pour un acte vertueux. L'essor des applications de revente oblige à y regarder de plus près. Selon un cabinet d'études, sept utilisateurs sur dix achètent davantage de vêtements depuis qu'ils en revendent : l'argent gagné sert à remplir de nouveau l'armoire, et la perspective de revendre déculpabilise l'achat de neuf. Le vêtement voyage, emballé, d'un bout à l'autre du pays pour quatre euros. La seconde main reste préférable à la première, à condition de la remplacer, et non de s'y ajouter.
+    questions:
+      - id: ex-q-re-14-q1
+        prompt: "Que constate l'étude ?"
+        options: ["La revente pousse à consommer plus", "Les vêtements d'occasion sont usés", "Les clients n'achètent plus de neuf", "Les applications font faillite"]
+        answer: 0
+        evidence: "sept utilisateurs sur dix achètent davantage de vêtements"
+        explanation_vi: "7/10 mua nhiều hơn."
+      - id: ex-q-re-14-q2
+        prompt: "À quelle condition l'occasion est-elle écologique ?"
+        options: ["Si l'emballage est recyclé", "Si le prix est bas", "Si elle évite un achat neuf", "Si le vêtement est local"]
+        answer: 2
+        evidence: "à condition de la remplacer, et non de s'y ajouter"
+        explanation_vi: "Phải thay thế đồ mới, không cộng thêm."
+
+  - id: ex-q-re-15
+    level: B2
+    split: exam
+    exam_form: Q
+    topic: transports
+    format: article
+    title: "Le permis à dix-sept ans"
+    text: |
+      Abaisser l'âge du permis : la mesure réjouit les familles rurales, où un adolescent sans voiture dépend de ses parents pour tout. Les assureurs s'inquiètent, chiffres en main : la première année de conduite est la plus meurtrière, quel que soit l'âge. Les deux ont raison, et c'est bien l'ennui. On pourrait objecter qu'un car supplémentaire le soir rendrait le même service sans tuer personne. Mais un car coûte à la collectivité, alors qu'une voiture est payée par les parents. Vu ainsi, le cadeau fait aux jeunes ressemble à une économie.
+    questions:
+      - id: ex-q-re-15-q1
+        prompt: "Pourquoi les familles rurales approuvent-elles la mesure ?"
+        options: ["Elle supprime les cars", "Elle rend les jeunes autonomes", "Elle réduit les accidents", "Elle baisse le prix du permis"]
+        answer: 1
+        evidence: "un adolescent sans voiture dépend de ses parents pour tout"
+        explanation_vi: "Giúp thiếu niên tự chủ đi lại."
+      - id: ex-q-re-15-q2
+        prompt: "Que soupçonne l'auteur ?"
+        options: ["L'État évite ainsi de financer des transports", "Les assureurs exagèrent", "Les jeunes refuseront de conduire", "Les parents manipulent les chiffres"]
+        answer: 0
+        evidence: "le cadeau fait aux jeunes ressemble à une économie"
+        explanation_vi: "Nhà nước tiết kiệm tiền xe khách."
+
+  - id: ex-q-re-16
+    level: C1
+    split: exam
+    exam_form: Q
+    topic: alimentation
+    format: article
+    title: "La tomate de janvier"
+    text: |
+      Elle est ronde, rouge, irréprochable, et n'a le goût de rien. Le consommateur s'en plaint, et l'achète. Les producteurs, qu'on accable, ont répondu à ce qu'on leur demandait : une tomate qui voyage, qui dure, qui brille. Le goût ne figurait pas au cahier des charges.
+      Une équipe espagnole a identifié les gènes perdus en chemin et se fait fort de les rétablir. On s'en réjouirait sans réserve si la solution n'évoquait ces gens qui, ayant jeté la clé, commandent une nouvelle porte. La tomate savoureuse existe ; elle a même un nom, qui est août. Mais d'un client à qui l'on a promis tout, tout le temps, il est difficile d'obtenir qu'il patiente.
+    questions:
+      - id: ex-q-re-16-q1
+        prompt: "Qui est responsable de la perte de goût, selon l'auteur ?"
+        options: ["Le climat de janvier", "Les chercheurs espagnols", "Les transporteurs, qui abîment les fruits en route", "Les exigences du marché, donc aussi les clients"]
+        answer: 3
+        evidence: "ont répondu à ce qu'on leur demandait"
+        explanation_vi: "Nhà sản xuất đáp ứng đúng yêu cầu thị trường."
+      - id: ex-q-re-16-q2
+        prompt: "Que pense-t-il de la solution génétique ?"
+        options: ["Elle est trop lente", "Elle est dangereuse", "Elle est absurdement compliquée", "Elle est dangereuse pour la santé"]
+        answer: 2
+        evidence: "ayant jeté la clé, commandent une nouvelle porte"
+        explanation_vi: "Phức tạp vô lý: vứt chìa khóa rồi mua cửa mới."
+
+  - id: ex-q-re-17
+    level: C1
+    split: exam
+    exam_form: Q
+    topic: environnement
+    format: article
+    title: "Le loup et le discours"
+    text: |
+      Le loup est revenu, et avec lui nos vieilles fables. Pour les citadins, il incarne une nature enfin pardonnée ; pour l'éleveur qui ramasse ses brebis au petit matin, il a des dents. On somme chacun de choisir son camp, comme si l'on ne pouvait aimer à la fois le fromage et la forêt.
+      Ceux qui travaillent à la question, de nuit, avec des chiens et des clôtures, parlent peu de symboles. Ils savent que la cohabitation coûte cher, qu'elle est possible par endroits, intenable ailleurs, et qu'aucune loi générale n'y suffira. Mais la nuance a ce défaut qu'elle ne tient pas sur une banderole. Le loup, lui, se passe fort bien de notre opinion ; il regarde l'état de la clôture.
+    questions:
+      - id: ex-q-re-17-q1
+        prompt: "Que reproche l'auteur au débat public ?"
+        options: ["Il ignore l'existence du loup", "Il donne trop souvent la parole aux seuls éleveurs", "Il oppose des camps au lieu de regarder les faits", "Il est réservé aux spécialistes"]
+        answer: 2
+        evidence: "On somme chacun de choisir son camp"
+        explanation_vi: "Buộc chọn phe thay vì nhìn thực tế."
+      - id: ex-q-re-17-q2
+        prompt: "Que pensent ceux qui travaillent sur le terrain ?"
+        options: ["La solution dépend des lieux", "Il faut éliminer le loup", "La cohabitation est facile partout", "Une loi unique réglerait tout"]
+        answer: 0
+        evidence: "possible par endroits, intenable ailleurs"
+        explanation_vi: "Tùy từng nơi."

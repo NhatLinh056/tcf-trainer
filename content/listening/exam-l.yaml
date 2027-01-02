@@ -1,0 +1,430 @@
+# Held-out mock exam, form L. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-l-li-01
+    level: A1
+    split: exam
+    exam_form: L
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Léa, c'est ton mari sur la photo ?"}
+      - {voice: f2, text: "Non, c'est mon frère. Il s'appelle Thomas."}
+    prompt: "Qui est Thomas ?"
+    options: ["Le frère de Léa", "Le fils de Léa", "Le voisin de Léa", "Le mari de Léa"]
+    answer: 0
+    evidence: "c'est mon frère"
+    explanation_vi: "Thomas là anh/em trai của Léa."
+
+  - id: ex-l-li-02
+    level: A1
+    split: exam
+    exam_form: L
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Nina, tu fais du sport ? Du tennis ?"}
+      - {voice: f1, text: "Non, je nage. Tous les mardis, je vais à la piscine."}
+    prompt: "Quel sport fait Nina ?"
+    options: ["De la danse", "Du tennis", "De la natation", "Du football"]
+    answer: 2
+    evidence: "je nage"
+    explanation_vi: "Nina đi bơi."
+
+  - id: ex-l-li-03
+    level: A1
+    split: exam
+    exam_form: L
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "On va au parc ?"}
+      - {voice: f2, text: "Non, regarde, il pleut ! On reste ici."}
+    prompt: "Quel temps fait-il ?"
+    options: ["Il neige", "Il fait beau", "Il fait chaud", "Il pleut"]
+    answer: 3
+    evidence: "il pleut"
+    explanation_vi: "Trời đang mưa."
+
+  - id: ex-l-li-04
+    level: A1
+    split: exam
+    exam_form: L
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu parles français à la maison, Minh ?"}
+      - {voice: m2, text: "Non, à l'école seulement. À la maison, on parle vietnamien."}
+    prompt: "Quelle langue Minh parle-t-il à la maison ?"
+    options: ["Le chinois", "L'anglais", "Le français", "Le vietnamien"]
+    answer: 3
+    evidence: "À la maison, on parle vietnamien"
+    explanation_vi: "Ở nhà Minh nói tiếng Việt."
+
+  - id: ex-l-li-05
+    level: A2
+    split: exam
+    exam_form: L
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f1, text: "En raison de la neige, le train de neuf heures pour Grenoble partira avec quarante minutes de retard. Merci de votre patience."}
+    prompt: "Pourquoi le train est-il en retard ?"
+    options: ["À cause de la neige", "À cause d'une grève", "À cause d'un accident", "À cause d'une panne"]
+    answer: 0
+    evidence: "En raison de la neige"
+    explanation_vi: "Tàu trễ vì tuyết."
+
+  - id: ex-l-li-06
+    level: A2
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "S'il vous plaît, monsieur ! C'est très bon, mais ma viande est froide."}
+      - {voice: m1, text: "Oh, pardon, madame. Je vous la réchauffe tout de suite."}
+    prompt: "Pourquoi la femme n'est-elle pas contente ?"
+    options: ["Son plat est trop salé", "Son plat est froid", "Elle attend depuis longtemps", "L'addition est fausse"]
+    answer: 1
+    evidence: "ma viande est froide"
+    explanation_vi: "Món thịt bị nguội."
+
+  - id: ex-l-li-07
+    level: A2
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: m1, text: "Je t'apporte des croissants ?"}
+      - {voice: f1, text: "C'est gentil, mais non. Le matin, je bois un café et c'est tout."}
+    prompt: "Que prend la femme pour le petit-déjeuner ?"
+    options: ["Seulement un café", "Rien du tout", "Du pain et du beurre", "Un café et un croissant"]
+    answer: 0
+    evidence: "Le matin, je bois un café et c'est tout"
+    explanation_vi: "Sáng chị chỉ uống cà phê."
+
+  - id: ex-l-li-08
+    level: A2
+    split: exam
+    exam_form: L
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu es libre samedi ? Je fais une petite fête pour mon nouvel appartement."}
+      - {voice: m1, text: "Avec plaisir ! J'apporte le dessert."}
+    prompt: "Pourquoi la femme invite-t-elle l'homme ?"
+    options: ["Pour l'aider à cuisiner un grand repas", "Pour son anniversaire", "Pour regarder un match", "Pour fêter son nouvel appartement"]
+    answer: 3
+    evidence: "Je fais une petite fête pour mon nouvel appartement"
+    explanation_vi: "Tiệc mừng nhà mới."
+
+  - id: ex-l-li-09
+    level: A2
+    split: exam
+    exam_form: L
+    topic: technologie
+    format: voicemail
+    script:
+      - {voice: f2, text: "Mon chéri, c'est Mamie. J'ai appuyé sur un bouton de ma tablette et je n'arrive plus à ouvrir mes photos. Tu peux passer demain ? Je ferai un gâteau."}
+    prompt: "Pourquoi Mamie appelle-t-elle ?"
+    options: ["Elle a acheté une tablette", "Elle a perdu son téléphone au marché", "Elle ne peut plus ouvrir ses photos", "Elle veut envoyer un colis"]
+    answer: 2
+    evidence: "je n'arrive plus à ouvrir mes photos"
+    explanation_vi: "Bà không mở được ảnh."
+
+  - id: ex-l-li-10
+    level: A2
+    split: exam
+    exam_form: L
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour madame Lebrun, c'est le gardien. Il va pleuvoir et votre fenêtre est grande ouverte. Est-ce que quelqu'un peut passer la fermer ?"}
+    prompt: "Pourquoi le gardien appelle-t-il ?"
+    options: ["La clé est perdue", "Il y a une fuite d'eau", "Un colis est arrivé", "La fenêtre est restée ouverte"]
+    answer: 3
+    evidence: "votre fenêtre est grande ouverte"
+    explanation_vi: "Cửa sổ nhà còn mở toang khi trời sắp mưa."
+
+  - id: ex-l-li-11
+    level: A2
+    split: exam
+    exam_form: L
+    topic: consommation
+    format: dialogue
+    script:
+      - {voice: m2, text: "Trente euros, madame, c'est un très bon prix !"}
+      - {voice: f1, text: "Je sais, et elle est belle. Mais avec cette hauteur, elle ne rentre pas dans ma chambre."}
+    prompt: "Pourquoi la femme n'achète-t-elle pas la lampe ?"
+    options: ["Elle est cassée", "Elle n'aime pas la couleur", "Elle est trop grande", "Elle est trop chère"]
+    answer: 2
+    evidence: "elle ne rentre pas dans ma chambre"
+    explanation_vi: "Đèn quá to so với phòng chị."
+
+  - id: ex-l-li-12
+    level: B1
+    split: exam
+    exam_form: L
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Travailler sur un toit par trente-cinq degrés, tu n'as pas peur ?"}
+      - {voice: m1, text: "On s'organise : en été, on commence à six heures et on s'arrête à treize heures. L'après-midi, c'est la sieste."}
+    prompt: "Comment l'homme va-t-il travailler pendant l'été ?"
+    options: ["Trois jours par semaine", "Seulement le matin", "Seulement le soir", "De chez lui"]
+    answer: 1
+    evidence: "en été, on commence à six heures et on s'arrête à treize heures"
+    explanation_vi: "Mùa hè làm từ 6 đến 13 giờ."
+
+  - id: ex-l-li-13
+    level: B1
+    split: exam
+    exam_form: L
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Des cours de mathématiques, à ton âge ? C'est pour ton travail ?"}
+      - {voice: m1, text: "Non, non. Ma fille me pose des questions en maths et je ne sais pas répondre. Alors le mardi, je retourne à l'école. Et tu sais quoi ? J'adore ça."}
+    prompt: "Pourquoi l'homme suit-il des cours du soir ?"
+    options: ["Pour aider ses enfants", "Pour rencontrer des gens", "Pour obtenir un diplôme", "Pour changer de travail"]
+    answer: 0
+    evidence: "Ma fille me pose des questions en maths et je ne sais pas répondre"
+    explanation_vi: "Anh học để giúp con gái làm toán."
+
+  - id: ex-l-li-14
+    level: B1
+    split: exam
+    exam_form: L
+    topic: alimentation
+    format: news
+    script:
+      - {voice: m1, text: "Mauvaise nouvelle avant les fêtes : le chocolat coûtera quinze pour cent plus cher cette année. En Afrique de l'Ouest, d'où vient la plus grande partie du cacao, la pluie et les maladies ont détruit une partie des récoltes. Certains fabricants ont choisi de réduire la taille des tablettes."}
+    prompt: "Pourquoi le prix du chocolat augmente-t-il ?"
+    options: ["Les impôts ont augmenté", "Les usines sont en grève", "Les Français en mangent plus", "Les récoltes ont été mauvaises"]
+    answer: 3
+    evidence: "la pluie et les maladies ont détruit une partie des récoltes"
+    explanation_vi: "Mưa và sâu bệnh làm mất mùa."
+
+  - id: ex-l-li-15
+    level: B1
+    split: exam
+    exam_form: L
+    topic: voyage
+    format: interview
+    script:
+      - {voice: f1, text: "Vous êtes parti trois mois en Turquie sans téléphone. C'est une aventure ou une folie ?"}
+      - {voice: m1, text: "C'est une méthode ! Si j'ai une carte dans la poche, je ne demande plus rien à personne. Sans elle, je me perds, je demande, on m'explique, on m'offre un thé. Mon livre est né comme ça."}
+    prompt: "Pourquoi l'auteur voyage-t-il sans téléphone ?"
+    options: ["Pour se reposer les yeux", "Pour dépenser moins", "Pour éviter les vols", "Pour parler aux habitants"]
+    answer: 3
+    evidence: "Si j'ai une carte dans la poche, je ne demande plus rien à personne"
+    explanation_vi: "Không có bản đồ thì phải hỏi người dân."
+
+  - id: ex-l-li-16
+    level: B1
+    split: exam
+    exam_form: L
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Amrani, Sylvie Costa, de l'hôtel Bellevue. Nous avons reçu douze candidats et vous êtes choisi pour le poste de réceptionniste. Si vous êtes toujours d'accord, nous aimerions que vous commenciez le premier juin. Rappelez-moi vite !"}
+    prompt: "Quelle est la bonne nouvelle annoncée à Rachid ?"
+    options: ["Son contrat est prolongé", "Il a obtenu le poste", "Son salaire augmente", "Ses congés sont acceptés"]
+    answer: 1
+    evidence: "vous êtes choisi pour le poste"
+    explanation_vi: "Rachid được nhận việc."
+
+  - id: ex-l-li-17
+    level: B1
+    split: exam
+    exam_form: L
+    topic: logement
+    format: announcement
+    script:
+      - {voice: m2, text: "Chers résidents, à partir de lundi, l'ascenseur du bâtiment B sera arrêté pendant trois semaines. L'ancien appareil va être remplacé par un modèle plus sûr. Les personnes qui ne peuvent pas prendre l'escalier sont invitées à contacter le gardien : des voisins se sont proposés pour monter les courses."}
+    prompt: "Pourquoi l'ascenseur sera-t-il arrêté ?"
+    options: ["À cause d'une inspection", "À cause d'une panne", "Pour être remplacé", "Pour être nettoyé"]
+    answer: 2
+    evidence: "remplacé par un modèle plus sûr"
+    explanation_vi: "Thang máy được thay mới."
+
+  - id: ex-l-li-18
+    level: B1
+    split: exam
+    exam_form: L
+    topic: relations
+    format: interview
+    script:
+      - {voice: m2, text: "Cinquante-six ans de mariage ! Vous êtes toujours d'accord sur tout ?"}
+      - {voice: f2, text: "Sur rien ! Il aime la mer, moi la montagne. On se dispute même pour la fenêtre. Mais il me fait rire tous les jours, et quand on a ri, on ne sait plus pourquoi on était fâchés."}
+    prompt: "Comment ce couple de quatre-vingts ans explique-t-il son bonheur ?"
+    options: ["Ils rient beaucoup ensemble", "Ils ont les mêmes goûts", "Ils voyagent souvent", "Ils ne se disputent jamais"]
+    answer: 0
+    evidence: "il me fait rire tous les jours"
+    explanation_vi: "Ông làm bà cười mỗi ngày."
+
+  - id: ex-l-li-19
+    level: B1
+    split: exam
+    exam_form: L
+    topic: culture
+    format: dialogue
+    script:
+      - {voice: f1, text: "Alors, l'art moderne, toi qui n'aimes que les paysages ?"}
+      - {voice: m2, text: "Écoute, je n'ai pas compris grand-chose, mais j'y suis resté deux heures ! Il y avait une salle toute bleue... J'y retournerais bien."}
+    prompt: "Qu'est-ce que l'homme pense de l'exposition ?"
+    options: ["Il voulait être remboursé", "Il n'a rien compris, mais il a aimé", "Il l'a trouvée ennuyeuse", "Il l'a trouvée trop courte"]
+    answer: 1
+    evidence: "je n'ai pas compris grand-chose, mais j'y suis resté deux heures"
+    explanation_vi: "Không hiểu nhưng vẫn xem hai tiếng."
+
+  - id: ex-l-li-20
+    level: B2
+    split: exam
+    exam_form: L
+    topic: études
+    format: interview
+    script:
+      - {voice: m1, text: "Pas de devoirs dans votre classe ! Vous êtes la maîtresse la plus aimée de France ?"}
+      - {voice: f1, text: "Pas par tous les parents, croyez-moi ! Mais j'ai compris un jour que je notais surtout l'aide que les enfants recevaient chez eux. L'un a une mère ingénieure, l'autre garde ses petits frères. Ce qui doit être appris, nous l'apprenons ici, ensemble."}
+    prompt: "Pourquoi cette enseignante a-t-elle cessé de donner des devoirs ?"
+    options: ["Elle manquait de temps pour corriger", "Ils étaient mal faits", "Ils accentuaient les inégalités", "Les parents se plaignaient"]
+    answer: 2
+    evidence: "je notais surtout l'aide que les enfants recevaient chez eux"
+    explanation_vi: "Bài tập về nhà phản ánh sự hỗ trợ của gia đình."
+
+  - id: ex-l-li-21
+    level: B2
+    split: exam
+    exam_form: L
+    topic: médias
+    format: dialogue
+    script:
+      - {voice: f1, text: "Ta fille regarde encore ces bêtises coréennes ?"}
+      - {voice: m1, text: "Ne m'en parle pas. Samedi, je m'étais assis pour critiquer, j'ai vu les quatre épisodes. Maintenant, c'est moi qui l'attends, et je lui demande de traduire les chansons !"}
+    prompt: "Que pense l'homme des séries que regarde sa fille ?"
+    options: ["Il y trouve finalement de l'intérêt", "Il ne les a jamais vues", "Il veut les interdire", "Il les trouve beaucoup trop violentes"]
+    answer: 0
+    evidence: "je m'étais assis pour critiquer, j'ai vu les quatre épisodes"
+    explanation_vi: "Định chê nhưng xem luôn bốn tập."
+
+  - id: ex-l-li-22
+    level: B2
+    split: exam
+    exam_form: L
+    topic: société
+    format: dialogue
+    script:
+      - {voice: f2, text: "Quarante pour cent d'abstention ! Il faudrait rendre le vote obligatoire, comme en Belgique."}
+      - {voice: m2, text: "Et puis ? Tu obtiendras des bulletins, pas de la confiance. Si les gens restent chez eux, c'est qu'ils ne croient plus que ça change quelque chose. C'est de là qu'il faut partir."}
+    prompt: "Que pense l'homme du vote obligatoire ?"
+    options: ["C'est une excellente idée", "C'est trop cher à organiser", "Il ne réglerait pas le vrai problème", "C'est contraire à la loi"]
+    answer: 2
+    evidence: "Tu obtiendras des bulletins, pas de la confiance"
+    explanation_vi: "Ép đi bầu có phiếu nhưng không có niềm tin."
+
+  - id: ex-l-li-23
+    level: B2
+    split: exam
+    exam_form: L
+    topic: ville
+    format: interview
+    script:
+      - {voice: m2, text: "« Vous allez tuer le commerce » : c'est ce que l'on vous criait il y a deux ans."}
+      - {voice: m1, text: "Et très fort ! Je ne dis pas que tout est réglé, les livraisons posent encore des difficultés. Mais le boucher, qui menait la protestation, vient de recruter. Les gens flânent, s'arrêtent. Une voiture qui passe n'a jamais acheté de côtelettes."}
+    prompt: "Que répond l'élu à ceux qui critiquent la rue sans voitures ?"
+    options: ["Les commerces en profitent", "Les habitants ont voté", "C'était une obligation", "C'est une mesure provisoire"]
+    answer: 0
+    evidence: "le boucher, qui menait la protestation, vient de recruter"
+    explanation_vi: "Cửa hàng thịt từng phản đối nay tuyển thêm người."
+
+  - id: ex-l-li-24
+    level: B2
+    split: exam
+    exam_form: L
+    topic: voyage
+    format: interview
+    script:
+      - {voice: m1, text: "Vous avez retiré de votre façade le label écologique. Étrange décision, non ?"}
+      - {voice: f1, text: "J'ai reçu le mien après avoir rempli un questionnaire de dix minutes. Personne n'est venu voir ! Or nous avons refait l'isolation, récupéré l'eau... L'établissement d'en face change les serviettes deux fois par jour, et il a la même plaque que moi. Je préfère montrer mes factures."}
+    prompt: "Que pense l'hôtelière du label « tourisme durable » ?"
+    options: ["Il attire beaucoup de clients", "Il est réservé aux grands hôtels", "Il est difficile à obtenir", "Il ne garantit pas grand-chose"]
+    answer: 3
+    evidence: "J'ai reçu le mien après avoir rempli un questionnaire de dix minutes"
+    explanation_vi: "Nhãn cấp quá dễ, chỉ điền bảng hỏi 10 phút."
+
+  - id: ex-l-li-25
+    level: B2
+    split: exam
+    exam_form: L
+    topic: transports
+    format: announcement
+    script:
+      - {voice: m2, text: "Mesdames, messieurs, notre train est immobilisé en pleine voie en raison d'une panne de signalisation. Nos équipes sont au travail, mais nous ne sommes pas en mesure d'estimer la durée de l'arrêt. Pour votre sécurité, il est strictement interdit d'ouvrir les portes et de descendre sur les voies. De l'eau va vous être distribuée."}
+    prompt: "Quelle consigne donne-t-on aux voyageurs ?"
+    options: ["Éteindre leur téléphone", "Ne pas descendre sur les voies", "Changer de voiture", "Préparer leur billet"]
+    answer: 1
+    evidence: "il est strictement interdit d'ouvrir les portes et de descendre sur les voies"
+    explanation_vi: "Cấm mở cửa và xuống đường ray."
+
+  - id: ex-l-li-26
+    level: C1
+    split: exam
+    exam_form: L
+    topic: société
+    format: interview
+    script:
+      - {voice: m1, text: "Votre ville arrive en tête du palmarès. Vous devriez pavoiser."}
+      - {voice: f2, text: "Le maire s'en charge. J'ai regardé la méthode, c'est mon vilain défaut : on y compte les pistes cyclables, jamais le prix des loyers. Autrement dit, on y demande s'il fait bon vivre ici à ceux qui en ont les moyens. Les autres ont déménagé, et ils améliorent sans doute, sans le savoir, la moyenne."}
+    prompt: "Que pense la sociologue des classements des « villes où il fait bon vivre » ?"
+    options: ["Ils changent trop souvent", "Ils sont très utiles aux habitants les plus modestes", "Ils sont établis au hasard", "Ils reflètent les critères d'une catégorie aisée"]
+    answer: 3
+    evidence: "on y compte les pistes cyclables, jamais le prix des loyers"
+    explanation_vi: "Tiêu chí chỉ hợp với người khá giả."
+
+  - id: ex-l-li-27
+    level: C1
+    split: exam
+    exam_form: L
+    topic: études
+    format: interview
+    script:
+      - {voice: f2, text: "Médaillé, et pourtant dernier de la classe en sixième. Vous aimez raconter cette anecdote."}
+      - {voice: m2, text: "Elle rassure les parents ! Plus sérieusement, j'étais lent. Je ne comprenais pas ce que les autres trouvaient évident, et j'avais raison : ça ne l'était pas. Pourquoi moins par moins ferait-il plus ? On m'a dit de l'admettre. J'ai mis six ans à l'accepter, et au passage, j'étais devenu mathématicien."}
+    prompt: "Pourquoi le mathématicien se dit-il reconnaissant de ses échecs scolaires ?"
+    options: ["Ils lui ont donné du temps libre", "Ils ont ému ses professeurs", "Ils lui ont appris à douter des évidences", "Ils l'ont conduit vers le sport"]
+    answer: 2
+    evidence: "Je ne comprenais pas ce que les autres trouvaient évident, et j'avais raison : ça ne l'était pas"
+    explanation_vi: "Điều người khác cho là hiển nhiên thực ra không hề vậy."
+
+  - id: ex-l-li-28
+    level: C1
+    split: exam
+    exam_form: L
+    topic: relations
+    format: interview
+    script:
+      - {voice: f2, text: "Plus de secrets, codes de téléphone partagés : est-ce la preuve suprême de confiance ?"}
+      - {voice: m2, text: "Ou l'aveu qu'on n'en a guère. Qui a confiance ne demande pas le code. Je ne fais pas l'éloge du mensonge, entendons-nous : on peut tout se dire sans pour autant tout se raconter. Une porte fermée n'est pas une trahison. Ce qui se fane, dans bien des couples que je reçois, c'est la curiosité, et l'on n'est curieux que de ce qui nous échappe."}
+    prompt: "Que pense le psychanalyste de la transparence dans le couple ?"
+    options: ["Elle est la clé du bonheur", "Chacun doit conserver une part de secret", "Elle est impossible", "Elle profite surtout au partenaire bavard"]
+    answer: 1
+    evidence: "on peut tout se dire sans pour autant tout se raconter"
+    explanation_vi: "Không nói dối, nhưng cũng không cần kể hết."
+
+  - id: ex-l-li-29
+    level: C1
+    split: exam
+    exam_form: L
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu as fini le livre de Gilles sur le Népal ? Il attend ton avis avec impatience."}
+      - {voice: f2, text: "C'est un beau portrait de Gilles. La montagne n'apparaît qu'à partir de la page soixante, derrière lui. Je lui dirai que le papier est magnifique."}
+    prompt: "Que pense la femme du récit de voyage de son collègue ?"
+    options: ["Il manque de modestie", "Il est mal illustré", "Il est trop bref", "Il est très instructif"]
+    answer: 0
+    evidence: "La montagne n'apparaît qu'à partir de la page soixante, derrière lui"
+    explanation_vi: "Cuốn sách toàn nói về bản thân tác giả."

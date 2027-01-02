@@ -1,0 +1,375 @@
+# Held-out mock exam, form S. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-s-re-01
+    level: A1
+    split: exam
+    exam_form: S
+    topic: études
+    format: email
+    title: "Cours d'anglais"
+    text: |
+      Bonjour à tous,
+      Demain, pas de cours d'anglais : je suis malade. À jeudi !
+      Mme Blanc
+    questions:
+      - id: ex-s-re-01-q1
+        prompt: "Pourquoi n'y a-t-il pas de cours ?"
+        options: ["Les élèves sont en voyage", "La salle est fermée", "C'est un jour férié", "La professeure est malade"]
+        answer: 3
+        evidence: "je suis malade"
+        explanation_vi: "Cô giáo bị ốm."
+
+  - id: ex-s-re-02
+    level: A1
+    split: exam
+    exam_form: S
+    topic: santé
+    format: notice
+    title: "Salle d'attente"
+    text: |
+      Éteignez votre téléphone, s'il vous plaît.
+      Les toilettes sont au fond du couloir.
+    questions:
+      - id: ex-s-re-02-q1
+        prompt: "Que doit-on faire ?"
+        options: ["Éteindre son téléphone", "Fermer la porte", "Parler au médecin", "Rester debout"]
+        answer: 0
+        evidence: "Éteignez votre téléphone"
+        explanation_vi: "Hãy tắt điện thoại."
+
+  - id: ex-s-re-03
+    level: A1
+    split: exam
+    exam_form: S
+    topic: ville
+    format: notice
+    title: "Musée de la mer"
+    text: |
+      Entrée : 6 euros.
+      Étudiants : 4 euros. Ne touchez pas les objets.
+    questions:
+      - id: ex-s-re-03-q1
+        prompt: "Combien paie un étudiant ?"
+        options: ["10 euros", "6 euros", "4 euros", "2 euros"]
+        answer: 2
+        evidence: "Étudiants : 4 euros"
+        explanation_vi: "Sinh viên trả 4 euro."
+
+  - id: ex-s-re-04
+    level: A1
+    split: exam
+    exam_form: S
+    topic: alimentation
+    format: email
+    title: "Ce soir"
+    text: |
+      Chérie,
+      Je fais une soupe et une salade. Tu peux acheter le pain ?
+      Bisous, Alain
+    questions:
+      - id: ex-s-re-04-q1
+        prompt: "Qu'est-ce qu'Alain demande ?"
+        options: ["De laver la salade", "D'acheter du pain", "De rentrer tard", "De faire la soupe"]
+        answer: 1
+        evidence: "Tu peux acheter le pain"
+        explanation_vi: "Nhờ mua bánh mì."
+
+  - id: ex-s-re-05
+    level: A2
+    split: exam
+    exam_form: S
+    topic: voyage
+    format: email
+    title: "Votre réservation"
+    text: |
+      Bonjour Monsieur Keller,
+      Votre chambre pour deux personnes est réservée du 4 au 7 juin. Notre parking est complet, mais vous pouvez laisser votre voiture gratuitement derrière l'église. Si vous arrivez après 21 heures, le code de la porte est 4512.
+      Bon voyage, Auberge du Moulin
+    questions:
+      - id: ex-s-re-05-q1
+        prompt: "Où Monsieur Keller peut-il garer sa voiture ?"
+        options: ["Près de l'église", "Devant le moulin", "À la gare", "Au parking de l'auberge"]
+        answer: 0
+        evidence: "laisser votre voiture gratuitement derrière l'église"
+        explanation_vi: "Đỗ xe miễn phí sau nhà thờ."
+      - id: ex-s-re-05-q2
+        prompt: "Quand aura-t-il besoin du code ?"
+        options: ["S'il oublie sa clé", "S'il veut le petit-déjeuner", "S'il part le matin", "S'il arrive tard"]
+        answer: 3
+        evidence: "Si vous arrivez après 21 heures"
+        explanation_vi: "Khi đến sau 21 giờ."
+
+  - id: ex-s-re-06
+    level: A2
+    split: exam
+    exam_form: S
+    topic: ville
+    format: article
+    title: "Des moutons au parc"
+    text: |
+      Depuis avril, douze moutons habitent au parc de la Citadelle. Ils mangent l'herbe, et la ville n'utilise plus de machines. C'est plus lent, mais il n'y a plus de bruit. Les habitants les adorent, un peu trop même : il est maintenant interdit de leur donner du pain, car deux moutons ont été malades.
+    questions:
+      - id: ex-s-re-06-q1
+        prompt: "Pourquoi la ville a-t-elle des moutons ?"
+        options: ["Pour amuser les enfants", "Pour faire du fromage", "Pour couper l'herbe", "Pour vendre de la laine"]
+        answer: 2
+        evidence: "Ils mangent l'herbe"
+        explanation_vi: "Cừu ăn cỏ thay máy cắt."
+      - id: ex-s-re-06-q2
+        prompt: "Qu'est-ce qui est interdit ?"
+        options: ["D'entrer dans le parc", "De toucher ou de caresser les moutons", "De faire du bruit", "De nourrir les moutons avec du pain"]
+        answer: 3
+        evidence: "interdit de leur donner du pain"
+        explanation_vi: "Cấm cho cừu ăn bánh mì."
+
+  - id: ex-s-re-07
+    level: A2
+    split: exam
+    exam_form: S
+    topic: alimentation
+    format: article
+    title: "Le pain d'hier"
+    text: |
+      Que faire du pain de la veille ? Dans cette boulangerie de Lille, on le vend à moitié prix avant 10 heures. Ce qui reste devient des biscuits. « Avant, je jetais quinze kilos par semaine. Aujourd'hui, presque rien », dit le boulanger. Et les biscuits marchent si bien qu'il doit parfois faire du pain exprès !
+    questions:
+      - id: ex-s-re-07-q1
+        prompt: "Comment est vendu le pain de la veille ?"
+        options: ["Au même prix", "Moins cher", "Par quinze kilos", "Plus cher"]
+        answer: 1
+        evidence: "on le vend à moitié prix"
+        explanation_vi: "Bán nửa giá."
+      - id: ex-s-re-07-q2
+        prompt: "Que devient le pain non vendu ?"
+        options: ["Des déchets", "Des biscuits", "De la nourriture pour animaux", "Un cadeau pour les clients"]
+        answer: 1
+        evidence: "Ce qui reste devient des biscuits"
+        explanation_vi: "Làm thành bánh quy."
+
+  - id: ex-s-re-08
+    level: B1
+    split: exam
+    exam_form: S
+    topic: société
+    format: article
+    title: "Le village qui cherchait un médecin"
+    text: |
+      Depuis le départ du docteur Blin, les habitants de Saint-Rémy devaient faire quarante kilomètres pour consulter. Plutôt que d'attendre, ils ont tourné un petit film où chacun, du berger à l'institutrice, chantait son besoin d'un médecin. La vidéo a été vue deux millions de fois. Six médecins ont appelé ; une seule est venue, avec son mari et ses trois enfants. Conséquence imprévue : l'école, qui devait perdre une classe, a pu la garder.
+    questions:
+      - id: ex-s-re-08-q1
+        prompt: "Comment les habitants ont-ils trouvé un médecin ?"
+        options: ["Grâce à une vidéo amusante", "Grâce à l'aide de l'État", "Grâce à l'ancien médecin", "Grâce à une annonce dans la presse"]
+        answer: 0
+        evidence: "ils ont tourné un petit film"
+        explanation_vi: "Nhờ quay video."
+      - id: ex-s-re-08-q2
+        prompt: "Quel autre effet a eu son arrivée ?"
+        options: ["Une route a été construite", "Le berger a déménagé", "Un second médecin est venu", "Une classe n'a pas fermé"]
+        answer: 3
+        evidence: "l'école, qui devait perdre une classe, a pu la garder"
+        explanation_vi: "Trường giữ được lớp."
+
+  - id: ex-s-re-09
+    level: B1
+    split: exam
+    exam_form: S
+    topic: logement
+    format: article
+    title: "Une maison en soixante-douze heures"
+    text: |
+      Le premier jour, il n'y avait qu'une dalle de béton. Le troisième, la famille Ortega dormait chez elle. Sa maison, entièrement en bois, a été fabriquée dans un atelier puis assemblée sur place comme un meuble. « Les voisins ont cru à une blague », raconte Julia Ortega. Le prix ? Presque le même qu'une maison classique, contrairement à ce que l'on pense souvent. L'avantage est ailleurs : le chantier est court, propre, et l'on sait exactement ce que l'on paiera.
+    questions:
+      - id: ex-s-re-09-q1
+        prompt: "Comment la maison a-t-elle été construite ?"
+        options: ["En soixante-douze jours", "Avec l'aide des voisins", "En assemblant des éléments préparés", "Avec des meubles anciens"]
+        answer: 2
+        evidence: "fabriquée dans un atelier puis assemblée sur place"
+        explanation_vi: "Làm sẵn trong xưởng rồi lắp ráp."
+      - id: ex-s-re-09-q2
+        prompt: "Quelle idée fausse l'article corrige-t-il ?"
+        options: ["Ces maisons sont froides", "Ces maisons coûtent bien moins cher", "Ces maisons sont fragiles", "Ces maisons sont petites"]
+        answer: 1
+        evidence: "Presque le même qu'une maison classique"
+        explanation_vi: "Giá gần bằng nhà thường."
+
+  - id: ex-s-re-10
+    level: B1
+    split: exam
+    exam_form: S
+    topic: consommation
+    format: article
+    title: "Le prix juste"
+    text: |
+      Dans l'épicerie de Jeanne, à Quimper, chaque produit porte deux prix : celui que le client paie, et celui que reçoit le producteur. « Au début, certains étaient choqués par ma marge. Je leur ai montré mon loyer et mes factures », raconte-t-elle. La discussion est devenue une habitude. Résultat : les clients volent moins, négocient moins, et un fabricant de confiture a dû s'expliquer, car il payait ses fruits presque rien.
+    questions:
+      - id: ex-s-re-10-q1
+        prompt: "Qu'est-ce qui est particulier dans cette épicerie ?"
+        options: ["Tout est gratuit le soir", "Les produits viennent de Jeanne", "Les clients fixent les prix", "On sait ce que gagne le producteur"]
+        answer: 3
+        evidence: "celui que reçoit le producteur"
+        explanation_vi: "Ghi cả giá trả cho nhà sản xuất."
+      - id: ex-s-re-10-q2
+        prompt: "Comment Jeanne a-t-elle répondu aux critiques ?"
+        options: ["En montrant ses dépenses", "En retirant les étiquettes", "En changeant de local", "En baissant ses prix"]
+        answer: 0
+        evidence: "Je leur ai montré mon loyer et mes factures"
+        explanation_vi: "Cho xem chi phí của mình."
+
+  - id: ex-s-re-11
+    level: B1
+    split: exam
+    exam_form: S
+    topic: santé
+    format: article
+    title: "Le jardin de l'hôpital"
+    text: |
+      À l'hôpital de Nîmes, des patients jardinent sur ordonnance. Une heure par jour, ils plantent, arrosent et récoltent des herbes qui parfument ensuite les repas. Le docteur Vidal, d'abord sceptique, a mesuré les effets pendant un an : les malades demandent moins de médicaments contre la douleur et rentrent chez eux un jour plus tôt en moyenne. « Ce n'est pas magique », précise-t-il. « Mais quelqu'un qui s'inquiète pour ses tomates s'inquiète un peu moins pour lui-même. »
+    questions:
+      - id: ex-s-re-11-q1
+        prompt: "Que pensait d'abord le docteur Vidal ?"
+        options: ["Il était opposé aux repas", "Il était enthousiaste", "Il avait des doutes", "Il voulait un jardin plus grand"]
+        answer: 2
+        evidence: "Le docteur Vidal, d'abord sceptique"
+        explanation_vi: "Ban đầu hoài nghi."
+      - id: ex-s-re-11-q2
+        prompt: "Quel effet a-t-il observé ?"
+        options: ["Les médecins travaillent moins", "Les malades guérissent tous", "Les séjours sont plus courts", "Les patients mangent davantage"]
+        answer: 2
+        evidence: "rentrent chez eux un jour plus tôt en moyenne"
+        explanation_vi: "Về sớm hơn một ngày."
+
+  - id: ex-s-re-12
+    level: B2
+    split: exam
+    exam_form: S
+    topic: voyage
+    format: article
+    title: "Partir pour être photographié"
+    text: |
+      Une falaise norvégienne était visitée par quelques centaines de marcheurs par an. Une photo a suffi : on en compte désormais quatre-vingt mille. Sur les images, chacun paraît seul face au vide. En réalité, trois cents personnes font la queue, parfois quatre heures, pour poser trente secondes sur le rocher. Interrogés, la plupart se disent enchantés. Peu savent nommer le fjord qui s'étend sous leurs pieds. Le paysage, remarque un garde, est devenu un décor, et la randonnée une salle d'attente.
+    questions:
+      - id: ex-s-re-12-q1
+        prompt: "Que critique l'article ?"
+        options: ["Le voyage est trop cher", "Le sentier est devenu dangereux", "Les gardes sont trop peu nombreux", "On vient pour l'image plus que pour le lieu"]
+        answer: 3
+        evidence: "Le paysage, remarque un garde, est devenu un décor"
+        explanation_vi: "Phong cảnh chỉ còn là phông nền."
+
+  - id: ex-s-re-13
+    level: B2
+    split: exam
+    exam_form: S
+    topic: santé
+    format: article
+    title: "Trop de dépistages ?"
+    text: |
+      Dépister tôt sauve des vies : la formule est si ancrée qu'il paraît inconvenant de la discuter. Des médecins s'y risquent pourtant. Certains examens, appliqués à des personnes en bonne santé, détectent des anomalies qui n'auraient jamais causé le moindre trouble. Suivent des analyses, de l'angoisse, parfois une opération inutile. Il ne s'agit pas de renoncer au dépistage, insistent-ils, mais de le réserver à ceux qui ont le plus à y gagner, et de dire aux autres la vérité : un examen n'est jamais un simple geste de prudence.
+    questions:
+      - id: ex-s-re-13-q1
+        prompt: "Quel est le risque de certains dépistages ?"
+        options: ["Provoquer des soins inutiles", "Arriver trop tard", "Coûter trop cher aux patients", "Manquer des maladies graves"]
+        answer: 0
+        evidence: "parfois une opération inutile"
+        explanation_vi: "Dẫn đến điều trị không cần thiết."
+      - id: ex-s-re-13-q2
+        prompt: "Que recommandent ces médecins ?"
+        options: ["De mieux choisir qui dépister", "De dépister tout le monde", "De cacher les résultats", "D'arrêter les dépistages"]
+        answer: 0
+        evidence: "le réserver à ceux qui ont le plus à y gagner"
+        explanation_vi: "Dành cho người có lợi nhất."
+
+  - id: ex-s-re-14
+    level: B2
+    split: exam
+    exam_form: S
+    topic: études
+    format: letter
+    title: "Lettre d'une étudiante étrangère"
+    text: |
+      Madame la Présidente,
+      Votre université accueille quatre mille étudiants étrangers et s'en félicite dans ses brochures, où j'ai d'ailleurs reconnu mon visage. Permettez-moi de décrire l'envers de la photo. Mon titre de séjour a été renouvelé sept mois après ma demande ; entre-temps, j'ai perdu mon emploi et failli perdre ma chambre. Le service compétent compte deux personnes, admirables, et débordées. Je ne réclame aucun privilège. Je souhaite seulement que l'université mette autant de soin à nous garder qu'elle en a mis à nous photographier.
+      Irina Volkova
+    questions:
+      - id: ex-s-re-14-q1
+        prompt: "De quoi souffre Irina ?"
+        options: ["De son isolement", "De la lenteur administrative", "Du niveau des cours", "De l'hostilité des employés"]
+        answer: 1
+        evidence: "renouvelé sept mois après ma demande"
+        explanation_vi: "Gia hạn giấy tờ mất bảy tháng."
+      - id: ex-s-re-14-q2
+        prompt: "Que reproche-t-elle à l'université ?"
+        options: ["De refuser sa demande", "D'accueillir trop d'étrangers", "De soigner son image plus que son accueil", "D'utiliser sa photo sans la payer"]
+        answer: 2
+        evidence: "autant de soin à nous garder qu'elle en a mis à nous photographier"
+        explanation_vi: "Chỉ lo hình ảnh quảng bá."
+
+  - id: ex-s-re-15
+    level: B2
+    split: exam
+    exam_form: S
+    topic: logement
+    format: article
+    title: "La maison qui prend l'eau"
+    text: |
+      Dans ce village côtier, la mer gagne un mètre par an. L'État propose de racheter les maisons menacées, avant qu'elles ne s'effondrent, au prix du marché d'il y a dix ans. Certains acceptent et s'installent trois kilomètres plus loin. D'autres refusent, non par ignorance : « Je sais compter, dit un ancien pêcheur, il me reste huit ans et la maison en a douze. » La maire ne leur donne pas tort, mais elle doit entretenir la route, l'eau, l'électricité pour quelques volets encore ouverts. Le recul du rivage était prévu, soupire-t-elle, pas celui des voisins.
+    questions:
+      - id: ex-s-re-15-q1
+        prompt: "Pourquoi l'ancien pêcheur reste-t-il ?"
+        options: ["Il trouve le prix trop bas", "Il pense mourir avant que la maison tombe", "Il attend une nouvelle digue", "Il ne croit pas au danger"]
+        answer: 1
+        evidence: "il me reste huit ans et la maison en a douze"
+        explanation_vi: "Ông nghĩ mình mất trước căn nhà."
+      - id: ex-s-re-15-q2
+        prompt: "Quelle est la difficulté de la maire ?"
+        options: ["Construire une route", "Convaincre l'État de racheter les maisons menacées", "Trouver des pêcheurs", "Maintenir des services pour peu d'habitants"]
+        answer: 3
+        evidence: "entretenir la route, l'eau, l'électricité pour quelques volets encore ouverts"
+        explanation_vi: "Duy trì dịch vụ cho vài hộ."
+
+  - id: ex-s-re-16
+    level: C1
+    split: exam
+    exam_form: S
+    topic: voyage
+    format: article
+    title: "Le touriste, c'est l'autre"
+    text: |
+      Personne n'est touriste. On est voyageur, flâneur, à la rigueur visiteur ; le touriste, c'est celui qui se trouve devant nous et gêne la vue. Ce mépris a une histoire : dès que le chemin de fer eut mis l'Italie à la portée des employés, les aristocrates, qui en avaient fait leur salon, la déclarèrent gâtée.
+      Il y aurait donc dans notre agacement un reste de privilège contrarié. Cela n'ôte rien à la réalité des rues saturées, dont les habitants ont tout lieu de se plaindre. Mais le voyageur distingué qui déplore la foule devrait se compter dedans. Un proverbe d'automobiliste le dit avec moins de manières : vous n'êtes pas dans l'embouteillage, vous êtes l'embouteillage.
+    questions:
+      - id: ex-s-re-16-q1
+        prompt: "Quelle est l'origine du mépris envers les touristes ?"
+        options: ["La démocratisation du voyage a déplu aux privilégiés", "Les Italiens refusaient d'accueillir des voyageurs étrangers", "Les trains étaient trop lents", "Les touristes se comportaient mal"]
+        answer: 0
+        evidence: "les aristocrates, qui en avaient fait leur salon, la déclarèrent gâtée"
+        explanation_vi: "Giới quý tộc bực vì người thường cũng đi được."
+      - id: ex-s-re-16-q2
+        prompt: "Que rappelle le proverbe final ?"
+        options: ["Les habitants ont tort", "Les routes ont été mal conçues dès l'origine", "Il faut voyager en voiture", "Celui qui se plaint fait partie du problème"]
+        answer: 3
+        evidence: "vous n'êtes pas dans l'embouteillage, vous êtes l'embouteillage"
+        explanation_vi: "Người than phiền cũng là một phần vấn đề."
+
+  - id: ex-s-re-17
+    level: C1
+    split: exam
+    exam_form: S
+    topic: santé
+    format: article
+    title: "Le bien-être obligatoire"
+    text: |
+      Il ne suffit plus de n'être pas malade : il faut s'épanouir. Applications, retraites silencieuses, carnets de gratitude nous y exhortent, et l'on finirait par se sentir coupable d'une humeur maussade comme d'un impôt impayé. Le bonheur, jadis espérance, est devenu une tâche.
+      Ce commerce prospère sur une équivoque. Il tient pour un problème intérieur ce qui relève parfois du dehors : à l'infirmière épuisée, on prescrit la respiration profonde plutôt qu'une collègue. Il se peut que la méditation l'apaise. Il est certain qu'elle revient moins cher. Les stoïciens, que l'on cite à tout propos, distinguaient ce qui dépend de nous et ce qui n'en dépend pas ; ils n'ont jamais prétendu que tout fût dans la première catégorie.
+    questions:
+      - id: ex-s-re-17-q1
+        prompt: "Quelle « équivoque » l'auteur dénonce-t-il ?"
+        options: ["On oublie les philosophes", "On vend des remèdes interdits", "On confond souvent la santé et la pratique du sport", "On traite comme personnel un problème collectif"]
+        answer: 3
+        evidence: "Il tient pour un problème intérieur ce qui relève parfois du dehors"
+        explanation_vi: "Coi vấn đề bên ngoài là chuyện nội tâm."
+      - id: ex-s-re-17-q2
+        prompt: "Pourquoi cite-t-il les stoïciens ?"
+        options: ["Pour prouver que tout dépend de nous", "Pour montrer qu'on déforme leur pensée", "Pour critiquer leur pessimisme", "Pour recommander la méditation"]
+        answer: 1
+        evidence: "ils n'ont jamais prétendu que tout fût dans la première catégorie"
+        explanation_vi: "Người ta hiểu sai họ."

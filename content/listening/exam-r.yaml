@@ -1,0 +1,430 @@
+# Held-out mock exam, form R. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-r-li-01
+    level: A1
+    split: exam
+    exam_form: R
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tes parents travaillent ?"}
+      - {voice: f2, text: "Oui. Ma mère est médecin et mon père est professeur."}
+    prompt: "Quelle est la profession de la mère ?"
+    options: ["Professeure", "Médecin", "Vendeuse", "Cuisinière"]
+    answer: 1
+    evidence: "Ma mère est médecin"
+    explanation_vi: "Mẹ là bác sĩ."
+
+  - id: ex-r-li-02
+    level: A1
+    split: exam
+    exam_form: R
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Excusez-moi. Où est le métro, s'il vous plaît ?"}
+      - {voice: f1, text: "C'est là, devant l'hôtel."}
+    prompt: "Que cherche l'homme ?"
+    options: ["La poste", "L'hôtel", "La mairie", "Le métro"]
+    answer: 3
+    evidence: "Où est le métro"
+    explanation_vi: "Ông hỏi đường ra tàu điện ngầm."
+
+  - id: ex-r-li-03
+    level: A1
+    split: exam
+    exam_form: R
+    topic: travail
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour monsieur Petit, ici madame Leroy. Téléphonez au bureau, s'il vous plaît. C'est le zéro un, vingt, trente, dix, douze. Merci."}
+    prompt: "Que doit faire monsieur Petit ?"
+    options: ["Téléphoner au bureau", "Venir demain", "Payer", "Écrire une lettre"]
+    answer: 0
+    evidence: "Téléphonez au bureau, s'il vous plaît"
+    explanation_vi: "Ông Petit cần gọi lại văn phòng."
+
+  - id: ex-r-li-04
+    level: A1
+    split: exam
+    exam_form: R
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: f1, text: "En août, vous allez à la montagne ?"}
+      - {voice: m2, text: "Non, cette année, nous allons à la mer."}
+    prompt: "Où vont-ils en vacances ?"
+    options: ["Chez des amis", "À la mer", "À la montagne", "À Paris"]
+    answer: 1
+    evidence: "nous allons à la mer"
+    explanation_vi: "Họ đi biển."
+
+  - id: ex-r-li-05
+    level: A2
+    split: exam
+    exam_form: R
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: m2, text: "Je peux me garer ici ?"}
+      - {voice: f2, text: "Non, c'est jour de marché. Mais il y a un parking gratuit derrière la mairie."}
+    prompt: "Où peut-on garer la voiture ?"
+    options: ["Dans la rue", "Devant le marché", "À la gare", "Derrière la mairie"]
+    answer: 3
+    evidence: "il y a un parking gratuit derrière la mairie"
+    explanation_vi: "Bãi đỗ miễn phí ở sau tòa thị chính."
+
+  - id: ex-r-li-06
+    level: A2
+    split: exam
+    exam_form: R
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Ta grand-mère est toujours à l'hôpital ?"}
+      - {voice: m2, text: "Non, elle est rentrée. Elle est encore faible, mais elle marche un peu tous les jours maintenant."}
+    prompt: "Comment va la grand-mère ?"
+    options: ["Elle va plus mal", "Elle est guérie", "Elle est à l'hôpital", "Elle va mieux"]
+    answer: 3
+    evidence: "elle marche un peu tous les jours maintenant"
+    explanation_vi: "Bà đã đỡ, đi lại được chút ít."
+
+  - id: ex-r-li-07
+    level: A2
+    split: exam
+    exam_form: R
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m2, text: "Dimanche, randonnée à la montagne ?"}
+      - {voice: f1, text: "Oui, mais ils annoncent de la pluie. S'il pleut, on ira au musée."}
+    prompt: "Que font-ils dimanche s'il pleut ?"
+    options: ["Ils font une randonnée", "Ils vont au musée", "Ils vont au cinéma", "Ils jouent aux cartes"]
+    answer: 1
+    evidence: "S'il pleut, on ira au musée"
+    explanation_vi: "Mưa thì đi bảo tàng."
+
+  - id: ex-r-li-08
+    level: A2
+    split: exam
+    exam_form: R
+    topic: voyage
+    format: announcement
+    script:
+      - {voice: f1, text: "Mesdames et messieurs, nous arrivons à Marseille dans vingt minutes. Veuillez attacher votre ceinture et fermer votre tablette. Il fait vingt-huit degrés."}
+    prompt: "Que demande-t-on aux passagers ?"
+    options: ["D'attacher leur ceinture", "De sortir", "De montrer leur billet", "De changer de place"]
+    answer: 0
+    evidence: "attacher votre ceinture"
+    explanation_vi: "Thắt dây an toàn."
+
+  - id: ex-r-li-09
+    level: A2
+    split: exam
+    exam_form: R
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Les bouteilles en verre, c'est dans la poubelle jaune ?"}
+      - {voice: f2, text: "Non, jamais ! Pour le verre, il y a le conteneur au coin de la rue."}
+    prompt: "Où l'homme doit-il jeter le verre ?"
+    options: ["Dans le conteneur de la rue", "Dans la poubelle verte de la cour", "Dans la poubelle jaune", "Dans la cour"]
+    answer: 0
+    evidence: "le conteneur au coin de la rue"
+    explanation_vi: "Thủy tinh bỏ thùng ở góc phố."
+
+  - id: ex-r-li-10
+    level: A2
+    split: exam
+    exam_form: R
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as maigri, non ? Tu ne manges plus ?"}
+      - {voice: m2, text: "Si, mais j'ai arrêté les sandwichs. À midi, je prends des légumes."}
+    prompt: "Que mange l'homme à midi maintenant ?"
+    options: ["Rien", "Des légumes", "De la viande", "Des sandwichs"]
+    answer: 1
+    evidence: "À midi, je prends des légumes"
+    explanation_vi: "Giờ buổi trưa anh ăn rau."
+
+  - id: ex-r-li-11
+    level: A2
+    split: exam
+    exam_form: R
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f1, text: "Il n'y a pas un seul magasin dans ton village !"}
+      - {voice: m2, text: "C'est vrai. Mais le matin, je n'entends que les oiseaux. Je ne partirai jamais."}
+    prompt: "Pourquoi l'homme aime-t-il son village ?"
+    options: ["Il travaille à côté", "Ses enfants y habitent", "C'est tranquille", "Il y a beaucoup de magasins"]
+    answer: 2
+    evidence: "je n'entends que les oiseaux"
+    explanation_vi: "Anh thích sự yên tĩnh."
+
+  - id: ex-r-li-12
+    level: B1
+    split: exam
+    exam_form: R
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as bonne mine ! Tu prends quelque chose pour dormir ?"}
+      - {voice: m2, text: "Rien du tout. J'ai acheté un vieux réveil et je laisse mon téléphone dans la cuisine. Avant, je lisais les nouvelles jusqu'à une heure du matin."}
+    prompt: "Pourquoi l'homme dort-il mieux maintenant ?"
+    options: ["Il prend un médicament", "Il fait désormais du sport tous les soirs", "Il a sorti le téléphone de sa chambre", "Il a changé de lit"]
+    answer: 2
+    evidence: "J'ai acheté un vieux réveil et je laisse mon téléphone dans la cuisine"
+    explanation_vi: "Anh để điện thoại trong bếp."
+
+  - id: ex-r-li-13
+    level: B1
+    split: exam
+    exam_form: R
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Un médecin sur un écran ? Moi, je n'y crois pas."}
+      - {voice: f2, text: "Ça dépend. Pour renouveler une ordonnance, c'est parfait. Mais quand j'ai eu mal au ventre, j'ai préféré qu'on m'examine vraiment."}
+    prompt: "Quel est l'avis de la femme sur la visite médicale en ligne ?"
+    options: ["C'est trop compliqué", "C'est mieux qu'un vrai rendez-vous", "C'est dangereux", "C'est utile pour les petits problèmes"]
+    answer: 3
+    evidence: "Pour renouveler une ordonnance, c'est parfait"
+    explanation_vi: "Ổn cho việc nhỏ như gia hạn đơn."
+
+  - id: ex-r-li-14
+    level: B1
+    split: exam
+    exam_form: R
+    topic: loisirs
+    format: news
+    script:
+      - {voice: f2, text: "Le Majestic ne fermera pas ! Le propriétaire partait à la retraite et personne ne voulait reprendre ce petit cinéma. En trois mois, plus de six cents habitants ont acheté une part à cinquante euros chacun. Ils choisiront ensemble les films de la saison."}
+    prompt: "Pourquoi le petit cinéma a-t-il été sauvé ?"
+    options: ["Un acteur a donné de l'argent", "Les prix ont augmenté", "Les habitants ont acheté des parts", "La mairie l'a racheté"]
+    answer: 2
+    evidence: "plus de six cents habitants ont acheté une part à cinquante euros"
+    explanation_vi: "Hơn 600 người dân góp vốn."
+
+  - id: ex-r-li-15
+    level: B1
+    split: exam
+    exam_form: R
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu as essayé le nouveau parc ? Les jeux sont superbes !"}
+      - {voice: m2, text: "Pour les enfants, oui. Mais à trois heures de l'après-midi, en juillet... pas un arbre pour s'asseoir dessous ! On est rentrés au bout de dix minutes."}
+    prompt: "Que pense l'homme du nouveau parc ?"
+    options: ["Il est trop petit", "Il est trop bruyant", "Il manque d'ombre", "Il est dangereux"]
+    answer: 2
+    evidence: "pas un arbre pour s'asseoir dessous"
+    explanation_vi: "Công viên không có cây che nắng."
+
+  - id: ex-r-li-16
+    level: B1
+    split: exam
+    exam_form: R
+    topic: médias
+    format: interview
+    script:
+      - {voice: m1, text: "On parle beaucoup des images fabriquées par ordinateur. C'est votre principal problème ?"}
+      - {voice: f1, text: "Pas encore. Le plus souvent, l'image est vraie, mais elle a été prise ailleurs ou il y a longtemps. Une vraie photo peut mentir si elle date d'il y a dix ans. Alors je cherche toujours la première publication."}
+    prompt: "Pourquoi la journaliste vérifie-t-elle les photos ?"
+    options: ["Elles peuvent être anciennes", "Elles sont souvent floues", "Elles coûtent cher", "Elles sont trop nombreuses"]
+    answer: 0
+    evidence: "Une vraie photo peut mentir si elle date d'il y a dix ans"
+    explanation_vi: "Ảnh thật nhưng cũ cũng đánh lừa."
+
+  - id: ex-r-li-17
+    level: B1
+    split: exam
+    exam_form: R
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f1, text: "À la suite d'un malaise d'un voyageur, le trafic est arrêté entre Bellecour et Gerland pour une durée d'environ quarante-cinq minutes. Nous vous invitons à sortir de la station et à prendre le bus de remplacement, place Bellecour. Votre ticket est valable."}
+    prompt: "Que demande-t-on aux voyageurs du métro ?"
+    options: ["De garder leur billet", "De sortir et de prendre le bus", "D'attendre sur le quai sans bouger", "De changer de voiture"]
+    answer: 1
+    evidence: "sortir de la station et à prendre le bus de remplacement"
+    explanation_vi: "Ra khỏi ga và đi xe buýt thay thế."
+
+  - id: ex-r-li-18
+    level: B1
+    split: exam
+    exam_form: R
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f1, text: "Vous avez arrêté le poison contre les rats. C'est courageux !"}
+      - {voice: m1, text: "Ça ne marchait pas, et les oiseaux en mouraient. Il faut comprendre une chose : un rat vient parce que nous le nourrissons. Nous avons installé des poubelles fermées et expliqué aux habitants qu'un couvercle ouvert, c'est une invitation au restaurant."}
+    prompt: "Comment la ville lutte-t-elle contre les rats ?"
+    options: ["En demandant aux habitants de fermer leurs poubelles", "En utilisant des chats", "En fermant les parcs", "En augmentant la quantité de poison dans les égouts"]
+    answer: 0
+    evidence: "un rat vient parce que nous le nourrissons"
+    explanation_vi: "Đóng kín thùng rác để chuột không có gì ăn."
+
+  - id: ex-r-li-19
+    level: B1
+    split: exam
+    exam_form: R
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "Dix kilos de livres dans ta valise ! Avec une liseuse, tu aurais tout dans la poche."}
+      - {voice: m1, text: "J'en ai une, elle est très pratique. Mais sur un écran, j'oublie tout. Avec le papier, je me souviens même si la phrase était en haut ou en bas de la page."}
+    prompt: "Pourquoi l'homme préfère-t-il le livre en papier ?"
+    options: ["Il coûte moins cher", "Il n'a pas de tablette", "Il aime les belles couvertures", "Il retient mieux ce qu'il lit"]
+    answer: 3
+    evidence: "sur un écran, j'oublie tout"
+    explanation_vi: "Đọc trên màn hình anh quên hết."
+
+  - id: ex-r-li-20
+    level: B2
+    split: exam
+    exam_form: R
+    topic: santé
+    format: news
+    script:
+      - {voice: f1, text: "Trois ans d'annonces, aucun candidat. Plutôt que d'attendre encore un médecin, la commune de Vernas, associée à sept villages voisins, a acheté un cabinet roulant. Chaque jour, un praticien différent, le plus souvent jeune retraité, assure les consultations. Certains habitants n'avaient pas été examinés depuis quatre ans."}
+    prompt: "Quel problème ce village a-t-il résolu de façon originale ?"
+    options: ["La fermeture de l'école", "L'absence de médecin", "L'isolement des jeunes", "Le manque d'eau"]
+    answer: 1
+    evidence: "a acheté un cabinet roulant"
+    explanation_vi: "Làng mua phòng khám di động vì không có bác sĩ."
+
+  - id: ex-r-li-21
+    level: B2
+    split: exam
+    exam_form: R
+    topic: environnement
+    format: interview
+    script:
+      - {voice: f2, text: "Vos voisins vous ont pris pour un fou : des noyers au milieu du blé !"}
+      - {voice: m1, text: "Mon père aussi, et il me l'a dit. Pour les machines, c'est vrai, c'est moins commode. Mais l'été dernier, quand tout grillait autour, mon blé a tenu. Sous les noyers, il fait quatre degrés de moins. Les noix, je les donne aux enfants du village."}
+    prompt: "Pourquoi l'agriculteur a-t-il planté des arbres dans ses champs ?"
+    options: ["Pour protéger ses cultures de la chaleur", "Pour marquer clairement la limite de son terrain", "Pour obtenir une aide", "Pour vendre du bois"]
+    answer: 0
+    evidence: "Sous les noyers, il fait quatre degrés de moins"
+    explanation_vi: "Dưới tán cây mát hơn 4 độ."
+
+  - id: ex-r-li-22
+    level: B2
+    split: exam
+    exam_form: R
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f2, text: "Il a passé trois heures dessus hier. Il faut la lui confisquer."}
+      - {voice: m1, text: "Il m'a répondu : « Et vous ? » Je n'ai pas su quoi dire, j'avais mon téléphone à la main. Et si on commençait par poser les nôtres ? Dans le tiroir, tous les trois, à dix-neuf heures."}
+      - {voice: f2, text: "Ça va être dur pour toi !"}
+    prompt: "Que décident les parents à propos de la tablette ?"
+    options: ["De montrer l'exemple eux-mêmes", "De la confisquer le week-end", "D'en acheter une seconde", "De la vendre"]
+    answer: 0
+    evidence: "Et si on commençait par poser les nôtres ?"
+    explanation_vi: "Cha mẹ phải đặt điện thoại xuống trước."
+
+  - id: ex-r-li-23
+    level: B2
+    split: exam
+    exam_form: R
+    topic: alimentation
+    format: news
+    script:
+      - {voice: f1, text: "On annonçait la fin du repas traditionnel, remplacé par le grignotage. Les chiffres racontent autre chose. À treize heures, un Français sur deux est en train de manger, une synchronisation unique en Europe. Si la durée du déjeuner diminue et que le plat unique gagne du terrain, l'horaire, lui, résiste à tout."}
+    prompt: "Que révèle l'enquête sur les repas des Français ?"
+    options: ["Ils mangent devant la télévision", "Ils mangent toujours à heures fixes", "Ils ne cuisinent plus", "Ils déjeunent plus tôt"]
+    answer: 1
+    evidence: "À treize heures, un Français sur deux est en train de manger"
+    explanation_vi: "Người Pháp vẫn ăn đúng giờ giống nhau."
+
+  - id: ex-r-li-24
+    level: B2
+    split: exam
+    exam_form: R
+    topic: culture
+    format: interview
+    script:
+      - {voice: f2, text: "Le livre le plus vendu de l'année n'est pas dans votre vitrine. C'est un oubli ?"}
+      - {voice: m1, text: "Je le commande à qui me le demande, en deux jours, et sans faire la grimace ! Mais je ne sais pas défendre un livre que je n'ai pas aimé. Les gens ne viennent pas ici pour trouver ce qu'ils cherchent, internet fait ça très bien. Ils viennent pour le reste."}
+    prompt: "Pourquoi le libraire ne vend-il pas certains succès ?"
+    options: ["Ses clients réguliers les détestent", "Les éditeurs refusent", "Il ne conseille que ce qu'il aime", "Ils sont trop chers"]
+    answer: 2
+    evidence: "je ne sais pas défendre un livre que je n'ai pas aimé"
+    explanation_vi: "Ông chỉ bán sách mình thích."
+
+  - id: ex-r-li-25
+    level: B2
+    split: exam
+    exam_form: R
+    topic: médias
+    format: voicemail
+    script:
+      - {voice: f2, text: "Bonjour monsieur Sarr, Élise Vanier, du Journal du Littoral. Votre témoignage sur l'usine est précieux, et je vous remercie de votre confiance. Avant la publication, prévue dimanche, j'ai besoin d'une réponse : acceptez-vous que votre nom apparaisse, ou préférez-vous rester anonyme ? Dans les deux cas, je vous relirai vos phrases au téléphone."}
+    prompt: "Que demande la journaliste à monsieur Sarr ?"
+    options: ["Une nouvelle photo", "L'autorisation de citer son nom", "Le prix de vente de son invention", "Une interview en direct"]
+    answer: 1
+    evidence: "acceptez-vous que votre nom apparaisse"
+    explanation_vi: "Cô xin phép nêu tên ông."
+
+  - id: ex-r-li-26
+    level: C1
+    split: exam
+    exam_form: R
+    topic: médias
+    format: interview
+    script:
+      - {voice: f1, text: "On vous présente volontiers comme une lanceuse d'alerte."}
+      - {voice: f2, text: "Et je corrige chaque fois, au risque de passer pour une fausse modeste. J'ai vérifié, recoupé, publié : c'est la description de mon poste. Ceux qui m'ont remis les documents ont perdu leur emploi, moi, j'ai reçu un prix. Si l'on veut employer de grands mots, qu'on les garde pour eux, et qu'on leur trouve un avocat."}
+    prompt: "Pourquoi la journaliste refuse-t-elle le titre de « lanceuse d'alerte » ?"
+    options: ["Elle n'a rien découvert", "Elle craint des poursuites", "Elle trouve l'expression vieillie et trop longue", "Elle estime avoir seulement fait son métier"]
+    answer: 3
+    evidence: "Ceux qui m'ont remis les documents ont perdu leur emploi, moi, j'ai reçu un prix"
+    explanation_vi: "Người đưa tài liệu mất việc mới đáng gọi vậy."
+
+  - id: ex-r-li-27
+    level: C1
+    split: exam
+    exam_form: R
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m2, text: "Ils t'ont répondu noir sur blanc : tes données ne sont pas vendues."}
+      - {voice: f2, text: "Lis la ligne suivante. Elles sont « partagées avec des partenaires de confiance ». Or « des partenaires de confiance », cela peut être n'importe qui, mon assureur compris. On ne m'a pas menti, on m'a servi une phrase où chaque mot a été pesé par un avocat."}
+    prompt: "Pourquoi la femme n'est-elle pas rassurée par la réponse de l'entreprise ?"
+    options: ["La lettre comporte des erreurs", "L'entreprise a reconnu sa faute", "La formule est volontairement vague", "La réponse est arrivée trop tard"]
+    answer: 2
+    evidence: "« des partenaires de confiance », cela peut être n'importe qui"
+    explanation_vi: "Cụm từ mơ hồ có thể chỉ bất kỳ ai."
+
+  - id: ex-r-li-28
+    level: C1
+    split: exam
+    exam_form: R
+    topic: ville
+    format: news
+    script:
+      - {voice: f1, text: "Façades ravalées, ateliers d'artistes, cafés à l'ardoise soignée : le quartier des Tanneurs a fière allure. Où sont passés ceux qui l'habitaient ? Personne ne les a chassés, le boulanger a simplement cessé de vendre une baguette à leur portée, le loyer a suivi, puis l'école a changé de ton. En douze ans, quatre familles sur dix sont parties, sans bruit. La fresque qui leur rend hommage, sur la place, est très photographiée."}
+    prompt: "Qu'est-ce que la « gentrification » provoque, selon le reportage ?"
+    options: ["La fermeture progressive des restaurants", "Une baisse des prix", "Une montée de la violence", "Le départ discret des anciens habitants"]
+    answer: 3
+    evidence: "Personne ne les a chassés, le boulanger a simplement cessé de vendre une baguette à leur portée"
+    explanation_vi: "Không ai đuổi, nhưng giá cả khiến họ phải đi."
+
+  - id: ex-r-li-29
+    level: C1
+    split: exam
+    exam_form: R
+    topic: loisirs
+    format: interview
+    script:
+      - {voice: f1, text: "N'importe quel téléphone vous battrait. Cela ne vous ôte pas l'envie de jouer ?"}
+      - {voice: m2, text: "J'ai boudé six mois, je l'avoue. Puis j'ai remarqué que les salles ne désemplissaient pas, au contraire. Une voiture va plus vite qu'un coureur, et l'on court toujours. Depuis les machines, on ne regarde plus qui joue le mieux, on regarde deux personnes qui ont peur. C'est infiniment plus intéressant."}
+    prompt: "Pourquoi le champion d'échecs se réjouit-il d'avoir été dépassé par les machines ?"
+    options: ["Il peut enfin prendre sa retraite", "Le jeu a retrouvé sa part d'humanité", "Les tournois rapportent davantage", "Les parties sont plus courtes"]
+    answer: 1
+    evidence: "on ne regarde plus qui joue le mieux, on regarde deux personnes qui ont peur"
+    explanation_vi: "Người xem giờ quan tâm đến con người, không phải sự hoàn hảo."

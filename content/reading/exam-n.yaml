@@ -1,0 +1,383 @@
+# Held-out mock exam, form N. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-n-re-01
+    level: A1
+    split: exam
+    exam_form: N
+    topic: voyage
+    format: letter
+    title: "Carte postale"
+    text: |
+      Chère Mamie,
+      Je suis à la mer avec papa. L'eau est froide, mais il fait soleil.
+      Zoé
+    questions:
+      - id: ex-n-re-01-q1
+        prompt: "Quel temps fait-il ?"
+        options: ["Il y a du vent", "Il pleut", "Il fait beau", "Il neige"]
+        answer: 2
+        evidence: "il fait soleil"
+        explanation_vi: "Trời nắng."
+
+  - id: ex-n-re-02
+    level: A1
+    split: exam
+    exam_form: N
+    topic: santé
+    format: email
+    title: "Rendez-vous"
+    text: |
+      Bonjour Madame Costa,
+      Votre rendez-vous chez le dentiste est vendredi à 10 h 30.
+      Le secrétariat
+    questions:
+      - id: ex-n-re-02-q1
+        prompt: "Chez qui va Madame Costa ?"
+        options: ["Chez le coiffeur", "Chez le dentiste", "Chez le professeur", "Chez le boulanger"]
+        answer: 1
+        evidence: "chez le dentiste"
+        explanation_vi: "Bà Costa hẹn nha sĩ."
+
+  - id: ex-n-re-03
+    level: A1
+    split: exam
+    exam_form: N
+    topic: logement
+    format: notice
+    title: "Travaux"
+    text: |
+      Pas d'eau mercredi de 9 h à 12 h.
+      Merci de votre patience.
+    questions:
+      - id: ex-n-re-03-q1
+        prompt: "Quand l'eau revient-elle ?"
+        options: ["À midi", "Le soir", "À 9 heures", "Jeudi"]
+        answer: 0
+        evidence: "de 9 h à 12 h"
+        explanation_vi: "Mất nước đến 12 giờ trưa."
+
+  - id: ex-n-re-04
+    level: A1
+    split: exam
+    exam_form: N
+    topic: consommation
+    format: email
+    title: "Votre commande"
+    text: |
+      Bonjour,
+      Votre lampe arrive mercredi. Vous n'êtes pas là ? Nous la laissons chez le voisin.
+      Lumière et Cie
+    questions:
+      - id: ex-n-re-04-q1
+        prompt: "Qu'est-ce qui arrive mercredi ?"
+        options: ["Un voisin", "Un lit", "Une lampe", "Une lettre"]
+        answer: 2
+        evidence: "Votre lampe arrive mercredi"
+        explanation_vi: "Đèn sẽ giao thứ Tư."
+
+  - id: ex-n-re-05
+    level: A2
+    split: exam
+    exam_form: N
+    topic: ville
+    format: notice
+    title: "Jardin partagé"
+    text: |
+      Le jardin de la rue Pasteur cherche de nouveaux jardiniers ! Chaque famille reçoit un petit terrain et l'eau est gratuite. En échange, il faut aider deux heures par mois à nettoyer les chemins. Il reste cinq places. Inscription à la mairie, avec une photo.
+    questions:
+      - id: ex-n-re-05-q1
+        prompt: "Que doivent faire les familles ?"
+        options: ["Apporter de la terre", "Payer l'eau", "Vendre leurs légumes", "Aider à l'entretien"]
+        answer: 3
+        evidence: "aider deux heures par mois à nettoyer les chemins"
+        explanation_vi: "Giúp dọn 2 giờ mỗi tháng."
+      - id: ex-n-re-05-q2
+        prompt: "Où s'inscrit-on ?"
+        options: ["Au jardin", "À la mairie", "À l'école", "Sur internet"]
+        answer: 1
+        evidence: "Inscription à la mairie"
+        explanation_vi: "Đăng ký ở tòa thị chính."
+
+  - id: ex-n-re-06
+    level: A2
+    split: exam
+    exam_form: N
+    topic: ville
+    format: email
+    title: "Le nouveau quartier"
+    text: |
+      Salut Élodie,
+      Ça y est, nous avons déménagé ! L'appartement est plus petit que l'ancien, mais il y a une école en bas et un parc en face. Le seul point noir, c'est le tram : il passe sous nos fenêtres dès cinq heures du matin. Les enfants dorment, moi non ! Viens vite.
+      Gaëlle
+    questions:
+      - id: ex-n-re-06-q1
+        prompt: "Quel est l'inconvénient du nouvel appartement ?"
+        options: ["Le prix", "Les voisins", "Le bruit du tram", "L'absence d'école"]
+        answer: 2
+        evidence: "il passe sous nos fenêtres dès cinq heures du matin"
+        explanation_vi: "Tiếng xe điện từ 5 giờ sáng."
+      - id: ex-n-re-06-q2
+        prompt: "Comment est l'appartement ?"
+        options: ["Plus grand que le précédent", "Sans fenêtre", "Moins grand que le précédent", "Loin du parc"]
+        answer: 2
+        evidence: "plus petit que l'ancien"
+        explanation_vi: "Nhỏ hơn căn cũ."
+
+  - id: ex-n-re-07
+    level: A2
+    split: exam
+    exam_form: N
+    topic: travail
+    format: article
+    title: "Un métier : facteur"
+    text: |
+      Chaque matin, Jérôme distribue le courrier dans huit villages. « Il y a moins de lettres qu'avant, mais beaucoup plus de colis », explique-t-il. Il apporte aussi du pain à deux vieilles dames et prend de leurs nouvelles. « Ce n'est pas mon travail, mais je suis parfois la seule personne qu'elles voient. »
+    questions:
+      - id: ex-n-re-07-q1
+        prompt: "Qu'est-ce qui a augmenté ?"
+        options: ["Le prix du pain", "Le nombre de lettres", "Le nombre de villages", "Le nombre de colis"]
+        answer: 3
+        evidence: "beaucoup plus de colis"
+        explanation_vi: "Nhiều bưu kiện hơn."
+      - id: ex-n-re-07-q2
+        prompt: "Pourquoi Jérôme s'arrête-t-il chez les deux dames ?"
+        options: ["Parce qu'il est payé pour cela", "Parce qu'elles sont de sa famille", "Parce qu'elles vendent du pain", "Parce qu'elles sont seules"]
+        answer: 3
+        evidence: "je suis parfois la seule personne qu'elles voient"
+        explanation_vi: "Họ sống cô đơn."
+
+  - id: ex-n-re-08
+    level: B1
+    split: exam
+    exam_form: N
+    topic: relations
+    format: email
+    title: "À propos de Noël"
+    text: |
+      Chers tous,
+      Je vous propose quelque chose de nouveau cette année. Nous sommes quatorze, et chacun court les magasins pour offrir treize cadeaux, dont la moitié finit dans un placard. Et si nous tirions au sort ? Chacun n'offrirait qu'un seul cadeau, mais un vrai. Pour les enfants, rien ne change, rassurez-vous. Dites-moi ce que vous en pensez avant le 1er décembre. Papa a déjà dit oui, à condition de ne pas tomber sur tante Jeanne.
+      Camille
+    questions:
+      - id: ex-n-re-08-q1
+        prompt: "Que propose Camille ?"
+        options: ["De supprimer les cadeaux des enfants", "De faire un seul cadeau chacun", "D'inviter moins de monde", "De ne plus fêter Noël"]
+        answer: 1
+        evidence: "Chacun n'offrirait qu'un seul cadeau"
+        explanation_vi: "Mỗi người chỉ tặng một món."
+      - id: ex-n-re-08-q2
+        prompt: "Pourquoi veut-elle changer ?"
+        options: ["Beaucoup de cadeaux sont inutiles", "La famille est trop petite", "Son père le demande", "Les magasins sont fermés"]
+        answer: 0
+        evidence: "la moitié finit dans un placard"
+        explanation_vi: "Một nửa quà bị cất xó."
+
+  - id: ex-n-re-09
+    level: B1
+    split: exam
+    exam_form: N
+    topic: loisirs
+    format: article
+    title: "Le musée qui prête ses tableaux"
+    text: |
+      Accrocher un vrai tableau au-dessus de son canapé, et changer tous les trois mois : c'est ce que propose l'artothèque de Caen. Comme dans une bibliothèque, on s'inscrit, on choisit, on emporte. L'assurance est comprise. « Les gens prennent d'abord quelque chose de joli, puis ils deviennent audacieux », remarque la responsable. Une habitante a gardé trois mois une œuvre qu'elle détestait, « pour comprendre pourquoi ». Elle a fini par demander à l'acheter.
+    questions:
+      - id: ex-n-re-09-q1
+        prompt: "Comment évoluent les goûts des emprunteurs ?"
+        options: ["Ils choisissent des œuvres plus osées", "Ils reprennent toujours la même", "Ils préfèrent les œuvres chères", "Ils se lassent de l'art"]
+        answer: 0
+        evidence: "puis ils deviennent audacieux"
+        explanation_vi: "Dần táo bạo hơn."
+      - id: ex-n-re-09-q2
+        prompt: "Qu'est-il arrivé à une habitante ?"
+        options: ["Elle a abîmé un tableau", "Elle a refusé de rendre une œuvre", "Elle a changé d'avis sur une œuvre", "Elle a vendu un tableau"]
+        answer: 2
+        evidence: "Elle a fini par demander à l'acheter"
+        explanation_vi: "Cuối cùng muốn mua."
+
+  - id: ex-n-re-10
+    level: B1
+    split: exam
+    exam_form: N
+    topic: études
+    format: article
+    title: "Réviser en marchant"
+    text: |
+      Et si l'on apprenait mieux debout ? Dans une école de Lausanne, les élèves récitent leurs leçons en marchant dans la cour. Les résultats en vocabulaire ont progressé de vingt pour cent, affirme l'équipe, qui reste prudente : l'effet est nul pour les mathématiques. « Marcher aide à mémoriser, pas à raisonner », résume une enseignante. Les parents, eux, apprécient surtout une chose : les enfants rentrent plus calmes.
+    questions:
+      - id: ex-n-re-10-q1
+        prompt: "Pour quelle activité la marche est-elle utile ?"
+        options: ["Dessiner", "Retenir des mots", "Écrire des textes", "Résoudre des problèmes"]
+        answer: 1
+        evidence: "Marcher aide à mémoriser, pas à raisonner"
+        explanation_vi: "Giúp ghi nhớ, không giúp suy luận."
+      - id: ex-n-re-10-q2
+        prompt: "Qu'apprécient les parents ?"
+        options: ["Le calme de leurs enfants", "L'absence de devoirs", "Les notes en mathématiques", "La taille de la cour"]
+        answer: 0
+        evidence: "les enfants rentrent plus calmes"
+        explanation_vi: "Con về nhà bình tĩnh hơn."
+
+  - id: ex-n-re-11
+    level: B1
+    split: exam
+    exam_form: N
+    topic: technologie
+    format: email
+    title: "Panne du site"
+    text: |
+      Chers clients,
+      Depuis hier soir, notre site affiche des horaires incorrects. Nous avons d'abord cru à une attaque ; il s'agissait, plus simplement, du passage à l'heure d'hiver, que notre logiciel avait oublié. Les rendez-vous pris avant mardi sont tous valables. Si vous avez réservé depuis, vérifiez votre confirmation : il se peut que vous soyez attendu une heure plus tôt que prévu. En cas de doute, un simple appel suffit.
+      Le salon Mèche
+    questions:
+      - id: ex-n-re-11-q1
+        prompt: "Quelle est la cause du problème ?"
+        options: ["Un employé distrait", "Une panne d'électricité", "Le changement d'heure", "Une attaque informatique"]
+        answer: 2
+        evidence: "passage à l'heure d'hiver"
+        explanation_vi: "Đổi giờ mùa đông."
+      - id: ex-n-re-11-q2
+        prompt: "Qui doit vérifier son rendez-vous ?"
+        options: ["Ceux qui ont réservé avant mardi", "Ceux qui n'ont pas de téléphone", "Tous les clients", "Ceux qui ont réservé depuis mardi"]
+        answer: 3
+        evidence: "Si vous avez réservé depuis, vérifiez votre confirmation"
+        explanation_vi: "Người đặt từ thứ Ba trở đi."
+
+  - id: ex-n-re-12
+    level: B2
+    split: exam
+    exam_form: N
+    topic: relations
+    format: letter
+    title: "Réponse à « Mon fils ne me raconte rien »"
+    text: |
+      Chère lectrice,
+      Vous demandez à votre fils « Comment s'est passée ta journée ? », et il répond « Bien ». Je vous rassure : il ne cache sans doute rien. À quinze ans, cette question ressemble à un contrôle d'identité. Essayez plutôt de lui raconter la vôtre, y compris ce qui a raté. Ou conduisez-le quelque part : côte à côte, sans se regarder, on parle mieux que face à face. Et s'il se tait encore, restez là. Il saura que la porte est ouverte, et c'est à cela qu'il pensera le jour où il en aura besoin.
+    questions:
+      - id: ex-n-re-12-q1
+        prompt: "Que conseille l'auteur à la mère ?"
+        options: ["De surveiller son fils", "De se confier elle-même", "De poser davantage de questions", "De consulter un spécialiste"]
+        answer: 1
+        evidence: "Essayez plutôt de lui raconter la vôtre"
+        explanation_vi: "Hãy kể chuyện của chính mình."
+
+  - id: ex-n-re-13
+    level: B2
+    split: exam
+    exam_form: N
+    topic: voyage
+    format: letter
+    title: "Réponse d'un habitant aux touristes"
+    text: |
+      Chers visiteurs,
+      On nous dit que nous ne vous aimons pas. C'est inexact : nous aimons beaucoup les voyageurs, nous en sommes souvent nous-mêmes. Ce que nous aimons moins, c'est que notre boulangerie soit devenue une boutique d'aimants, que l'école ait fermé une classe et que mon immeuble compte trois habitants et onze serrures à code. Vous n'y êtes pour rien, pris un par un. Mais si vous choisissiez un hôtel plutôt qu'un appartement, et le mois de mars plutôt que le mois d'août, vous nous trouveriez, je crois, de bien meilleure humeur.
+      Un habitant de la vieille ville
+    questions:
+      - id: ex-n-re-13-q1
+        prompt: "De quoi se plaint l'auteur ?"
+        options: ["Les touristes sont impolis", "La boulangerie est trop chère", "Les hôtels sont trop nombreux", "Son quartier perd ses habitants"]
+        answer: 3
+        evidence: "mon immeuble compte trois habitants et onze serrures à code"
+        explanation_vi: "Nhà biến thành chỗ thuê du lịch."
+      - id: ex-n-re-13-q2
+        prompt: "Que demande-t-il aux touristes ?"
+        options: ["De modifier leurs habitudes de séjour", "De voyager seuls", "D'apprendre sa langue", "De ne plus venir"]
+        answer: 0
+        evidence: "si vous choisissiez un hôtel plutôt qu'un appartement"
+        explanation_vi: "Chọn khách sạn, đi trái mùa."
+
+  - id: ex-n-re-14
+    level: B2
+    split: exam
+    exam_form: N
+    topic: santé
+    format: article
+    title: "Médecin, mais pas n'importe où"
+    text: |
+      Un tiers du territoire manque de médecins. Faut-il obliger les jeunes diplômés à s'y installer ? L'opinion y est favorable, la profession farouchement opposée. Les exemples étrangers ne donnent raison à personne : la contrainte remplit les postes, mais ils se vident dès que l'obligation prend fin. Ce qui fonctionne mieux est moins spectaculaire : recruter des étudiants issus de ces régions, les y former, et offrir un emploi au conjoint. Cela prend dix ans. Aucun gouvernement, remarque un doyen, n'aime les solutions que son successeur inaugurera.
+    questions:
+      - id: ex-n-re-14-q1
+        prompt: "Que montrent les expériences étrangères ?"
+        options: ["L'obligation est la meilleure solution", "Les aides financières suffisent", "Les médecins préfèrent la campagne", "L'obligation n'a qu'un effet temporaire"]
+        answer: 3
+        evidence: "ils se vident dès que l'obligation prend fin"
+        explanation_vi: "Hết bắt buộc là họ bỏ đi."
+      - id: ex-n-re-14-q2
+        prompt: "Pourquoi la solution efficace est-elle négligée ?"
+        options: ["Elle coûte trop cher", "Elle est inconnue", "Ses résultats sont trop lointains pour les politiques", "Les étudiants la refusent"]
+        answer: 2
+        evidence: "Aucun gouvernement, remarque un doyen, n'aime les solutions que son successeur inaugurera"
+        explanation_vi: "Kết quả đến quá muộn cho chính phủ đương nhiệm."
+
+  - id: ex-n-re-15
+    level: B2
+    split: exam
+    exam_form: N
+    topic: études
+    format: article
+    title: "Le cartable numérique fait demi-tour"
+    text: |
+      La Suède fut l'un des premiers pays à remplacer les manuels par des tablettes. Elle vient de faire machine arrière et finance de nouveau des livres imprimés. Les résultats en lecture avaient baissé, et les spécialistes soupçonnent l'écran de favoriser un survol du texte. Les partisans du numérique protestent : on accuse l'outil quand il faudrait interroger son usage. Ils n'ont pas tort. La tablette servait souvent de manuel en moins commode. Entre le tout-écran et le tout-papier, le pays cherche désormais l'âge, la matière et le moment où chacun a sa place.
+    questions:
+      - id: ex-n-re-15-q1
+        prompt: "Pourquoi la Suède a-t-elle changé de politique ?"
+        options: ["Les livres avaient disparu", "Les tablettes étaient trop chères", "Les élèves lisaient moins bien", "Les parents ont manifesté"]
+        answer: 2
+        evidence: "Les résultats en lecture avaient baissé"
+        explanation_vi: "Kết quả đọc giảm."
+      - id: ex-n-re-15-q2
+        prompt: "Quelle position l'auteur semble-t-il adopter ?"
+        options: ["Il faut combiner les deux supports", "Il faut attendre de nouvelles études", "Il faut interdire les tablettes", "Il faut abandonner le papier"]
+        answer: 0
+        evidence: "l'âge, la matière et le moment où chacun a sa place"
+        explanation_vi: "Kết hợp cả hai đúng lúc đúng chỗ."
+
+  - id: ex-n-re-16
+    level: C1
+    split: exam
+    exam_form: N
+    topic: relations
+    format: article
+    title: "La politesse, cette fausse monnaie"
+    text: |
+      On accuse volontiers la politesse d'hypocrisie. Dire « je suis ravi de vous voir » à un importun, n'est-ce pas mentir ? Les partisans de la franchise le croient, et nous gratifient en conséquence de vérités que nul ne leur avait demandées.
+      Le philosophe allemand Kant comparait la politesse à une petite monnaie : elle ne vaut pas grand-chose, mais bien fou qui la prendrait pour de l'or. Tout le monde en connaît le cours, et personne, par conséquent, n'est trompé. À force de l'échanger, ajoutait-il, on finit d'ailleurs par acquérir un peu de la bienveillance que l'on mimait. L'homme franc, lui, paie toujours en or, du moins le pense-t-il. On remarque seulement que c'est rarement de sa poche.
+    questions:
+      - id: ex-n-re-16-q1
+        prompt: "Comment l'auteur présente-t-il les partisans de la franchise ?"
+        options: ["Avec ironie", "Avec tendresse", "Avec admiration", "Avec indifférence"]
+        answer: 0
+        evidence: "nous gratifient en conséquence de vérités que nul ne leur avait demandées"
+        explanation_vi: "Mỉa mai người \"thẳng tính\"."
+      - id: ex-n-re-16-q2
+        prompt: "Pourquoi la politesse n'est-elle pas un mensonge ?"
+        options: ["Elle est toujours sincère", "Chacun sait ce qu'elle vaut", "Elle ne sert à rien", "Elle est enseignée aux enfants"]
+        answer: 1
+        evidence: "Tout le monde en connaît le cours, et personne, par conséquent, n'est trompé"
+        explanation_vi: "Ai cũng biết giá trị thật của nó."
+
+  - id: ex-n-re-17
+    level: C1
+    split: exam
+    exam_form: N
+    topic: voyage
+    format: letter
+    title: "Lettre à un ami qui part s'installer au loin"
+    text: |
+      Cher Antoine,
+      Tu m'écris que tu pars « pour tout recommencer ». Permets à un vieux récidiviste de te mettre en garde : j'ai recommencé quatre fois, et chaque fois, en ouvrant ma valise, je me suis trouvé dedans. Le décalage horaire n'a jamais réglé une brouille, et la mer, au bout de trois semaines, devient ce qu'elle est pour les gens du lieu, c'est-à-dire ce qu'il y a après le parking.
+      Ne va pas croire que je te décourage. J'ai aimé chacun de ces départs, et celui que je suis là-bas marche plus lentement, ce qui est un progrès. Pars donc, mais pour aller quelque part. Partir pour quitter, c'est voyager à reculons : on voit admirablement ce que l'on fuit, et l'on tombe dans l'escalier.
+      Ton Simon
+    questions:
+      - id: ex-n-re-17-q1
+        prompt: "Que veut dire Simon par « je me suis trouvé dedans » ?"
+        options: ["Il avait perdu ses affaires", "Sa valise était trop petite", "Il regrettait d'être parti seul", "On emporte ses problèmes avec soi"]
+        answer: 3
+        evidence: "en ouvrant ma valise, je me suis trouvé dedans"
+        explanation_vi: "Đi đâu cũng mang theo chính mình."
+      - id: ex-n-re-17-q2
+        prompt: "Quel conseil donne-t-il à Antoine ?"
+        options: ["De revenir au bout de trois semaines", "De partir avec un but", "De renoncer à son projet", "D'oublier ses amis"]
+        answer: 1
+        evidence: "Pars donc, mais pour aller quelque part"
+        explanation_vi: "Hãy đi vì một đích đến."

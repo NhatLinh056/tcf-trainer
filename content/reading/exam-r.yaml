@@ -1,0 +1,379 @@
+# Held-out mock exam, form R. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-r-re-01
+    level: A1
+    split: exam
+    exam_form: R
+    topic: logement
+    format: ad
+    title: "Chambre à louer"
+    text: |
+      Chambre dans une maison calme, près de l'université. Cuisine commune.
+      320 euros par mois.
+    questions:
+      - id: ex-r-re-01-q1
+        prompt: "Qu'est-ce qui est commun ?"
+        options: ["La chambre", "Le bureau", "La cuisine", "La voiture"]
+        answer: 2
+        evidence: "Cuisine commune"
+        explanation_vi: "Bếp dùng chung."
+
+  - id: ex-r-re-02
+    level: A1
+    split: exam
+    exam_form: R
+    topic: ville
+    format: ad
+    title: "Chat perdu"
+    text: |
+      Petit chat noir et blanc perdu rue des Lilas.
+      Il s'appelle Filou. Merci d'appeler Lina.
+    questions:
+      - id: ex-r-re-02-q1
+        prompt: "Qui est Filou ?"
+        options: ["Un chien", "Un chat", "Un voisin", "Un enfant"]
+        answer: 1
+        evidence: "Petit chat noir et blanc"
+        explanation_vi: "Filou là tên con mèo."
+
+  - id: ex-r-re-03
+    level: A1
+    split: exam
+    exam_form: R
+    topic: alimentation
+    format: ad
+    title: "Pizza Nino"
+    text: |
+      Deux pizzas achetées, une boisson offerte !
+      Livraison jusqu'à 23 heures.
+    questions:
+      - id: ex-r-re-03-q1
+        prompt: "Qu'est-ce qui est offert ?"
+        options: ["Une boisson", "Une pizza", "Une salade", "Un dessert"]
+        answer: 0
+        evidence: "une boisson offerte"
+        explanation_vi: "Được tặng đồ uống."
+
+  - id: ex-r-re-04
+    level: A1
+    split: exam
+    exam_form: R
+    topic: transports
+    format: notice
+    title: "Parking"
+    text: |
+      Première heure gratuite.
+      Puis 2 euros par heure.
+    questions:
+      - id: ex-r-re-04-q1
+        prompt: "Combien paie-t-on pour une heure ?"
+        options: ["4 euros", "1 euro", "2 euros", "Rien"]
+        answer: 3
+        evidence: "Première heure gratuite"
+        explanation_vi: "Giờ đầu miễn phí."
+
+  - id: ex-r-re-05
+    level: A2
+    split: exam
+    exam_form: R
+    topic: travail
+    format: letter
+    title: "Lettre d'une ancienne collègue"
+    text: |
+      Cher Philippe,
+      Je travaille maintenant dans une petite librairie. Je gagne moins qu'avant, c'est vrai, et je suis debout toute la journée. Mais je parle de livres du matin au soir et je rentre à pied ! Je ne regrette pas notre bureau, seulement nos cafés. Passe me voir !
+      Brigitte
+    questions:
+      - id: ex-r-re-05-q1
+        prompt: "Quel est l'avantage du nouveau travail de Brigitte ?"
+        options: ["Elle gagne bien plus qu'avant", "Elle voyage", "Elle fait ce qu'elle aime", "Elle est assise"]
+        answer: 2
+        evidence: "je parle de livres du matin au soir"
+        explanation_vi: "Cả ngày được nói về sách."
+      - id: ex-r-re-05-q2
+        prompt: "Qu'est-ce qui lui manque ?"
+        options: ["Les pauses avec Philippe", "Son ancien bureau", "Son salaire", "Sa voiture"]
+        answer: 0
+        evidence: "seulement nos cafés"
+        explanation_vi: "Chỉ nhớ những lần uống cà phê."
+
+  - id: ex-r-re-06
+    level: A2
+    split: exam
+    exam_form: R
+    topic: alimentation
+    format: email
+    title: "La recette"
+    text: |
+      Coucou Inès,
+      Voici la recette du gâteau : 200 g de chocolat, 3 œufs, 100 g de sucre et un peu de farine. Mets-le vingt minutes au four, pas plus ! Dimanche, j'ai oublié l'heure parce que je parlais au téléphone : il était dur comme une pierre.
+      Tante Lucie
+    questions:
+      - id: ex-r-re-06-q1
+        prompt: "Pourquoi le gâteau de Lucie était-il raté ?"
+        options: ["Il manquait du sucre et de la farine", "Le four était froid", "Elle a oublié les œufs", "Il est resté trop longtemps au four"]
+        answer: 3
+        evidence: "j'ai oublié l'heure"
+        explanation_vi: "Quên giờ nên nướng quá lâu."
+      - id: ex-r-re-06-q2
+        prompt: "Pourquoi tante Lucie écrit-elle ?"
+        options: ["Pour s'excuser", "Pour inviter Inès", "Pour donner une recette", "Pour demander du chocolat"]
+        answer: 2
+        evidence: "Voici la recette du gâteau"
+        explanation_vi: "Để gửi công thức."
+
+  - id: ex-r-re-07
+    level: A2
+    split: exam
+    exam_form: R
+    topic: études
+    format: notice
+    title: "Salle informatique"
+    text: |
+      Les ordinateurs sont réservés aux devoirs entre 12 h et 14 h. Après 16 h, vous pouvez aussi jouer. Vous avez droit à vingt pages imprimées gratuites par mois ; ensuite, une page coûte 10 centimes. N'oubliez pas de fermer votre session avant de partir.
+    questions:
+      - id: ex-r-re-07-q1
+        prompt: "Quand peut-on jouer ?"
+        options: ["Jamais", "À 13 heures", "Après 16 heures", "À midi"]
+        answer: 2
+        evidence: "Après 16 h, vous pouvez aussi jouer"
+        explanation_vi: "Sau 16 giờ."
+      - id: ex-r-re-07-q2
+        prompt: "Combien coûtent les dix premières pages du mois ?"
+        options: ["Dix centimes", "Rien", "Vingt euros", "Un euro"]
+        answer: 1
+        evidence: "vingt pages imprimées gratuites par mois"
+        explanation_vi: "20 trang đầu miễn phí."
+
+  - id: ex-r-re-08
+    level: B1
+    split: exam
+    exam_form: R
+    topic: médias
+    format: article
+    title: "Un journal fait par des enfants"
+    text: |
+      Tous les mois, quinze enfants de huit à douze ans publient « Le Petit Curieux », distribué dans les boulangeries de Blois. Ils choisissent les sujets, mènent les interviews et votent pour la une. L'animateur n'intervient que pour l'orthographe. « Ils posent des questions que je n'oserais pas poser », avoue-t-il. Au maire, ils ont demandé son salaire, et pourquoi la fontaine ne marchait plus. Le salaire a été publié ; la fontaine, réparée la semaine suivante.
+    questions:
+      - id: ex-r-re-08-q1
+        prompt: "Quel est le rôle de l'adulte ?"
+        options: ["Corriger les fautes", "Écrire la une", "Choisir les sujets", "Interroger le maire"]
+        answer: 0
+        evidence: "n'intervient que pour l'orthographe"
+        explanation_vi: "Chỉ sửa chính tả."
+      - id: ex-r-re-08-q2
+        prompt: "Qu'a provoqué l'interview du maire ?"
+        options: ["La baisse de son salaire", "La réparation de la fontaine", "La colère des boulangers", "La fermeture du journal"]
+        answer: 1
+        evidence: "la fontaine, réparée la semaine suivante"
+        explanation_vi: "Đài phun nước được sửa."
+
+  - id: ex-r-re-09
+    level: B1
+    split: exam
+    exam_form: R
+    topic: santé
+    format: email
+    title: "Programme « Bouger »"
+    text: |
+      Bonjour Monsieur Tessier,
+      À la suite de votre visite, le docteur Haddou vous a inscrit à notre programme d'activité physique. Il ne s'agit pas de sport de compétition : nous adaptons les exercices à votre dos. La première séance, individuelle, sert à faire le point avec un éducateur. Les suivantes ont lieu par groupes de huit. Le programme est remboursé à condition d'assister à au moins dix séances sur douze. Merci de confirmer votre venue le 6 au matin.
+      L'équipe de la Maison de santé
+    questions:
+      - id: ex-r-re-09-q1
+        prompt: "Qui a inscrit Monsieur Tessier ?"
+        options: ["Un éducateur", "Lui-même", "Son employeur", "Son médecin"]
+        answer: 3
+        evidence: "le docteur Haddou vous a inscrit"
+        explanation_vi: "Bác sĩ đăng ký cho ông."
+      - id: ex-r-re-09-q2
+        prompt: "À quelle condition le programme est-il gratuit ?"
+        options: ["S'il confirme le 6", "S'il gagne une compétition", "S'il vient en groupe", "S'il vient presque toujours"]
+        answer: 3
+        evidence: "assister à au moins dix séances sur douze"
+        explanation_vi: "Dự ít nhất 10/12 buổi."
+
+  - id: ex-r-re-10
+    level: B1
+    split: exam
+    exam_form: R
+    topic: ville
+    format: email
+    title: "Un arbre en moins"
+    text: |
+      Madame la Maire,
+      Lundi, en rentrant de l'école, mes élèves ont trouvé une souche à la place du grand marronnier de la rue Foch. Ils ont quatre-vingts questions, et moi, une seule : pourquoi personne ne nous a-t-il prévenus ? Je ne doute pas que l'arbre ait été malade, comme l'indique le panneau. Mais expliquer avant aurait évité bien des larmes. Accepteriez-vous de venir répondre à la classe ?
+      Julien Fabre, instituteur
+    questions:
+      - id: ex-r-re-10-q1
+        prompt: "Que reproche Julien à la mairie ?"
+        options: ["D'avoir fermé la rue", "D'avoir menti", "De ne pas avoir informé", "D'avoir coupé un arbre sain"]
+        answer: 2
+        evidence: "pourquoi personne ne nous a-t-il prévenus"
+        explanation_vi: "Không báo trước."
+      - id: ex-r-re-10-q2
+        prompt: "Que demande-t-il ?"
+        options: ["Un panneau", "Des excuses écrites de la mairie", "Une rencontre avec les élèves", "Un nouvel arbre"]
+        answer: 2
+        evidence: "Accepteriez-vous de venir répondre à la classe"
+        explanation_vi: "Mời bà thị trưởng đến lớp."
+
+  - id: ex-r-re-11
+    level: B1
+    split: exam
+    exam_form: R
+    topic: travail
+    format: letter
+    title: "Lettre de départ"
+    text: |
+      Chers collègues,
+      Après trente et un ans dans la maison, je rends demain mon badge, mes clés et la plante du couloir, que j'arrosais en secret. Je ne vous donnerai pas de conseils : à mon arrivée, on m'en avait donné vingt, et aucun ne m'a servi. Je pars sans tristesse, avec un projet précis, apprendre à naviguer. Le pot de départ a lieu jeudi à 17 h. Pas de cadeau, s'il vous plaît : mon bateau est tout petit.
+      Gérard
+    questions:
+      - id: ex-r-re-11-q1
+        prompt: "Pourquoi Gérard écrit-il ?"
+        options: ["Il prend sa retraite", "Il part en vacances", "Il cherche un remplaçant", "Il change de service"]
+        answer: 0
+        evidence: "Après trente et un ans dans la maison, je rends demain mon badge"
+        explanation_vi: "Nghỉ hưu sau 31 năm."
+      - id: ex-r-re-11-q2
+        prompt: "Pourquoi ne veut-il pas de cadeau ?"
+        options: ["Il est triste", "Il manquera de place", "Il n'aime pas les fêtes", "Il a déjà tout"]
+        answer: 1
+        evidence: "mon bateau est tout petit"
+        explanation_vi: "Thuyền rất nhỏ."
+
+  - id: ex-r-re-12
+    level: B2
+    split: exam
+    exam_form: R
+    topic: logement
+    format: article
+    title: "Des bureaux transformés en logements"
+    text: |
+      Des millions de mètres carrés de bureaux sont vides, tandis que les familles cherchent à se loger : la solution semble couler de source. Elle est plus délicate qu'il n'y paraît. Un immeuble de bureaux est profond, et le centre de chaque étage ne reçoit aucune lumière ; l'eau n'arrive qu'à un seul endroit. Le transformer revient parfois plus cher que le démolir. Certains architectes ont trouvé une parade : ils creusent des cours intérieures et sacrifient une partie de la surface. Encore faut-il que le propriétaire accepte de vendre moins de mètres carrés.
+    questions:
+      - id: ex-r-re-12-q1
+        prompt: "Pourquoi la transformation est-elle difficile ?"
+        options: ["Les architectes s'y opposent", "Les familles refusent d'y vivre", "Les bureaux sont trop petits", "La structure des bureaux s'y prête mal"]
+        answer: 3
+        evidence: "le centre de chaque étage ne reçoit aucune lumière"
+        explanation_vi: "Cấu trúc văn phòng không phù hợp."
+
+  - id: ex-r-re-13
+    level: B2
+    split: exam
+    exam_form: R
+    topic: technologie
+    format: article
+    title: "La voix de grand-père"
+    text: |
+      Une application propose de faire « parler » un proche disparu à partir de ses anciens messages vocaux. Ses créateurs évoquent une consolation ; des milliers d'utilisateurs les remercient. Les psychologues, eux, sont partagés. Pour certains, réentendre une voix aimée n'a rien de nouveau, et nos albums de photos ne font pas autre chose. Pour d'autres, la différence est essentielle : une photo ne répond pas. Or le deuil consiste justement à accepter que l'autre ne réponde plus. Tous s'accordent sur un point : l'abonnement mensuel pose une question que la technique ne résoudra pas.
+    questions:
+      - id: ex-r-re-13-q1
+        prompt: "En quoi l'application diffère-t-elle d'un album, selon certains ?"
+        options: ["Elle coûte moins cher", "Elle donne l'illusion d'un échange", "Elle est plus facile à utiliser", "Elle conserve mieux les souvenirs"]
+        answer: 1
+        evidence: "une photo ne répond pas"
+        explanation_vi: "Ảnh không trả lời, còn ứng dụng thì có."
+      - id: ex-r-re-13-q2
+        prompt: "Sur quoi tous les psychologues sont-ils d'accord ?"
+        options: ["Le caractère commercial est gênant", "L'application aide à guérir", "La technique est insuffisante", "Les photos devraient être interdites"]
+        answer: 0
+        evidence: "l'abonnement mensuel pose une question"
+        explanation_vi: "Việc thu phí hằng tháng đáng ngại."
+
+  - id: ex-r-re-14
+    level: B2
+    split: exam
+    exam_form: R
+    topic: ville
+    format: article
+    title: "L'art de s'asseoir"
+    text: |
+      Comptez les bancs de votre quartier : il y en a sans doute moins qu'il y a vingt ans. On les a retirés un à un, à la suite de plaintes contre des groupes bruyants ou des personnes sans abri. Ceux qui restent sont souvent coupés d'accoudoirs qui empêchent de s'allonger. Le résultat est sans surprise : les indésirables se sont déplacés, et les personnes âgées ne sortent plus, faute d'étape entre la maison et la pharmacie. En voulant chasser quelques-uns, résume une géographe, on a invité tout le monde à rester chez soi.
+    questions:
+      - id: ex-r-re-14-q1
+        prompt: "Pourquoi a-t-on supprimé des bancs ?"
+        options: ["Pour éloigner certaines personnes", "Pour faire des économies", "Pour élargir les trottoirs", "Parce qu'ils étaient abîmés"]
+        answer: 0
+        evidence: "à la suite de plaintes contre des groupes bruyants"
+        explanation_vi: "Do khiếu nại về một số nhóm người."
+      - id: ex-r-re-14-q2
+        prompt: "Qui en a surtout souffert ?"
+        options: ["Les enfants", "Les groupes bruyants", "Les pharmaciens", "Les personnes âgées"]
+        answer: 3
+        evidence: "les personnes âgées ne sortent plus"
+        explanation_vi: "Người già không ra ngoài nữa."
+
+  - id: ex-r-re-15
+    level: B2
+    split: exam
+    exam_form: R
+    topic: alimentation
+    format: article
+    title: "La bataille du steak végétal"
+    text: |
+      Peut-on appeler « steak » un disque de soja ? Les éleveurs crient à la tromperie ; un tribunal leur a donné raison, un autre, tort. L'argument de la confusion laisse sceptique : dans un sondage, quatre-vingt-seize clients sur cent savaient fort bien ce qu'ils achetaient. Personne, du reste, ne cherche de lait dans un lait de coco. L'enjeu est ailleurs. Ces produits occupent encore moins de deux pour cent du marché, mais ils progressent chez les amateurs de viande, non chez les végétariens. C'est bien parce qu'ils ressemblent au steak qu'ils dérangent.
+    questions:
+      - id: ex-r-re-15-q1
+        prompt: "Que pense l'auteur de l'argument de la confusion ?"
+        options: ["Il concerne surtout le lait", "Il est convaincant", "Il ne tient pas", "Il est nouveau"]
+        answer: 2
+        evidence: "quatre-vingt-seize clients sur cent savaient fort bien ce qu'ils achetaient"
+        explanation_vi: "96 % khách biết rõ họ mua gì."
+      - id: ex-r-re-15-q2
+        prompt: "Pourquoi ces produits inquiètent-ils les éleveurs ?"
+        options: ["Ils sont dangereux", "Ils attirent leurs propres clients", "Ils coûtent moins cher", "Ils dominent déjà tout le marché français"]
+        answer: 1
+        evidence: "ils progressent chez les amateurs de viande"
+        explanation_vi: "Hút khách ăn thịt."
+
+  - id: ex-r-re-16
+    level: C1
+    split: exam
+    exam_form: R
+    topic: logement
+    format: article
+    title: "La chambre à soi"
+    text: |
+      En 1929, Virginia Woolf réclamait pour qui veut écrire une chambre et cinq cents livres de rente. On cite toujours la chambre, rarement la rente. Près d'un siècle plus tard, le logement s'est ouvert : cuisine, salon et bureau ne font plus qu'un, à la grande satisfaction des architectes, qui parlent de convivialité, et des promoteurs, qui économisent des cloisons.
+      Une étude a cherché qui, dans ces espaces sans portes, disposait d'un lieu à soi. Les hommes citent le bureau, le garage ou l'atelier ; les femmes, une fois sur trois, la voiture à l'arrêt. On ne saurait mieux dire qu'une maison ouverte à tous peut n'être fermée pour personne.
+    questions:
+      - id: ex-r-re-16-q1
+        prompt: "Pourquoi l'auteur rappelle-t-il que l'on oublie la rente ?"
+        options: ["Les chambres coûtaient cher", "L'indépendance suppose aussi de l'argent", "Les écrivains sont mal payés", "Virginia Woolf était une femme très riche"]
+        answer: 1
+        evidence: "On cite toujours la chambre, rarement la rente"
+        explanation_vi: "Độc lập cần cả tiền, điều hay bị quên."
+      - id: ex-r-re-16-q2
+        prompt: "Que révèle l'étude ?"
+        options: ["Les maisons ont trop de portes", "Les voitures sont trop petites", "Beaucoup de femmes manquent d'un espace personnel", "Les hommes préfèrent les pièces ouvertes"]
+        answer: 2
+        evidence: "les femmes, une fois sur trois, la voiture à l'arrêt"
+        explanation_vi: "Phụ nữ thiếu không gian riêng."
+
+  - id: ex-r-re-17
+    level: C1
+    split: exam
+    exam_form: R
+    topic: technologie
+    format: article
+    title: "La machine qui s'excuse"
+    text: |
+      « Je suis désolé, je n'ai pas bien compris. » Le serveur vocal a des manières exquises. Il regrette, il remercie, il nous souhaite une excellente journée avant de nous raccrocher au nez. Cette courtoisie de synthèse a coûté des fortunes : on a établi qu'un client insulte moins volontiers une voix contrite.
+      Ainsi l'excuse, qui supposait une faute, un coupable et quelque embarras, se trouve-t-elle réduite à une technique d'apaisement. Le danger n'est pas que les machines nous trompent, elles ne font que lire. Il est que nous nous accoutumions à des regrets qui n'engagent à rien, et que nous en venions à trouver naturel que les humains, à leur tour, présentent les leurs sur le même ton.
+    questions:
+      - id: ex-r-re-17-q1
+        prompt: "Pourquoi les entreprises ont-elles rendu les machines polies ?"
+        options: ["Pour remplacer les employés", "Pour enseigner les bonnes manières", "Pour raccourcir les appels", "Pour calmer les clients"]
+        answer: 3
+        evidence: "un client insulte moins volontiers une voix contrite"
+        explanation_vi: "Để khách bớt giận."
+      - id: ex-r-re-17-q2
+        prompt: "Que craint l'auteur ?"
+        options: ["Que les excuses humaines perdent leur sens", "Que les machines mentent", "Que les clients deviennent violents", "Que les appels coûtent plus cher"]
+        answer: 0
+        evidence: "des regrets qui n'engagent à rien"
+        explanation_vi: "Lời xin lỗi trở nên rỗng tuếch."

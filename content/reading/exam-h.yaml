@@ -1,0 +1,378 @@
+# Held-out mock exam, form H. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-h-re-01
+    level: A1
+    split: exam
+    exam_form: H
+    topic: études
+    format: notice
+    title: "Bibliothèque"
+    text: |
+      Ici, on ne mange pas et on ne téléphone pas.
+      Merci !
+    questions:
+      - id: ex-h-re-01-q1
+        prompt: "Qu'est-ce qui est interdit ?"
+        options: ["S'asseoir", "Écrire", "Manger", "Lire"]
+        answer: 2
+        evidence: "on ne mange pas"
+        explanation_vi: "Không được ăn và gọi điện."
+
+  - id: ex-h-re-02
+    level: A1
+    split: exam
+    exam_form: H
+    topic: logement
+    format: email
+    title: "La clé"
+    text: |
+      Bonjour Marc,
+      La clé est sous le pot de fleurs rouge. Ferme bien la porte !
+      Alice
+    questions:
+      - id: ex-h-re-02-q1
+        prompt: "Où est la clé ?"
+        options: ["Sous les fleurs", "Chez Marc", "Dans la boîte aux lettres", "Sur la porte"]
+        answer: 0
+        evidence: "La clé est sous le pot de fleurs rouge"
+        explanation_vi: "Chìa khóa dưới chậu hoa đỏ."
+
+  - id: ex-h-re-03
+    level: A1
+    split: exam
+    exam_form: H
+    topic: consommation
+    format: notice
+    title: "Retours"
+    text: |
+      Vous voulez changer un vêtement ?
+      Venez avec le ticket, avant trente jours.
+    questions:
+      - id: ex-h-re-03-q1
+        prompt: "Que faut-il apporter ?"
+        options: ["Une photo", "Un sac", "Une carte d'identité", "Le ticket"]
+        answer: 3
+        evidence: "Venez avec le ticket"
+        explanation_vi: "Cần mang hóa đơn."
+
+  - id: ex-h-re-04
+    level: A1
+    split: exam
+    exam_form: H
+    topic: alimentation
+    format: notice
+    title: "Marché du samedi"
+    text: |
+      Fruits, légumes et fleurs.
+      De 7 h à 13 h, place du Village.
+    questions:
+      - id: ex-h-re-04-q1
+        prompt: "Quand finit le marché ?"
+        options: ["À 17 heures", "À 13 heures", "À 7 heures", "À 19 heures"]
+        answer: 1
+        evidence: "De 7 h à 13 h"
+        explanation_vi: "Chợ kết thúc 13 giờ."
+
+  - id: ex-h-re-05
+    level: A2
+    split: exam
+    exam_form: H
+    topic: voyage
+    format: letter
+    title: "Nouvelles de Bretagne"
+    text: |
+      Chers parents,
+      Nous sommes bien arrivés, mais la tente est restée dans le garage ! Heureusement, le camping loue de petites maisons en bois. C'est plus cher, mais avec cette pluie, nous sommes contents. Hier, nous avons mangé des crêpes, les enfants en ont pris trois chacun.
+      On vous embrasse, Marion
+    questions:
+      - id: ex-h-re-05-q1
+        prompt: "Qu'est-ce que la famille a oublié ?"
+        options: ["Les crêpes", "Les enfants", "L'argent", "La tente"]
+        answer: 3
+        evidence: "la tente est restée dans le garage"
+        explanation_vi: "Quên lều trong ga-ra."
+      - id: ex-h-re-05-q2
+        prompt: "Pourquoi Marion est-elle contente de la maison en bois ?"
+        options: ["Parce qu'elle est grande", "Parce qu'elle est moins chère", "Parce qu'il pleut", "Parce qu'elle est près d'une crêperie"]
+        answer: 2
+        evidence: "avec cette pluie, nous sommes contents"
+        explanation_vi: "Vì trời mưa."
+
+  - id: ex-h-re-06
+    level: A2
+    split: exam
+    exam_form: H
+    topic: travail
+    format: ad
+    title: "Serveurs pour l'été"
+    text: |
+      Le restaurant Les Dunes cherche trois serveurs de juin à août. Débutants acceptés, nous vous formons pendant une semaine. Un peu d'anglais est nécessaire : la moitié de nos clients sont étrangers. Nous pouvons vous loger. Envoyez une photo et quelques lignes à Mme Carré.
+    questions:
+      - id: ex-h-re-06-q1
+        prompt: "Que faut-il savoir pour ce travail ?"
+        options: ["Cuisiner", "Prendre des photos", "Un peu d'anglais", "Nager"]
+        answer: 2
+        evidence: "Un peu d'anglais est nécessaire"
+        explanation_vi: "Cần biết chút tiếng Anh."
+      - id: ex-h-re-06-q2
+        prompt: "Que propose le restaurant ?"
+        options: ["Un travail toute l'année", "Une voiture", "Des cours d'anglais", "Un logement"]
+        answer: 3
+        evidence: "Nous pouvons vous loger"
+        explanation_vi: "Có thể cho chỗ ở."
+
+  - id: ex-h-re-07
+    level: A2
+    split: exam
+    exam_form: H
+    topic: loisirs
+    format: article
+    title: "Une équipe de grands-mères"
+    text: |
+      Elles ont entre 60 et 78 ans et elles jouent au football. L'équipe des « Mamies en short » s'entraîne le lundi à Roubaix. Les règles sont un peu différentes : on marche, on ne court pas. « Mon mari a ri », raconte Monique. « Puis il est venu voir un match, et maintenant il lave nos maillots ! »
+    questions:
+      - id: ex-h-re-07-q1
+        prompt: "Quelle est la règle spéciale ?"
+        options: ["On joue avec les maris", "On joue assises", "On joue sans ballon", "Il est interdit de courir"]
+        answer: 3
+        evidence: "on marche, on ne court pas"
+        explanation_vi: "Chỉ đi bộ, không chạy."
+      - id: ex-h-re-07-q2
+        prompt: "Comment réagit maintenant le mari de Monique ?"
+        options: ["Il joue aussi", "Il aide l'équipe", "Il reste à la maison", "Il se moque d'elle"]
+        answer: 1
+        evidence: "maintenant il lave nos maillots"
+        explanation_vi: "Giờ ông giặt áo cho đội."
+
+  - id: ex-h-re-08
+    level: B1
+    split: exam
+    exam_form: H
+    topic: environnement
+    format: article
+    title: "Une rivière retrouvée"
+    text: |
+      Pendant soixante ans, les habitants de Montclar ont marché sur leur rivière sans le savoir : elle coulait sous le parking du centre-ville. La mairie a décidé de la remettre à l'air libre. Les commerçants protestaient, car ils perdaient quatre-vingts places de stationnement. Deux ans plus tard, ils ont changé d'avis : les promeneurs s'arrêtent, s'assoient et consomment. En été, il fait même trois degrés de moins sur les quais. Et les canards sont revenus tout seuls.
+    questions:
+      - id: ex-h-re-08-q1
+        prompt: "Pourquoi les commerçants étaient-ils opposés au projet ?"
+        options: ["À cause des places de parking supprimées", "À cause du prix des travaux", "À cause du risque d'inondation", "À cause du bruit de l'eau"]
+        answer: 0
+        evidence: "ils perdaient quatre-vingts places de stationnement"
+        explanation_vi: "Mất 80 chỗ đỗ xe."
+      - id: ex-h-re-08-q2
+        prompt: "Que constate-t-on aujourd'hui ?"
+        options: ["La température a augmenté", "Le centre attire davantage de monde", "La rivière est polluée", "Les boutiques ont fermé"]
+        answer: 1
+        evidence: "les promeneurs s'arrêtent, s'assoient et consomment"
+        explanation_vi: "Người đi dạo dừng lại và mua sắm."
+
+  - id: ex-h-re-09
+    level: B1
+    split: exam
+    exam_form: H
+    topic: ville
+    format: article
+    title: "Le kiosque ne vend plus de journaux"
+    text: |
+      Quand le kiosque de la place Carnot a fermé, faute de lecteurs, tout le monde a pensé qu'il serait démoli. Sofiane, 29 ans, l'a repris pour en faire une conciergerie. On lui laisse ses clés, ses colis, parfois son chien pour une heure. Les services coûtent un ou deux euros. « Je gagne peu sur chacun, mais je connais deux cents prénoms », dit-il. Il a gardé quelques journaux, pour les trois clients qui n'ont jamais cessé de venir.
+    questions:
+      - id: ex-h-re-09-q1
+        prompt: "Que fait Sofiane dans son kiosque ?"
+        options: ["Il rend des services aux habitants", "Il répare des clés", "Il dresse des chiens", "Il vend surtout des journaux"]
+        answer: 0
+        evidence: "On lui laisse ses clés, ses colis"
+        explanation_vi: "Giữ chìa khóa, bưu kiện giúp cư dân."
+      - id: ex-h-re-09-q2
+        prompt: "Pourquoi vend-il encore des journaux ?"
+        options: ["Parce que la loi l'oblige", "Pour quelques clients fidèles", "Pour gagner davantage", "Pour attirer les jeunes"]
+        answer: 1
+        evidence: "pour les trois clients qui n'ont jamais cessé de venir"
+        explanation_vi: "Cho ba khách quen."
+
+  - id: ex-h-re-10
+    level: B1
+    split: exam
+    exam_form: H
+    topic: loisirs
+    format: email
+    title: "Abandon du club ?"
+    text: |
+      Chers membres,
+      Vous êtes nombreux à m'avoir demandé si le club de théâtre allait fermer. Non ! Il est vrai que notre salle sera en travaux jusqu'en janvier et que Martine, après vingt ans, quitte la mise en scène. Mais le lycée nous prête son gymnase, et deux d'entre vous ont proposé de diriger la prochaine pièce ensemble. La seule chose qui nous manque, c'est un texte. Vos idées sont attendues avant lundi, de préférence avec beaucoup de petits rôles.
+      Denis
+    questions:
+      - id: ex-h-re-10-q1
+        prompt: "Pourquoi Denis écrit-il ?"
+        options: ["Pour remplacer Martine", "Pour annoncer la fin du club", "Pour vendre des billets", "Pour rassurer les membres"]
+        answer: 3
+        evidence: "si le club de théâtre allait fermer"
+        explanation_vi: "Trấn an: câu lạc bộ không đóng cửa."
+      - id: ex-h-re-10-q2
+        prompt: "Que doivent faire les membres avant lundi ?"
+        options: ["Choisir un metteur en scène", "Proposer une pièce", "Trouver une salle", "Apprendre leur rôle"]
+        answer: 1
+        evidence: "Vos idées sont attendues avant lundi"
+        explanation_vi: "Đề xuất vở kịch."
+
+  - id: ex-h-re-11
+    level: B1
+    split: exam
+    exam_form: H
+    topic: études
+    format: email
+    title: "Demande de délai"
+    text: |
+      Madame,
+      Je devais vous rendre mon mémoire le 15 mai. Or le laboratoire où je fais mes mesures a été inondé, et trois semaines de données ont été perdues. Mon tuteur, M. Ferrand, peut le confirmer. Je ne vous demande pas de changer la date de la soutenance, mais seulement de pouvoir déposer la version finale le 29 mai. Je vous enverrai dès demain les deux premiers chapitres, qui sont terminés.
+      Respectueusement, Ousmane Ba
+    questions:
+      - id: ex-h-re-11-q1
+        prompt: "Pourquoi Ousmane est-il en retard ?"
+        options: ["Il a été malade", "Son tuteur est absent", "Il a perdu des résultats", "Il a changé de sujet"]
+        answer: 2
+        evidence: "trois semaines de données ont été perdues"
+        explanation_vi: "Mất dữ liệu do ngập."
+      - id: ex-h-re-11-q2
+        prompt: "Que demande-t-il précisément ?"
+        options: ["Une nouvelle date pour la soutenance de son mémoire", "Un autre laboratoire", "Un autre tuteur", "Deux semaines de plus pour rendre son travail"]
+        answer: 3
+        evidence: "déposer la version finale le 29 mai"
+        explanation_vi: "Nộp bản cuối ngày 29/5."
+
+  - id: ex-h-re-12
+    level: B2
+    split: exam
+    exam_form: H
+    topic: santé
+    format: article
+    title: "Le chiffre des dix mille pas"
+    text: |
+      Dix mille pas par jour : ce chiffre, affiché par nos montres, passe pour une recommandation médicale. Son origine est plus prosaïque. En 1965, une entreprise japonaise baptise ainsi un podomètre, parce que l'idéogramme correspondant ressemble à un homme qui marche. Depuis, des études sérieuses ont montré que les bénéfices sont réels dès quatre mille pas et n'augmentent plus guère au-delà de huit mille. L'objectif n'est donc pas faux, il est arbitraire, et son principal défaut est de décourager ceux qui en sont loin.
+    questions:
+      - id: ex-h-re-12-q1
+        prompt: "D'où vient l'objectif des dix mille pas ?"
+        options: ["D'une étude médicale", "D'une loi japonaise", "D'une campagne commerciale", "D'une compétition sportive"]
+        answer: 2
+        evidence: "une entreprise japonaise baptise ainsi un podomètre"
+        explanation_vi: "Từ tên sản phẩm máy đếm bước."
+
+  - id: ex-h-re-13
+    level: B2
+    split: exam
+    exam_form: H
+    topic: études
+    format: article
+    title: "Apprendre à se tromper"
+    text: |
+      Dans la classe de Nadia Khelif, on applaudit les erreurs. Pas toutes : les « belles », celles qui montrent un raisonnement. Chaque semaine, les élèves élisent la plus instructive. Des parents s'en sont émus, craignant que l'on encourage la médiocrité. L'enseignante leur a montré les cahiers du premier trimestre : des pages blanches, plutôt que des réponses fausses. Ses élèves ne manquaient pas de connaissances, ils avaient peur. « On ne corrige pas une page blanche », dit-elle. Les résultats ont progressé, mais ce qu'elle retient, c'est que les mains se lèvent.
+    questions:
+      - id: ex-h-re-13-q1
+        prompt: "Qu'est-ce qu'une « belle » erreur ?"
+        options: ["Une erreur qui révèle une réflexion", "Une erreur amusante", "Une erreur que l'on corrige très vite", "Une erreur rare"]
+        answer: 0
+        evidence: "celles qui montrent un raisonnement"
+        explanation_vi: "Lỗi cho thấy có lập luận."
+      - id: ex-h-re-13-q2
+        prompt: "Quel était le véritable problème des élèves ?"
+        options: ["Ils n'osaient pas répondre", "Ils manquaient de connaissances", "Ils ne travaillaient pas", "Ils étaient trop nombreux"]
+        answer: 0
+        evidence: "ils avaient peur"
+        explanation_vi: "Họ sợ sai."
+
+  - id: ex-h-re-14
+    level: B2
+    split: exam
+    exam_form: H
+    topic: logement
+    format: email
+    title: "Objet : votre proposition de vente"
+    text: |
+      Monsieur,
+      Vous m'offrez pour la maison de ma mère un prix supérieur de vingt mille euros à celui des autres acheteurs, et je vous en remercie. J'ai pourtant décidé de la céder à un jeune couple du village. Vous m'avez dit avec franchise que vous comptiez la louer l'été. Or la rue compte déjà neuf maisons aux volets fermés d'octobre à mai, et ma mère y a passé ses derniers hivers sans voir une lumière. Ce n'est pas un bon calcul, mon notaire me l'a fait remarquer. J'espère que vous comprendrez que ce n'en était pas un.
+      Solange Périer
+    questions:
+      - id: ex-h-re-14-q1
+        prompt: "Pourquoi Solange refuse-t-elle l'offre ?"
+        options: ["Elle trouve le prix trop bas", "Elle veut que la maison soit habitée toute l'année", "Elle préfère garder la maison pour ses propres enfants", "Elle se méfie de l'acheteur"]
+        answer: 1
+        evidence: "neuf maisons aux volets fermés d'octobre à mai"
+        explanation_vi: "Muốn nhà có người ở quanh năm."
+      - id: ex-h-re-14-q2
+        prompt: "Que dit-elle de sa décision ?"
+        options: ["Elle est provisoire", "Elle est conseillée par son notaire", "Elle la regrette", "Elle n'est pas motivée par l'argent"]
+        answer: 3
+        evidence: "J'espère que vous comprendrez que ce n'en était pas un"
+        explanation_vi: "Không phải tính toán tiền bạc."
+
+  - id: ex-h-re-15
+    level: B2
+    split: exam
+    exam_form: H
+    topic: technologie
+    format: article
+    title: "L'algorithme recruteur"
+    text: |
+      Une grande entreprise avait confié le tri des candidatures à un logiciel, réputé sans préjugés. Nourri de dix ans d'embauches passées, il a vite compris ce qu'on attendait de lui : il écartait les femmes. Personne ne le lui avait demandé ; il avait seulement bien appris. L'entreprise l'a débranché. L'épisode est souvent cité contre les machines. On pourrait y voir l'inverse : pendant dix ans, des humains avaient fait la même chose sans que quiconque s'en aperçoive. Le logiciel, lui, a laissé des traces que l'on a pu lire.
+    questions:
+      - id: ex-h-re-15-q1
+        prompt: "Pourquoi le logiciel écartait-il les femmes ?"
+        options: ["Il avait été mal installé", "Il manquait de données", "Il imitait les décisions passées", "On le lui avait demandé"]
+        answer: 2
+        evidence: "Nourri de dix ans d'embauches passées"
+        explanation_vi: "Học từ dữ liệu tuyển dụng cũ."
+      - id: ex-h-re-15-q2
+        prompt: "Quelle leçon l'auteur en tire-t-il ?"
+        options: ["Les recruteurs sont inutiles", "Les machines sont plus injustes que nous", "Il faut garder le logiciel", "La machine a rendu visible une injustice humaine"]
+        answer: 3
+        evidence: "des humains avaient fait la même chose sans que quiconque s'en aperçoive"
+        explanation_vi: "Máy phơi bày bất công của con người."
+
+  - id: ex-h-re-16
+    level: C1
+    split: exam
+    exam_form: H
+    topic: santé
+    format: article
+    title: "Le patient impatient"
+    text: |
+      Il arrive en consultation avec un dossier, trois articles et un diagnostic. Le médecin d'autrefois s'en serait offusqué ; celui d'aujourd'hui soupire, et compose. On a beaucoup raillé ces malades instruits par un écran. C'est oublier que l'obéissance muette, dont certains gardent la nostalgie, tenait moins à la confiance qu'à l'ignorance soigneusement entretenue.
+      Reste que l'information n'est pas le savoir : le premier sait tout de sa maladie, le second a vu des malades. La consultation idéale ne verrait pas l'un céder devant l'autre. Elle durerait, tout bonnement, plus de douze minutes. Et c'est là que le bât blesse, car de cela, aucun moteur de recherche n'est responsable.
+    questions:
+      - id: ex-h-re-16-q1
+        prompt: "Que pense l'auteur de l'obéissance des anciens patients ?"
+        options: ["Elle devrait être rétablie", "Elle témoignait d'une vraie confiance", "Elle reposait sur un manque d'information", "Elle garantissait de meilleurs soins"]
+        answer: 2
+        evidence: "moins à la confiance qu'à l'ignorance soigneusement entretenue"
+        explanation_vi: "Do thiếu hiểu biết hơn là tin tưởng."
+      - id: ex-h-re-16-q2
+        prompt: "Quel est le véritable problème, selon lui ?"
+        options: ["La brièveté des consultations", "Le refus des diagnostics", "L'arrogance des médecins", "La mauvaise qualité des sites"]
+        answer: 0
+        evidence: "Elle durerait, tout bonnement, plus de douze minutes"
+        explanation_vi: "Khám quá ngắn."
+
+  - id: ex-h-re-17
+    level: C1
+    split: exam
+    exam_form: H
+    topic: études
+    format: article
+    title: "Savoir par cœur"
+    text: |
+      La récitation passe pour une relique, au même titre que l'encrier. Pourquoi loger dans une tête ce qui tient dans une poche ? L'objection paraît décisive. Elle repose sur une image trompeuse, celle d'une mémoire semblable à une armoire, qu'il vaudrait mieux ne pas encombrer.
+      Or la mémoire tient moins du meuble que du muscle, et surtout, on ne pense qu'avec ce que l'on a sous la main. Celui qui doit chercher le mot « nuance » n'en fera guère. Un prisonnier, privé de livres, raconta qu'il avait survécu en se récitant des vers appris à dix ans sous la menace. Il ne remerciait pas le maître, précisait-il. Mais il avait retenu son nom.
+    questions:
+      - id: ex-h-re-17-q1
+        prompt: "Quelle idée l'auteur conteste-t-il ?"
+        options: ["La mémoire se travaille", "La mémoire serait un espace qui se remplit", "Les poèmes sont utiles", "Les téléphones seraient pratiques en classe"]
+        answer: 1
+        evidence: "Elle repose sur une image trompeuse, celle d'une mémoire semblable à une armoire"
+        explanation_vi: "Phản đối hình ảnh trí nhớ như cái tủ."
+      - id: ex-h-re-17-q2
+        prompt: "Quel sentiment le prisonnier éprouve-t-il envers son maître ?"
+        options: ["Une reconnaissance mêlée de réserve", "Une totale indifférence", "Une haine profonde", "Une admiration sans limites"]
+        answer: 0
+        evidence: "Il ne remerciait pas le maître, précisait-il. Mais il avait retenu son nom"
+        explanation_vi: "Biết ơn một cách dè dặt."

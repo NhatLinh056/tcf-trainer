@@ -1,0 +1,430 @@
+# Held-out mock exam, form O. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-o-li-01
+    level: A1
+    split: exam
+    exam_form: O
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Madame Martin ?"}
+      - {voice: f1, text: "Non, Morel. M, O, R, E, L."}
+    prompt: "Comment s'appelle la femme ?"
+    options: ["Madame Marin", "Madame Morel", "Madame Moreau", "Madame Martin"]
+    answer: 1
+    evidence: "Non, Morel"
+    explanation_vi: "Bà tên là Morel."
+
+  - id: ex-o-li-02
+    level: A1
+    split: exam
+    exam_form: O
+    topic: loisirs
+    format: announcement
+    script:
+      - {voice: f2, text: "Bonjour, vous êtes au musée de la Mer. Nous sommes ouverts de dix heures à dix-huit heures. Nous sommes fermés le mardi."}
+    prompt: "Quand est-ce que le musée est fermé ?"
+    options: ["Le samedi", "Le dimanche", "Le mardi", "Le lundi"]
+    answer: 2
+    evidence: "Nous sommes fermés le mardi"
+    explanation_vi: "Bảo tàng nghỉ thứ Ba."
+
+  - id: ex-o-li-03
+    level: A1
+    split: exam
+    exam_form: O
+    topic: travail
+    format: dialogue
+    script:
+      - {voice: f1, text: "Vous travaillez le matin ?"}
+      - {voice: m2, text: "Oui, très tôt ! Je fais du pain."}
+    prompt: "Quel est le travail de l'homme ?"
+    options: ["Il est serveur", "Il est chauffeur", "Il est policier", "Il est boulanger"]
+    answer: 3
+    evidence: "Je fais du pain"
+    explanation_vi: "Ông làm bánh mì → thợ làm bánh."
+
+  - id: ex-o-li-04
+    level: A1
+    split: exam
+    exam_form: O
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Pardon, la salle douze ?"}
+      - {voice: m1, text: "C'est au premier étage, à côté de la bibliothèque."}
+    prompt: "Où est la salle de classe ?"
+    options: ["Au troisième étage", "Au rez-de-chaussée", "À côté du café", "Au premier étage"]
+    answer: 3
+    evidence: "C'est au premier étage"
+    explanation_vi: "Lớp ở tầng một (lầu một)."
+
+  - id: ex-o-li-05
+    level: A2
+    split: exam
+    exam_form: O
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "En voiture, il faut quatre heures pour aller à Lyon."}
+      - {voice: m1, text: "Alors prends le train. Deux heures seulement, et tu peux lire !"}
+    prompt: "Combien de temps dure le voyage ?"
+    options: ["Deux heures", "Une heure", "Quatre heures", "Trois heures"]
+    answer: 0
+    evidence: "Deux heures seulement"
+    explanation_vi: "Đi xe lửa mất hai tiếng."
+
+  - id: ex-o-li-06
+    level: A2
+    split: exam
+    exam_form: O
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f1, text: "La farine, le beurre, le chocolat... Mais tu n'as pas pris les œufs !"}
+      - {voice: m1, text: "Oh zut ! J'y retourne."}
+    prompt: "Qu'est-ce que l'homme a oublié d'acheter ?"
+    options: ["Les œufs", "La farine", "Le chocolat", "Le beurre"]
+    answer: 0
+    evidence: "tu n'as pas pris les œufs"
+    explanation_vi: "Anh quên mua trứng."
+
+  - id: ex-o-li-07
+    level: A2
+    split: exam
+    exam_form: O
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f1, text: "J'ai adoré ce film ! Et toi ?"}
+      - {voice: m2, text: "Les acteurs sont bons, mais trois heures, c'est beaucoup trop. J'ai dormi à la fin."}
+    prompt: "Que pense l'homme du film ?"
+    options: ["Il est magnifique", "Il est triste", "Il est trop long", "Il est très drôle"]
+    answer: 2
+    evidence: "trois heures, c'est beaucoup trop"
+    explanation_vi: "Anh chê phim quá dài."
+
+  - id: ex-o-li-08
+    level: A2
+    split: exam
+    exam_form: O
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Tu as vu le nouveau voisin ?"}
+      - {voice: f2, text: "Oui, hier, il m'a aidée à porter mes courses jusqu'au quatrième. Très agréable !"}
+    prompt: "Comment est le nouveau voisin ?"
+    options: ["Bruyant", "Gentil", "Impoli", "Triste"]
+    answer: 1
+    evidence: "il m'a aidée à porter mes courses"
+    explanation_vi: "Anh hàng xóm giúp xách đồ → tốt bụng."
+
+  - id: ex-o-li-09
+    level: A2
+    split: exam
+    exam_form: O
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f1, text: "Tu vis seul, Yanis ?"}
+      - {voice: m2, text: "Non, nous sommes quatre dans l'appartement. C'est vivant, mais il y a une seule salle de bains !"}
+    prompt: "Combien de colocataires a Yanis ?"
+    options: ["Cinq", "Quatre", "Trois", "Deux"]
+    answer: 2
+    evidence: "nous sommes quatre dans l'appartement"
+    explanation_vi: "Bốn người kể cả Yanis → ba bạn cùng nhà."
+
+  - id: ex-o-li-10
+    level: A2
+    split: exam
+    exam_form: O
+    topic: transports
+    format: announcement
+    script:
+      - {voice: f2, text: "Station République : l'escalier roulant de la sortie nord est en panne. Les voyageurs avec des bagages peuvent utiliser l'ascenseur, au bout du quai."}
+    prompt: "Qu'est-ce qui ne fonctionne pas ?"
+    options: ["Le distributeur de billets", "L'ascenseur", "La ligne 3", "L'escalier roulant"]
+    answer: 3
+    evidence: "l'escalier roulant de la sortie nord est en panne"
+    explanation_vi: "Thang cuốn lối ra bắc bị hỏng."
+
+  - id: ex-o-li-11
+    level: A2
+    split: exam
+    exam_form: O
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Votre fils habite loin, maintenant ?"}
+      - {voice: f2, text: "Oui, à Toulouse. Mais il vient me voir une fois par mois, et on s'appelle tous les dimanches."}
+    prompt: "Quand la femme voit-elle son fils ?"
+    options: ["Une fois par mois", "Une fois par an", "Chaque semaine", "Tous les jours"]
+    answer: 0
+    evidence: "il vient me voir une fois par mois"
+    explanation_vi: "Con trai về thăm mỗi tháng một lần."
+
+  - id: ex-o-li-12
+    level: B1
+    split: exam
+    exam_form: O
+    topic: logement
+    format: voicemail
+    script:
+      - {voice: f1, text: "Bonjour monsieur Kaya, c'est l'agence du Parc. Le chauffagiste passera vérifier votre chaudière, il faudrait que quelqu'un soit chez vous mercredi matin, entre huit heures et midi. Vous n'avez rien à payer, c'est compris dans les charges."}
+    prompt: "Que doit faire le locataire ?"
+    options: ["Payer lui-même la réparation", "Changer la serrure", "Être présent mercredi matin", "Envoyer des photos"]
+    answer: 2
+    evidence: "il faudrait que quelqu'un soit chez vous mercredi matin"
+    explanation_vi: "Cần có người ở nhà sáng thứ Tư."
+
+  - id: ex-o-li-13
+    level: B1
+    split: exam
+    exam_form: O
+    topic: alimentation
+    format: interview
+    script:
+      - {voice: f2, text: "Que faites-vous du pain que vous n'avez pas vendu ?"}
+      - {voice: m1, text: "Avant, je le jetais, et ça me rendait malade. Aujourd'hui, le pain d'hier devient des biscuits : on le sèche, on l'écrase, on ajoute du beurre et du miel. C'est même mon produit le plus vendu !"}
+    prompt: "Comment le boulanger évite-t-il le gaspillage ?"
+    options: ["Il baisse ses prix le soir", "Il transforme le pain de la veille", "Il donne le pain à des animaux", "Il fabrique moins de pain"]
+    answer: 1
+    evidence: "le pain d'hier devient des biscuits"
+    explanation_vi: "Bánh hôm qua làm thành bánh quy."
+
+  - id: ex-o-li-14
+    level: B1
+    split: exam
+    exam_form: O
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f2, text: "Le programme du festival est génial cette année ! On y va ?"}
+      - {voice: m1, text: "La musique, oui, j'adorerais. Mais l'an dernier, souviens-toi : trois heures pour acheter une bouteille d'eau, non merci ! Je l'écouterai à la radio."}
+    prompt: "Pourquoi l'homme ne veut-il pas aller au festival ?"
+    options: ["Le programme est mauvais", "C'est trop cher", "Il doit travailler", "Il y a trop de monde"]
+    answer: 3
+    evidence: "trois heures pour acheter une bouteille d'eau, non merci"
+    explanation_vi: "Quá đông, xếp hàng ba tiếng."
+
+  - id: ex-o-li-15
+    level: B1
+    split: exam
+    exam_form: O
+    topic: environnement
+    format: news
+    script:
+      - {voice: m1, text: "La plage du Grand Sable sera interdite au public de vingt et une heures à six heures, jusqu'à fin août. La raison ? Pour la première fois depuis vingt ans, des tortues viennent y pondre leurs œufs. La lumière des téléphones suffit à leur faire peur."}
+    prompt: "Pourquoi la plage sera-t-elle fermée le soir ?"
+    options: ["Pour faire des travaux", "Pour protéger des tortues", "À cause du bruit", "À cause d'une pollution"]
+    answer: 1
+    evidence: "des tortues viennent y pondre leurs œufs"
+    explanation_vi: "Rùa lên bờ đẻ trứng."
+
+  - id: ex-o-li-16
+    level: B1
+    split: exam
+    exam_form: O
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu déménages ? Le loyer a encore augmenté ?"}
+      - {voice: f2, text: "Non, mais le propriétaire part vivre au Portugal et il veut le vendre. Il nous l'a proposé, seulement, on n'a pas assez d'argent."}
+    prompt: "Que veut faire le propriétaire ?"
+    options: ["Vendre l'appartement", "Faire des travaux", "Habiter l'appartement", "Augmenter le loyer"]
+    answer: 0
+    evidence: "il veut le vendre"
+    explanation_vi: "Chủ nhà muốn bán."
+
+  - id: ex-o-li-17
+    level: B1
+    split: exam
+    exam_form: O
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: f1, text: "Je cherche un nouveau médecin."}
+      - {voice: m1, text: "Le tien est parti à la retraite ?"}
+      - {voice: f1, text: "Non, mais il écrit sur son ordinateur pendant que je parle et il ne me regarde jamais. La dernière fois, il s'est trompé de genou !"}
+    prompt: "Pourquoi la femme change-t-elle de médecin ?"
+    options: ["Il ne l'écoute pas", "Il est trop loin", "Il part à la retraite", "Il est trop cher"]
+    answer: 0
+    evidence: "il écrit sur son ordinateur pendant que je parle"
+    explanation_vi: "Bác sĩ vừa gõ máy vừa không nghe chị."
+
+  - id: ex-o-li-18
+    level: B1
+    split: exam
+    exam_form: O
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m1, text: "La Grèce en novembre ? Il ne fait pas trop froid ?"}
+      - {voice: f2, text: "On ne se baigne pas, c'est sûr. Mais en août, le serveur n'a pas une minute. En novembre, les gens s'assoient et te parlent. Je n'y retournerai jamais en été."}
+    prompt: "Pourquoi la femme conseille-t-elle de partir en novembre ?"
+    options: ["Les hôtels sont gratuits", "Il y a des fêtes", "Il fait plus chaud", "Les habitants ont le temps"]
+    answer: 3
+    evidence: "En novembre, les gens s'assoient et te parlent"
+    explanation_vi: "Mùa vắng, người dân rảnh trò chuyện."
+
+  - id: ex-o-li-19
+    level: B1
+    split: exam
+    exam_form: O
+    topic: loisirs
+    format: voicemail
+    script:
+      - {voice: m1, text: "Salut Denis, c'est Patrick, du club. Je sais que tu as arrêté la compétition, mais Julien s'est blessé et il nous manque un joueur pour samedi. Juste un match ! Le car part à treize heures. Je paie la pizza après. Dis oui !"}
+    prompt: "Pourquoi le club appelle-t-il monsieur Roussel ?"
+    options: ["Il manque un joueur pour samedi", "Il doit payer sa cotisation", "Le terrain est fermé", "Le match est annulé"]
+    answer: 0
+    evidence: "il nous manque un joueur pour samedi"
+    explanation_vi: "Đội thiếu một cầu thủ."
+
+  - id: ex-o-li-20
+    level: B2
+    split: exam
+    exam_form: O
+    topic: études
+    format: interview
+    script:
+      - {voice: f2, text: "Votre école vous a ouvert toutes les portes. De quoi vous plaignez-vous ?"}
+      - {voice: m1, text: "De rien, j'ai eu de la chance, et d'excellents professeurs. Mais pendant cinq ans, je n'ai pas croisé un fils d'ouvrier. À vingt-quatre ans, on m'a confié une usine de trois cents personnes, et je ne savais pas leur parler. Cela, aucun cours ne me l'avait signalé."}
+    prompt: "Que regrette l'ancien élève d'une grande école ?"
+    options: ["D'avoir trop travaillé", "D'avoir fréquenté un seul milieu", "D'avoir payé si cher", "D'avoir choisi les sciences"]
+    answer: 1
+    evidence: "pendant cinq ans, je n'ai pas croisé un fils d'ouvrier"
+    explanation_vi: "Trong năm năm ông không gặp con nhà lao động."
+
+  - id: ex-o-li-21
+    level: B2
+    split: exam
+    exam_form: O
+    topic: société
+    format: news
+    script:
+      - {voice: m2, text: "Un café, une heure, et pas de questionnaire. À Rennes, quarante étudiants rémunérés par la ville rendent visite à des personnes qui ne parlent parfois à personne de la semaine. La mairie avait d'abord cherché des bénévoles, mais ils se décourageaient. Un salaire, même modeste, garantit la régularité, et c'est elle qui crée le lien."}
+    prompt: "Pourquoi cette ville paie-t-elle des étudiants pour écouter les habitants ?"
+    options: ["Pour préparer une élection", "Pour écrire un livre", "Pour lutter contre la solitude", "Pour enseigner le français"]
+    answer: 2
+    evidence: "rendent visite à des personnes qui ne parlent parfois à personne de la semaine"
+    explanation_vi: "Sinh viên thăm người cô đơn."
+
+  - id: ex-o-li-22
+    level: B2
+    split: exam
+    exam_form: O
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: m2, text: "Elle conduit mieux que nous ! Et en cas de problème, tu reprends le volant."}
+      - {voice: f1, text: "C'est bien ce qui m'inquiète. Au bout d'un an sans conduire, qui saura freiner ? On nous demandera d'être excellents précisément dans les trois secondes où ça tourne mal."}
+    prompt: "Pourquoi la femme se méfie-t-elle de la voiture autonome ?"
+    options: ["Elle adore conduire", "Elle la trouve trop lente et trop chère en ville", "Elle ne saurait plus réagir en cas de danger", "Elle est trop chère"]
+    answer: 2
+    evidence: "Au bout d'un an sans conduire, qui saura freiner ?"
+    explanation_vi: "Lâu không lái thì không biết xử lý."
+
+  - id: ex-o-li-23
+    level: B2
+    split: exam
+    exam_form: O
+    topic: ville
+    format: interview
+    script:
+      - {voice: f2, text: "Trois jours de dessin à la craie, et la pluie efface tout. N'est-ce pas décourageant ?"}
+      - {voice: m2, text: "Au contraire, la pluie termine le dessin à ma place ! Dans un musée, on se dit : je reviendrai. Ici, les passants s'arrêtent, parce qu'ils savent que demain, il n'y aura plus rien. On m'a proposé un vernis. J'ai dit non."}
+    prompt: "Pourquoi l'artiste laisse-t-il ses œuvres disparaître ?"
+    options: ["Il manque de place", "Cela fait partie de son travail", "La mairie les efface chaque semaine", "Il ne les aime plus"]
+    answer: 1
+    evidence: "la pluie termine le dessin à ma place"
+    explanation_vi: "Mưa xóa tranh là một phần của tác phẩm."
+
+  - id: ex-o-li-24
+    level: B2
+    split: exam
+    exam_form: O
+    topic: transports
+    format: interview
+    script:
+      - {voice: f2, text: "Il y a des bouchons, on ajoute une voie. N'est-ce pas logique ?"}
+      - {voice: m2, text: "C'est logique pour l'eau dans un tuyau, pas pour les gens. Nous avons étudié trente autoroutes élargies : dix ans plus tard, elles étaient de nouveau pleines. Ceux qui prenaient le train ou partaient plus tôt ont changé d'habitude. On soigne l'embonpoint en desserrant la ceinture."}
+    prompt: "Pourquoi le chercheur n'est-il pas favorable à l'élargissement des autoroutes ?"
+    options: ["Cela coûte trop cher", "Les accidents augmentent", "Les travaux durent trop longtemps", "Plus de place attire plus de voitures"]
+    answer: 3
+    evidence: "dix ans plus tard, elles étaient de nouveau pleines"
+    explanation_vi: "Đường rộng hơn lại đầy xe như cũ."
+
+  - id: ex-o-li-25
+    level: B2
+    split: exam
+    exam_form: O
+    topic: études
+    format: news
+    script:
+      - {voice: f2, text: "Chefs d'entreprise ruinés, chercheurs dont l'expérience n'a rien donné, sportive jamais qualifiée : les intervenants de ce nouveau cours ont un point commun, ils ont échoué, et ils le racontent. L'objectif de l'université ? Apprendre à analyser un échec plutôt que de le cacher. Pour valider le module, chaque étudiant doit présenter le sien. Les inscriptions sont complètes."}
+    prompt: "Pourquoi l'université de Liège offre-t-elle un cours sur l'échec ?"
+    options: ["Pour apprendre à rebondir", "Pour décourager les étudiants faibles", "Pour remplacer les examens", "Pour attirer des étrangers"]
+    answer: 0
+    evidence: "Apprendre à analyser un échec plutôt que de le cacher"
+    explanation_vi: "Học cách phân tích thất bại."
+
+  - id: ex-o-li-26
+    level: C1
+    split: exam
+    exam_form: O
+    topic: environnement
+    format: dialogue
+    script:
+      - {voice: m1, text: "Tu vois, même les pétroliers s'y mettent : des éoliennes, des enfants qui courent..."}
+      - {voice: f1, text: "C'est ravissant. J'ai eu la curiosité d'ouvrir leur rapport annuel : trois éoliennes sur l'affiche, et quatre-vingt-dix-sept pour cent du budget sous la mer. À ce degré, ce n'est plus de la communication, c'est de la prestidigitation."}
+    prompt: "Que reproche la femme à la publicité de la compagnie pétrolière ?"
+    options: ["Elle coûte une fortune", "Elle s'adresse directement aux enfants", "Elle manque d'imagination", "Elle masque l'essentiel de son activité"]
+    answer: 3
+    evidence: "trois éoliennes sur l'affiche, et quatre-vingt-dix-sept pour cent du budget sous la mer"
+    explanation_vi: "Quảng cáo tua-bin gió nhưng 97 % ngân sách vẫn cho dầu mỏ."
+
+  - id: ex-o-li-27
+    level: C1
+    split: exam
+    exam_form: O
+    topic: consommation
+    format: news
+    script:
+      - {voice: f2, text: "Musique, films, rasoirs, et jusqu'au chauffage du siège de la voiture : tout se loue. Quelques euros chaque fois, à peine de quoi sourciller. Or, interrogés sur leurs dépenses, les ménages en oublient en moyenne la moitié. Voilà le ressort du modèle, explique l'économiste Paul Hersant : non pas séduire chaque mois, mais se faire oublier. La fidélité y ressemble à s'y méprendre à la distraction."}
+    prompt: "Qu'est-ce que l'économiste appelle le « piège de l'abonnement » ?"
+    options: ["Les prix augmentent chaque mois", "On ne peut pas résilier", "On oublie ce que l'on paie", "Les services sont inutiles"]
+    answer: 2
+    evidence: "interrogés sur leurs dépenses, les ménages en oublient en moyenne la moitié"
+    explanation_vi: "Người ta quên mất một nửa số gói mình trả tiền."
+
+  - id: ex-o-li-28
+    level: C1
+    split: exam
+    exam_form: O
+    topic: relations
+    format: interview
+    script:
+      - {voice: m2, text: "Dans votre roman, l'héroïne absout son agresseur, mais pas son frère. N'est-ce pas le monde à l'envers ?"}
+      - {voice: f2, text: "Les lecteurs me le reprochent, et j'y ai pourtant mis ce que je sais de plus vrai. Un inconnu qui me bouscule ne me prend rien que je lui aie donné. Le frère, lui, n'a commis qu'un petit oubli, une lettre non transmise. Mais il savait ce qu'elle contenait. Les grandes brouilles tiennent rarement à la taille de la faute."}
+    prompt: "Selon la romancière, pourquoi pardonne-t-on plus difficilement à ses proches ?"
+    options: ["On leur avait accordé davantage", "On les voit trop souvent", "Ils s'excusent rarement", "Ils connaissent nos défauts"]
+    answer: 0
+    evidence: "Un inconnu qui me bouscule ne me prend rien que je lui aie donné"
+    explanation_vi: "Người lạ không lấy đi niềm tin ta đã trao."
+
+  - id: ex-o-li-29
+    level: C1
+    split: exam
+    exam_form: O
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Deux mois d'attente pour une table ! C'était à la hauteur ?"}
+      - {voice: m2, text: "C'était bon, je ne dis pas. Mais on m'a raconté l'enfance de la carotte pendant qu'elle refroidissait. À la fin, le serveur m'a demandé si j'avais compris le dessert. J'ai dit que je préférais le finir."}
+    prompt: "Que critique l'homme dans le restaurant à la mode ?"
+    options: ["La lenteur du service", "La quantité de sel", "Le manque de choix", "La prétention du discours"]
+    answer: 3
+    evidence: "on m'a raconté l'enfance de la carotte pendant qu'elle refroidissait"
+    explanation_vi: "Phục vụ kể lể dài dòng về củ cà rốt."

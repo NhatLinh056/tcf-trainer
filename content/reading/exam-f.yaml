@@ -1,0 +1,375 @@
+# Held-out mock exam, form F. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-f-re-01
+    level: A1
+    split: exam
+    exam_form: F
+    topic: relations
+    format: letter
+    title: "Mot sur la porte"
+    text: |
+      Karim,
+      Je suis au parc avec le chien. Je rentre à midi.
+      Inès
+    questions:
+      - id: ex-f-re-01-q1
+        prompt: "Quand Inès rentre-t-elle ?"
+        options: ["Demain", "À midi", "Ce soir", "À deux heures"]
+        answer: 1
+        evidence: "Je rentre à midi"
+        explanation_vi: "Inès về lúc 12 giờ trưa."
+
+  - id: ex-f-re-02
+    level: A1
+    split: exam
+    exam_form: F
+    topic: relations
+    format: letter
+    title: "Merci"
+    text: |
+      Chère voisine,
+      Merci pour le gâteau au citron. Les enfants l'adorent !
+      Famille Diallo
+    questions:
+      - id: ex-f-re-02-q1
+        prompt: "Pourquoi la famille écrit-elle ?"
+        options: ["Pour dire au revoir", "Pour inviter", "Pour s'excuser", "Pour dire merci"]
+        answer: 3
+        evidence: "Merci pour le gâteau"
+        explanation_vi: "Viết để cảm ơn."
+
+  - id: ex-f-re-03
+    level: A1
+    split: exam
+    exam_form: F
+    topic: voyage
+    format: notice
+    title: "Aéroport"
+    text: |
+      Vol pour Rome : porte 21.
+      Gardez votre passeport à la main.
+    questions:
+      - id: ex-f-re-03-q1
+        prompt: "Que faut-il montrer ?"
+        options: ["Sa valise", "Ses photos", "Son passeport", "Son téléphone"]
+        answer: 2
+        evidence: "Gardez votre passeport à la main"
+        explanation_vi: "Cầm sẵn hộ chiếu."
+
+  - id: ex-f-re-04
+    level: A1
+    split: exam
+    exam_form: F
+    topic: loisirs
+    format: notice
+    title: "Salle de sport"
+    text: |
+      Apportez une serviette et une bouteille d'eau.
+      Douches au sous-sol.
+    questions:
+      - id: ex-f-re-04-q1
+        prompt: "Où sont les douches ?"
+        options: ["En bas", "À l'entrée", "Au deuxième étage", "Dehors"]
+        answer: 0
+        evidence: "Douches au sous-sol"
+        explanation_vi: "Phòng tắm ở tầng hầm."
+
+  - id: ex-f-re-05
+    level: A2
+    split: exam
+    exam_form: F
+    topic: loisirs
+    format: ad
+    title: "Chorale Arc-en-ciel"
+    text: |
+      Vous aimez chanter, mais seulement sous la douche ? Venez avec nous ! Notre chorale se retrouve le mardi à 19 h à l'école Jaurès. Pas besoin de lire la musique. Le premier mois est gratuit, ensuite c'est 60 euros par an. Concert en juin.
+    questions:
+      - id: ex-f-re-05-q1
+        prompt: "À qui s'adresse l'annonce ?"
+        options: ["À des chanteurs professionnels", "À des amateurs, même débutants", "À des professeurs de musique", "Aux enfants de l'école"]
+        answer: 1
+        evidence: "Pas besoin de lire la musique"
+        explanation_vi: "Không cần biết đọc nhạc: dành cho cả người mới."
+      - id: ex-f-re-05-q2
+        prompt: "Que paie-t-on le premier mois ?"
+        options: ["Rien", "60 euros", "5 euros", "Le prix du concert"]
+        answer: 0
+        evidence: "Le premier mois est gratuit"
+        explanation_vi: "Tháng đầu miễn phí."
+
+  - id: ex-f-re-06
+    level: A2
+    split: exam
+    exam_form: F
+    topic: loisirs
+    format: notice
+    title: "Règlement de la ludothèque"
+    text: |
+      Vous pouvez emprunter trois jeux pour deux semaines. Comptez les pièces avant de rendre la boîte : s'il en manque une, ce n'est pas grave, mais dites-le-nous. En cas de retard, vous payez un euro par semaine. Les jeux vidéo restent sur place.
+    questions:
+      - id: ex-f-re-06-q1
+        prompt: "Que faut-il faire avant de rendre un jeu ?"
+        options: ["Payer un euro", "Téléphoner", "Le laver", "Vérifier les pièces"]
+        answer: 3
+        evidence: "Comptez les pièces avant de rendre la boîte"
+        explanation_vi: "Đếm các mảnh trước khi trả."
+      - id: ex-f-re-06-q2
+        prompt: "Que ne peut-on pas emporter ?"
+        options: ["Les grandes boîtes", "Les jeux de cartes", "Trois jeux", "Les jeux vidéo"]
+        answer: 3
+        evidence: "Les jeux vidéo restent sur place"
+        explanation_vi: "Trò chơi điện tử chỉ dùng tại chỗ."
+
+  - id: ex-f-re-07
+    level: A2
+    split: exam
+    exam_form: F
+    topic: relations
+    format: notice
+    title: "Cours de cuisine entre voisins"
+    text: |
+      Chaque mois, un voisin nous apprend un plat de son pays. En mars, Madame Nguyen prépare des rouleaux de printemps. Rendez-vous le 14 à 18 h, salle Molière. Apportez un tablier et une boîte pour emporter vos rouleaux. Huit personnes maximum, écrivez votre nom ci-dessous.
+    questions:
+      - id: ex-f-re-07-q1
+        prompt: "Qui donne le cours ?"
+        options: ["Un professeur de français", "Un voisin différent chaque mois", "Toujours Madame Nguyen", "Un cuisinier professionnel"]
+        answer: 1
+        evidence: "un voisin nous apprend un plat de son pays"
+        explanation_vi: "Mỗi tháng một người hàng xóm."
+      - id: ex-f-re-07-q2
+        prompt: "À quoi sert la boîte ?"
+        options: ["À donner de l'argent", "À rapporter les plats chez soi", "À apporter les légumes du cours", "À ranger le tablier"]
+        answer: 1
+        evidence: "une boîte pour emporter vos rouleaux"
+        explanation_vi: "Đựng cuốn mang về."
+
+  - id: ex-f-re-08
+    level: B1
+    split: exam
+    exam_form: F
+    topic: logement
+    format: email
+    title: "Réponse à votre annonce"
+    text: |
+      Bonjour,
+      Votre maison nous intéresse beaucoup, car nous cherchons un endroit pour réunir trois générations en août. J'ai toutefois deux questions. Ma grand-mère se déplace en fauteuil roulant : y a-t-il une chambre et une salle de bains au rez-de-chaussée ? Par ailleurs, vous écrivez que le jardin est « partagé ». Avec qui exactement ? Si tout convient, nous prendrions les deux semaines, à condition de pouvoir arriver un dimanche.
+      Cordialement, Étienne Vasseur
+    questions:
+      - id: ex-f-re-08-q1
+        prompt: "Pourquoi Étienne parle-t-il de sa grand-mère ?"
+        options: ["Pour savoir si la maison est adaptée", "Pour réserver une chambre de plus", "Pour obtenir une réduction", "Pour expliquer son retard"]
+        answer: 0
+        evidence: "se déplace en fauteuil roulant"
+        explanation_vi: "Bà đi xe lăn nên cần phòng tầng trệt."
+      - id: ex-f-re-08-q2
+        prompt: "Quelle condition pose-t-il ?"
+        options: ["Avoir le jardin pour lui seul", "Rester trois semaines", "Arriver un dimanche", "Payer en deux fois"]
+        answer: 2
+        evidence: "à condition de pouvoir arriver un dimanche"
+        explanation_vi: "Phải được đến vào Chủ nhật."
+
+  - id: ex-f-re-09
+    level: B1
+    split: exam
+    exam_form: F
+    topic: relations
+    format: article
+    title: "Les amis du lundi"
+    text: |
+      Ils sont six, tous veufs, tous passés par la même épreuve. Chaque lundi, ils cuisinent ensemble chez l'un d'eux. « Le dimanche, nos enfants nous invitent. C'est le lundi que la maison est vide », explique Armand, 74 ans. Aucun ne savait faire cuire un œuf. Ils ont commencé par des pâtes et préparent maintenant des plats compliqués, qu'ils ratent parfois. Ils parlent rarement de leurs femmes. « On n'a pas besoin. On sait. »
+    questions:
+      - id: ex-f-re-09-q1
+        prompt: "Pourquoi se réunissent-ils le lundi ?"
+        options: ["La cuisine est libre", "C'est le jour du marché", "C'est le jour où ils se sentent seuls", "C'est le jour où leurs enfants travaillent"]
+        answer: 2
+        evidence: "C'est le lundi que la maison est vide"
+        explanation_vi: "Thứ Hai nhà trống vắng."
+      - id: ex-f-re-09-q2
+        prompt: "Que savaient-ils faire en cuisine au départ ?"
+        options: ["Presque rien", "Des plats compliqués", "Des desserts", "Tout, grâce à leurs femmes"]
+        answer: 0
+        evidence: "Aucun ne savait faire cuire un œuf"
+        explanation_vi: "Không ai biết luộc trứng."
+
+  - id: ex-f-re-10
+    level: B1
+    split: exam
+    exam_form: F
+    topic: médias
+    format: article
+    title: "Vérifier avant de partager"
+    text: |
+      Une photo montre un requin nageant dans une rue inondée. Elle est spectaculaire, elle a été partagée un million de fois, et elle est fausse. Pour éviter ces pièges, une journaliste anime des ateliers dans les maisons de retraite. « On croit que les jeunes sont les plus naïfs. En réalité, ce sont les plus de soixante-cinq ans qui partagent le plus de fausses informations. » Sa règle d'or : plus une image vous met en colère ou vous émerveille, plus il faut attendre avant de cliquer.
+    questions:
+      - id: ex-f-re-10-q1
+        prompt: "Qui diffuse le plus de fausses informations, selon elle ?"
+        options: ["Les personnes âgées", "Les enfants", "Les journalistes", "Les adolescents"]
+        answer: 0
+        evidence: "ce sont les plus de soixante-cinq ans"
+        explanation_vi: "Người trên 65 tuổi."
+      - id: ex-f-re-10-q2
+        prompt: "Que conseille la journaliste ?"
+        options: ["De partager rapidement", "De ne plus utiliser internet", "De demander aux jeunes", "De se méfier de ses émotions"]
+        answer: 3
+        evidence: "plus il faut attendre avant de cliquer"
+        explanation_vi: "Càng xúc động càng nên chờ."
+
+  - id: ex-f-re-11
+    level: B1
+    split: exam
+    exam_form: F
+    topic: santé
+    format: notice
+    title: "Médicaments : rapportez-les !"
+    text: |
+      Vos placards contiennent sans doute des médicaments inutiles. Ne les mettez ni à la poubelle ni dans les toilettes : ils pollueraient l'eau. Toutes les pharmacies les reprennent, qu'ils soient périmés ou non. Gardez les boîtes en carton et les notices chez vous, elles vont dans le bac de recyclage ordinaire. Les seringues et les thermomètres ne sont pas acceptés avec les médicaments : demandez une boîte spéciale à votre pharmacien.
+    questions:
+      - id: ex-f-re-11-q1
+        prompt: "Pourquoi ne faut-il pas jeter les médicaments ?"
+        options: ["Ils coûtent cher", "Ils servent à fabriquer des boîtes", "Ils sont mauvais pour l'environnement", "Ils peuvent être revendus"]
+        answer: 2
+        evidence: "ils pollueraient l'eau"
+        explanation_vi: "Gây ô nhiễm nước."
+      - id: ex-f-re-11-q2
+        prompt: "Que faire de la boîte en carton ?"
+        options: ["La donner au pharmacien", "La brûler", "La recycler chez soi", "La remplir de seringues"]
+        answer: 2
+        evidence: "elles vont dans le bac de recyclage ordinaire"
+        explanation_vi: "Bỏ thùng tái chế thường."
+
+  - id: ex-f-re-12
+    level: B2
+    split: exam
+    exam_form: F
+    topic: environnement
+    format: article
+    title: "Faut-il planter des arbres à tout prix ?"
+    text: |
+      Planter un arbre est devenu le geste écologique par excellence : il plaît aux entreprises, aux écoles et aux élus. Les forestiers se montrent plus réservés. Une plantation composée d'une seule espèce, expliquent-ils, résiste mal aux maladies et abrite peu d'animaux. Pire, on reboise parfois des prairies naturelles, qui stockaient elles-mêmes beaucoup de carbone. Mieux vaudrait souvent laisser une forêt se régénérer seule, ce qui ne coûte presque rien, mais ne fournit aucune occasion de couper un ruban.
+    questions:
+      - id: ex-f-re-12-q1
+        prompt: "Que laisse entendre l'auteur dans la dernière phrase ?"
+        options: ["Les élus ignorent les arbres", "Les rubans polluent les forêts", "Les forêts naturelles coûtent plus cher aux communes", "Les plantations servent aussi à se mettre en valeur"]
+        answer: 3
+        evidence: "ne fournit aucune occasion de couper un ruban"
+        explanation_vi: "Trồng cây còn để lấy tiếng, cắt băng khánh thành."
+
+  - id: ex-f-re-13
+    level: B2
+    split: exam
+    exam_form: F
+    topic: consommation
+    format: article
+    title: "Le faux rabais"
+    text: |
+      Avant les soldes, une enquêtrice a relevé pendant trois mois les prix de cinq cents articles vendus en ligne. Pour quatre sur dix, le « prix barré » n'avait jamais été pratiqué, ou seulement pendant quelques jours, juste avant la promotion. La loi l'interdit, mais les contrôles sont rares et les amendes inférieures aux bénéfices. Les clients ne sont pas tous dupes : beaucoup avouent soupçonner la ruse et acheter malgré tout. C'est que la remise ne vend pas une économie, elle vend la satisfaction d'avoir été malin.
+    questions:
+      - id: ex-f-re-13-q1
+        prompt: "Qu'a découvert l'enquêtrice ?"
+        options: ["Les prix baissent avant les soldes", "Beaucoup de réductions sont fictives", "Les articles sont de mauvaise qualité", "Les contrôles sont fréquents"]
+        answer: 1
+        evidence: "le « prix barré » n'avait jamais été pratiqué"
+        explanation_vi: "Giá gạch bỏ chưa từng áp dụng."
+      - id: ex-f-re-13-q2
+        prompt: "Pourquoi les clients achètent-ils malgré leurs doutes ?"
+        options: ["Par manque de temps", "Pour le plaisir de se croire habiles", "Parce que les prix augmenteront", "Parce qu'ils connaissent la loi"]
+        answer: 1
+        evidence: "elle vend la satisfaction d'avoir été malin"
+        explanation_vi: "Cảm giác mình khôn ngoan."
+
+  - id: ex-f-re-14
+    level: B2
+    split: exam
+    exam_form: F
+    topic: transports
+    format: article
+    title: "Les trottinettes, et après ?"
+    text: |
+      Consultés par référendum, les Parisiens ont chassé les trottinettes en libre-service : neuf votants sur dix étaient contre. On oublie parfois la suite de la phrase : seuls sept inscrits sur cent s'étaient déplacés, et la moyenne d'âge des votants dépassait de loin celle des utilisateurs. Un an plus tard, les trottoirs sont dégagés, et les ventes de trottinettes privées ont bondi. Les accidents n'ont guère diminué. Le référendum a donc réglé le problème du stationnement, celui dont on se plaignait, mais pas celui de la sécurité, au nom duquel on l'avait organisé.
+    questions:
+      - id: ex-f-re-14-q1
+        prompt: "Que rappelle l'auteur à propos du vote ?"
+        options: ["Les jeunes ont voté en masse", "Très peu d'électeurs ont participé", "Le résultat était serré", "Il a été annulé"]
+        answer: 1
+        evidence: "seuls sept inscrits sur cent s'étaient déplacés"
+        explanation_vi: "Chỉ 7 % cử tri đi bầu."
+      - id: ex-f-re-14-q2
+        prompt: "Quel bilan dresse-t-il ?"
+        options: ["Les trottinettes ont disparu", "La mesure est un succès sur tous les plans", "L'objectif principal n'est pas atteint", "Les trottoirs restent encombrés"]
+        answer: 2
+        evidence: "Les accidents n'ont guère diminué"
+        explanation_vi: "Tai nạn hầu như không giảm."
+
+  - id: ex-f-re-15
+    level: B2
+    split: exam
+    exam_form: F
+    topic: travail
+    format: email
+    title: "Réponse à votre candidature"
+    text: |
+      Madame,
+      Votre candidature n'a pas été retenue, et vous méritez mieux qu'une formule toute faite. Vos compétences n'étaient pas en cause : vous figuriez parmi les deux dernières. Nous avons choisi une personne qui parlait déjà le néerlandais, langue de nos principaux clients. Votre analyse du marché nous a en revanche si bien convaincus que nous allons, avec votre accord, en appliquer une partie. Accepteriez-vous que nous vous rémunérions pour ce travail ? Un second poste s'ouvrira sans doute au printemps ; je serais heureuse de vous rappeler.
+      Claire Bonnafé
+    questions:
+      - id: ex-f-re-15-q1
+        prompt: "Pourquoi la candidate n'a-t-elle pas été choisie ?"
+        options: ["Elle manque d'expérience", "Son analyse du marché était mauvaise", "Elle a postulé trop tard", "Elle ne parle pas une langue utile"]
+        answer: 3
+        evidence: "une personne qui parlait déjà le néerlandais"
+        explanation_vi: "Người kia biết tiếng Hà Lan."
+      - id: ex-f-re-15-q2
+        prompt: "Que lui propose-t-on ?"
+        options: ["De lui acheter son travail", "Un cours de néerlandais", "Un stage au printemps", "Un poste immédiat"]
+        answer: 0
+        evidence: "Accepteriez-vous que nous vous rémunérions pour ce travail"
+        explanation_vi: "Trả tiền cho bản phân tích."
+
+  - id: ex-f-re-16
+    level: C1
+    split: exam
+    exam_form: F
+    topic: environnement
+    format: article
+    title: "L'innocence des petits gestes"
+    text: |
+      Fermer le robinet, trier le verre, refuser la paille : la morale écologique s'est logée dans la cuisine. Ces gestes ne sont pas inutiles, et l'on serait bien cynique de s'en gausser. Leur succès tient toutefois à une vertu moins avouable : ils sont à notre portée, donc ils nous suffisent. Une enquête a mesuré que ceux qui trient avec le plus de scrupule sont aussi ceux qui s'accordent le plus volontiers un vol lointain, au titre, en somme, de la récompense.
+      Faut-il cesser de trier ? Nullement. Mais il conviendrait de ne plus confondre la propreté de la conscience et celle de l'atmosphère. L'une se nettoie le soir, avant le coucher ; l'autre, décidément, non.
+    questions:
+      - id: ex-f-re-16-q1
+        prompt: "Qu'est-ce qui explique, selon l'auteur, le succès des petits gestes ?"
+        options: ["Ils ont un effet immédiat sur le climat", "Ils coûtent peu aux communes", "Ils nous dispensent d'aller plus loin", "Ils sont imposés par la loi"]
+        answer: 2
+        evidence: "ils sont à notre portée, donc ils nous suffisent"
+        explanation_vi: "Dễ làm nên ta cho là đủ."
+      - id: ex-f-re-16-q2
+        prompt: "Que révèle l'enquête citée ?"
+        options: ["Le tri est mal expliqué", "Le tri peut servir d'excuse", "Les voyageurs ne trient pas", "Les scrupuleux voyagent moins"]
+        answer: 1
+        evidence: "au titre, en somme, de la récompense"
+        explanation_vi: "Phân loại rác rồi tự thưởng chuyến bay xa."
+
+  - id: ex-f-re-17
+    level: C1
+    split: exam
+    exam_form: F
+    topic: consommation
+    format: article
+    title: "Le prix de la gratuité"
+    text: |
+      « Si c'est gratuit, c'est vous le produit » : la formule, à force d'être répétée, a cessé de mordre. Elle est d'ailleurs inexacte. Le produit, on le soigne, on l'emballe, on répond de ses défauts. Nous serions plutôt le gisement, que l'on exploite sans lui demander son avis ni redouter sa grève.
+      On objecte que nul n'est contraint. L'argument avait cours lorsqu'il s'agissait de partager des photos de vacances. Il s'use depuis que l'école, le médecin et l'employeur passent par les mêmes portes. Refuser reste possible, comme il est possible de vivre sans adresse. La liberté de ne pas entrer suppose, en bonne logique, qu'il subsiste un dehors.
+    questions:
+      - id: ex-f-re-17-q1
+        prompt: "Pourquoi l'auteur préfère-t-il le mot « gisement » ?"
+        options: ["On nous exploite sans aucun égard", "On nous protège comme un trésor", "Nous sommes devenus rares", "Nous produisons de l'énergie"]
+        answer: 0
+        evidence: "que l'on exploite sans lui demander son avis"
+        explanation_vi: "Bị khai thác không cần hỏi ý."
+      - id: ex-f-re-17-q2
+        prompt: "Que répond-il à ceux qui disent que « nul n'est contraint » ?"
+        options: ["Ils ont entièrement raison", "La loi oblige à s'inscrire", "Il suffit de supprimer ses photos", "Le refus est devenu presque impraticable"]
+        answer: 3
+        evidence: "La liberté de ne pas entrer suppose, en bonne logique, qu'il subsiste un dehors"
+        explanation_vi: "Từ chối gần như không thể."

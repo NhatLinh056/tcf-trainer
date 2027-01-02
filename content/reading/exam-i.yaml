@@ -1,0 +1,377 @@
+# Held-out mock exam, form I. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-i-re-01
+    level: A1
+    split: exam
+    exam_form: I
+    topic: santé
+    format: notice
+    title: "Cabinet du docteur Roy"
+    text: |
+      Le docteur est absent du 3 au 10 mai.
+      Urgence : faites le 15.
+    questions:
+      - id: ex-i-re-01-q1
+        prompt: "Que se passe-t-il le 5 mai ?"
+        options: ["Le docteur n'est pas là", "Le docteur a quinze patients", "Le cabinet déménage", "Le docteur travaille tard"]
+        answer: 0
+        evidence: "absent du 3 au 10 mai"
+        explanation_vi: "Ngày 5/5 bác sĩ vắng mặt."
+
+  - id: ex-i-re-02
+    level: A1
+    split: exam
+    exam_form: I
+    topic: loisirs
+    format: ad
+    title: "Cours de danse"
+    text: |
+      Danse pour adultes, le mercredi soir.
+      Premier cours gratuit !
+    questions:
+      - id: ex-i-re-02-q1
+        prompt: "Combien coûte le premier cours ?"
+        options: ["Zéro euro", "Dix euros", "Trois euros", "Vingt euros"]
+        answer: 0
+        evidence: "Premier cours gratuit"
+        explanation_vi: "Buổi đầu miễn phí."
+
+  - id: ex-i-re-03
+    level: A1
+    split: exam
+    exam_form: I
+    topic: logement
+    format: letter
+    title: "Aux voisins"
+    text: |
+      Chers voisins,
+      Ce soir, nous faisons une fête. Il y a un peu de bruit jusqu'à minuit. Pardon !
+      Les étudiants du 3e
+    questions:
+      - id: ex-i-re-03-q1
+        prompt: "Pourquoi y a-t-il du bruit ?"
+        options: ["À cause de la pluie", "À cause des travaux", "À cause d'un chien", "À cause d'une fête"]
+        answer: 3
+        evidence: "nous faisons une fête"
+        explanation_vi: "Ồn do có tiệc."
+
+  - id: ex-i-re-04
+    level: A1
+    split: exam
+    exam_form: I
+    topic: ville
+    format: email
+    title: "Ma nouvelle ville"
+    text: |
+      Salut Oscar,
+      J'habite maintenant à Lille. Il y a un grand marché, et je vais au travail à pied.
+      Nina
+    questions:
+      - id: ex-i-re-04-q1
+        prompt: "Comment Nina va-t-elle au travail ?"
+        options: ["En voiture", "En bus", "À vélo", "À pied"]
+        answer: 3
+        evidence: "je vais au travail à pied"
+        explanation_vi: "Nina đi bộ đi làm."
+
+  - id: ex-i-re-05
+    level: A2
+    split: exam
+    exam_form: I
+    topic: consommation
+    format: email
+    title: "Votre colis"
+    text: |
+      Madame Lenoir,
+      Votre commande est incomplète : les chaussures noires sont parties ce matin, mais le sac n'est plus disponible. Nous pouvons vous rembourser ou vous envoyer le même modèle en marron. Répondez-nous avant dimanche, s'il vous plaît.
+      Le service clients
+    questions:
+      - id: ex-i-re-05-q1
+        prompt: "Quel est le problème ?"
+        options: ["Il n'y a plus de sac noir", "La cliente n'a pas payé", "Les chaussures sont trop petites", "Le colis est perdu"]
+        answer: 0
+        evidence: "le sac n'est plus disponible"
+        explanation_vi: "Túi đã hết hàng."
+      - id: ex-i-re-05-q2
+        prompt: "Que propose le magasin ?"
+        options: ["Une paire de chaussures gratuite", "Un sac d'une autre couleur", "Une livraison dimanche", "Une visite au magasin"]
+        answer: 1
+        evidence: "le même modèle en marron"
+        explanation_vi: "Cùng mẫu màu nâu hoặc hoàn tiền."
+
+  - id: ex-i-re-06
+    level: A2
+    split: exam
+    exam_form: I
+    topic: voyage
+    format: article
+    title: "Le train des étoiles"
+    text: |
+      Dormir à Paris et se réveiller à Nice : c'est à nouveau possible. Le train de nuit part à 21 h et arrive à 9 h. Un lit coûte à partir de 39 euros, moins cher qu'un hôtel. « On gagne une journée de vacances », dit une passagère. Seul conseil : apportez des bouchons pour les oreilles !
+    questions:
+      - id: ex-i-re-06-q1
+        prompt: "Quel est l'avantage de ce train ?"
+        options: ["Il est gratuit", "Il est plus rapide que l'avion", "On ne perd pas de temps le jour", "Il est silencieux"]
+        answer: 2
+        evidence: "On gagne une journée de vacances"
+        explanation_vi: "Lợi thêm một ngày nghỉ."
+      - id: ex-i-re-06-q2
+        prompt: "Pourquoi faut-il des bouchons d'oreilles ?"
+        options: ["À cause de la lumière", "À cause du froid", "À cause du bruit", "À cause de l'heure"]
+        answer: 2
+        evidence: "apportez des bouchons pour les oreilles"
+        explanation_vi: "Vì tàu ồn."
+
+  - id: ex-i-re-07
+    level: A2
+    split: exam
+    exam_form: I
+    topic: travail
+    format: email
+    title: "Mon stage"
+    text: |
+      Bonjour Madame,
+      Je suis élève en troisième et je cherche un stage d'une semaine en février. J'aimerais beaucoup découvrir votre clinique pour animaux. J'ai deux chats et un lapin, et je veux devenir vétérinaire. Je peux venir vous rencontrer le mercredi après-midi.
+      Lina Marchetti
+    questions:
+      - id: ex-i-re-07-q1
+        prompt: "Que demande Lina ?"
+        options: ["Un travail pour l'été", "Un stage d'une semaine", "Un petit lapin", "Un rendez-vous pour son chat"]
+        answer: 1
+        evidence: "je cherche un stage d'une semaine"
+        explanation_vi: "Xin thực tập một tuần."
+      - id: ex-i-re-07-q2
+        prompt: "Pourquoi choisit-elle cette clinique ?"
+        options: ["Elle veut soigner les animaux", "Sa mère y travaille depuis longtemps", "Elle aime les bébés", "Elle habite à côté"]
+        answer: 0
+        evidence: "je veux devenir vétérinaire"
+        explanation_vi: "Muốn làm bác sĩ thú y."
+
+  - id: ex-i-re-08
+    level: B1
+    split: exam
+    exam_form: I
+    topic: études
+    format: article
+    title: "Le lycée sans sonnerie"
+    text: |
+      Au lycée Simone-Veil, plus aucune sonnerie n'annonce la fin des cours. Les élèves l'ont eux-mêmes proposé : ils trouvaient ce bruit « digne d'une usine ». Les professeurs craignaient des retards à répétition. Or, c'est l'inverse qui s'est produit. « Quand une cloche vous dit quoi faire, vous attendez la cloche », analyse le proviseur. « Maintenant, chacun regarde l'heure. » Seul regret des enseignants : les élèves rangent leurs affaires cinq minutes trop tôt.
+    questions:
+      - id: ex-i-re-08-q1
+        prompt: "D'où est venue l'idée ?"
+        options: ["Des parents", "Des élèves", "Des professeurs", "Du proviseur"]
+        answer: 1
+        evidence: "Les élèves l'ont eux-mêmes proposé"
+        explanation_vi: "Chính học sinh đề xuất."
+      - id: ex-i-re-08-q2
+        prompt: "Qu'est-ce que les professeurs regrettent ?"
+        options: ["Le lycée est trop silencieux", "Les cours sont plus courts", "Les élèves se préparent à partir trop tôt", "Les retards sont beaucoup plus nombreux qu'avant"]
+        answer: 2
+        evidence: "les élèves rangent leurs affaires cinq minutes trop tôt"
+        explanation_vi: "Học sinh dọn đồ sớm 5 phút."
+
+  - id: ex-i-re-09
+    level: B1
+    split: exam
+    exam_form: I
+    topic: consommation
+    format: email
+    title: "Votre avis sur notre hôtel"
+    text: |
+      Cher Monsieur Delmas,
+      Merci d'avoir pris le temps de nous écrire. Vous avez raison sur un point : le petit-déjeuner du dimanche n'était pas à la hauteur, notre cuisinier étant absent. En revanche, permettez-nous de préciser que la piscine était indiquée comme fermée sur notre site depuis octobre. Nous serions heureux de vous offrir un petit-déjeuner, un vrai, lors de votre prochain passage.
+      La direction
+    questions:
+      - id: ex-i-re-09-q1
+        prompt: "Sur quoi l'hôtel est-il d'accord avec le client ?"
+        options: ["Le petit-déjeuner était décevant", "La chambre était sale", "La piscine aurait dû être ouverte", "Le prix était trop élevé"]
+        answer: 0
+        evidence: "le petit-déjeuner du dimanche n'était pas à la hauteur"
+        explanation_vi: "Thừa nhận bữa sáng kém."
+      - id: ex-i-re-09-q2
+        prompt: "Que répond l'hôtel au sujet de la piscine ?"
+        options: ["Elle sera bientôt ouverte", "Le client s'est trompé d'hôtel", "Elle est réservée aux enfants", "L'information était disponible"]
+        answer: 3
+        evidence: "indiquée comme fermée sur notre site depuis octobre"
+        explanation_vi: "Trang web đã ghi đóng cửa."
+
+  - id: ex-i-re-10
+    level: B1
+    split: exam
+    exam_form: I
+    topic: travail
+    format: article
+    title: "Les entretiens à l'aveugle"
+    text: |
+      Pas de nom, pas de photo, pas d'âge : dans cette entreprise de Villeurbanne, les candidats sont d'abord jugés sur un exercice pratique. Ce n'est qu'ensuite que l'on découvre leur CV. En trois ans, la part des embauchés sans diplôme est passée de 4 à 22 %. La responsable, Élise Kaba, avoue s'être souvent trompée autrefois : « Je choisissais des gens qui me ressemblaient. » La méthode demande plus de temps, mais les nouveaux restent plus longtemps.
+    questions:
+      - id: ex-i-re-10-q1
+        prompt: "Comment sont d'abord choisis les candidats ?"
+        options: ["Sur leur expérience", "Sur leur photo", "Sur ce qu'ils savent faire", "Sur leurs diplômes"]
+        answer: 2
+        evidence: "jugés sur un exercice pratique"
+        explanation_vi: "Dựa vào bài thực hành."
+      - id: ex-i-re-10-q2
+        prompt: "Quelle erreur Élise Kaba reconnaît-elle ?"
+        options: ["Elle embauchait trop vite", "Elle préférait des gens semblables à elle", "Elle refusait les jeunes", "Elle oubliait souvent de lire les CV reçus"]
+        answer: 1
+        evidence: "Je choisissais des gens qui me ressemblaient"
+        explanation_vi: "Chọn người giống mình."
+
+  - id: ex-i-re-11
+    level: B1
+    split: exam
+    exam_form: I
+    topic: transports
+    format: article
+    title: "La gare rouverte par ses habitants"
+    text: |
+      La gare de Luzy avait perdu son guichet, puis sa salle d'attente, puis presque tous ses trains. Un collectif d'habitants l'a transformée en café, avec deux tables et une bibliothèque. La compagnie ferroviaire, qui ne prévoyait que trois arrêts par jour, en a rétabli deux : le nombre de voyageurs avait augmenté. « On ne prend pas le train dans un endroit qui fait peur », constate Yvette, qui sert le café et vend aussi les billets.
+    questions:
+      - id: ex-i-re-11-q1
+        prompt: "Qu'ont fait les habitants ?"
+        options: ["Ils ont bloqué les trains pendant un mois", "Ils ont fermé le guichet", "Ils ont acheté un train", "Ils ont créé un lieu de vie dans la gare"]
+        answer: 3
+        evidence: "l'a transformée en café"
+        explanation_vi: "Biến ga thành quán cà phê."
+      - id: ex-i-re-11-q2
+        prompt: "Quelle a été la conséquence ?"
+        options: ["La bibliothèque a fermé", "Des trains s'arrêtent à nouveau", "Les billets sont gratuits", "La gare a été vendue"]
+        answer: 1
+        evidence: "en a rétabli deux"
+        explanation_vi: "Khôi phục thêm hai chuyến dừng."
+
+  - id: ex-i-re-12
+    level: B2
+    split: exam
+    exam_form: I
+    topic: culture
+    format: article
+    title: "Sous-titres ou doublage ?"
+    text: |
+      Les amateurs de cinéma tiennent le doublage pour un sacrilège : on vole à l'acteur sa voix, donc la moitié de son jeu. L'argument est solide, mais il est souvent avancé par ceux qui lisent vite et bien. Pour un enfant, une personne âgée ou quelqu'un que la lecture fatigue, le sous-titre est une barrière. Une salle de Besançon a cessé de trancher : elle projette les deux versions, à la même heure, dans deux salles voisines. À la sortie, on ne distingue pas les publics, et l'on parle du même film.
+    questions:
+      - id: ex-i-re-12-q1
+        prompt: "Que reproche l'auteur aux adversaires du doublage ?"
+        options: ["De parler pendant la séance", "De ne pas aimer les acteurs", "D'oublier ceux qui lisent difficilement", "De préférer les films étrangers"]
+        answer: 2
+        evidence: "il est souvent avancé par ceux qui lisent vite et bien"
+        explanation_vi: "Họ quên người đọc khó khăn."
+
+  - id: ex-i-re-13
+    level: B2
+    split: exam
+    exam_form: I
+    topic: relations
+    format: article
+    title: "Les amitiés de bureau"
+    text: |
+      On passe plus de temps avec ses collègues qu'avec ses amis, il est donc tentant de les confondre. Une enquête invite à la prudence : deux ans après un changement d'emploi, neuf relations de bureau sur dix se sont éteintes. Faut-il en conclure qu'elles étaient fausses ? L'auteure s'y refuse. Certaines amitiés, écrit-elle, ne sont pas faites pour survivre à leur décor, comme celles des vacances ou du train. Elles ont allégé des journées, fait passer des réunions, et cela suffit à leur donner du prix. Durer n'est pas l'unique façon de compter.
+    questions:
+      - id: ex-i-re-13-q1
+        prompt: "Que montre l'enquête ?"
+        options: ["On change d'emploi pour ses amis", "La plupart de ces liens disparaissent après un départ", "Les collègues deviennent souvent des amis proches", "Les amitiés nuisent au travail"]
+        answer: 1
+        evidence: "neuf relations de bureau sur dix se sont éteintes"
+        explanation_vi: "9/10 quan hệ phai nhạt."
+      - id: ex-i-re-13-q2
+        prompt: "Quelle est la position de l'auteure ?"
+        options: ["Une relation brève peut être précieuse", "Seules les amitiés durables sont vraies", "Les vacances détruisent l'amitié", "Il faut éviter de se lier au travail"]
+        answer: 0
+        evidence: "Durer n'est pas l'unique façon de compter"
+        explanation_vi: "Ngắn ngủi vẫn có giá trị."
+
+  - id: ex-i-re-14
+    level: B2
+    split: exam
+    exam_form: I
+    topic: voyage
+    format: article
+    title: "Les dernières agences de voyages"
+    text: |
+      On les disait condamnées par internet. Les agences de voyages ont perdu la moitié de leurs boutiques, puis le mouvement s'est arrêté. Qui pousse encore leur porte ? Des retraités, comme prévu, mais aussi des trentenaires épuisés d'avoir comparé quatre-vingts hôtels pour un week-end. « Je vends du temps et un numéro de téléphone », résume une agente. Le jour où un volcan a cloué les avions au sol, ses clients sont rentrés en car ; les autres attendaient qu'un robot leur réponde. Le service coûte quarante euros. Il paraît cher jusqu'au premier imprévu.
+    questions:
+      - id: ex-i-re-14-q1
+        prompt: "Pourquoi des trentenaires vont-ils en agence ?"
+        options: ["Ils n'ont pas internet", "Leurs parents les y envoient", "Choisir en ligne les fatigue", "Les prix y sont plus bas"]
+        answer: 2
+        evidence: "épuisés d'avoir comparé quatre-vingts hôtels"
+        explanation_vi: "Mệt vì so sánh quá nhiều."
+      - id: ex-i-re-14-q2
+        prompt: "Quel avantage l'exemple du volcan illustre-t-il ?"
+        options: ["L'aide en cas de problème", "La rapidité des robots", "Le prix des billets", "Le confort des cars"]
+        answer: 0
+        evidence: "ses clients sont rentrés en car ; les autres attendaient qu'un robot leur réponde"
+        explanation_vi: "Được hỗ trợ khi có sự cố."
+
+  - id: ex-i-re-15
+    level: B2
+    split: exam
+    exam_form: I
+    topic: santé
+    format: article
+    title: "Dormir, une affaire de classe"
+    text: |
+      On présente le sommeil comme une question d'hygiène personnelle : couchez-vous tôt, éteignez vos écrans. Les données racontent autre chose. Les ouvriers dorment quarante minutes de moins que les cadres, non par goût des séries, mais parce qu'ils se lèvent plus tôt, habitent plus loin et vivent dans des logements plus bruyants. Les conseils ne sont pas faux, ils s'adressent simplement à ceux qui ont le choix. Une caisse d'assurance a compris la leçon : elle a négocié avec un employeur le report de la première équipe de cinq à six heures. Les accidents ont baissé d'un quart.
+    questions:
+      - id: ex-i-re-15-q1
+        prompt: "Pourquoi les ouvriers dorment-ils moins ?"
+        options: ["À cause des écrans", "Par manque d'information", "Par choix personnel", "À cause de leurs conditions de vie"]
+        answer: 3
+        evidence: "ils se lèvent plus tôt, habitent plus loin"
+        explanation_vi: "Do điều kiện sống."
+      - id: ex-i-re-15-q2
+        prompt: "Quelle mesure a été efficace ?"
+        options: ["Interdire les écrans", "Distribuer des conseils", "Construire des logements", "Commencer le travail plus tard"]
+        answer: 3
+        evidence: "le report de la première équipe de cinq à six heures"
+        explanation_vi: "Lùi ca đầu thêm một giờ."
+
+  - id: ex-i-re-16
+    level: C1
+    split: exam
+    exam_form: I
+    topic: culture
+    format: article
+    title: "Faut-il séparer l'œuvre de l'auteur ?"
+    text: |
+      La question revient à chaque scandale, et l'on y répond chaque fois comme si elle était neuve. Les uns invoquent l'autonomie de l'art : un tableau ne commet pas de crime. Les autres objectent qu'applaudir, c'est aussi payer, honorer, absoudre. Chacun a raison dans son ordre, et le dialogue de sourds peut durer.
+      Il gagnerait peut-être à distinguer les verbes. Lire n'est pas décorer ; étudier n'est pas inviter à dîner. On peut tenir un roman pour admirable et refuser à son auteur une médaille, sans que la logique en souffre. Ce qui embarrasse, au fond, ce n'est pas que des êtres odieux aient créé de belles choses, c'est qu'elles nous aient émus avant que nous le sachions.
+    questions:
+      - id: ex-i-re-16-q1
+        prompt: "Que propose l'auteur pour sortir du débat ?"
+        options: ["Différencier la lecture et l'hommage", "Laisser les tribunaux trancher", "Oublier la vie des artistes", "Interdire les œuvres des criminels"]
+        answer: 0
+        evidence: "Lire n'est pas décorer ; étudier n'est pas inviter à dîner"
+        explanation_vi: "Phân biệt đọc với vinh danh."
+      - id: ex-i-re-16-q2
+        prompt: "D'où vient notre malaise, selon le texte ?"
+        options: ["De la mauvaise qualité de ces œuvres", "D'avoir été touchés par ces œuvres", "De l'absence de sanctions", "De l'ignorance des critiques"]
+        answer: 1
+        evidence: "elles nous aient émus avant que nous le sachions"
+        explanation_vi: "Ta đã rung động trước khi biết sự thật."
+
+  - id: ex-i-re-17
+    level: C1
+    split: exam
+    exam_form: I
+    topic: relations
+    format: article
+    title: "Dire non"
+    text: |
+      Le refus a mauvaise presse, et quantité d'ouvrages nous apprennent à le pratiquer, moyennant dix-neuf euros. « Dites non sans culpabiliser », promettent-ils. Il me semble que c'est ôter au non ce qui en fait le prix. Un refus qui ne coûte rien est une impolitesse ; celui qui coûte un peu dit encore à l'autre qu'il compte.
+      Ma tante avait résolu la difficulté. Elle répondait : « Non, et je le regrette déjà. » Nul ne s'en offensait. Elle n'invoquait ni migraine ni empêchement, sachant qu'un prétexte est une porte que l'autre poliment rouvrira. À son enterrement, il y avait foule, et chacun se vantait d'avoir été éconduit par elle.
+    questions:
+      - id: ex-i-re-17-q1
+        prompt: "Que reproche l'auteur aux ouvrages sur le refus ?"
+        options: ["Ils conseillent de tout accepter au travail", "Ils encouragent à mentir", "Ils veulent supprimer un malaise utile", "Ils sont mal écrits"]
+        answer: 2
+        evidence: "c'est ôter au non ce qui en fait le prix"
+        explanation_vi: "Cảm giác áy náy mới làm lời từ chối có giá trị."
+      - id: ex-i-re-17-q2
+        prompt: "Pourquoi la tante n'inventait-elle pas d'excuse ?"
+        options: ["Elle mentait très mal", "Elle craignait d'être oubliée", "Elle n'aimait pas parler", "Une excuse permet à l'autre d'insister"]
+        answer: 3
+        evidence: "un prétexte est une porte que l'autre poliment rouvrira"
+        explanation_vi: "Viện cớ thì người kia sẽ nài thêm."

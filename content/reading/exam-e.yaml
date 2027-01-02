@@ -1,0 +1,379 @@
+# Held-out mock exam, form E. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-e-re-01
+    level: A1
+    split: exam
+    exam_form: E
+    topic: logement
+    format: notice
+    title: "Ascenseur"
+    text: |
+      Ascenseur en panne.
+      Prenez l'escalier à gauche de l'entrée.
+    questions:
+      - id: ex-e-re-01-q1
+        prompt: "Que doivent faire les habitants ?"
+        options: ["Monter à pied", "Sortir à gauche", "Appeler le gardien", "Attendre cinq minutes"]
+        answer: 0
+        evidence: "Prenez l'escalier"
+        explanation_vi: "Thang máy hỏng nên đi cầu thang bộ."
+
+  - id: ex-e-re-02
+    level: A1
+    split: exam
+    exam_form: E
+    topic: voyage
+    format: email
+    title: "Votre hôtel"
+    text: |
+      Madame,
+      Votre chambre est prête à partir de 14 heures. Le petit-déjeuner est compris.
+      Hôtel du Lac
+    questions:
+      - id: ex-e-re-02-q1
+        prompt: "Que peut faire la cliente à 14 heures ?"
+        options: ["Quitter l'hôtel", "Prendre le petit-déjeuner", "Payer le lac", "Entrer dans sa chambre"]
+        answer: 3
+        evidence: "Votre chambre est prête à partir de 14 heures"
+        explanation_vi: "Phòng sẵn sàng từ 14 giờ."
+
+  - id: ex-e-re-03
+    level: A1
+    split: exam
+    exam_form: E
+    topic: travail
+    format: email
+    title: "Réunion"
+    text: |
+      Bonjour,
+      La réunion de mardi est à 11 heures, pas à 10 heures. Salle verte.
+      Claire
+    questions:
+      - id: ex-e-re-03-q1
+        prompt: "Qu'est-ce qui change ?"
+        options: ["La date", "L'heure", "Le jour", "La salle"]
+        answer: 1
+        evidence: "à 11 heures, pas à 10 heures"
+        explanation_vi: "Đổi giờ họp."
+
+  - id: ex-e-re-04
+    level: A1
+    split: exam
+    exam_form: E
+    topic: santé
+    format: notice
+    title: "À la piscine"
+    text: |
+      Douche obligatoire avant d'entrer dans l'eau.
+      Ne courez pas.
+    questions:
+      - id: ex-e-re-04-q1
+        prompt: "Que fait-on d'abord ?"
+        options: ["On mange", "On paie", "On court", "On se lave"]
+        answer: 3
+        evidence: "Douche obligatoire avant d'entrer dans l'eau"
+        explanation_vi: "Phải tắm trước khi xuống nước."
+
+  - id: ex-e-re-05
+    level: A2
+    split: exam
+    exam_form: E
+    topic: logement
+    format: email
+    title: "Fuite dans la cuisine"
+    text: |
+      Bonjour Monsieur Faure,
+      Il y a une fuite sous l'évier depuis hier soir. J'ai mis un seau, mais il est déjà plein. Pouvez-vous envoyer un plombier avant ce week-end ? Je pars vendredi soir, mais ma voisine du premier a mes clés.
+      Merci, Leïla Haddad
+    questions:
+      - id: ex-e-re-05-q1
+        prompt: "Quel est le problème de Leïla ?"
+        options: ["De l'eau coule dans sa cuisine", "Sa voisine fait du bruit", "Elle a perdu ses clés", "Son évier est vraiment trop petit"]
+        answer: 0
+        evidence: "Il y a une fuite sous l'évier"
+        explanation_vi: "Rò nước dưới bồn rửa."
+      - id: ex-e-re-05-q2
+        prompt: "Comment le plombier peut-il entrer après son départ ?"
+        options: ["Grâce à la voisine", "En attendant lundi", "Par la fenêtre", "Avec Monsieur Faure"]
+        answer: 0
+        evidence: "ma voisine du premier a mes clés"
+        explanation_vi: "Hàng xóm giữ chìa khóa."
+
+  - id: ex-e-re-06
+    level: A2
+    split: exam
+    exam_form: E
+    topic: relations
+    format: letter
+    title: "À mon ancien professeur"
+    text: |
+      Cher Monsieur Aubert,
+      Vous ne vous souvenez peut-être pas de moi : j'étais assis au fond, près du radiateur. Vous m'avez prêté un livre sur les étoiles. Aujourd'hui, je travaille dans un observatoire. Et j'ai toujours votre livre ! Je voudrais vous le rendre et vous dire merci.
+      Mathieu Roche
+    questions:
+      - id: ex-e-re-06-q1
+        prompt: "Pourquoi Mathieu écrit-il ?"
+        options: ["Pour s'inscrire à un cours", "Pour remercier son professeur", "Pour trouver un travail", "Pour demander un livre"]
+        answer: 1
+        evidence: "vous dire merci"
+        explanation_vi: "Để cảm ơn thầy."
+      - id: ex-e-re-06-q2
+        prompt: "Quel est le travail de Mathieu ?"
+        options: ["Il vend des livres", "Il répare des radiateurs", "Il étudie les étoiles", "Il est professeur"]
+        answer: 2
+        evidence: "je travaille dans un observatoire"
+        explanation_vi: "Làm ở đài thiên văn."
+
+  - id: ex-e-re-07
+    level: A2
+    split: exam
+    exam_form: E
+    topic: transports
+    format: letter
+    title: "Une lettre du maire"
+    text: |
+      Chers habitants,
+      La rue du Port sera fermée aux voitures chaque dimanche, de 10 h à 18 h. Les enfants pourront y jouer, et les restaurants installer des tables. Les habitants de la rue pourront sortir leur voiture en demandant à un agent. Nous ferons le bilan dans six mois.
+      Le maire
+    questions:
+      - id: ex-e-re-07-q1
+        prompt: "Que se passera-t-il le dimanche ?"
+        options: ["Le port sera fermé", "Les écoles seront ouvertes", "Les voitures ne circuleront pas", "Les restaurants seront fermés"]
+        answer: 2
+        evidence: "fermée aux voitures chaque dimanche"
+        explanation_vi: "Cấm ô tô ngày Chủ nhật."
+      - id: ex-e-re-07-q2
+        prompt: "Que fera la mairie dans six mois ?"
+        options: ["Elle fermera une autre rue", "Elle construira un parking", "Elle changera de maire", "Elle étudiera les résultats"]
+        answer: 3
+        evidence: "Nous ferons le bilan dans six mois"
+        explanation_vi: "Tổng kết sau sáu tháng."
+
+  - id: ex-e-re-08
+    level: B1
+    split: exam
+    exam_form: E
+    topic: travail
+    format: article
+    title: "Changer de vie à cinquante ans"
+    text: |
+      Pendant vingt-cinq ans, Isabelle Morin a dirigé une agence bancaire à Rennes. Aujourd'hui, elle fabrique des fromages de chèvre dans les Cévennes. « On croit que j'ai fui la ville, mais c'est faux : je voulais voir le résultat de mon travail », précise-t-elle. Les débuts ont été rudes. La première année, elle a perdu la moitié de ses économies parce qu'elle ne savait pas vendre ses produits. C'est une voisine, productrice de miel, qui lui a ouvert les portes des marchés.
+    questions:
+      - id: ex-e-re-08-q1
+        prompt: "Pourquoi Isabelle a-t-elle changé de métier ?"
+        options: ["Pour gagner davantage", "Pour faire un travail concret", "Pour suivre les conseils d'une amie", "Pour quitter la ville"]
+        answer: 1
+        evidence: "je voulais voir le résultat de mon travail"
+        explanation_vi: "Muốn thấy thành quả công việc của mình."
+      - id: ex-e-re-08-q2
+        prompt: "Quelle a été sa principale difficulté ?"
+        options: ["S'entendre avec sa voisine", "Apprendre la recette", "Vendre ses fromages", "Trouver des chèvres"]
+        answer: 2
+        evidence: "elle ne savait pas vendre ses produits"
+        explanation_vi: "Không biết bán hàng."
+
+  - id: ex-e-re-09
+    level: B1
+    split: exam
+    exam_form: E
+    topic: transports
+    format: article
+    title: "Le tram gratuit, et après ?"
+    text: |
+      Depuis deux ans, les transports en commun sont gratuits à Vernay. La fréquentation a augmenté de soixante pour cent, ce dont la mairie se félicite. Mais une étude montre que les nouveaux passagers sont surtout d'anciens piétons et cyclistes : peu d'automobilistes ont changé leurs habitudes. « On ne laisse pas sa voiture parce que le bus est gratuit, on la laisse parce que le bus passe souvent », conclut l'auteure. La ville promet donc d'ajouter des trams le soir.
+    questions:
+      - id: ex-e-re-09-q1
+        prompt: "Qui utilise davantage les transports depuis la gratuité ?"
+        options: ["Des gens qui marchaient ou pédalaient", "Des automobilistes", "Des touristes", "Des automobilistes lassés des bouchons"]
+        answer: 0
+        evidence: "surtout d'anciens piétons et cyclistes"
+        explanation_vi: "Chủ yếu người đi bộ, đi xe đạp trước đây."
+      - id: ex-e-re-09-q2
+        prompt: "Selon l'auteure, qu'est-ce qui convaincrait les automobilistes ?"
+        options: ["Des bus plus confortables", "Des parkings plus chers", "Des prix plus bas", "Des passages plus fréquents"]
+        answer: 3
+        evidence: "parce que le bus passe souvent"
+        explanation_vi: "Xe chạy thường xuyên."
+
+  - id: ex-e-re-10
+    level: B1
+    split: exam
+    exam_form: E
+    topic: voyage
+    format: email
+    title: "Échange scolaire"
+    text: |
+      Chers parents,
+      Nos élèves partiront à Vérone du 12 au 19 mars. Chacun sera logé chez son correspondant italien. Nous vous demandons de ne pas appeler votre enfant chaque soir : l'expérience montre que cela augmente le mal du pays. Nous vous enverrons des nouvelles et des photos tous les deux jours. En revanche, prévenez-nous si votre enfant suit un traitement. En avril, ce sera à votre tour d'accueillir !
+      Mme Salvi
+    questions:
+      - id: ex-e-re-10-q1
+        prompt: "Pourquoi ne faut-il pas appeler chaque soir ?"
+        options: ["Cela rendrait les enfants plus tristes", "Cela coûte trop cher", "Il n'y a pas de réseau", "Les familles italiennes l'interdisent"]
+        answer: 0
+        evidence: "cela augmente le mal du pays"
+        explanation_vi: "Làm trẻ nhớ nhà hơn."
+      - id: ex-e-re-10-q2
+        prompt: "Que feront les familles en avril ?"
+        options: ["Elles verront les photos", "Elles paieront le voyage", "Elles recevront les élèves italiens", "Elles partiront à Vérone avec l'école"]
+        answer: 2
+        evidence: "ce sera à votre tour d'accueillir"
+        explanation_vi: "Đón học sinh Ý."
+
+  - id: ex-e-re-11
+    level: B1
+    split: exam
+    exam_form: E
+    topic: environnement
+    format: article
+    title: "Éteindre la nuit"
+    text: |
+      Depuis un an, la commune de Bauzac coupe l'éclairage public de minuit à cinq heures. L'objectif était d'économiser ; c'est réussi, la facture a baissé d'un tiers. Certains habitants redoutaient des cambriolages : la gendarmerie n'en a pas compté davantage. Un effet que personne n'avait prévu attire désormais des visiteurs : on voit de nouveau la Voie lactée. L'hôtel du village propose des « chambres avec vue sur les étoiles » et affiche complet en août.
+    questions:
+      - id: ex-e-re-11-q1
+        prompt: "Que craignaient certains habitants ?"
+        options: ["Une hausse des impôts", "Une hausse des vols", "Trop de touristes", "Des accidents de voiture"]
+        answer: 1
+        evidence: "Certains habitants redoutaient des cambriolages"
+        explanation_vi: "Sợ trộm."
+      - id: ex-e-re-11-q2
+        prompt: "Quelle conséquence était inattendue ?"
+        options: ["L'arrivée de touristes", "Le retour des animaux", "La baisse de la facture", "La fermeture de l'hôtel"]
+        answer: 0
+        evidence: "attire désormais des visiteurs"
+        explanation_vi: "Khách đến ngắm sao."
+
+  - id: ex-e-re-12
+    level: B2
+    split: exam
+    exam_form: E
+    topic: travail
+    format: letter
+    title: "Courrier des lecteurs : mon métier n'est pas une vocation"
+    text: |
+      Je suis aide-soignante et l'on me répète que j'exerce « une vocation ». L'intention est aimable, l'effet l'est moins. Une vocation ne compte pas ses heures, ne réclame rien, se contente d'un merci. Sous couvert d'éloge, on m'explique donc que mon salaire serait presque un détail. J'aime mon travail et je le fais bien, mais c'est un travail : il exige une formation, des gestes précis, un dos solide. Le jour où l'on cessera de m'admirer pour commencer à me payer correctement, je saurai que l'on m'a entendue.
+    questions:
+      - id: ex-e-re-12-q1
+        prompt: "Que reproche l'auteure au mot « vocation » ?"
+        options: ["Il exagère la difficulté réelle de ce métier", "Il ne convient qu'aux médecins", "Il sert à justifier de mauvaises conditions", "Il est passé de mode"]
+        answer: 2
+        evidence: "on m'explique donc que mon salaire serait presque un détail"
+        explanation_vi: "Từ \"thiên chức\" dùng để biện minh lương thấp."
+
+  - id: ex-e-re-13
+    level: B2
+    split: exam
+    exam_form: E
+    topic: société
+    format: article
+    title: "L'héritage en question"
+    text: |
+      Quatre Français sur cinq jugent l'impôt sur l'héritage injuste ; neuf sur dix ne le paieront jamais. Comment expliquer un tel rejet ? Par l'ignorance des règles, d'abord : beaucoup surestiment largement les sommes prélevées. Par l'affection, ensuite : taxer un héritage, c'est taxer un deuil. Les partisans de l'impôt rappellent que la fortune transmise pèse aujourd'hui plus lourd que la fortune gagnée, comme au dix-neuvième siècle. Mais tant que l'argument restera dans les tableaux et l'émotion dans les familles, le débat est perdu d'avance.
+    questions:
+      - id: ex-e-re-13-q1
+        prompt: "Pourquoi le rejet de cet impôt est-il étonnant ?"
+        options: ["La plupart des gens n'y sont pas soumis", "Il est très récent", "Il rapporte peu", "Il touche surtout les familles les plus pauvres"]
+        answer: 0
+        evidence: "neuf sur dix ne le paieront jamais"
+        explanation_vi: "9/10 không bao giờ phải đóng."
+      - id: ex-e-re-13-q2
+        prompt: "Que dit l'auteur du débat ?"
+        options: ["Il date du vingtième siècle", "Les familles connaissent parfaitement la loi fiscale", "Les partisans ont déjà gagné", "Les arguments chiffrés ne suffisent pas à convaincre"]
+        answer: 3
+        evidence: "tant que l'argument restera dans les tableaux et l'émotion dans les familles"
+        explanation_vi: "Số liệu không thắng được cảm xúc."
+
+  - id: ex-e-re-14
+    level: B2
+    split: exam
+    exam_form: E
+    topic: médias
+    format: article
+    title: "Le succès des résumés"
+    text: |
+      Un livre en quinze minutes, un film en trois : les applications de résumé séduisent des millions d'abonnés pressés. Leurs défenseurs y voient une porte d'entrée vers les œuvres. Les chiffres les contredisent : moins de cinq pour cent des utilisateurs ouvrent ensuite le livre. Est-ce si grave ? On peut soutenir que connaître la thèse d'un essai vaut mieux que l'ignorer. Mais un roman n'a pas de thèse. Savoir que l'héroïne meurt à la fin n'apprend rien ; ce sont les quatre cents pages qui font qu'on en est triste.
+    questions:
+      - id: ex-e-re-14-q1
+        prompt: "Que montrent les chiffres ?"
+        options: ["Les films sont moins résumés", "Le résumé remplace la lecture", "Le résumé donne envie de lire", "Les abonnés sont peu nombreux"]
+        answer: 1
+        evidence: "moins de cinq pour cent des utilisateurs ouvrent ensuite le livre"
+        explanation_vi: "Dưới 5 % đọc sách sau đó."
+      - id: ex-e-re-14-q2
+        prompt: "Quelle distinction l'auteur établit-il ?"
+        options: ["Les livres courts sont meilleurs", "Un essai se résume, un roman non", "Les romans tristes se vendent mieux", "Un film est plus utile qu'un livre"]
+        answer: 1
+        evidence: "un roman n'a pas de thèse"
+        explanation_vi: "Tiểu luận tóm tắt được, tiểu thuyết thì không."
+
+  - id: ex-e-re-15
+    level: B2
+    split: exam
+    exam_form: E
+    topic: sciences
+    format: article
+    title: "Le doute du météorologue"
+    text: |
+      « Soixante-dix pour cent de risque de pluie » : la formule irrite ceux qui voudraient un oui ou un non. Elle est pourtant plus honnête. Elle signifie que, sur cent journées semblables, il pleuvra soixante-dix fois. S'il fait beau, la prévision n'était pas fausse pour autant. Le public, interrogé, comprend souvent autre chose : qu'il pleuvra sur soixante-dix pour cent de la région. Faut-il renoncer aux pourcentages ? Le météorologue Luc Amiel s'y oppose. Une société qui apprend à vivre avec des probabilités, dit-il, se laisse moins facilement vendre des certitudes.
+    questions:
+      - id: ex-e-re-15-q1
+        prompt: "Que signifie vraiment ce pourcentage ?"
+        options: ["La part de la région qui sera touchée par les averses", "La quantité d'eau attendue", "La fréquence de la pluie dans des conditions semblables", "La durée de la pluie"]
+        answer: 2
+        evidence: "sur cent journées semblables, il pleuvra soixante-dix fois"
+        explanation_vi: "100 ngày tương tự thì 70 ngày mưa."
+      - id: ex-e-re-15-q2
+        prompt: "Pourquoi Luc Amiel défend-il les pourcentages ?"
+        options: ["Ils sont faciles à comprendre", "Ils plaisent au public", "Ils évitent les erreurs", "Ils développent l'esprit critique"]
+        answer: 3
+        evidence: "se laisse moins facilement vendre des certitudes"
+        explanation_vi: "Giúp tư duy phản biện."
+
+  - id: ex-e-re-16
+    level: C1
+    split: exam
+    exam_form: E
+    topic: travail
+    format: article
+    title: "Du bon usage de la passion"
+    text: |
+      Les offres d'emploi ne cherchent plus des salariés, mais des « passionnés ». On aurait tort d'y voir une simple coquetterie de vocabulaire. La passion, au sens propre, se subit ; elle ne négocie pas ses horaires et n'attend pas la fin du mois. En exigeant du candidat qu'il aime ce qu'il fait, l'employeur obtient gracieusement ce que le contrat l'obligeait naguère à payer.
+      Non que le plaisir soit suspect : travailler sans goût est une peine. Mais il est un cadeau que l'on se fait à soi-même, non une clause. Le comptable consciencieux, qui rentre chez lui à dix-huit heures et n'y pense plus, n'a pas moins d'honneur que l'exalté. Il a seulement mieux lu ce qu'il avait signé.
+    questions:
+      - id: ex-e-re-16-q1
+        prompt: "Que dénonce l'auteur dans l'usage du mot « passion » ?"
+        options: ["Il dévalorise le plaisir de travailler", "Il rend les offres incompréhensibles", "Il sert à obtenir un effort non rémunéré", "Il attire des candidats incompétents"]
+        answer: 2
+        evidence: "l'employeur obtient gracieusement ce que le contrat l'obligeait naguère à payer"
+        explanation_vi: "\"Đam mê\" giúp chủ có được công sức không trả tiền."
+      - id: ex-e-re-16-q2
+        prompt: "Quelle valeur l'exemple du comptable illustre-t-il ?"
+        options: ["Le respect mesuré de ses engagements", "La paresse des employés de bureau", "Le mépris du travail bien fait", "La supériorité des passionnés"]
+        answer: 0
+        evidence: "Il a seulement mieux lu ce qu'il avait signé"
+        explanation_vi: "Làm đúng, đủ theo hợp đồng cũng đáng trọng."
+
+  - id: ex-e-re-17
+    level: C1
+    split: exam
+    exam_form: E
+    topic: société
+    format: article
+    title: "La nostalgie est un pays étranger"
+    text: |
+      « C'était mieux avant » : la phrase a été relevée sur des tablettes vieilles de plusieurs millénaires, où l'on déplorait déjà l'insolence de la jeunesse. Cette constance devrait nous rendre circonspects. Interrogez les nostalgiques sur la date exacte de l'âge d'or : ils désignent, à quelques années près, celle de leurs vingt ans.
+      Ce n'est donc pas une époque qu'ils regrettent, mais des genoux. On aurait tort, pour autant, de n'y voir qu'une faiblesse. Il arrive que le nostalgique ait raison sur un point, un bruit d'oiseaux, une gare fermée, et que l'on profite de sa réputation pour ne pas l'écouter. L'illusion porte sur l'ensemble ; le détail, lui, mérite vérification.
+    questions:
+      - id: ex-e-re-17-q1
+        prompt: "Que veut dire l'auteur par « des genoux » ?"
+        options: ["Les gens souffrent de maladies", "Les gens marchaient plus", "Les gens priaient davantage", "Les gens regrettent leur jeunesse"]
+        answer: 3
+        evidence: "Ce n'est donc pas une époque qu'ils regrettent, mais des genoux"
+        explanation_vi: "Tiếc tuổi trẻ chứ không phải thời đại."
+      - id: ex-e-re-17-q2
+        prompt: "Quelle nuance apporte-t-il ?"
+        options: ["Le passé était réellement meilleur", "Les jeunes sont insolents", "Certains regrets sont fondés", "Les tablettes sont des faux"]
+        answer: 2
+        evidence: "le détail, lui, mérite vérification"
+        explanation_vi: "Một vài chi tiết đáng xem xét."

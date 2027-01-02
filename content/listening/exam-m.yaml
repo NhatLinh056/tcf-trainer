@@ -1,0 +1,433 @@
+# Held-out mock exam, form M. Texts and questions are original; people and figures in them may be invented.
+kind: listening
+items:
+  - id: ex-m-li-01
+    level: A1
+    split: exam
+    exam_form: M
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m2, text: "Vous avez des enfants ?"}
+      - {voice: f1, text: "Oui, j'ai trois enfants : deux filles et un garçon."}
+    prompt: "Combien d'enfants a la femme ?"
+    options: ["Quatre", "Un", "Deux", "Trois"]
+    answer: 3
+    evidence: "j'ai trois enfants"
+    explanation_vi: "Chị có ba người con."
+
+  - id: ex-m-li-02
+    level: A1
+    split: exam
+    exam_form: M
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f2, text: "On va au cinéma ce soir ?"}
+      - {voice: m1, text: "Oh oui, bonne idée ! J'arrive à huit heures."}
+    prompt: "Que font-ils ce soir ?"
+    options: ["Ils restent à la maison", "Ils vont au cinéma", "Ils vont au restaurant", "Ils vont au musée"]
+    answer: 1
+    evidence: "On va au cinéma"
+    explanation_vi: "Tối nay họ đi xem phim."
+
+  - id: ex-m-li-03
+    level: A1
+    split: exam
+    exam_form: M
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: m1, text: "Le matin, tu regardes la télé ?"}
+      - {voice: f1, text: "Non, j'écoute la radio. J'aime beaucoup ça."}
+    prompt: "Qu'est-ce que la femme aime écouter ?"
+    options: ["La radio", "Les oiseaux", "Le piano", "Ses enfants"]
+    answer: 0
+    evidence: "j'écoute la radio"
+    explanation_vi: "Chị thích nghe đài."
+
+  - id: ex-m-li-04
+    level: A1
+    split: exam
+    exam_form: M
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "Je n'ai pas de stylo. Tu en as un, Marc ?"}
+      - {voice: m1, text: "Oui, tiens, Julie."}
+    prompt: "Qu'est-ce que Julie n'a pas ?"
+    options: ["Un livre", "Un stylo", "Un sac", "Un cahier"]
+    answer: 1
+    evidence: "Je n'ai pas de stylo"
+    explanation_vi: "Julie không có bút."
+
+  - id: ex-m-li-05
+    level: A2
+    split: exam
+    exam_form: M
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f2, text: "Vous allez au stade ?"}
+      - {voice: m1, text: "Oui, mais avec ces voitures, on y sera dans une heure. Prenez plutôt le métro, c'est dix minutes."}
+    prompt: "Que conseille le chauffeur ?"
+    options: ["De prendre le métro", "D'attendre le bus suivant", "De marcher", "De prendre un taxi"]
+    answer: 0
+    evidence: "Prenez plutôt le métro"
+    explanation_vi: "Tắc đường nên khuyên đi tàu điện ngầm."
+
+  - id: ex-m-li-06
+    level: A2
+    split: exam
+    exam_form: M
+    topic: alimentation
+    format: announcement
+    script:
+      - {voice: f2, text: "Jusqu'à midi, au rayon frais, pour un fromage acheté, le deuxième est gratuit ! Et goûtez aussi nos vins du Sud."}
+    prompt: "Que peut-on avoir gratuitement ?"
+    options: ["Une baguette", "Un sac", "Un deuxième fromage", "Une bouteille de vin"]
+    answer: 2
+    evidence: "pour un fromage acheté, le deuxième est gratuit"
+    explanation_vi: "Mua một phô mai tặng một."
+
+  - id: ex-m-li-07
+    level: A2
+    split: exam
+    exam_form: M
+    topic: loisirs
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu as les billets pour le concert ?"}
+      - {voice: m1, text: "Non, tout est vendu depuis un mois ! On regardera un film."}
+    prompt: "Pourquoi ne vont-ils pas au concert ?"
+    options: ["Le chanteur est malade", "Il pleut", "C'est trop cher", "Il n'y a plus de places"]
+    answer: 3
+    evidence: "tout est vendu depuis un mois"
+    explanation_vi: "Vé bán hết từ tháng trước."
+
+  - id: ex-m-li-08
+    level: A2
+    split: exam
+    exam_form: M
+    topic: relations
+    format: voicemail
+    script:
+      - {voice: m2, text: "Salut Camille, c'est Luc. Je suis vraiment désolé, c'était ton anniversaire hier et j'ai complètement oublié. Je t'invite au restaurant cette semaine, d'accord ?"}
+    prompt: "Pourquoi Luc s'excuse-t-il ?"
+    options: ["Il a cassé un vase", "Il est arrivé en retard", "Il a oublié un anniversaire", "Il ne peut pas venir"]
+    answer: 2
+    evidence: "c'était ton anniversaire hier et j'ai complètement oublié"
+    explanation_vi: "Luc quên sinh nhật bạn."
+
+  - id: ex-m-li-09
+    level: A2
+    split: exam
+    exam_form: M
+    topic: technologie
+    format: dialogue
+    script:
+      - {voice: f1, text: "Papa, pour Noël, je voudrais un nouveau téléphone."}
+      - {voice: m2, text: "Le tien marche encore très bien ! Demande plutôt des livres."}
+    prompt: "Qu'est-ce que la fille demande à son père ?"
+    options: ["Un nouveau téléphone", "Une montre", "Un ordinateur", "De l'argent pour sortir"]
+    answer: 0
+    evidence: "je voudrais un nouveau téléphone"
+    explanation_vi: "Con gái xin điện thoại mới."
+
+  - id: ex-m-li-10
+    level: A2
+    split: exam
+    exam_form: M
+    topic: transports
+    format: dialogue
+    script:
+      - {voice: f1, text: "Votre billet, s'il vous plaît. Ah, vous ne l'avez pas validé, monsieur."}
+      - {voice: m1, text: "Je ne savais pas ! Je suis touriste."}
+      - {voice: f1, text: "Je suis désolée, c'est trente-cinq euros."}
+    prompt: "Pourquoi l'homme a-t-il une amende ?"
+    options: ["Il fumait", "Il n'a pas de billet", "Il a garé sa voiture trop longtemps", "Il n'a pas validé son billet"]
+    answer: 3
+    evidence: "vous ne l'avez pas validé"
+    explanation_vi: "Có vé nhưng quên bấm vé."
+
+  - id: ex-m-li-11
+    level: A2
+    split: exam
+    exam_form: M
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, le copain de Louise ?"}
+      - {voice: f2, text: "Poli, gentil... mais il n'a pas dit un mot du repas !"}
+    prompt: "Que pense la mère du nouveau copain de sa fille ?"
+    options: ["Il est trop vieux", "Il est drôle", "Il est trop timide", "Il est impoli"]
+    answer: 2
+    evidence: "il n'a pas dit un mot"
+    explanation_vi: "Anh chàng không nói lời nào."
+
+  - id: ex-m-li-12
+    level: B1
+    split: exam
+    exam_form: M
+    topic: logement
+    format: dialogue
+    script:
+      - {voice: f2, text: "Le jardin est magnifique, et la gare est à cinq minutes !"}
+      - {voice: m2, text: "Oui, mais tu as vu le toit ? Et l'électricité ? Il faudrait tout refaire. On n'a pas les moyens."}
+      - {voice: f2, text: "Tu as raison, oublions."}
+    prompt: "Pourquoi le couple renonce-t-il à la maison ?"
+    options: ["Elle est trop loin de la ville", "Il y a trop de travaux", "Les voisins sont bruyants", "Le jardin est trop petit"]
+    answer: 1
+    evidence: "Il faudrait tout refaire"
+    explanation_vi: "Phải sửa lại toàn bộ."
+
+  - id: ex-m-li-13
+    level: B1
+    split: exam
+    exam_form: M
+    topic: études
+    format: voicemail
+    script:
+      - {voice: m2, text: "Bonjour mademoiselle Ortiz, secrétariat de l'école hôtelière. Votre inscription est presque complète : il nous manque votre certificat médical. Sans ce document, nous ne pourrons pas vous accueillir en stage. Envoyez-le-nous avant le trente, s'il vous plaît."}
+    prompt: "Que doit faire l'étudiante avant le 30 ?"
+    options: ["Envoyer un certificat", "Passer un test", "Choisir une chambre", "Payer l'inscription"]
+    answer: 0
+    evidence: "il nous manque votre certificat médical"
+    explanation_vi: "Thiếu giấy khám sức khỏe."
+
+  - id: ex-m-li-14
+    level: B1
+    split: exam
+    exam_form: M
+    topic: alimentation
+    format: dialogue
+    script:
+      - {voice: f2, text: "Tu me conseilles ce restaurant ?"}
+      - {voice: m1, text: "La cuisine est excellente et ce n'est pas cher. Mais on a attendu une heure entre deux plats, et personne ne s'est excusé !"}
+    prompt: "Qu'est-ce que l'homme n'a pas aimé au restaurant ?"
+    options: ["La décoration", "Le prix", "Le service", "La nourriture"]
+    answer: 2
+    evidence: "on a attendu une heure entre deux plats"
+    explanation_vi: "Phục vụ quá chậm."
+
+  - id: ex-m-li-15
+    level: B1
+    split: exam
+    exam_form: M
+    topic: voyage
+    format: announcement
+    script:
+      - {voice: f2, text: "Mesdames et messieurs, bonjour. Le vent étant trop fort, notre départ est repoussé d'une heure environ. Vous pouvez rester à bord : le restaurant est ouvert et des boissons chaudes vous seront offertes. Nous arriverons à Bastia en début de soirée."}
+    prompt: "Que se passe-t-il à bord du bateau ?"
+    options: ["Un passager est malade", "Le restaurant est fermé", "Le bateau va changer de port d'arrivée", "Le départ est retardé à cause du vent"]
+    answer: 3
+    evidence: "Le vent étant trop fort, notre départ est repoussé d'une heure"
+    explanation_vi: "Gió to nên hoãn một tiếng."
+
+  - id: ex-m-li-16
+    level: B1
+    split: exam
+    exam_form: M
+    topic: travail
+    format: interview
+    script:
+      - {voice: m2, text: "Vous vous levez à trois heures, il fait froid, et la mer peut être dangereuse. Pourquoi continuer ?"}
+      - {voice: f2, text: "Mon père voulait que je sois comptable ! J'ai essayé six mois. Mais en mer, personne ne me dit ce que je dois faire. Ça vaut bien quelques réveils difficiles."}
+    prompt: "Pourquoi la pêcheuse continue-t-elle ce métier difficile ?"
+    options: ["Sa famille l'y oblige", "Elle se sent libre", "Elle ne sait rien faire d'autre", "Elle gagne bien sa vie"]
+    answer: 1
+    evidence: "en mer, personne ne me dit ce que je dois faire"
+    explanation_vi: "Trên biển không ai ra lệnh cho chị."
+
+  - id: ex-m-li-17
+    level: B1
+    split: exam
+    exam_form: M
+    topic: santé
+    format: dialogue
+    script:
+      - {voice: m1, text: "Docteur, j'ai mal à la tête tous les soirs. Ce sont des migraines, comme ma mère ?"}
+      - {voice: f1, text: "Vous lisez de très près, j'ai remarqué. Ce ne sont pas des migraines, ce sont vos yeux. Allez voir un opticien avant de prendre des médicaments."}
+    prompt: "Quel est le vrai problème de l'homme ?"
+    options: ["Il travaille trop", "Il boit trop de café", "Il a besoin de lunettes", "Il dort trop peu"]
+    answer: 2
+    evidence: "Ce ne sont pas des migraines, ce sont vos yeux"
+    explanation_vi: "Đau đầu là do mắt."
+
+  - id: ex-m-li-18
+    level: B1
+    split: exam
+    exam_form: M
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: f1, text: "Antoine, tu lui as parlé trop durement. Ta sœur pleurait."}
+      - {voice: m1, text: "Je sais. Je voulais lui écrire, mais par message, ça peut être mal compris. Je passe chez elle ce soir, et je lui dis que j'ai eu tort."}
+    prompt: "Que va faire Antoine ?"
+    options: ["S'excuser auprès de sa sœur", "Ne plus parler à sa sœur", "Écrire à ses parents", "Inviter sa sœur"]
+    answer: 0
+    evidence: "Je passe chez elle ce soir, et je lui dis que j'ai eu tort"
+    explanation_vi: "Tối nay anh sang nhận lỗi."
+
+  - id: ex-m-li-19
+    level: B1
+    split: exam
+    exam_form: M
+    topic: culture
+    format: interview
+    script:
+      - {voice: f2, text: "Une exposition sans aucun nom à côté des tableaux, c'est une erreur ?"}
+      - {voice: m2, text: "C'est voulu ! Nous avons observé nos visiteurs : ils lisent le nom pendant dix secondes et regardent le tableau pendant trois. Sans étiquette, ils s'arrêtent, ils discutent. La liste est donnée à la sortie, et il y a des surprises."}
+    prompt: "Pourquoi le musée cache-t-il les noms des peintres ?"
+    options: ["Pour que les visiteurs regardent vraiment", "Pour éviter les vols", "Parce que les peintres sont tous inconnus", "Pour organiser un concours"]
+    answer: 0
+    evidence: "ils lisent le nom pendant dix secondes et regardent le tableau pendant trois"
+    explanation_vi: "Khách đọc tên lâu hơn xem tranh."
+
+  - id: ex-m-li-20
+    level: B2
+    split: exam
+    exam_form: M
+    topic: études
+    format: dialogue
+    script:
+      - {voice: f2, text: "J'ai lu tout ce qui existait sur le sujet. Il manque encore des références ?"}
+      - {voice: m2, text: "Oh non ! C'est sérieux, c'est complet... je vois vingt auteurs, mais vous, où êtes-vous ? Osez dire que l'un d'eux se trompe. C'est pour cela qu'on écrit un mémoire."}
+    prompt: "Que conseille le professeur à l'étudiante ?"
+    options: ["De lire davantage", "De défendre son point de vue", "De raccourcir son texte", "De citer plus d'auteurs"]
+    answer: 1
+    evidence: "je vois vingt auteurs, mais vous, où êtes-vous ?"
+    explanation_vi: "Thầy muốn thấy ý kiến riêng của cô."
+
+  - id: ex-m-li-21
+    level: B2
+    split: exam
+    exam_form: M
+    topic: société
+    format: interview
+    script:
+      - {voice: m2, text: "On parle sans cesse de ceux qui profitent des aides sociales."}
+      - {voice: f2, text: "Il y en a, on les contrôle, et c'est normal. Mais dans mon bureau, je vois surtout l'inverse. D'après nos dossiers, une personne sur trois n'a jamais demandé l'aide à laquelle elle a droit, par honte ou parce qu'elle ne savait pas. De celles-là, je n'entends jamais parler à la télévision."}
+    prompt: "Que constate l'assistante sociale ?"
+    options: ["Les aides sont trop généreuses", "Beaucoup de gens ignorent leurs droits", "Les fraudes augmentent", "Les demandes diminuent"]
+    answer: 1
+    evidence: "une personne sur trois n'a jamais demandé l'aide à laquelle elle a droit"
+    explanation_vi: "Một phần ba không xin trợ cấp mình được hưởng."
+
+  - id: ex-m-li-22
+    level: B2
+    split: exam
+    exam_form: M
+    topic: société
+    format: announcement
+    script:
+      - {voice: f1, text: "Habitants du quartier Nord, la municipalité vous convie à une réunion publique jeudi à dix-neuf heures, à l'école Jean-Moulin. Trois projets pour la future place vous seront présentés. Nous tenons à le préciser : aucune décision ne sera prise avant d'avoir recueilli vos remarques. Une garde d'enfants est prévue sur place."}
+    prompt: "Que se passera-t-il pendant la réunion publique ?"
+    options: ["Les travaux seront inaugurés", "Le maire annoncera sa démission", "Un vote aura lieu", "Les habitants pourront donner leur avis"]
+    answer: 3
+    evidence: "aucune décision ne sera prise avant d'avoir recueilli vos remarques"
+    explanation_vi: "Chưa quyết định, sẽ lắng nghe ý kiến dân."
+
+  - id: ex-m-li-23
+    level: B2
+    split: exam
+    exam_form: M
+    topic: ville
+    format: dialogue
+    script:
+      - {voice: m1, text: "Paris les a supprimées. On devrait faire pareil."}
+      - {voice: f1, text: "Mon fils s'en sert pour aller travailler, il n'y a pas de bus à cinq heures. Ce ne sont pas les engins que je déteste, c'est la façon dont on les abandonne, en travers du trottoir. Hier, j'ai dû descendre sur la route avec la poussette."}
+    prompt: "Que pense la femme des trottinettes électriques ?"
+    options: ["Elles sont trop chères", "Il faut les interdire", "Le problème vient de leurs utilisateurs", "Elles sont idéales pour tous les trajets"]
+    answer: 2
+    evidence: "Ce ne sont pas les engins que je déteste, c'est la façon dont on les abandonne"
+    explanation_vi: "Chị khó chịu vì người ta vứt xe bừa bãi."
+
+  - id: ex-m-li-24
+    level: B2
+    split: exam
+    exam_form: M
+    topic: voyage
+    format: dialogue
+    script:
+      - {voice: m2, text: "Quelle chance elle a, Mélanie ! Tu as vu ses photos du Cambodge ?"}
+      - {voice: f2, text: "J'y étais avec elle, la première semaine. Elle a refait trois fois la photo avant de regarder le temple. Le soir, elle comptait les mentions « j'aime ». Je lui souhaite de voyager un jour pour elle."}
+    prompt: "Pourquoi la femme n'envie-t-elle pas le tour du monde de son amie ?"
+    options: ["Il est trop long", "Son amie a choisi de voyager entièrement seule", "Il coûte trop cher", "Son amie semble l'organiser pour les autres"]
+    answer: 3
+    evidence: "Elle a refait trois fois la photo avant de regarder le temple"
+    explanation_vi: "Bạn chỉ lo chụp ảnh để đăng."
+
+  - id: ex-m-li-25
+    level: B2
+    split: exam
+    exam_form: M
+    topic: transports
+    format: news
+    script:
+      - {voice: f1, text: "C'était l'une des lignes les plus fréquentées du pays ; elle s'arrêtera en mars. Officiellement, la compagnie invoque l'environnement. Mais le calcul est aussi commercial : le train relie désormais les deux villes en deux heures dix, de centre à centre. Entre le trajet vers l'aéroport et les contrôles, l'avion ne faisait plus gagner une minute."}
+    prompt: "Pourquoi la compagnie supprime-t-elle ce vol intérieur ?"
+    options: ["Il manquait de pilotes", "Les passagers étaient mécontents", "L'aéroport va fermer", "Le train fait le trajet aussi vite"]
+    answer: 3
+    evidence: "le train relie désormais les deux villes en deux heures dix"
+    explanation_vi: "Tàu đi chỉ 2 giờ 10."
+
+  - id: ex-m-li-26
+    level: C1
+    split: exam
+    exam_form: M
+    topic: société
+    format: dialogue
+    script:
+      - {voice: m2, text: "Cette année, c'est décidé, Hervé se remet au sport !"}
+      - {voice: f1, text: "Je confirme, nous en sommes à la onzième édition. L'abonnement au gymnase, lui, est en pleine forme : il n'a jamais servi. Enfin, il a déjà acheté les chaussures, et je dois dire qu'elles lui vont à ravir devant la télévision."}
+    prompt: "Quel est le ton de la femme à propos des bonnes résolutions de son mari ?"
+    options: ["Admiratif et très fier", "Affectueusement moqueur", "Inquiet", "Exaspéré"]
+    answer: 1
+    evidence: "L'abonnement au gymnase, lui, est en pleine forme"
+    explanation_vi: "Trêu chồng: thẻ tập gym thì \"khỏe\", còn chồng thì chưa đi."
+
+  - id: ex-m-li-27
+    level: C1
+    split: exam
+    exam_form: M
+    topic: consommation
+    format: interview
+    script:
+      - {voice: m1, text: "Un cadeau, par définition, n'attend rien en retour."}
+      - {voice: f2, text: "C'est ce que nous jurons tous, la main sur le cœur. Faites l'expérience : votre ami vous offre un livre à vingt euros. Essayez donc de rendre aussitôt la somme exacte : vous vous fâcherez. Si le don était vraiment gratuit, il en serait ravi ! Le cadeau dit « tu me dois quelque chose », et c'est précisément ce fil qui nous tient ensemble."}
+    prompt: "Que montre l'anthropologue à propos des cadeaux ?"
+    options: ["Ils sont toujours désintéressés", "Ils sont de moins en moins chers", "Ils créent des obligations", "Ils appauvrissent les familles"]
+    answer: 2
+    evidence: "Essayez donc de rendre aussitôt la somme exacte : vous vous fâcherez"
+    explanation_vi: "Trả lại ngay đúng giá trị quà sẽ gây giận: quà tạo món nợ tình cảm."
+
+  - id: ex-m-li-28
+    level: C1
+    split: exam
+    exam_form: M
+    topic: relations
+    format: dialogue
+    script:
+      - {voice: m1, text: "Alors, ta sœur a aimé la maison ?"}
+      - {voice: f2, text: "Elle a trouvé ça « charmant ». Ensuite, elle n'a pas pu s'empêcher de demander combien de chambres. J'ai répondu cinq. Il y en a quatre et un placard. J'ai quarante-six ans, c'est consternant."}
+    prompt: "Que comprend-on de la relation entre les deux sœurs ?"
+    options: ["Une vieille rivalité persiste", "Elles viennent de se réconcilier", "Elles sont inséparables", "Elles ne se connaissent pas bien"]
+    answer: 0
+    evidence: "elle n'a pas pu s'empêcher de demander combien de chambres"
+    explanation_vi: "Hỏi số phòng để so sánh: vẫn ganh đua ngầm."
+
+  - id: ex-m-li-29
+    level: C1
+    split: exam
+    exam_form: M
+    topic: transports
+    format: interview
+    script:
+      - {voice: m2, text: "Le train roule à trois cents à l'heure. Que de temps gagné !"}
+      - {voice: m1, text: "On le croirait. Or nos arrière-grands-parents consacraient déjà une heure par jour à se déplacer, et nous aussi, à quelques minutes près. Ils allaient au champ ou à l'atelier, nous habitons à soixante kilomètres du bureau. Chaque gain de vitesse a été aussitôt dépensé en distance. Ce n'est pas un reproche, c'est une constante, et elle devrait rendre modestes ceux qui promettent la prochaine."}
+    prompt: "Que pense l'historien du progrès de la vitesse ?"
+    options: ["Elle est réservée à une élite", "Elle a atteint ses limites", "On s'en sert pour aller plus loin, pas pour gagner du temps", "Elle a rendu les voyageurs beaucoup plus heureux qu'autrefois"]
+    answer: 2
+    evidence: "nos arrière-grands-parents consacraient déjà une heure par jour à se déplacer"
+    explanation_vi: "Thời gian đi lại mỗi ngày không đổi, chỉ đi xa hơn."

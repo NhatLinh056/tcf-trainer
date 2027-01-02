@@ -1,0 +1,380 @@
+# Held-out mock exam, form J. Texts and questions are original; people and figures in them may be invented.
+kind: reading
+items:
+  - id: ex-j-re-01
+    level: A1
+    split: exam
+    exam_form: J
+    topic: loisirs
+    format: email
+    title: "Match de samedi"
+    text: |
+      Salut Théo,
+      Le match est à 15 heures. Apporte de l'eau et tes chaussures rouges.
+      Hugo
+    questions:
+      - id: ex-j-re-01-q1
+        prompt: "Que doit apporter Théo ?"
+        options: ["De l'eau", "Des fruits", "Un pull", "Un ballon"]
+        answer: 0
+        evidence: "Apporte de l'eau"
+        explanation_vi: "Théo phải mang nước và giày đỏ."
+
+  - id: ex-j-re-02
+    level: A1
+    split: exam
+    exam_form: J
+    topic: consommation
+    format: notice
+    title: "Caisse 3"
+    text: |
+      Caisse pour les clients avec moins de dix articles.
+    questions:
+      - id: ex-j-re-02-q1
+        prompt: "Qui peut aller à la caisse 3 ?"
+        options: ["Un client avec quinze articles", "Un client avec vingt articles", "Un client avec cent articles", "Un client avec cinq articles"]
+        answer: 3
+        evidence: "moins de dix articles"
+        explanation_vi: "Dưới 10 món → khách có 5 món."
+
+  - id: ex-j-re-03
+    level: A1
+    split: exam
+    exam_form: J
+    topic: études
+    format: ad
+    title: "Livres d'école"
+    text: |
+      Étudiante vend ses livres de biologie. Très bon état.
+      Prix : 12 euros le livre.
+    questions:
+      - id: ex-j-re-03-q1
+        prompt: "Que vend l'étudiante ?"
+        options: ["Des cahiers", "Des livres", "Des stylos", "Des fleurs"]
+        answer: 1
+        evidence: "vend ses livres de biologie"
+        explanation_vi: "Bán sách sinh học."
+
+  - id: ex-j-re-04
+    level: A1
+    split: exam
+    exam_form: J
+    topic: santé
+    format: letter
+    title: "Pour la baby-sitter"
+    text: |
+      Bonsoir Jade,
+      Adam prend son sirop à 19 heures. Il dort à 20 heures.
+      Merci, Cécile
+    questions:
+      - id: ex-j-re-04-q1
+        prompt: "Que se passe-t-il à 19 heures ?"
+        options: ["Adam prend un médicament", "Adam dort", "Cécile rentre", "Adam mange"]
+        answer: 0
+        evidence: "Adam prend son sirop à 19 heures"
+        explanation_vi: "19 giờ Adam uống xi-rô."
+
+  - id: ex-j-re-05
+    level: A2
+    split: exam
+    exam_form: J
+    topic: santé
+    format: article
+    title: "Bien dormir"
+    text: |
+      Vous dormez mal ? Voici quelques idées simples. Couchez-vous toujours à la même heure, même le week-end. Éteignez les écrans une heure avant. Gardez votre chambre fraîche : 18 degrés suffisent. Et si vous ne dormez pas après vingt minutes, levez-vous et lisez un peu dans une autre pièce.
+    questions:
+      - id: ex-j-re-05-q1
+        prompt: "Que conseille l'article ?"
+        options: ["De dormir plus le week-end", "De regarder un film", "De chauffer la chambre", "De garder des heures régulières"]
+        answer: 3
+        evidence: "Couchez-vous toujours à la même heure"
+        explanation_vi: "Ngủ đúng giờ cố định."
+      - id: ex-j-re-05-q2
+        prompt: "Que faire si on ne dort pas ?"
+        options: ["Allumer la télévision", "Prendre un médicament", "Se lever et lire", "Rester au lit"]
+        answer: 2
+        evidence: "levez-vous et lisez un peu"
+        explanation_vi: "Dậy và đọc sách."
+
+  - id: ex-j-re-06
+    level: A2
+    split: exam
+    exam_form: J
+    topic: santé
+    format: email
+    title: "Ton genou"
+    text: |
+      Salut Romain,
+      Alors, ce genou ? Le médecin dit que tu ne peux pas jouer au foot pendant deux mois, c'est long ! Mais tu peux nager, non ? Je vais à la piscine le jeudi, viens avec moi. Et pour le match de samedi, tu peux être notre photographe !
+      Yann
+    questions:
+      - id: ex-j-re-06-q1
+        prompt: "Que ne peut pas faire Romain ?"
+        options: ["Nager", "Jouer au football", "Marcher", "Prendre des photos"]
+        answer: 1
+        evidence: "tu ne peux pas jouer au foot pendant deux mois"
+        explanation_vi: "Không được đá bóng hai tháng."
+      - id: ex-j-re-06-q2
+        prompt: "Que propose Yann pour samedi ?"
+        options: ["De faire des photos", "De nager", "De rester à la maison", "D'aller chez le médecin"]
+        answer: 0
+        evidence: "tu peux être notre photographe"
+        explanation_vi: "Làm người chụp ảnh."
+
+  - id: ex-j-re-07
+    level: A2
+    split: exam
+    exam_form: J
+    topic: santé
+    format: letter
+    title: "Consignes pour le chien"
+    text: |
+      Bonjour Lucas,
+      Merci de garder Rex ce week-end ! Il mange deux fois par jour, à 8 h et à 18 h. Son médicament est dans le frigo : cache-le dans un morceau de fromage, sinon il le refuse. Il a peur des vélos, alors évite le canal. Le vétérinaire est au bout de la rue.
+      Nadège
+    questions:
+      - id: ex-j-re-07-q1
+        prompt: "Comment donner son médicament à Rex ?"
+        options: ["Avec de l'eau", "Après la promenade", "Chez le vétérinaire", "Avec du fromage"]
+        answer: 3
+        evidence: "cache-le dans un morceau de fromage"
+        explanation_vi: "Giấu thuốc trong miếng pho mát."
+      - id: ex-j-re-07-q2
+        prompt: "Pourquoi ne faut-il pas aller près du canal ?"
+        options: ["L'eau est froide", "Il y a des vélos", "Les chiens y sont interdits", "C'est trop loin"]
+        answer: 1
+        evidence: "Il a peur des vélos"
+        explanation_vi: "Rex sợ xe đạp."
+
+  - id: ex-j-re-08
+    level: B1
+    split: exam
+    exam_form: J
+    topic: transports
+    format: email
+    title: "Réclamation"
+    text: |
+      Madame, Monsieur,
+      Le 3 avril, votre car de 16 h pour Grenoble est parti avec dix minutes d'avance. J'étais à l'arrêt à 15 h 55, billet en main, et je l'ai vu s'éloigner. J'ai dû prendre un taxi, ce qui m'a coûté 64 euros. Votre employé m'a répondu au téléphone que « cela arrive ». Je ne demande pas d'excuses, mais le remboursement de mon billet et de ma course.
+      Mireille Castan
+    questions:
+      - id: ex-j-re-08-q1
+        prompt: "De quoi se plaint Mireille ?"
+        options: ["Le car est parti trop tôt", "Le car est arrivé en retard", "Le billet était trop cher", "Le chauffeur était impoli"]
+        answer: 0
+        evidence: "est parti avec dix minutes d'avance"
+        explanation_vi: "Xe chạy sớm 10 phút."
+      - id: ex-j-re-08-q2
+        prompt: "Que réclame-t-elle ?"
+        options: ["Un autre horaire", "Des excuses", "Un nouveau billet", "De l'argent"]
+        answer: 3
+        evidence: "le remboursement de mon billet et de ma course"
+        explanation_vi: "Hoàn tiền vé và taxi."
+
+  - id: ex-j-re-09
+    level: B1
+    split: exam
+    exam_form: J
+    topic: technologie
+    format: article
+    title: "Papi sur écran"
+    text: |
+      Une association de Brest envoie des lycéens chez des personnes âgées pour leur apprendre à utiliser une tablette. Enzo, 17 ans, pensait expliquer les boutons ; il a surtout appris la patience. « J'ai compris que je parlais trop vite et que je faisais tout à sa place. » Raymonde, 88 ans, envoie désormais des photos à sa sœur, installée au Québec. En échange, elle a expliqué à Enzo comment tricoter. Il porte son écharpe au lycée, et il assume.
+    questions:
+      - id: ex-j-re-09-q1
+        prompt: "Quelle erreur faisait Enzo au début ?"
+        options: ["Il ne connaissait pas la tablette", "Il refusait de tricoter", "Il n'était pas assez pédagogue", "Il arrivait en retard"]
+        answer: 2
+        evidence: "je parlais trop vite et que je faisais tout à sa place"
+        explanation_vi: "Nói nhanh và làm hộ."
+      - id: ex-j-re-09-q2
+        prompt: "À quoi sert la tablette à Raymonde ?"
+        options: ["À rester en contact avec sa sœur", "À parler avec Enzo", "À faire ses courses", "À apprendre le tricot"]
+        answer: 0
+        evidence: "envoie désormais des photos à sa sœur"
+        explanation_vi: "Gửi ảnh cho chị/em gái."
+
+  - id: ex-j-re-10
+    level: B1
+    split: exam
+    exam_form: J
+    topic: environnement
+    format: article
+    title: "La plage aux mégots"
+    text: |
+      En deux heures, quarante bénévoles ont ramassé 23 000 mégots sur une plage de Royan. Plutôt que de les jeter, ils en ont rempli des bouteilles transparentes, placées à l'entrée de la plage avec une simple phrase : « Ceci était sous votre serviette. » Aucune interdiction, aucune amende. L'été suivant, le nombre de mégots a baissé de moitié. « La honte marche mieux que la peur », estime l'organisatrice, qui rêve maintenant de s'attaquer aux bouchons de plastique.
+    questions:
+      - id: ex-j-re-10-q1
+        prompt: "Que sont devenus les mégots ?"
+        options: ["Ils ont été vendus", "Ils ont été brûlés", "Ils ont été recyclés", "Ils ont été exposés"]
+        answer: 3
+        evidence: "placées à l'entrée de la plage"
+        explanation_vi: "Trưng bày ở lối vào."
+      - id: ex-j-re-10-q2
+        prompt: "Selon l'organisatrice, pourquoi les gens ont-ils changé ?"
+        options: ["Les cigarettes étaient plus chères", "La plage était fermée", "Ils se sont sentis gênés", "Ils craignaient une amende"]
+        answer: 2
+        evidence: "La honte marche mieux que la peur"
+        explanation_vi: "Xấu hổ hiệu quả hơn sợ hãi."
+
+  - id: ex-j-re-11
+    level: B1
+    split: exam
+    exam_form: J
+    topic: relations
+    format: letter
+    title: "Lettre à ma fille"
+    text: |
+      Ma chérie,
+      Tu pars demain, et je ne sais pas dire ces choses à voix haute. Je t'ai souvent répété de ranger ta chambre ; ce soir, elle est rangée, et je la déteste. Tu feras des erreurs, j'espère bien : les miennes m'ont plus appris que mes diplômes. Appelle quand tu veux, pas quand tu dois. Et si tu n'as rien à raconter, téléphone quand même, on se taira ensemble.
+      Papa
+    questions:
+      - id: ex-j-re-11-q1
+        prompt: "Pourquoi le père écrit-il une lettre ?"
+        options: ["Sa fille ne répond pas au téléphone", "Il a du mal à parler de ses sentiments", "Il est en colère", "Il est en voyage"]
+        answer: 1
+        evidence: "je ne sais pas dire ces choses à voix haute"
+        explanation_vi: "Không biết nói ra thành lời."
+      - id: ex-j-re-11-q2
+        prompt: "Que pense-t-il des erreurs ?"
+        options: ["Elles sont honteuses", "Il n'en a jamais fait", "Elles sont utiles", "Il faut les éviter"]
+        answer: 2
+        evidence: "les miennes m'ont plus appris que mes diplômes"
+        explanation_vi: "Sai lầm dạy nhiều hơn bằng cấp."
+
+  - id: ex-j-re-12
+    level: B2
+    split: exam
+    exam_form: J
+    topic: société
+    format: letter
+    title: "Lettre ouverte aux organisateurs du festival"
+    text: |
+      Madame, Monsieur,
+      Votre festival se dit « ouvert à tous ». Je suis malvoyante et j'ai tenté de m'y inscrire. Le site n'était pas lisible par mon logiciel ; au téléphone, on m'a conseillé de me faire aider par un proche ; sur place, le plan était affiché en gris sur fond blanc. Personne n'a été désagréable, bien au contraire. Mais la gentillesse n'est pas l'accessibilité, elle en tient lieu quand on a oublié d'y penser. Consultez-nous avant, vous n'aurez plus à vous excuser après.
+      Delphine Arnaud
+    questions:
+      - id: ex-j-re-12-q1
+        prompt: "Que demande Delphine Arnaud ?"
+        options: ["Que les besoins soient pris en compte dès le départ", "Qu'un proche puisse entrer gratuitement", "Que ses billets soient remboursés", "Que le personnel soit plus aimable"]
+        answer: 0
+        evidence: "Consultez-nous avant, vous n'aurez plus à vous excuser après"
+        explanation_vi: "Hãy hỏi ý kiến trước."
+
+  - id: ex-j-re-13
+    level: B2
+    split: exam
+    exam_form: J
+    topic: médias
+    format: article
+    title: "L'information à plat ventre"
+    text: |
+      Nous consultons l'actualité au réveil, au lit, avant d'avoir dit un mot. Un tiers des sondés déclarent pourtant éviter désormais les nouvelles, qu'ils jugent déprimantes. Les rédactions ont cru trouver le remède : des « bonnes nouvelles ». L'audience n'a pas suivi. Ce que réclament ces déserteurs, quand on prend la peine de les écouter, ce n'est pas de la gaieté, c'est de la prise : savoir ce que l'on peut faire, et ce que d'autres ont déjà essayé. Entre la catastrophe et le chaton sauvé, il y a la place pour un journalisme qui explique.
+    questions:
+      - id: ex-j-re-13-q1
+        prompt: "Quelle solution les rédactions ont-elles essayée ?"
+        options: ["Supprimer les images", "Réduire le nombre d'articles", "Envoyer les nouvelles plus tard", "Publier des sujets optimistes"]
+        answer: 3
+        evidence: "des « bonnes nouvelles »"
+        explanation_vi: "Đăng tin vui."
+      - id: ex-j-re-13-q2
+        prompt: "Qu'attendent vraiment ceux qui fuient l'actualité ?"
+        options: ["Un ton plus léger", "Des moyens de comprendre et d'agir", "Des informations plus courtes", "Des histoires d'animaux"]
+        answer: 1
+        evidence: "savoir ce que l'on peut faire"
+        explanation_vi: "Biết mình có thể làm gì."
+
+  - id: ex-j-re-14
+    level: B2
+    split: exam
+    exam_form: J
+    topic: sciences
+    format: article
+    title: "Publier ou périr"
+    text: |
+      Un chercheur est jugé au nombre de ses articles. Le système a sa logique : il récompense le travail visible. Il a aussi ses effets pervers. On découpe un résultat en trois publications, on préfère un sujet à la mode à une question difficile, et l'on renonce à refaire l'expérience d'un collègue, puisque la vérification ne rapporte rien. Or, sur cent études célèbres de psychologie, soixante n'ont pas donné le même résultat la seconde fois. Plusieurs universités demandent désormais aux candidats de présenter cinq travaux, pas davantage, et d'expliquer pourquoi.
+    questions:
+      - id: ex-j-re-14-q1
+        prompt: "Quelle est la conséquence du système ?"
+        options: ["Les universités manquent de candidats", "Les expériences sont rarement vérifiées", "Les sujets difficiles sont privilégiés", "Les chercheurs publient moins"]
+        answer: 1
+        evidence: "la vérification ne rapporte rien"
+        explanation_vi: "Không ai kiểm chứng lại."
+      - id: ex-j-re-14-q2
+        prompt: "Que font certaines universités ?"
+        options: ["Elles interdisent les sujets à la mode", "Elles exigent cent études", "Elles regardent la qualité plutôt que la quantité", "Elles ne recrutent plus"]
+        answer: 2
+        evidence: "présenter cinq travaux, pas davantage"
+        explanation_vi: "Chỉ xét năm công trình."
+
+  - id: ex-j-re-15
+    level: B2
+    split: exam
+    exam_form: J
+    topic: culture
+    format: article
+    title: "Rendre les œuvres"
+    text: |
+      Un musée du Nord a restitué à une communauté du Pacifique un masque conservé depuis 1897. Beaucoup prédisaient un précédent dangereux, et des salles bientôt vides. Il n'en a rien été. La communauté a offert en échange un masque neuf, sculpté selon les mêmes règles, et deux artistes viennent chaque année en expliquer l'usage. La fréquentation a augmenté. « Avant, nous montrions un objet sans pouvoir dire à quoi il servait », reconnaît la conservatrice. « Nous l'avions, mais nous ne l'avions pas compris. »
+    questions:
+      - id: ex-j-re-15-q1
+        prompt: "Que craignait-on avant la restitution ?"
+        options: ["Que le public proteste", "Que d'autres demandes vident les musées", "Que le masque soit abîmé pendant le voyage", "Que le voyage coûte cher"]
+        answer: 1
+        evidence: "Beaucoup prédisaient un précédent dangereux, et des salles bientôt vides"
+        explanation_vi: "Sợ tiền lệ làm trống bảo tàng."
+      - id: ex-j-re-15-q2
+        prompt: "Qu'a gagné le musée ?"
+        options: ["De nouvelles salles", "Un masque bien plus ancien que l'autre", "Une meilleure connaissance de l'œuvre", "Une somme importante"]
+        answer: 2
+        evidence: "deux artistes viennent chaque année en expliquer l'usage"
+        explanation_vi: "Hiểu rõ hơn về tác phẩm."
+
+  - id: ex-j-re-16
+    level: C1
+    split: exam
+    exam_form: J
+    topic: société
+    format: article
+    title: "L'art de faire la queue"
+    text: |
+      Rien de plus démocratique, en apparence, qu'une file : premier arrivé, premier servi, le ministre derrière le plombier. C'est sans doute pourquoi l'on s'emploie à la contourner. L'accès prioritaire, jadis réservé aux femmes enceintes, se vend désormais dans les parcs d'attractions, les aéroports, et jusque chez certains médecins.
+      Les économistes n'y voient pas malice : celui qui est pressé paie, celui qui ne l'est pas économise. L'argument serait imparable si la hâte et la fortune n'allaient si souvent de pair. En vendant la première place, on ne supprime pas l'attente, on la transfère. Et ceux qui attendent davantage, notons-le, ne reçoivent pas un centime pour le service rendu.
+    questions:
+      - id: ex-j-re-16-q1
+        prompt: "Que symbolise la file d'attente pour l'auteur ?"
+        options: ["Un privilège ancien", "Une perte de temps", "Une mauvaise organisation", "Une forme d'égalité"]
+        answer: 3
+        evidence: "premier arrivé, premier servi, le ministre derrière le plombier"
+        explanation_vi: "Sự bình đẳng."
+      - id: ex-j-re-16-q2
+        prompt: "Que reproche-t-il aux accès payants ?"
+        options: ["Ils font peser l'attente sur les autres", "Ils sont réservés aux femmes enceintes", "Ils sont trop chers", "Ils ralentissent le service"]
+        answer: 0
+        evidence: "on ne supprime pas l'attente, on la transfère"
+        explanation_vi: "Chuyển việc chờ sang người khác."
+
+  - id: ex-j-re-17
+    level: C1
+    split: exam
+    exam_form: J
+    topic: médias
+    format: article
+    title: "Le direct et le vide"
+    text: |
+      Une caméra, un bâtiment clos, un envoyé spécial qui répète qu'il ne se passe rien : le direct est peut-être le genre le plus singulier qu'ait inventé la télévision. On y vient non pour apprendre, mais pour être là quand on apprendra. L'heure tourne, des témoins n'ayant rien vu sont priés de le raconter.
+      Faut-il s'en moquer ? Ces longues veilles ont leur noblesse lorsqu'un pays retient son souffle. Le malheur est que la forme s'est détachée de l'occasion. On dépêche le même dispositif pour un deuil national et pour dix centimètres de neige, si bien que le spectateur, à qui tout est présenté comme décisif, en conclut, non sans sagesse, que rien ne l'est.
+    questions:
+      - id: ex-j-re-17-q1
+        prompt: "Pourquoi regarde-t-on le direct, selon l'auteur ?"
+        options: ["Pour voir des témoins fiables", "Pour mieux comprendre les causes et les conséquences d'un événement", "Pour se détendre", "Pour ne pas manquer le moment où il se passera quelque chose"]
+        answer: 3
+        evidence: "pour être là quand on apprendra"
+        explanation_vi: "Để có mặt khi tin đến."
+      - id: ex-j-re-17-q2
+        prompt: "Quelle est la conséquence de son usage excessif ?"
+        options: ["Tout finit par sembler sans importance", "Le public devient plus nombreux", "Les deuils sont mieux partagés", "Les journalistes sont mieux formés"]
+        answer: 0
+        evidence: "en conclut, non sans sagesse, que rien ne l'est"
+        explanation_vi: "Cái gì cũng quan trọng thì chẳng gì quan trọng."

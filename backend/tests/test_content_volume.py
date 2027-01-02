@@ -51,7 +51,7 @@ def test_every_grammar_note_has_eight_questions(packs: list[Pack]) -> None:
     assert not short, short
 
 
-@pytest.mark.parametrize("form", ["A", "B", "C", "D"])
+@pytest.mark.parametrize("form", list("ABCDEFGHIJKLMNOPQRST"))
 def test_exam_form(packs: list[Pack], form: str) -> None:
     """Each form mirrors the TCF: 29 listening, 18 structures, 29 reading questions."""
     counts: Counter[str] = Counter()
